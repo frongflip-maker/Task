@@ -8366,7 +8366,7 @@ function allocationDateAfter(day, months) {
        the bell, reports and .ics all keep working untouched. */
     const taskToEventDraft = (task, date) => ({
         title: task.title, note: task.desc, type: task.type, category: "",
-        date, isGoal: true, startTime: "", endTime: "", timeMode: "duration", durationHours: 1,
+        date, startTime: "", endTime: "", timeMode: "duration", durationHours: 1,
         location: "", incomeEnabled: false, income: 0, remind: [],
         libFreq: task.freq, libId: task.id
     });
@@ -8868,10 +8868,11 @@ function allocationDateAfter(day, months) {
         const titleOptions = useMemo(() => [...events]
             .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
             .map(event => event.title), [events]);
-        const [f, setF] = useState(initial
-            ? { isGoal: !!initial.isGoal, remind: Array.isArray(initial.remind) ? initial.remind : [], title: initial.title || "", type: initial.type || "work", date: initial.date || defaultDate || TK, startTime: initial.startTime || "09:00", endTime: initial.endTime || "10:00", timeMode: initial.timeMode || (initial.durationHours ? "duration" : "end"), durationHours: initial.durationHours || hoursBetween(initial.startTime || "09:00", initial.endTime || "10:00") || 1, location: initial.location || "", note: initial.note || "", energyCost: initial.energyCost ?? 2, incomeEnabled: initial.incomeEnabled ?? ((Number(initial.income) || 0) > 0), income: initial.income || "", category: initial.category || (EVENT_TYPES[initial.type || "work"] || EVENT_TYPES.work).label, incomeSubtype: initial.incomeSubtype || "", customerName: initial.customerName || "", fitKind: initial.fitKind || "weight", fitParts: initial.fitParts || [], fitSport: initial.fitSport || "", fitRun: initial.fitRun || { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } }
-            : { isGoal: false, remind: [0], title: "", type: "work", date: defaultDate || TK, startTime: "09:00", endTime: "10:00", timeMode: "duration", durationHours: 1, location: "", note: "", energyCost: 2, incomeEnabled: eventKind === "income", income: "", category: normalizeIncomeCategory((txnCategories?.income || EVENT_CATEGORY_DEFAULTS)[0] || EVENT_TYPES.work.label), incomeSubtype: "", customerName: "", fitKind: "weight", fitParts: [], fitSport: "", fitRun: { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } });
         const isEdit = mode === "edit";
+        const [isGoal, setIsGoal] = useState(() => isEdit && initial?.isGoal === true);
+        const [f, setF] = useState(initial
+            ? { remind: Array.isArray(initial.remind) ? initial.remind : [], title: initial.title || "", type: initial.type || "work", date: initial.date || defaultDate || TK, startTime: initial.startTime || "09:00", endTime: initial.endTime || "10:00", timeMode: initial.timeMode || (initial.durationHours ? "duration" : "end"), durationHours: initial.durationHours || hoursBetween(initial.startTime || "09:00", initial.endTime || "10:00") || 1, location: initial.location || "", note: initial.note || "", energyCost: initial.energyCost ?? 2, incomeEnabled: initial.incomeEnabled ?? ((Number(initial.income) || 0) > 0), income: initial.income || "", category: initial.category || (EVENT_TYPES[initial.type || "work"] || EVENT_TYPES.work).label, incomeSubtype: initial.incomeSubtype || "", customerName: initial.customerName || "", fitKind: initial.fitKind || "weight", fitParts: initial.fitParts || [], fitSport: initial.fitSport || "", fitRun: initial.fitRun || { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } }
+            : { remind: [0], title: "", type: "work", date: defaultDate || TK, startTime: "09:00", endTime: "10:00", timeMode: "duration", durationHours: 1, location: "", note: "", energyCost: 2, incomeEnabled: eventKind === "income", income: "", category: normalizeIncomeCategory((txnCategories?.income || EVENT_CATEGORY_DEFAULTS)[0] || EVENT_TYPES.work.label), incomeSubtype: "", customerName: "", fitKind: "weight", fitParts: [], fitSport: "", fitRun: { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } });
         const [repeat, setRepeat] = useState(!!TASK_FREQ[initial?.libFreq]);
         const [repeatFreq, setRepeatFreq] = useState(() => (TASK_FREQ[initial?.libFreq] || {}).repeat?.freq || "week");
         const [repeatCount, setRepeatCount] = useState(() => (TASK_FREQ[initial?.libFreq] || {}).repeat?.count || 4);
@@ -8884,7 +8885,7 @@ function allocationDateAfter(day, months) {
         const togglerPart = (p) => setF(s => ({ ...s, fitParts: s.fitParts.includes(p) ? s.fitParts.filter(x => x !== p) : [...s.fitParts, p] }));
         const setRun = (k, v) => setF(s => ({ ...s, fitRun: { ...s.fitRun, [k]: v } }));
         const isRun = f.fitSport === "วิ่ง";
-        useEffect(() => { setAllowConflict(false); }, [f.date, f.startTime, f.endTime, f.isGoal, repeat, repeatFreq, repeatCount, repeatDays]);
+        useEffect(() => { setAllowConflict(false); }, [f.date, f.startTime, f.endTime, isGoal, repeat, repeatFreq, repeatCount, repeatDays]);
         const previewCandidates = (() => {
             if (isEdit && initial?.seriesId)
                 return events.filter(event => event.seriesId === initial.seriesId && event.date >= initial.date).map(event => ({ ...f, date: event.date }));
@@ -8912,7 +8913,7 @@ function allocationDateAfter(day, months) {
                 return { ...f, date: dkey(nextDate) };
             });
         })();
-        const scheduleConflicts = f.isGoal ? [] : previewCandidates.map(candidate => {
+        const scheduleConflicts = isGoal ? [] : previewCandidates.map(candidate => {
             const [start, end] = bookingRange(candidate.date, candidate.startTime, candidate.endTime);
             const hit = events.find(event => {
                 if (event.id === initial?.id || (initial?.seriesId && event.seriesId === initial.seriesId) || !event.date || !event.startTime)
@@ -8927,7 +8928,7 @@ function allocationDateAfter(day, months) {
             React.createElement("div", { className: "mb-3" },
                 React.createElement(Label, null, "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48"),
                 React.createElement("input", { type: "date", value: f.date, onChange: e => setF({ ...f, date: e.target.value }), className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none", style: { background: T.surf, color: T.text, border: `1px solid ${T.border}`, colorScheme: "dark" } })),
-            React.createElement(SuggestInput, { label: "\u0E0A\u0E37\u0E48\u0E2D", value: f.title, onChange: v => setF({ ...f, title: v }), placeholder: "\u0E40\u0E0A\u0E48\u0E19 \u0E2A\u0E2D\u0E19\u0E01\u0E25\u0E2D\u0E07", options: titleOptions, listLabel: "เคยใช้แล้ว" }),
+            React.createElement(SuggestInput, { label: "\u0E0A\u0E37\u0E48\u0E2D", value: f.title, onChange: title => setF(current => ({ ...current, title })), placeholder: "\u0E40\u0E0A\u0E48\u0E19 \u0E2A\u0E2D\u0E19\u0E01\u0E25\u0E2D\u0E07", options: titleOptions, listLabel: "เคยใช้แล้ว" }),
             !f.incomeEnabled && React.createElement("div", { className: "mb-3" },
                 React.createElement(Label, null, "\u0E1B\u0E23\u0E30\u0E40\u0E20\u0E17"),
                 React.createElement("div", { className: "flex gap-1.5 flex-wrap" }, Object.entries(EVENT_TYPES).map(([k, v]) => {
@@ -8986,14 +8987,14 @@ function allocationDateAfter(day, months) {
                             React.createElement("span", { className: "text-[11px]", style: { color: T.sub } }, "\u0E40\u0E27\u0E25\u0E32"),
                             React.createElement(TxtBoxE, { value: f.fitRun.tTime, onChange: v => setRun("tTime", v), ph: "30:00" }),
                             React.createElement(TxtBoxE, { value: f.fitRun.aTime, onChange: v => setRun("aTime", v), ph: "30:00" })))))))),
-            React.createElement("button", { type: "button", onClick: () => setF(current => ({ ...current, isGoal: !current.isGoal })), className: "w-full flex items-center gap-3 mb-3 p-3 rounded-xl text-left", style: { background: T.surf2, border: `1px solid ${f.isGoal ? hex(T.gold, .55) : T.border}` } },
-                React.createElement("span", { className: "w-11 h-6 rounded-full relative shrink-0", style: { background: f.isGoal ? T.gold : T.muted, border: `1px solid ${f.isGoal ? T.gold : T.border}` } },
-                    React.createElement("span", { style: { position: "absolute", top: 1, left: f.isGoal ? 22 : 1, width: 20, height: 20, borderRadius: 10, background: T.surf, transition: "left .16s ease" } })),
+            React.createElement("button", { type: "button", role: "switch", "aria-checked": isGoal, "aria-label": "เป็นเป้าหมายของวัน", onClick: () => setIsGoal(current => !current), className: "w-full flex items-center gap-3 mb-3 p-3 rounded-xl text-left", style: { background: T.surf2, border: `1px solid ${isGoal ? hex(T.gold, .55) : T.border}` } },
+                React.createElement("span", { className: "w-11 h-6 rounded-full relative shrink-0", style: { background: isGoal ? T.gold : T.muted, border: `1px solid ${isGoal ? T.gold : T.border}` } },
+                    React.createElement("span", { style: { position: "absolute", top: 1, left: isGoal ? 22 : 1, width: 20, height: 20, borderRadius: 10, background: T.surf, transition: "left .16s ease" } })),
                 React.createElement("span", { className: "flex-1 min-w-0" },
                     React.createElement("span", { className: "text-xs font-bold", style: { display: "block" } }, "เป็นเป้าหมายของวัน"),
                     React.createElement("span", { className: "text-[10px]", style: { display: "block", color: T.muted } }, "ไม่ระบุเวลา · ขึ้นแยกไว้บนสุดของหน้าวันนี้"))),
-            !f.isGoal && React.createElement(TimeRangePicker, { startTime: f.startTime, endTime: f.endTime, timeMode: f.timeMode, durationHours: f.durationHours, onChange: patch => setF({ ...f, ...patch }) }),
-            !f.isGoal && f.startTime && (() => {
+            !isGoal && React.createElement(TimeRangePicker, { startTime: f.startTime, endTime: f.endTime, timeMode: f.timeMode, durationHours: f.durationHours, onChange: patch => setF({ ...f, ...patch }) }),
+            !isGoal && f.startTime && (() => {
                 const picked = f.remind || [];
                 const rows = picked.length ? picked : [""];
                 const writeRow = (index, raw) => setF(current => {
@@ -9056,13 +9057,11 @@ function allocationDateAfter(day, months) {
                     const base = { ...f, incomeEnabled: !!f.incomeEnabled, income: f.incomeEnabled ? (Number(f.income) || 0) : 0, customerName: "", incomeSubtype: "" };
                     delete base.libFreq;
                     delete base.libId;
-                    base.isGoal = !!f.isGoal;
+                    base.isGoal = !!isGoal;
                     if (base.isGoal) {
                         base.startTime = "";
                         base.endTime = "";
                     }
-                    else
-                        delete base.isGoal;
                     const remind = (!base.isGoal && f.startTime) ? remindList(f) : [];
                     if (remind.length)
                         base.remind = remind;
@@ -10133,8 +10132,8 @@ function allocationDateAfter(day, months) {
             open && React.createElement(BookingModal, { bookings: bookings, events: events, onClose: () => setOpen(false), onSave: (b) => { if (addBooking(b) !== false) setOpen(false); } }),
             editBk && React.createElement(BookingModal, { bookings: bookings, events: events, initial: editBk, onClose: () => setEditBk(null), onSave: (b) => { if (editBooking(editBk.id, b) !== false) setEditBk(null); } }),
             redeemCustomer && React.createElement(BookingModal, { bookings: bookings, events: events, loyaltyCustomer: redeemCustomer, onClose: () => setRedeemCustomer(null), onSave: (booking) => { if (addBooking(booking) !== false) setRedeemCustomer(null); } }),
-            txnOpen && React.createElement(TxnModal, { payments, studioMode: true, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onClose: () => setTxnOpen(false), onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); } }),
-            editTxn && React.createElement(TxnModal, { payments, initial: editTxn, studioMode: editTxn.kind === "out" && !!editTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onClose: () => setEditTxn(null), onSave: (list) => { if (applyEditedTransactionList(editTxn.id, list, updateTxn, addTxn)) setEditTxn(null); } }),
+            txnOpen && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, studioMode: true, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onClose: () => setTxnOpen(false), onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); } }),
+            editTxn && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: editTxn, studioMode: editTxn.kind === "out" && !!editTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onClose: () => setEditTxn(null), onSave: (list) => { const saved = applyEditedTransactionList(editTxn.id, list, updateTxn, addTxn); if (saved) setEditTxn(null); return saved; } }),
             editCustomer && React.createElement(CustomerProfileModal, { initial: editCustomer, onClose: () => setEditCustomer(null), onSave: profile => { updateCustomerProfile(editCustomer.customerId, profile); setEditCustomer(null); }, onDelete: () => { deleteCustomerProfile(editCustomer.customerId); setEditCustomer(null); } }),
             loyaltyEdit && React.createElement(LoyaltyAdjustModal, { group: loyaltyEdit, onClose: () => setLoyaltyEdit(null), onSave: remainingHours => { setLoyaltyRemaining(loyaltyEdit.customerId, remainingHours); setLoyaltyEdit(null); } }),
             loyaltyResetConfirm && React.createElement(LoyaltyResetConfirmModal, { group: loyaltyResetConfirm, onClose: () => setLoyaltyResetConfirm(null), onConfirm: () => { resetLoyalty(loyaltyResetConfirm.customerId); setLoyaltyResetConfirm(null); } }),
@@ -10362,7 +10361,12 @@ function allocationDateAfter(day, months) {
                                         React.createElement("span", { className: "text-[11px]", style: { display: "block", marginTop: 4, color: T.muted, lineHeight: 1.6 } }, [a.archived ? "เก็บถาวร" : ACCOUNT_TYPES[a.accountType || "bank"], transactions && payments ? `ยอดคงเหลือ ${moneyIn(accountDisplayBalance(a,accounts,transactions,payments), accountCurrency(a))}` : ""].filter(Boolean).join(" · "))), badge(a));
                             }))))))), document.body)));
     }
-    function FixedCostForm({ initial, onSave, txnCategories, setTxnCategories, onRenameCategory, onDeleteCategory }) {
+    const expenseTitleSuggestions = transactions => [...transactions]
+        .filter(transaction => transaction.kind === "out")
+        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+        .flatMap(transaction => [...(transaction.splits || []).map(split => split.title), transaction.title])
+        .filter(title => String(title || "").trim());
+    function FixedCostForm({ initial, onSave, txnCategories, setTxnCategories, onRenameCategory, onDeleteCategory, transactions = [], expensePresets = [] }) {
         const isEdit = !!initial.id;
         const [name, setName] = useState(initial.name || "");
         const [amount, setAmount] = useState(initial.amount || "");
@@ -10375,11 +10379,11 @@ function allocationDateAfter(day, months) {
         const splitTotal = splits.reduce((sum, split) => sum + (Number(split.amount) || 0), 0);
         const splitValid = !splitExpense || (splits.length > 0 && splits.every(split => split.title.trim() && split.category && Number(split.amount) > 0) && Math.abs(splitTotal - (Number(amount) || 0)) < .01);
         const addCategory = value => setTxnCategories(categories => ({ ...categories, expense: categories.expense.includes(value) ? categories.expense : [...categories.expense, value] }));
-        const valid = name.trim() && Number(amount) > 0 && category && splitValid && (kind !== "installment" || Number(installmentTotal) > 0);
+        const valid = name.trim() && Number(amount) > 0 && (splitExpense || category) && splitValid && (kind !== "installment" || Number(installmentTotal) > 0);
         return (React.createElement(React.Fragment, null,
             React.createElement(Input, { label: "\u0E0A\u0E37\u0E48\u0E2D\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23", value: name, onChange: setName, placeholder: "\u0E40\u0E0A\u0E48\u0E19 \u0E04\u0E48\u0E32\u0E40\u0E0A\u0E48\u0E32\u0E1A\u0E49\u0E32\u0E19, \u0E1C\u0E48\u0E2D\u0E19\u0E42\u0E17\u0E23\u0E28\u0E31\u0E1E\u0E17\u0E4C" }),
             React.createElement(Input, { label: "\u0E08\u0E33\u0E19\u0E27\u0E19\u0E40\u0E07\u0E34\u0E19 \u0E3F / \u0E40\u0E14\u0E37\u0E2D\u0E19", value: amount, onChange: setAmount, placeholder: "0", type: "number" }),
-            React.createElement(CatPicker, { label: "หมวดรายจ่าย", color: T.red, options: txnCategories.expense || [], value: category, onChange: setCategory, onAdd: addCategory, onReorder: newList => setTxnCategories(categories => ({ ...categories, expense: newList })), onRename: (oldName, newName) => onRenameCategory?.("expense", oldName, newName), onDelete: value => onDeleteCategory?.("expense", value) }),
+            !splitExpense && React.createElement(CatPicker, { label: "หมวดรายจ่าย", color: T.red, options: txnCategories.expense || [], value: category, onChange: setCategory, onAdd: addCategory, onReorder: newList => setTxnCategories(categories => ({ ...categories, expense: newList })), onRename: (oldName, newName) => onRenameCategory?.("expense", oldName, newName), onDelete: value => onDeleteCategory?.("expense", value) }),
             React.createElement("div", { className: "mb-3 p-3 rounded-xl", style: { background: T.surf2, border: `1px solid ${T.border}` } },
                 React.createElement("button", { type: "button", onClick: () => { const next = !splitExpense; setSplitExpense(next); if (next && !splits.length) setSplits([{ id: uid(), title: "", category, amount: "" }]); }, className: "flex items-center gap-3 w-full" },
                     React.createElement("span", { className: "w-11 h-6 rounded-full relative shrink-0", style: { background: splitExpense ? T.blue : T.muted, border: `1px solid ${splitExpense ? T.blue : T.sub}` } }, React.createElement("span", { className: "absolute w-5 h-5 rounded-full", style: { top: "1px", left: splitExpense ? "22px" : "1px", background: T.surf, boxShadow: `0 1px 4px ${hex(T.text, .28)}` } })),
@@ -10387,7 +10391,7 @@ function allocationDateAfter(day, months) {
                 splitExpense && React.createElement("div", { className: "mt-3 space-y-2" },
                     splits.map((split, index) => React.createElement("div", { key: split.id, className: "p-2.5 rounded-xl", style: { background: T.surf, border: `1px solid ${T.border}` } },
                         React.createElement("div", { className: "flex items-center justify-between mb-2" }, React.createElement("span", { className: "text-[10px] font-bold" }, `รายการย่อย ${index + 1}`), splits.length > 1 && React.createElement("button", { type: "button", onClick: () => setSplits(items => items.filter(item => item.id !== split.id)), style: { color: T.red } }, React.createElement(Trash2, { size: 13 }))),
-                        React.createElement(Input, { label: "ชื่อรายการ", value: split.title, onChange: value => setSplits(items => items.map(item => item.id === split.id ? { ...item, title: value } : item)), placeholder: "เช่น ค่าสมาชิก AI" }),
+                        React.createElement(ExpensePresetPicker, { value: split.title, presets: expensePresets, recentTitles: expenseTitleSuggestions(transactions), onPick: value => setSplits(items => items.map(item => item.id === split.id ? { ...item, title: value } : item)) }),
                         React.createElement(CatPicker, { label: "หมวด", color: T.red, options: txnCategories.expense || [], value: split.category, onChange: value => setSplits(items => items.map(item => item.id === split.id ? { ...item, category: value } : item)), onAdd: addCategory, onReorder: newList => setTxnCategories(categories => ({ ...categories, expense: newList })), onRename: (oldName, newName) => onRenameCategory?.("expense", oldName, newName), onDelete: value => onDeleteCategory?.("expense", value) }),
                         React.createElement(Input, { label: "จำนวนเงิน ฿", value: split.amount, onChange: value => setSplits(items => items.map(item => item.id === split.id ? { ...item, amount: value } : item)), type: "number", placeholder: "0" }))),
                     React.createElement("button", { type: "button", onClick: () => setSplits(items => [...items, { id: uid(), title: "", category, amount: "" }]), className: "w-full py-2 rounded-lg text-xs font-bold", style: { color: T.blue, border: `1px dashed ${hex(T.blue, .5)}` } }, "+ เพิ่มรายการย่อย"),
@@ -10406,7 +10410,7 @@ function allocationDateAfter(day, months) {
                     React.createElement(Label, null, "จ่ายก่อนเริ่มบันทึกในแอป"),
                     React.createElement("input", { type: "number", min: 0, value: installmentBasePaid, onChange: e => setInstallmentBasePaid(e.target.value === "" ? "" : Number(e.target.value)), onBlur: e => setInstallmentBasePaid(Math.max(0, Number(e.target.value) || 0)), className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none", style: { background: T.surf, color: T.text, border: `1px solid ${T.border}` } })))),
             React.createElement(SaveBtn, { disabled: !valid, onClick: () => onSave({
-                    id: initial.id || uid(), name: name.trim(), amount: Number(amount) || 0, kind, category,
+                    id: initial.id || uid(), name: name.trim(), amount: Number(amount) || 0, kind, category: splitExpense ? (splits[0]?.category || "อื่นๆ") : category,
                     splits: splitExpense ? splits.map(split => ({ id: split.id || uid(), title: split.title.trim(), category: split.category, amount: Number(split.amount) || 0 })) : [],
                     installmentTotal: kind === "installment" ? Math.max(1, Number(installmentTotal) || 1) : null,
                     installmentBasePaid: kind === "installment" ? Math.min(Number(installmentTotal) || 1, Number(installmentBasePaid) || 0) : 0,
@@ -10522,7 +10526,8 @@ function allocationDateAfter(day, months) {
     }
     function TxnModal({
       onClose,
-      onSave,
+      onSave: saveTransactions,
+      draftOwnerId = "local",
       accounts,
       transactions = [],
       txnCategories,
@@ -10786,7 +10791,15 @@ function allocationDateAfter(day, months) {
       const [studioBookingForm, setStudioBookingForm] = useState(() => ({
         bandName: initial?.payer || "", bookingDate: f.date || TK, startTime: "18:00", endTime: "20:00", tipAmount: "",
       }));
-      const studioBookingLinkActive = !studioMode && !editMode && !duplicateMode && !paymentEditMode && !linkedIncomeSource && f.kind === "in" && normalizeIncomeCategory(f.category) === "Studio";
+      const manualIncomeSplit = !studioMode && !linkedIncomeSource && f.kind === "in" && (linkedAllocations.length > 1 || linkedAllocations.some(allocation => allocation.role === "pass_through"));
+      const rowCategoriesActive = (f.kind === "out" && f.splitExpense) || manualIncomeSplit;
+      const manualIncomeCategory = normalizedLinkedAllocations.find(allocation => allocation.role === "principal" && allocation.category)?.category || "Work";
+      const manualAllocationValid = !manualIncomeSplit || (linkedAllocations.every(allocation =>
+        Number.isFinite(Number(allocation.amount)) && Number(allocation.amount) > 0 &&
+        (allocation.role === "pass_through" ? String(allocation.recipientName || "").trim() && (!allocation.settled || (allocation.settledDate && allocation.settledAccountId)) : !!allocation.category) &&
+        (!splitAccounts || accounts.some(account => account.id === (allocation.role === "pass_through" ? f.accountId : allocation.settledAccountId || f.accountId) && !account.archived && accountCurrency(account) === "THB"))) &&
+        linkedPrincipalAmount > 0 && Math.abs(linkedAllocatedTotal - (Number(f.amount) || 0)) < .01);
+      const studioBookingLinkActive = !manualIncomeSplit && !studioMode && !editMode && !duplicateMode && !paymentEditMode && !linkedIncomeSource && f.kind === "in" && normalizeIncomeCategory(f.category) === "Studio";
       const studioBookingHours = studioBookingLinkActive ? hoursBetween(studioBookingForm.startTime, studioBookingForm.endTime) : 0;
       const studioBookingPassThroughPreview = f.sharedIncome ? (f.recipientSplits || []).reduce((sum, split) => sum + (Number(split.amount) || 0), 0) : 0;
       const studioBookingTipPreview = Math.max(0, Number(studioBookingForm.tipAmount) || 0);
@@ -10989,7 +11002,7 @@ function allocationDateAfter(day, months) {
         0,
       );
       const splitValid =
-        !f.splitExpense ||
+        f.kind !== "out" || !f.splitExpense ||
         ((f.splits || []).length > 0 &&
           f.splits.every(
             (split) =>
@@ -11001,7 +11014,7 @@ function allocationDateAfter(day, months) {
         0,
       );
       const recipientValid =
-        !f.sharedIncome ||
+        f.kind !== "in" || !f.sharedIncome ||
         ((f.recipientSplits || []).length > 0 &&
           f.recipientSplits.every(
             (split) =>
@@ -11038,9 +11051,9 @@ function allocationDateAfter(day, months) {
               !!f.accountId && recipientValid && onwardValid
             : f.title.trim() &&
               Number(f.amount) > 0 &&
-              f.accountId &&
-              (studioMode || f.category) &&
-              splitValid &&
+              accounts.some(account => account.id === f.accountId && !account.archived) &&
+              (studioMode || rowCategoriesActive || f.category) &&
+              manualAllocationValid && splitValid &&
               recipientValid &&
               onwardValid;
       const billStudio = expensePocket==="studio"?Number(f.amount)||0:expensePocket==="mixed"?Number(studioPart):0;
@@ -11078,6 +11091,32 @@ function allocationDateAfter(day, months) {
             f.kind === "in" && !f.taxable,
             transferOnward,
           ].filter(Boolean).length;
+      const draftContext = paymentEditMode ? `payment:${initialIncomeSourcePayment.id}` : editMode ? `edit:${initial.id}` : duplicateMode ? `copy:${initial.id}` : effectiveInitialIncomeSourceId ? `source:${effectiveInitialIncomeSourceId}` : studioMode ? "studio:new" : "new";
+      const draftKey = `taskroutine:txn-draft:v1:${draftOwnerId}:${draftContext}`;
+      const readDraft = () => {
+        try { const value = JSON.parse(localStorage.getItem(draftKey) || "null"); return value?.version === 1 && value.f && Array.isArray(value.linkedAllocations) ? value : null; } catch { return null; }
+      };
+      const [savedDraft, setSavedDraft] = useState(readDraft);
+      const [draftMessage, setDraftMessage] = useState("");
+      const clearDraft = () => { try { localStorage.removeItem(draftKey); setSavedDraft(null); return true; } catch { return false; } };
+      const onSave = rows => { const result = saveTransactions(rows); if (result !== false) clearDraft(); return result; };
+      const closeAfterSave = () => { clearDraft(); onClose(); };
+      const saveDraft = () => {
+        const value = {version:1, savedAt:new Date().toISOString(), f, linkedIncomeSourceId, linkedPaymentType, linkedAllocations, splitAccounts,
+          studioBookingForm, expensePocket, studioPart, transferPocket, transferOnward, onwardAccountId, onwardNote, advancedOpen};
+        try { localStorage.setItem(draftKey, JSON.stringify(value)); setSavedDraft(value); setDraftMessage("เซฟดราฟแล้ว · ยังไม่ลงบัญชี"); }
+        catch { setDraftMessage("เซฟดราฟไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม"); }
+      };
+      const restoreDraft = () => {
+        const value = readDraft();
+        if (!value) { setDraftMessage("ไม่พบดราฟที่บันทึกไว้"); return; }
+        if (value.linkedIncomeSourceId && !incomeSources.some(source => source.id === value.linkedIncomeSourceId)) { setDraftMessage("งานที่ดราฟนี้เชื่อมไว้ถูกลบแล้ว กรุณาตรวจรายการเดิม"); return; }
+        setF(value.f); setLinkedIncomeSourceId(value.linkedIncomeSourceId || ""); setLinkedPaymentType(value.linkedPaymentType || "full");
+        setLinkedAllocations(value.linkedAllocations); setSplitAccounts(!!value.splitAccounts);
+        setStudioBookingForm(value.studioBookingForm); setExpensePocket(value.expensePocket); setStudioPart(value.studioPart);
+        setTransferPocket(value.transferPocket); setTransferOnward(!!value.transferOnward); setOnwardAccountId(value.onwardAccountId); setOnwardNote(value.onwardNote || "");
+        setAdvancedOpen(!!value.advancedOpen); setReceiptError(""); setDupConfirm(false); setDraftMessage("ดึงดราฟแล้ว · ตรวจข้อมูลก่อนบันทึก");
+      };
       const AmountField = () =>
         React.createElement(
           "div",
@@ -11312,7 +11351,7 @@ function allocationDateAfter(day, months) {
           : `${f.kind === "in" ? "เงินเข้า" : "เงินออกจาก"} ${accountName(f.accountId)}`;
         const detail = [];
         if (!isTransfer) {
-          if (f.category)
+          if (f.category && !rowCategoriesActive)
             detail.push(
               `หมวด ${f.kind === "in" ? normalizeIncomeCategory(f.category) : f.category}`,
             );
@@ -11397,7 +11436,7 @@ function allocationDateAfter(day, months) {
                 amount: Number(split.amount) || 0,
                 muted: !!split.reimbursable,
               }));
-            else if (f.kind === "in" && linkedIncomeSource && normalizedLinkedAllocations.length)
+            else if (f.kind === "in" && (linkedIncomeSource || manualIncomeSplit) && normalizedLinkedAllocations.length)
               normalizedLinkedAllocations.forEach(allocation => lines.push({
                 label: allocation.role === "tip" ? "Tips" : allocation.role === "pass_through" ? `ส่งต่อ ${allocation.recipientName || "ผู้อื่น"}` : allocation.category || "ยอดหลัก",
                 sub: allocation.role === "pass_through" ? "เงินของผู้อื่น" : "",
@@ -11455,6 +11494,13 @@ function allocationDateAfter(day, months) {
               ? "เพิ่มรายจ่ายห้องซ้อม"
               : f.kind === "in" ? "เพิ่มรายรับ" : f.kind === "transfer" ? "เพิ่มการโอนย้าย" : "เพิ่มรายจ่าย",
         },
+        React.createElement("div", {className:"mb-3"},
+          React.createElement("div", {className:"flex gap-2"},
+            React.createElement("button", {type:"button", onClick:saveDraft, className:"flex-1 py-2.5 rounded-xl text-xs font-bold", style:{background:T.surf2, color:T.blue, border:`1px solid ${T.border}`}}, "เซฟดราฟ"),
+            React.createElement("button", {type:"button", onClick:restoreDraft, disabled:!savedDraft, className:"flex-1 py-2.5 rounded-xl text-xs font-bold", style:{background:T.surf2, color:savedDraft?T.blue:T.muted, border:`1px solid ${T.border}`}}, "ดึงข้อมูลจากดราฟ"),
+            savedDraft && React.createElement("button", {type:"button", onClick:()=>{setDraftMessage(clearDraft() ? "ลบดราฟแล้ว" : "ลบดราฟไม่สำเร็จ กรุณาลองอีกครั้ง");}, className:"px-3 rounded-xl text-xs", style:{color:T.red}}, "ลบดราฟ")),
+          savedDraft && React.createElement("p", {className:"text-[10px] mt-1", style:{color:T.muted}}, `ดราฟในอุปกรณ์นี้ · ${new Date(savedDraft.savedAt).toLocaleString("th-TH")}`),
+          draftMessage && React.createElement("p", {role:"status", className:"text-xs mt-1", style:{color:T.blue}}, draftMessage)),
         React.createElement(TxnDateField,{value:f.date,onChange:value=>setF(current=>({...current,date:value})),color:txnColor,label:linkedIncomeSource?"วันที่รับเงิน":"วันที่ทำรายการ"}),
         React.createElement(
           TxnSectionCard,
@@ -11722,7 +11768,7 @@ function allocationDateAfter(day, months) {
                   subtitle: "กำหนดบัญชีและหมวดให้ตรงกับเงินจริง",
                   color: txnColor,
                 },
-                !studioMode && !linkedIncomeSource &&
+                !studioMode && !linkedIncomeSource && !rowCategoriesActive &&
                   React.createElement(CatPicker, {
                     label: "หมวด",
                     color: f.kind === "in" ? T.green : T.red,
@@ -12179,19 +12225,14 @@ function allocationDateAfter(day, months) {
                                   React.createElement(Trash2, { size: 13 }),
                                 ),
                               ),
-                              React.createElement(Input, {
-                                label: "ชื่อรายการ",
+                              React.createElement(ExpensePresetPicker, {
                                 value: split.title,
-                                onChange: (value) =>
-                                  setF({
-                                    ...f,
-                                    splits: f.splits.map((item) =>
-                                      item.id === split.id
-                                        ? { ...item, title: value }
-                                        : item,
-                                    ),
-                                  }),
-                                placeholder: "เช่น ค่าสมาชิก AI",
+                                presets: expensePresets || [],
+                                recentTitles: expenseTitleSuggestions(transactions),
+                                onPick: value => setF(current => ({
+                                  ...current,
+                                  splits: current.splits.map(item => item.id === split.id ? { ...item, title: value } : item),
+                                })),
                               }),
                               React.createElement(CatPicker, {
                                 label: "หมวดของรายการนี้",
@@ -12549,6 +12590,7 @@ function allocationDateAfter(day, months) {
           React.createElement(
             React.Fragment,
             null,
+            manualIncomeSplit && !manualAllocationValid && React.createElement("p", {role:"status", className:"text-xs mb-2", style:{color:T.red}}, "ตรวจหมวด ยอดแต่ละส่วน และชื่อผู้รับเงินผู้อื่น ยอดจัดสรรต้องเท่ากับยอดรับทั้งหมด"),
             receiptError && React.createElement("p", { role: "alert", style: { color: T.red, marginBottom: 8 } }, receiptError),
             dupConfirm && duplicateExisting && React.createElement("div", { className: "mb-2 px-3 py-2 rounded-xl text-[11px] font-bold", style: { background: hex(T.orange, .14), border: `1px solid ${hex(T.orange, .5)}`, color: T.orange } }, "⚠ มีรายการชื่อ/ยอด/วันเดียวกันอยู่แล้ว — กดบันทึกอีกครั้งถ้าต้องการบันทึกซ้ำจริง"),
             isTransfer && !valid && React.createElement("p", { role: "status", style: { fontSize: 12, lineHeight: 1.7, color: T.red, marginBottom: 8 } },
@@ -12558,6 +12600,7 @@ function allocationDateAfter(day, months) {
             {
               disabled: !valid || !pocketValid,
               onClick: () => {
+                if (!valid || !pocketValid) return;
                 if (foreignIncome) {
                   if (!valid) return;
                   onSave([{ kind: "in", title: f.title.trim(), amount: foreignIncomeTHB, accountAmount: Number(f.amount), currency: incomeCurrency, sourceRateTHB: Number(f.sourceRateTHB)>0 ? Number(f.sourceRateTHB) : null, amountTHB: foreignIncomeTHB, date: f.date, accountId: f.accountId, category: normalizeIncomeCategory(f.category), taxable: f.taxable, payer: f.payer.trim(), moneyType: f.moneyType || "work_income", reconcileStatus: f.reconcileStatus || "unchecked", recipientSplits: [], linkedExpenseId: "", note: f.note.trim() }]);
@@ -12605,7 +12648,7 @@ function allocationDateAfter(day, months) {
                       const ok = onSaveIncomeSourcePayment?.(linkedIncomeSource.id, groupPayload);
                       if (ok === false) allOk = false;
                     });
-                    if (allOk) onClose();
+                    if (allOk) closeAfterSave();
                     return;
                   }
                   const paymentPayload = {
@@ -12626,7 +12669,7 @@ function allocationDateAfter(day, months) {
                   savingReceipt.current = true;
                   try {
                     const saved = savePayment(paymentEditMode ? initialIncomeSourcePayment.id : linkedIncomeSource.id, paymentPayload);
-                    if (saved === true) onClose();
+                    if (saved === true) closeAfterSave();
                     else setReceiptError("บันทึกรับเงินไม่สำเร็จ กรุณาตรวจบัญชีและยอดจัดสรร");
                   } finally { savingReceipt.current = false; }
                   return;
@@ -12644,20 +12687,33 @@ function allocationDateAfter(day, months) {
                       const rows = manualRows.filter(allocation => manualAccountOf(allocation) === acctId);
                       const groupAmount = rows.reduce((sum, allocation) => sum + allocation.amount, 0);
                       const ok = onSaveManualIncome({
-                        title: f.title.trim(), amount: groupAmount, category: normalizeIncomeCategory(f.category), date: f.date, accountId: acctId, payer: f.payer.trim(), note: f.note.trim(), taxable: f.taxable, reconcileStatus: f.reconcileStatus,
+                        title: f.title.trim(), amount: groupAmount, category: manualIncomeCategory, date: f.date, accountId: acctId, payer: f.payer.trim(), note: f.note.trim(), taxable: f.taxable, reconcileStatus: f.reconcileStatus,
                         allocations: rows.map(manualBuildAlloc),
                       });
                       if (ok === false) allOk = false;
                     });
-                    if (allOk) onClose();
+                    if (allOk) closeAfterSave();
                     return;
                   }
                   const saved = onSaveManualIncome({
-                    title: f.title.trim(), amount: Number(f.amount) || 0, category: normalizeIncomeCategory(f.category), date: f.date, accountId: f.accountId, payer: f.payer.trim(), note: f.note.trim(), taxable: f.taxable, reconcileStatus: f.reconcileStatus,
+                    title: f.title.trim(), amount: Number(f.amount) || 0, category: manualIncomeCategory, date: f.date, accountId: f.accountId, payer: f.payer.trim(), note: f.note.trim(), taxable: f.taxable, reconcileStatus: f.reconcileStatus,
                     allocations: manualRows.map(manualBuildAlloc),
                   });
                   if (saved !== false)
-                    onClose();
+                    closeAfterSave();
+                  return;
+                }
+                if (manualIncomeSplit && !onSaveManualIncome) {
+                  const batchId = uid();
+                  const rows = normalizedLinkedAllocations.filter(allocation => allocation.role === "principal");
+                  const shares = normalizedLinkedAllocations.filter(allocation => allocation.role === "pass_through");
+                  onSave(rows.map((allocation, index) => ({
+                    kind: "in", title: f.title.trim(), date: f.date, batchId,
+                    category: allocation.category, amount: allocation.amount + (index === 0 ? linkedPassThroughAmount : 0),
+                    accountId: splitAccounts ? linkedAllocations.find(item => item.id === allocation.id)?.settledAccountId || f.accountId : f.accountId,
+                    taxable: f.taxable, payer: f.payer.trim(), moneyType: f.moneyType, note: f.note.trim(), reconcileStatus: f.reconcileStatus,
+                    recipientSplits: index === 0 ? shares.map(share => ({id: share.id, name: share.recipientName, amount: share.amount, settled: share.settled, settledDate: share.settledDate, settledAccountId: share.settledAccountId})) : [],
+                  })));
                   return;
                 }
                 if (studioBookingLinkActive) {
@@ -12682,7 +12738,7 @@ function allocationDateAfter(day, months) {
                     if (transferOnward && onwardAccountId && onwardAccountId !== f.accountId)
                       onSave([{ kind: "transfer", fromAccountId: f.accountId, toAccountId: onwardAccountId, amount: totalAmount, date: f.date, title: "โอนต่อ", note: onwardNote.trim() }]);
                     else
-                      onClose();
+                      closeAfterSave();
                   }
                   return;
                 }
@@ -12738,7 +12794,7 @@ function allocationDateAfter(day, months) {
                 const normalizedCategory =
                   f.kind === "in"
                     ? normalizeIncomeCategory(f.category)
-                    : f.category;
+                    : f.splitExpense ? (f.splits[0]?.category || "อื่นๆ") : f.category;
                 const paymentStage =
                   f.kind === "in" && f.moneyType === "work_income"
                     ? f.paymentStage
@@ -13460,11 +13516,43 @@ function allocationDateAfter(day, months) {
             .map(([label, amount]) => `${label} ${compactStatementMoney(amount, currency)}`);
         return [...(own.length ? own : [`ส่วนของเรา ${compactStatementMoney(0, currency)}`]), ...shares].join(" · ");
     }
+    function statementExpenseItems(transaction) {
+        if (transaction.kind !== "out" || !Array.isArray(transaction.splits)) return [];
+        return transaction.splits.map(split => ({
+            title: split.title || "รายการย่อย",
+            category: split.category || transaction.category || "อื่นๆ",
+            amount: Number(split.amount) || 0,
+            reimbursable: !!split.reimbursable,
+        }));
+    }
+    const statementExpenseLabel = row => `รวม ${row.expenseItems.length} รายการ · ${row.allocationCategories.length} หมวด`;
     function statementCategoryText(row,currency) {
+        if (row.expenseItems?.length) return statementExpenseLabel(row);
         if (row.sharedIncomeText) return row.sharedIncomeText;
         const parts=Object.entries(row.allocationTotals||{}).filter(([,amount])=>Number(amount)>0);
         if(parts.length>1)return parts.map(([label,amount])=>label+" "+compactStatementMoney(amount,currency)).join(" · ");
         return row.tag!==row.title ? row.tag||"อื่นๆ" : "";
+    }
+    function StatementExpenseDetails({ items, currency }) {
+        const h = React.createElement;
+        const categoryTotals = new globalThis.Map();
+        for (const item of items)
+            categoryTotals.set(item.category, (categoryTotals.get(item.category) || 0) + item.amount);
+        const showAmount = amount => h("span", { className: "shrink-0 font-bold tabular-nums" }, compactStatementMoney(amount, currency));
+        return h("section", { className: "p-3 rounded-xl mb-3", style: { border: `1px solid ${T.border}` } },
+            h("h3", { className: "text-sm font-extrabold mb-2" }, "รายละเอียดรายการย่อย"),
+            h("ul", { className: "divide-y text-xs" }, items.map((item, index) =>
+                h("li", { key: index, className: "flex justify-between gap-3 py-2" },
+                    h("div", { className: "min-w-0", style: { overflowWrap: "anywhere" } },
+                        h("div", { className: "font-bold" }, item.title),
+                        h("div", { className: "mt-0.5", style: { color: T.sub } }, item.category,
+                            item.reimbursable && h("span", { style: { color: T.orange } }, " · จ่ายแทนคนอื่น"))),
+                    showAmount(item.amount)))),
+            categoryTotals.size > 1 && h("div", { className: "mt-2 pt-2", style: { borderTop: `1px solid ${T.border}` } },
+                h("h4", { className: "text-xs font-extrabold mb-1" }, "ยอดรวมที่จ่ายตามหมวด"),
+                h("ul", { className: "text-xs" }, Array.from(categoryTotals, ([category, total]) =>
+                    h("li", { key: category, className: "flex justify-between gap-3 py-1" },
+                        h("span", { style: { overflowWrap: "anywhere" } }, category), showAmount(total))))));
     }
     function StatementDayRows({ date, rows, accounts, onOpen, onReorder }) {
         const h=React.createElement;
@@ -14278,6 +14366,8 @@ function allocationDateAfter(day, months) {
             transactions.forEach(transaction => {
                 if (transaction.kind === "transfer")
                     values.add("โอนย้าย");
+                else if (transaction.kind === "out" && Array.isArray(transaction.splits) && transaction.splits.length)
+                    statementExpenseItems(transaction).forEach(item => values.add(item.category));
                 else
                     values.add(transaction.kind === "in" ? normalizeIncomeCategory(transaction.category || "Work") : (transaction.category || "อื่นๆ"));
                 if ((transaction.recipientSplits || []).some(split => split.settled))
@@ -14792,7 +14882,9 @@ function allocationDateAfter(day, months) {
                                     ledger.push({ id: "tf-" + t.id, date: t.date, createdAt: t.createdAt || t.updatedAt || "", title: `${TRANSFER_PURPOSES[t.transferPurpose] || "โอนย้าย"} · ${accName(t.fromAccountId)} → ${accName(t.toAccountId)}`, amount: Number(t.amount) || 0, dir: "transfer", accountId: t.fromAccountId, tag: "โอนย้าย", tagC: TRANSFER_COLOR, kind: "txn", raw: t });
                                 }
                                 else {
-                                    ledger.push({ id: "t" + t.id, date: t.date, createdAt: t.createdAt || t.updatedAt || "", title: t.title, amount: nativeAmount(t), personalIncome: t.kind === "in" ? personalIncomeAmount(t) : undefined, dir: t.kind, accountId: t.accountId, tag: t.kind === "in" ? normalizeIncomeCategory(t.category || "Work") : (t.category || "อื่นๆ"), tagC: isStudioIncome(t) ? T.blue : t.kind === "in" ? T.green : T.red, kind: "txn", raw: t });
+                                    const expenseItems = statementExpenseItems(t);
+                                    const allocationCategories = expenseItems.length ? [...new Set(expenseItems.map(item => item.category))] : undefined;
+                                    ledger.push({ id: "t" + t.id, date: t.date, createdAt: t.createdAt || t.updatedAt || "", title: t.title, amount: nativeAmount(t), personalIncome: t.kind === "in" ? personalIncomeAmount(t) : undefined, dir: t.kind, accountId: t.accountId, tag: t.kind === "in" ? normalizeIncomeCategory(t.category || "Work") : (t.category || "อื่นๆ"), tagC: isStudioIncome(t) ? T.blue : t.kind === "in" ? T.green : T.red, kind: "txn", raw: t, expenseItems, allocationCategories });
                                     if (t.kind === "in" && Array.isArray(t.recipientSplits))
                                         t.recipientSplits.filter(split => split.settled).forEach(split => ledger.push({ id: `pts-${t.id}-${split.id}`, date: split.settledDate || t.date, createdAt: split.updatedAt || t.updatedAt || t.createdAt || "", title: `ส่งต่อให้ ${split.name}`, amount: Number(split.amount) || 0, dir: "out", accountId: split.settledAccountId || t.accountId, tag: "เงินส่วนของผู้อื่น", tagC: T.blue, kind: "passThrough", passThroughOwner: "txn", splitId: split.id, raw: t }));
                                 }
@@ -14818,7 +14910,7 @@ function allocationDateAfter(day, months) {
                                 .filter(l => txKind === "all" || (l.raw?.kind === "transfer" ? "transfer" : l.dir) === txKind)
                                 .filter(l => txDirection === "all" || (txDirection === "transfer" ? l.raw?.kind === "transfer" : l.dir === txDirection && l.raw?.kind !== "transfer"))
                                 .filter(l => txCategory === "all" || (l.allocationCategories?.length ? l.allocationCategories.includes(txCategory) : l.tag === txCategory))
-                                .filter(l => !query || [l.title, l.tag, l.allocationSummary, l.sharedIncomeText, accName(l.accountId), l.raw?.kind === "transfer" ? accName(l.raw.toAccountId) : "", l.raw?.fromCurrency, l.raw?.toCurrency, l.raw?.note, l.paymentRaw?.note].some(v => String(v || "").toLocaleLowerCase("th").includes(query)));
+                                .filter(l => !query || [l.title, l.tag, l.allocationSummary, l.sharedIncomeText, accName(l.accountId), l.raw?.kind === "transfer" ? accName(l.raw.toAccountId) : "", l.raw?.fromCurrency, l.raw?.toCurrency, l.raw?.note, l.paymentRaw?.note, ...(l.expenseItems || []).flatMap(item => [item.title, item.category])].some(v => String(v || "").toLocaleLowerCase("th").includes(query)));
                             // Keep the established newest-first order. A saved Statement order only
                             // replaces the relative slots of rows manually moved within the same day.
                             const defaultSorted = collapseLedgerFees(filtered).map((item, index) => ({ item, index }))
@@ -15098,7 +15190,7 @@ function allocationDateAfter(day, months) {
                         : React.createElement("button", { onClick: () => setClosedMonths(m => ({ ...m, [mk]: { ...currentCloseData, closedAt: new Date().toISOString() } })), className: "w-full mt-3 py-3 rounded-xl font-bold flex items-center justify-center gap-2", style: { background: T.gold, color: "#000" } }, React.createElement(Check, { size: 15 }), " ปิดบัญชีเดือนนี้")),
                 React.createElement("div", { className: "text-[10px] text-center", style: { color: T.muted } }, "การปิดเดือนจะเก็บ Snapshot ตัวเลขไว้ ข้อมูลรายการเดิมยังไม่ถูกลบ"))),
             fcModal && (React.createElement(Sheet, { onClose: () => setFcModal(null), title: fcModal.id ? "แก้ไขค่าใช้จ่ายประจำ" : "เพิ่มค่าใช้จ่ายประจำ" },
-                React.createElement(FixedCostForm, { initial: fcModal, txnCategories, setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onSave: (val) => { setFixedCosts(fs => fs.some(x => x.id === val.id) ? fs.map(x => x.id === val.id ? val : x) : [...fs, val]); setFcModal(null); } }))),
+                React.createElement(FixedCostForm, { initial: fcModal, transactions, expensePresets, txnCategories, setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onSave: (val) => { setFixedCosts(fs => fs.some(x => x.id === val.id) ? fs.map(x => x.id === val.id ? val : x) : [...fs, val]); setFcModal(null); } }))),
             payFc && React.createElement(PayMethodModal, { accounts: accounts, heading: "\u0E08\u0E48\u0E32\u0E22\u0E08\u0E32\u0E01\u0E1A\u0E31\u0E0D\u0E0A\u0E35\u0E44\u0E2B\u0E19?", dateLabel: "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E08\u0E48\u0E32\u0E22\u0E40\u0E07\u0E34\u0E19\u0E08\u0E23\u0E34\u0E07", dateCaption: "\u0E43\u0E0A\u0E49\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49\u0E40\u0E1B\u0E47\u0E19\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19 \u2014 \u0E16\u0E49\u0E32\u0E08\u0E48\u0E32\u0E22\u0E27\u0E31\u0E19\u0E2D\u0E37\u0E48\u0E19\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E44\u0E14\u0E49", title: payFc.name, sub: fmtBaht(payFc.amount) + " / เดือน", amount: Number(payFc.remainingAmount ?? payFc.amount) || 0, amountLabel: "จำนวนที่จ่ายรอบนี้", maxAmount: Number(payFc.remainingAmount ?? payFc.amount) || 0, onClose: () => setPayFc(null), onPick: (accId, paidDate, paidAmount) => {
                     const d = paidDate || TK;
                     const paymentAmount = Number(paidAmount) || 0;
@@ -15192,7 +15284,14 @@ function allocationDateAfter(day, months) {
             txnActionItem && React.createElement(Sheet, { onClose: () => { setTxnActionItem(null); setTxnActionDeleteArmed(false); }, title: txnActionItem.raw?.kind === "transfer" ? "รายละเอียดการโอน" : txnActionItem.kind === "passThrough" ? "จัดการเงินส่วนของผู้อื่น" : "รายละเอียดรายการ" },
                 React.createElement("div", { className: "p-3 rounded-xl mb-3", style: { background: T.surf2, border: `1px solid ${T.border}` } },
                     React.createElement("div", { className: "text-sm font-extrabold" }, txnActionItem.title),
-                    React.createElement("div", { className: "text-[10px] mt-1", style: { color: T.muted } }, `${shortDate(txnActionItem.date)} · ${txnActionItem.tag || "รายการ"} · ${moneyIn(txnActionItem.amount, accountCurrency(accounts.find(a => a.id === txnActionItem.accountId)))}`)),
+                    React.createElement("div", { className: "text-[10px] mt-1", style: { color: T.muted } },
+                        [shortDate(txnActionItem.date), txnActionItem.expenseItems?.length
+                            ? statementExpenseLabel(txnActionItem) : txnActionItem.tag || "รายการ",
+                        moneyIn(txnActionItem.amount, accountCurrency(accounts.find(a => a.id === txnActionItem.accountId)))].join(" · "))),
+                txnActionItem.expenseItems?.length > 0 && React.createElement(StatementExpenseDetails, {
+                    items: txnActionItem.expenseItems,
+                    currency: accountCurrency(accounts.find(account => account.id === txnActionItem.accountId)),
+                }),
                 txnActionItem.raw?.kind==="out"&&Number(txnActionItem.raw?.pocketSplit?.studio)>0&&Number(txnActionItem.raw?.pocketSplit?.personal)>0&&React.createElement("p",{className:"text-xs mb-3 leading-relaxed",style:{color:T.purple}},`บิลรวม ${moneyIn(txnActionItem.raw.amount)} · ห้องซ้อม ${moneyIn(txnActionItem.raw.pocketSplit.studio)} · ส่วนตัว ${moneyIn(txnActionItem.raw.pocketSplit.personal)}`),
                 txnActionItem.raw?.investmentFeeFor && React.createElement("p", { className: "text-xs mb-3", style: { color: T.sub } }, `มูลค่ารายจ่าย ณ วันโอน ${moneyIn(txnActionItem.raw.amount)}`),
                 txnActionItem.raw?.kind === "transfer" && React.createElement(TransferDetail, { transaction: txnActionItem.raw, accounts, transactions, payments }),
@@ -15275,25 +15374,25 @@ function allocationDateAfter(day, months) {
                                 setTxnActionDeleteArmed(false);
                             }, className: "py-2.5 rounded-lg text-xs font-bold", style: { background: T.red, color: "#fff" } }, "ยืนยันลบ"))))),
             editPassThrough && React.createElement(PassThroughEditModal, { initial: editPassThrough.initial, accounts, onClose: () => setEditPassThrough(null), onSave: data => { if (savePassThroughData(editPassThrough.item, data) !== false) setEditPassThrough(null); } }),
-            editIncomePayment && React.createElement(TxnModal, { accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourcePayment: editIncomePayment, onUpdateIncomeSourcePayment: (id, data) => {
+            editIncomePayment && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourcePayment: editIncomePayment, onUpdateIncomeSourcePayment: (id, data) => {
                 const saved = updateIncomeSourcePayment(id, data);
                 if (saved) fireToast("บันทึกการแก้ไขแล้ว");
                 return saved;
             }, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, onClose: () => setEditIncomePayment(null), onSave: () => {} }),
-            txnOpen && React.createElement(TxnModal, { key: txnIncomeSourceId || txnKind, initialKind: txnKind, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourceId: txnIncomeSourceId, onSaveIncomeSourcePayment: addIncomeSourcePayment, onUpdateIncomeSourcePayment: updateIncomeSourcePayment, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, bookings, onSavePaidStudioBookingIncome: addPaidStudioBookingIncome, onSaveManualIncome: addManualIncomeWithAllocations, onClose: () => { setTxnOpen(false); setTxnIncomeSourceId(""); }, onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); setTxnIncomeSourceId(""); } }),
-            refundExpense && React.createElement(TxnModal, { payments, initial: { title: refundExpense.title, amount: refundExpense.amount, kind: "in", date: TK, accountId: accounts.find(a => !a.archived && accountCurrency(a) === "THB")?.id || null, category: txnCategories.income?.[0] || "อื่นๆ", taxable: false, payer: refundExpense.payer || "", moneyType: "reimbursement", linkedExpenseId: refundExpense.id, note: `รับคืนจากรายการ ${refundExpense.raw?.title || "สำรองจ่าย"}` }, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setRefundExpense(null), onSave: (list) => { list.forEach(addTxn); setRefundExpense(null); } }),
-            duplicateTxn && React.createElement(TxnModal, { payments, initial: duplicateTxn, duplicateMode: true, additionalReceiptMode: !!duplicateTxn._receiveMore, studioMode: !!duplicateTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setDuplicateTxn(null), onSave: (list) => {
+            txnOpen && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", key: txnIncomeSourceId || txnKind, initialKind: txnKind, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourceId: txnIncomeSourceId, onSaveIncomeSourcePayment: addIncomeSourcePayment, onUpdateIncomeSourcePayment: updateIncomeSourcePayment, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, bookings, onSavePaidStudioBookingIncome: addPaidStudioBookingIncome, onSaveManualIncome: addManualIncomeWithAllocations, onClose: () => { setTxnOpen(false); setTxnIncomeSourceId(""); }, onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); setTxnIncomeSourceId(""); } }),
+            refundExpense && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: { title: refundExpense.title, amount: refundExpense.amount, kind: "in", date: TK, accountId: accounts.find(a => !a.archived && accountCurrency(a) === "THB")?.id || null, category: txnCategories.income?.[0] || "อื่นๆ", taxable: false, payer: refundExpense.payer || "", moneyType: "reimbursement", linkedExpenseId: refundExpense.id, note: `รับคืนจากรายการ ${refundExpense.raw?.title || "สำรองจ่าย"}` }, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setRefundExpense(null), onSave: (list) => { list.forEach(addTxn); setRefundExpense(null); } }),
+            duplicateTxn && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: duplicateTxn, duplicateMode: true, additionalReceiptMode: !!duplicateTxn._receiveMore, studioMode: !!duplicateTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setDuplicateTxn(null), onSave: (list) => {
                 const receipts = duplicateTxn._receiveMore ? list.map(row => row.kind === "in" ? { ...row, receiptParentId: duplicateTxn.receiptParentId } : row) : list;
                 if (receipts.every(row => addTxn(row) !== false)) {
                     setDuplicateTxn(null);
                     if (duplicateTxn._receiveMore) fireToast("บันทึกรับเงินเพิ่มแล้ว");
                 }
             } }),
-            editTxn && React.createElement(TxnModal, { incomeSources, bookings, onSaveIncomeSourcePayment: (sourceId, data) => {
+            editTxn && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", incomeSources, bookings, onSaveIncomeSourcePayment: (sourceId, data) => {
                 const saved = addIncomeSourcePayment(sourceId, { ...data, replacesTransactionId: editTxn.id });
                 if (saved) fireToast("เชื่อมกับงานเดิมและปรับยอดค้างรับแล้ว");
                 return saved;
-            }, payments, initial: editTxn, studioMode: !!editTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setEditTxn(null), onSave: (list) => { if (applyEditedTransactionList(editTxn.id, list, updateTxn, addTxn)) setEditTxn(null); } }),
+            }, payments, initial: editTxn, studioMode: !!editTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setEditTxn(null), onSave: (list) => { const saved = applyEditedTransactionList(editTxn.id, list, updateTxn, addTxn); if (saved) setEditTxn(null); return saved; } }),
             ));
     }
     let _actx = null;
@@ -17522,7 +17621,7 @@ function allocationDateAfter(day, months) {
                 pool.length > 0 && React.createElement("button", { type: "button", onClick: () => { setShowAll(current => !(current && open)); setOpen(current => !(current && showAll)); }, className: "text-[10px] font-bold", style: { color: T.blue, marginBottom: 4 } }, `${listLabel} (${pool.length})`)),
             React.createElement("input", { ref:inputRef,defaultValue: value, onFocus: () => setOpen(true), onBlur: () => setTimeout(() => { setOpen(false); setShowAll(false); }, 150), placeholder: placeholder, className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none", style: { background: T.surf, color: T.text, border: `1px solid ${T.border}` } }),
             open && matches.length > 0 && React.createElement("div", { className: "rounded-xl overflow-hidden", style: { position: "absolute", left: 0, right: 0, top: "100%", marginTop: 4, zIndex: 30, background: T.surf, border: `1px solid ${T.border}`, boxShadow: "0 12px 30px rgba(83,67,43,.16)", maxHeight: 216, overflowY: "auto" } },
-                matches.slice(0, 40).map((option, index) => React.createElement("button", { key: option, type: "button", onPointerDown: e => {e.preventDefault();pick(option);}, onClick: e => {if(e.detail===0)pick(option);}, className: "w-full px-3 py-2.5 text-left text-sm active:scale-[.99]", style: { borderTop: index ? `1px solid ${T.border}` : "none" } }, option))));
+                matches.slice(0, 40).map((option, index) => React.createElement("button", { key: option, type: "button", onPointerDown: event => event.preventDefault(), onClick: () => pick(option), className: "w-full px-3 py-2.5 text-left text-sm active:scale-[.99]", style: { borderTop: index ? `1px solid ${T.border}` : "none" } }, option))));
     }
     function TimeInput({ value, onChange }) {
         return React.createElement("input", { type: "time", value: value, onChange: e => onChange(e.target.value), className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none", style: { background: T.surf, color: T.text, border: `1px solid ${T.border}` } });
