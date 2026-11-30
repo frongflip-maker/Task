@@ -11,7 +11,7 @@
 <meta name="application-name" content="TaskRoutine" />
 <meta name="format-detection" content="telephone=no" />
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#F6F5EF" />
+<meta name="theme-color" content="#F8F6EF" />
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADDklEQVR42u2XT2hcVRTGf/fPezNv3rwkJlgxC0WJATfNpmTRdTeiAf+CO62IiFpBUAQ3rksFwWIpRawiggutQou4KLhzEbqwboREVNT+k7RpZt6bNzPv3XNdzEwU2jqTpDEIOXB58Bb3fud833fPuap57Q/PDoZmh2MXwP8fgPd+ZwEENtwSCL2VzCthxKlvP2EtXcWaYFNANgXAiaNeS/jmuy84v7zI1MQeSleglNp+AE5KxmrjnF8+x0dnjjKRTBGYAO9l+ykQccTVOj9fXOLEqSNYEzA1vodNJL4ednTOBWsDmlmDD756l2argdaGybE70dogImh9I5JhtIxUAY8HpQhtheNfHuGXi0vUqgkigtEapQ3G2PVl+9/ABkMB2FEVX48STp4+yg/L50hq45SuwNqAuybvptFcJe9kaKVBgfegtaZbdIkqEWFQuaVD1LBu6MRRjxLOLp7h5On3qEcJ8g/BVcMIrTXeAwrwHqMNrXbGvdMzHHrqLYIgRLygUBurgBPHWDzO90uLfPz1+8RRgsf3Nurv1Wpn/X/gAa00pSupViKePvAccS0h77R61dkIBeKFWjXmp99+5NjnhzHKIOL6mQy0AUabHs+DCqBwZYeXnnyTmXsepJGtYbTZmAY8vTJmrSafnf0QL8IdySROHAwO6ys877TW7wCNJs2bHFx4lb0z+4Ye/q8aUErRLTrknZwwCBGRnt89CJ7AhKxcv8w7n75NUbSxJiTNGxyYX+DgwiHSvHnLso9EgfeeMKgQVWqI/5vjAT1xJebCn7+S5g3q1YRGtsrc7DzPPPwyWTsd+Vq2w+xXlMVN9SFeuHLtEhpF3k65b3qWFx97g27ZAe9RSt+eq1gpdeOi5/PV5lU63TZJPMHzj75GEo9RlsXIh2+6GyqlEBEurfyOE8cLj7/O/dOzZO0UPUR0t2keUDhxXL56gWcfeYW5B/bRaK1htN3ebjjQhbUBK9evMDc7z0P7nyBtNYfabcM2HNqavRDYEOfKnZkJtdKUN3HIfzqUqq1MIrsPk10A/fgLjKVMP1zfD/sAAAAASUVORK5CYII=" />
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -772,7 +772,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--sage-brand);o
 :root{
   --ui-font: -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",Thonburi,sans-serif;
   --app-surface:#fff;--app-border:var(--sage-line);--app-sub:var(--sage-muted);--app-green:#107557;
-  --banner:linear-gradient(110deg,#23463E,#315950);
+  --banner:linear-gradient(112deg,#302D5E 0%,#484383 65%,#555098 100%);
 }
 body{font-family:var(--ui-font);-webkit-font-smoothing:antialiased}
 .day-banner,.balance-banner{
@@ -994,18 +994,18 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 </style>
 <style>
 :root{
-  --sage-canvas:#F6F5EF;
-  --sage-paper:#FCFBF6;
-  --sage-inset:#F0F1E9;
-  --sage-line:#D8DDD2;
-  --sage-soft:#E5EBDF;
-  --sage-ink:#22352E;
-  --sage-secondary:#43564A;
-  --sage-muted:#57695E;
-  --sage-brand:#245846;
-  --sage-focus:#33705B;
-  --sage-edge:#9FAF9F;
-  --sage-pale:#DFEADF;
+  --sage-canvas:#F8F6EF;
+  --sage-paper:#FFFDF8;
+  --sage-inset:#F2F0EA;
+  --sage-line:#DFDCD6;
+  --sage-soft:#EBE9F8;
+  --sage-ink:#252336;
+  --sage-secondary:#504D60;
+  --sage-muted:#696474;
+  --sage-brand:#4946BA;
+  --sage-focus:#615DAE;
+  --sage-edge:#AAA5BB;
+  --sage-pale:#E9E6FA;
   color-scheme:light;
 }
 
@@ -1014,15 +1014,37 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
   color:#fff;background:var(--banner)!important;border:0!important;box-shadow:none!important;
 }
 .sage-banner{padding:16px;border-radius:15px}
-.portfolio-value strong,.studio-next strong{font-size:clamp(21px,5vw,29px);line-height:1.3}
-.studio-queue-banner{margin:-16px -16px 12px;border-radius:15px 15px 0 0}
-.studio-next{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.calendar-banner{display:grid;gap:8px;padding:12px 16px;min-height:0}
+.calendar-banner .app-date-bar{padding:0;border:0!important;background:transparent!important;color:#fff!important;--date-step-bg:#ffffff14!important}
+.calendar-banner .date-center{min-height:44px;font-size:clamp(17px,4.5vw,22px);font-weight:650;line-height:1.45}
+.calendar-banner .date-step{width:44px;height:44px;border-radius:12px}
+.calendar-banner .banner-caption{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;color:var(--sage-pale);font-size:13px;line-height:1.5}
+.banner-caption small,.banner-caption h2{margin:0;font:inherit}
+.banner-caption h2{font-weight:650;color:#fff}
+.studio-queue-panel{overflow:hidden}
+.studio-queue-banner{border-radius:0}
+.studio-queue-body{padding:12px 16px 16px}
+.studio-queue-body details:last-of-type{margin-bottom:8px}
+.studio-next{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding-top:10px;border-top:1px solid #ffffff35}
+.studio-next small,.studio-next strong{display:block}
+.studio-next small{color:var(--sage-pale);font-size:12px;line-height:1.5}
+.studio-next strong{font-size:17px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
 .studio-next span{font-size:14px;font-variant-numeric:tabular-nums}
+.day-banner::before{display:none}
+.day-banner .si-link{padding:2px 10px;font-size:13px}
+.due-summary h2,.balance-banner>span,.portfolio-value .text-xs{font-size:14px;font-weight:600;line-height:1.5}
+.due-total,.balance-banner>.tabular-nums,.portfolio-value strong{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.02em}
+.balance-banner>p,.portfolio-value .mt-1,.portfolio-value>p{font-size:12px;line-height:1.55}
+.balance-banner>.grid>div{padding:2px 6px}
+.balance-banner>.grid>div>div:last-child{white-space:normal;overflow-wrap:anywhere}
+.portfolio-value>.flex{align-items:flex-start;flex-wrap:wrap}
+.portfolio-value strong{font-size:clamp(23px,5vw,30px);line-height:1.3;overflow-wrap:anywhere}
+.portfolio-value strong[data-pending=true]{font-size:16px;line-height:1.5}
+@media(max-width:460px){.portfolio-value>.flex{display:grid;gap:6px}.portfolio-value strong{text-align:start}}
 .main-dock{box-shadow:0 2px 10px rgba(28,50,37,.08);border-radius:15px}
 .finance-panel,.ui-portfolio-accounts,.si-nav{box-shadow:none!important}
 .si-nav button[aria-current=page]{background:var(--sage-brand);color:white;box-shadow:none}
 .app-date-bar{box-shadow:none}
-.day-banner .app-date-bar{background:transparent!important;color:white!important;border-color:#ffffff40!important;--date-step-bg:#ffffff17!important}
 .day-banner .app-date-bar .date-step{color:inherit}
 .balance-banner>.grid>div{background:transparent!important;border-radius:0}
 .balance-banner>.grid>div>div:first-child{color:var(--sage-pale)!important}
@@ -1045,56 +1067,7 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .due-group:focus-within{outline-offset:2px}
 .due-filter-fields .date-step{color:var(--sage-ink)}
 </style>
-<style>
-.transaction-day-heading{display:none}
-.transaction-brick{
- --sage-paper:#FEFCF8;--sage-inset:#F2EBE3;--sage-line:#E0D4C8;--sage-soft:#F0DFD3;
- --sage-ink:#392E29;--sage-muted:#716155;--sage-secondary:#594A40;--sage-brand:#A14E37;
- color:#392E29;background:#FEFCF8;min-height:100dvh;
-}
-body:has(.transaction-brick),body:has(.transaction-brick) #root>div,
-body:has(.transaction-brick) .app-shell{background:#FEFCF8!important}
-.transaction-brick .si-nav{background:transparent;border:0;border-bottom:1px solid #E0D4C8;border-radius:0;padding:0}
-.transaction-brick .si-nav button{border-radius:0;background:transparent!important;box-shadow:none!important;border-bottom:2px solid transparent;color:#716155}
-.transaction-brick .si-nav button[aria-current=page]{border-bottom-color:#A14E37;color:#A14E37}
-.transaction-brick>.flex.gap-1\.5{background:transparent!important;border:0!important;border-radius:0;padding:0}
-.transaction-brick>.flex.gap-1\.5 button{background:transparent!important;color:#594A40!important;box-shadow:none!important;border-bottom:1px solid #E0D4C8;border-radius:0}
-.transaction-ledger{display:flex;flex-direction:column;background:transparent!important;border:0!important;padding:0!important;overflow:visible!important}
-.transaction-ledger>div:first-child{order:-3;margin-top:8px}
-.transaction-hero{order:-5;position:relative;overflow:hidden;background:linear-gradient(110deg,#713A2D,#99523B);color:#fff;padding:18px 16px;border-radius:17px;box-shadow:0 7px 16px #713a2d24;margin-bottom:18px}
-.transaction-hero::before{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-radial-gradient(circle at 110% -20%,transparent 0 32px,#ffffff14 33px,transparent 34px 65px);mask-image:linear-gradient(90deg,transparent 45%,black)}
-.transaction-hero p{font-size:13px;margin:0 0 12px}
-.transaction-hero-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;position:relative}
-.transaction-hero-metrics>div{min-width:0}
-.transaction-hero-metrics>div+div{border-inline-start:1px solid #ffffff38;padding-inline-start:9px}
-.transaction-hero small{display:block;color:#F7E7DA;font-size:11px}
-.transaction-hero strong{display:block;font-size:clamp(13px,3.6vw,19px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:4px}
-.transaction-ledger .app-date-bar{border:0!important;border-bottom:1px solid #E0D4C8!important;border-radius:0;background:transparent!important}
-.transaction-ledger .app-date-bar .date-step{background:transparent}
-.transaction-ledger>div:has(>.transaction-kind-tabs){background:transparent!important;border:0!important;padding:0;border-radius:0}
-.transaction-kind-tabs button{background:transparent!important;box-shadow:none!important;color:#716155!important;border-radius:0;border-bottom:2px solid transparent;font-size:13px}
-.transaction-kind-tabs button[aria-pressed=true]{color:#A14E37!important;border-bottom-color:#A14E37}
-.transaction-ledger input[placeholder="ค้นหารายการ"]{background:#F2EBE3!important;border:0!important;box-shadow:none!important}
-.transaction-ledger .st-day{display:block;margin:20px 0 0}
-.transaction-ledger .st-date{display:none}
-.transaction-ledger .transaction-day-heading{display:block;color:#716155;font-size:13px;font-weight:650;margin-bottom:4px}
-.transaction-ledger .st-frame{border:0;background:transparent;border-radius:0}
-.transaction-ledger .st-row{position:relative;background:transparent!important;color:#392E29!important;min-height:86px;height:auto;padding:15px 0;gap:7px;border-bottom:1px solid #E0D4C8!important;border-top:0!important}
-.transaction-ledger .st-line:first-child{padding-right:40%;position:static}
-.transaction-ledger .st-line{flex-wrap:wrap;min-height:0}
-.transaction-ledger .st-heading{flex-basis:100%}
-.transaction-ledger .st-label{font-size:15px;white-space:normal}
-.transaction-ledger .st-badge,.transaction-ledger .st-route{margin-left:21px;max-width:100%;font-size:11px}
-.transaction-ledger .st-badge>span{background:transparent!important;border:0!important;padding:0!important;color:#716155!important}
-.transaction-ledger .st-income-line{padding-left:21px}
-.transaction-ledger .st-income-line>div{position:absolute;right:0;top:16px;max-width:40%!important}
-.transaction-ledger .st-category{font-size:12px;white-space:normal}
-.transaction-transfer-count{color:#716155;font-size:11px;margin:4px 0}
-body:has(.transaction-brick) .main-dock{background:#FEFCF8!important;border:0!important;border-top:1px solid #E0D4C8!important;border-radius:0;box-shadow:none}
-body:has(.transaction-brick) .main-dock button{background:transparent!important}
-body:has(.transaction-brick) .main-dock button[aria-current=page] :is(svg,span){color:#A14E37!important}
-body:has(.transaction-brick) nav>.app-shell{padding-inline:0!important}
-</style></head>
+</head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark">⚡</div><strong class="boot-title">TaskRoutine</strong><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span><div class="boot-spinner" aria-hidden="true"></div></div></div>
 <div id="err" role="alert"><div class="boot-card"><div class="boot-mark">!</div><strong id="err-title" class="boot-title">เปิดแอปไม่สำเร็จ</strong><div id="err-detail" tabindex="0"></div><div class="error-actions"><button class="boot-copy" type="button" onclick="copyTaskRoutineError()">คัดลอก Error</button><button class="boot-retry" type="button" onclick="location.replace(location.pathname+'?reload='+Date.now()+location.hash)">ลองโหลดใหม่</button></div></div></div>
@@ -1225,10 +1198,10 @@ try {
     const Utensils = makeIcon("Utensils");
     const Cookie = makeIcon("Cookie");
     const T = {
-        bg: "#F6F5EF", surf: "#FCFBF6", surf2: "#F0F1E9", border: "#D8DDD2",
-        text: "#22352E", sub: "#43564A", muted: "#57695E",
-        purple: "#245846", blue: "#37666A", green: "#206A4E", orange: "#A24A1A",
-        red: "#B63E52", cyan: "#326E66", gold: "#906913", pink: "#AB416F",
+        bg: "#F8F6EF", surf: "#FFFDF8", surf2: "#F2F0EA", border: "#DFDCD6",
+        text: "#252336", sub: "#504D60", muted: "#696474",
+        purple: "#4946BA", blue: "#285A9C", green: "#206A4E", orange: "#A24A1A",
+        red: "#B63E52", cyan: "#207777", gold: "#906913", pink: "#AB416F",
         violet: "#7653A5", indigo: "#525E99", slate: "#59667E", gray: "#616B7A",
     };
     const TRANSFER_COLOR = "#4A6FA5";
@@ -8884,7 +8857,8 @@ function allocationDateAfter(day, months) {
         const NOTIF_TONE = { soon: T.orange, run: T.violet, todo: T.blue, due: T.green, sync: T.red };
         const NOTIF_GROUP = { soon: "ใกล้ถึงเวลา", run: "กำลังทำอยู่", todo: "ยังไม่เสร็จ", due: "เงินค้างรับ", sync: "ระบบ" };
         return (React.createElement("div", { className: "px-4 pb-8", style: { paddingTop: "calc(10px + env(safe-area-inset-top))", display: "flex", flexDirection: "column", gap: "14px" } },
-            React.createElement("div", { className: "flex items-center justify-end" },
+            React.createElement("div", { className: "flex items-center justify-between" },
+                React.createElement("h1", { className: "text-2xl font-bold" }, "วันนี้"),
                 React.createElement("button", { onClick: () => setNotifOpen(true), "aria-label": `การแจ้งเตือน ${notifications.length} รายการ`, className: "flex items-center justify-center active:scale-90", style: { position: "relative", width: 38, height: 38, borderRadius: 999, background: T.surf, border: `1px solid ${T.border}` } },
                     React.createElement(Bell, { size: 18, style: { color: notifications.length ? T.purple : T.muted } }),
                     notifications.length > 0 && React.createElement("span", { className: "font-extrabold flex items-center justify-center", style: { position: "absolute", top: -4, right: -4, minWidth: 18, height: 18, padding: "0 5px", borderRadius: 999, fontSize: 10, background: T.red, color: "#fff" } }, notifications.length > 99 ? "99+" : notifications.length))),
@@ -8898,9 +8872,9 @@ function allocationDateAfter(day, months) {
                         React.createElement("span", { className: "text-sm font-extrabold truncate", style: { display: "block" } }, item.title),
                         React.createElement("span", { className: "text-[11px] truncate", style: { display: "block", color: T.muted } }, item.detail)),
                     React.createElement(ChevronRight, { size: 15, style: { color: T.muted, flexShrink: 0 } })))))),
-            React.createElement(Glass,{className:"day-banner grid gap-2 p-3"},
+            React.createElement(Glass,{className:"day-banner calendar-banner"},
                 React.createElement(DateInput,{value:sel,onChange:setSel,label:"วันที่ของตารางงาน",required:true}),
-                React.createElement("div",{className:"flex items-center justify-between gap-2"},
+                React.createElement("div",{className:"banner-caption"},
                     React.createElement("small",null,todayEvents.length?"เสร็จแล้ว "+todayEvents.filter(e=>e.status==="done").length+" จาก "+todayEvents.length+" งาน":"ยังไม่มีงานในตาราง"),
                     sel!==TK && React.createElement("button",{className:"si-link",onClick:()=>setSel(TK)},"วันนี้"))),
             (ongoing || nextUp) && (() => {
@@ -10270,13 +10244,16 @@ function allocationDateAfter(day, months) {
                     React.createElement(Ic, { size: 13 }),
                     l);
             })),
-            sub === "overview" && h(Glass,{className:"p-4"},
-                h("header",{className:"sage-banner studio-queue-banner"},
-                    h("h2",{className:"text-sm font-bold"},nextInQueue?"คิวถัดไป":"คิวห้องซ้อม"),
-                    nextInQueue ? h("div",{className:"studio-next"},h("strong",null,nextInQueue.bandName),h("span",null,nextInQueue.startTime+"–"+nextInQueue.endTime))
-                        : h("strong",null,queue.length+" รายการ")),
-                h(DateInput,{label:"วันที่ดูคิว",value:queueDate,onChange:setQueueDate,required:true,className:"mb-3"}),
-                !queue.length && h("p",{className:"py-3 text-sm",style:{color:T.muted}},"ไม่มีการจองในวันที่เลือก"),
+            sub === "overview" && h(Glass,{className:"studio-queue-panel"},
+                h("header",{className:"sage-banner studio-queue-banner calendar-banner"},
+                    h(DateInput,{label:"วันที่ดูคิว",value:queueDate,onChange:setQueueDate,required:true}),
+                    h("div",{className:"banner-caption"},
+                        h("h2",null,"คิวห้องซ้อม"),
+                        h("span",null,queue.length ? queue.length+" รายการ" : "ยังไม่มีการจอง")),
+                    nextInQueue && h("div",{className:"studio-next"},
+                        h("div",null,h("small",null,"คิวถัดไป"),h("strong",null,nextInQueue.bandName)),
+                        h("span",null,nextInQueue.startTime+"–"+nextInQueue.endTime))),
+                h("div",{className:"studio-queue-body"},
                 queue.map(booking=>{
                     const source=sourceForBooking(booking);
                     const due=sourceRemaining(source);
@@ -10298,7 +10275,7 @@ function allocationDateAfter(day, months) {
                                 source && !free && due>0 && h("button",{type:"button",onClick:()=>openIncomeSourceBudget?.(source.id)},(history.length?"รับเพิ่ม ":"รับเงิน ")+fmtBaht(due)),
                                 h("button",{type:"button",onClick:()=>setEditBk(booking)},"แก้ไขการจอง"))));
                 }),
-                h("button",{type:"button",className:"si-link w-full mt-2",onClick:()=>setOpen(true)},"+ จองห้องซ้อม")),
+                h("button",{type:"button",className:"si-link w-full",onClick:()=>setOpen(true)},"+ จองห้องซ้อม"))),
             sub === "finance" && (React.createElement(React.Fragment, null,
                 React.createElement(Glass, { className: "p-4" },
                     React.createElement("div", { className: "flex items-center gap-1.5 p-1.5 rounded-2xl mb-4", style: { background: T.surf2, border: `1px solid ${T.border}` } }, [["total", "รวมทั้งหมด"], ["month", "รายเดือน"]].map(([k, l]) => {
@@ -13952,7 +13929,6 @@ function allocationDateAfter(day, months) {
             h("time",{className:"st-date",dateTime:date,"aria-label":day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})},
                 day.toLocaleDateString("en-GB",{weekday:"short"}),h("strong",null,String(day.getDate()).padStart(2,"0")),
                 day.toLocaleDateString("en-GB",{month:"short"}),h("div",null,day.getFullYear())),
-            h("time",{className:"transaction-day-heading",dateTime:date},TH_D[day.getDay()]+" "+day.getDate()+" "+TH_M[day.getMonth()]),
             h("div",{style:{minWidth:0}},
                 dnd.dragging && h("div",{className:"st-status",role:"status"},"กำลังลาก · ปล่อยเพื่อวาง"),
                 h("div",{className:"st-frame",role:"group","aria-label":`รายการวันที่ ${day.toLocaleDateString("en-GB")}`,"data-statement-day-frame":true},
@@ -14800,7 +14776,7 @@ function allocationDateAfter(day, months) {
             portfolioRestoreScroll.current=top;
             setBudgetView("investment");
         };
-        return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col"+(rootMode==="accounts" && sub==="transactions"?" transaction-brick":""), style: { gap: 18 } },
+        return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
             React.createElement("h1",{className:"text-2xl font-extrabold",style:{order:-4}},rootMode==="portfolio"?"Portfolio":"บัญชี"),
             rootMode==="accounts" && React.createElement("nav",{className:"si-nav","aria-label":"เมนูบัญชี",style:{order:-3}},
                 ...[["overview","ภาพรวม"],["transactions","รายการ"],["due","ค้างรับ"],["reports","รายงาน"]].map(([id,label])=>{
@@ -14872,7 +14848,7 @@ function allocationDateAfter(day, months) {
                     React.createElement(Glass,{className:"sage-banner portfolio-value"},
                         React.createElement("div",{className:"flex items-center justify-between gap-3"},
                             React.createElement("div",null,React.createElement("div",{className:"text-xs font-bold"},"Asset Value"),React.createElement("div",{className:"text-[9px] mt-1",style:{color:"var(--sage-pale)"}},"Excludes cash · Recorded prices")),
-                            React.createElement("strong",{className:"text-xl tabular-nums text-right"},assetValue==null?"รอราคา / อัตราแลกเปลี่ยน":moneyIn(assetValue,holdingsCurrency))),
+                            React.createElement("strong",{className:"text-xl tabular-nums text-right","data-pending":assetValue==null},assetValue==null?"รอราคา / อัตราแลกเปลี่ยน":moneyIn(assetValue,holdingsCurrency))),
                         (data.missing.length>0||data.stale.length>0)&&React.createElement("p",{className:"mt-2 text-[9px]",style:{color:"#F5DEAB"}},
                             (data.missing.length?data.missing.length+" missing price / FX inputs":"")+(data.missing.length&&data.stale.length?" · ":"")+(data.stale.length?data.stale.length+" stale inputs":""))),
                     React.createElement(PortfolioHoldingsTable,{portfolio:data,accounts,settings:allocationSettings,fx:data.fx,currency:holdingsCurrency,today,
@@ -15322,7 +15298,7 @@ function allocationDateAfter(day, months) {
                             const filteredTransfers = new Set(filtered.filter(l => l.raw?.kind === "transfer").map(l => l.raw.id)).size;
                             const currentLedgerPage = Math.min(ledgerPage,Math.max(0,Math.ceil(sorted.length/PER_PAGE)-1));
                             const slice = sorted.slice(currentLedgerPage * PER_PAGE, (currentLedgerPage + 1) * PER_PAGE);
-                            return (React.createElement(Glass, { className: "finance-panel p-4 transaction-ledger" },
+                            return (React.createElement(Glass, { className: "finance-panel p-4" },
                                 React.createElement("div", { className: "flex items-center gap-2 mb-4" },
                                     React.createElement(History, { size: 15, style: { color: T.sub } }),
                                     React.createElement("span", { className: "font-bold text-sm" }, "\u0E18\u0E38\u0E23\u0E01\u0E23\u0E23\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"),
@@ -15335,9 +15311,9 @@ function allocationDateAfter(day, months) {
                                     React.createElement("input", { value: txSearch, onChange: e => { setTxSearch(e.target.value); setLedgerPage(0); }, placeholder: "ค้นหารายการ", className: "w-full rounded-2xl text-xs outline-none", style: { minHeight: 44, paddingTop: 11, paddingRight: 44, paddingBottom: 11, paddingLeft: 42, boxSizing: "border-box", background: T.surf, color: T.text, border: `1px solid ${T.border}`, boxShadow: "inset 0 1px 0 rgba(255,255,255,.8), 0 3px 10px rgba(83,67,43,.05)" } }),
                                     txSearch && React.createElement("button", { onClick: () => { setTxSearch(""); setLedgerPage(0); }, "aria-label": "ล้างคำค้นหา", className: "absolute w-8 h-8 rounded-xl flex items-center justify-center active:scale-90", style: { right: 6, top: 6, color: T.muted, background: T.surf2 } }, React.createElement(X, { size: 13 }))),
                                 React.createElement("div", { className: "flex gap-1.5 mb-3 p-1.5 rounded-2xl", style: { alignItems: "stretch", background: T.surf2, border: `1px solid ${T.border}` } },
-                                    React.createElement("div", { className: "transaction-kind-tabs flex gap-1 flex-1 min-w-0" }, [["all", "ทั้งหมด"], ["in", "รายรับ"], ["out", "รายจ่าย"], ["transfer", "โอนย้าย"]].map(([k, label]) => {
+                                    React.createElement("div", { className: "flex gap-1 flex-1 min-w-0" }, [["all", "ทั้งหมด"], ["in", "รายรับ"], ["out", "รายจ่าย"], ["transfer", "โอนย้าย"]].map(([k, label]) => {
                                         const on = txKind === k;
-                                        return React.createElement("button", { key: k, "aria-pressed":on, onClick: () => { setTxKind(k); setTxDirection("all"); setTxCategory("all"); setLedgerPage(0); }, className: "py-2 px-1 rounded-xl text-[10px] font-bold truncate transition active:scale-95", style: { flex: "1 1 0", minWidth: 0, background: on ? (k === "in" ? T.green : k === "out" ? T.red : k === "transfer" ? TRANSFER_COLOR : T.purple) : "transparent", color: on ? "#fff" : T.sub, boxShadow: on ? "0 4px 10px rgba(83,67,43,.16)" : "none" } }, label);
+                                        return React.createElement("button", { key: k, onClick: () => { setTxKind(k); setTxDirection("all"); setTxCategory("all"); setLedgerPage(0); }, className: "py-2 px-1 rounded-xl text-[10px] font-bold truncate transition active:scale-95", style: { flex: "1 1 0", minWidth: 0, background: on ? (k === "in" ? T.green : k === "out" ? T.red : k === "transfer" ? TRANSFER_COLOR : T.purple) : "transparent", color: on ? "#fff" : T.sub, boxShadow: on ? "0 4px 10px rgba(83,67,43,.16)" : "none" } }, label);
                                     })),
                                     React.createElement("button", { onClick: openTransactionFilters, className: "h-10 px-3 rounded-xl flex items-center gap-1.5 shrink-0 active:scale-95", style: { background: (txCategory !== "all" || txFilter !== "all" || txDirection !== "all") ? hex(T.purple, .16) : "#FFFFFF", color: (txCategory !== "all" || txFilter !== "all" || txDirection !== "all") ? T.purple : T.sub, border: `1px solid ${(txCategory !== "all" || txFilter !== "all" || txDirection !== "all") ? hex(T.purple, .45) : hex(T.border, .9)}`, boxShadow: "0 3px 10px rgba(83,67,43,.08)" } },
                                         React.createElement(SlidersHorizontal, { size: 14 }),
@@ -15347,11 +15323,10 @@ function allocationDateAfter(day, months) {
                                     txDirection !== "all" && React.createElement("button", { onClick: () => { setTxDirection("all"); setLedgerPage(0); }, className: "px-2.5 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 flex items-center gap-1", style: { background: hex(T.blue, .12), color: T.blue, border: `1px solid ${hex(T.blue, .35)}` } }, `ประเภท: ${{ in: "รายรับ", out: "รายจ่าย", transfer: "โอนย้าย" }[txDirection] || txDirection}`, React.createElement(X, { size: 11 })),
                                     txCategory !== "all" && React.createElement("button", { onClick: () => { setTxCategory("all"); setLedgerPage(0); }, className: "px-2.5 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 flex items-center gap-1", style: { background: hex(T.purple, .12), color: T.purple, border: `1px solid ${hex(T.purple, .35)}` } }, `หมวด: ${txCategory}`, React.createElement(X, { size: 11 })),
                                     txFilter !== "all" && React.createElement("button", { onClick: () => { setTxFilter("all"); setLedgerPage(0); }, className: "px-2.5 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 flex items-center gap-1", style: { background: hex(T.blue, .1), color: T.blue, border: `1px solid ${hex(T.blue, .32)}` } }, `บัญชี: ${accName(txFilter)}${txIncludeChildren && accounts.some(a => a.parentAccountId === txFilter) ? " + บัญชีย่อย" : ""}`, React.createElement(X, { size: 11 }))),
-                                React.createElement("section",{className:"transaction-hero","aria-label":"สรุปยอดตามตัวกรอง"},
-                                    React.createElement("p",null,"เงินเข้า–ออก",txPeriod==="month"?"เดือนนี้":"ตามช่วงที่เลือก"),
-                                    React.createElement("div",{className:"transaction-hero-metrics"},
-                                        ...[["รับเข้า",filteredIncome],["จ่ายออก",filteredExpense],["สุทธิ",filteredIncome-filteredExpense]].map(([label,value])=>React.createElement("div",{key:label},React.createElement("small",null,label),React.createElement("strong",null,fmtBaht(value)))))),
-                                filteredTransfers>0 && React.createElement("small",{className:"transaction-transfer-count"},"โอนย้าย "+filteredTransfers+" ครั้ง"),
+                                React.createElement("div", { className: "grid grid-cols-3 gap-2 mb-4" },
+                                    [["รับเข้า · บาท", filteredIncome, T.green], ["จ่ายออก · บาท", filteredExpense, T.red], ["โอนย้าย", filteredTransfers, TRANSFER_COLOR]].map(([label, value, color], index) => React.createElement("div", { key: label, className: "rounded-xl min-w-0", style: { padding: "11px 12px", background: T.surf, border: `1px solid ${hex(color, .22)}`, boxShadow: "0 4px 12px rgba(83,67,43,.05)" } },
+                                        React.createElement("div", { className: "text-[9px]", style: { marginBottom: 2, color: T.muted } }, label),
+                                        React.createElement("div", { className: "font-extrabold truncate", style: { color, fontSize: 14, lineHeight: "18px" } }, index === 2 ? `${value.toLocaleString()} ครั้ง` : fmtBaht(value))))),
                                 slice.length === 0 ? React.createElement(Empty, { text: "ไม่พบรายการตามตัวกรอง · ลองเปลี่ยนเดือนหรือบัญชี" }) : React.createElement(TransactionRows, { rows: slice, accounts, onOpen: row => { setTxnActionItem(row); setTxnActionDeleteArmed(false); }, onReorder: (date, ids) => { setStatementOrder(current => ({ ...(current || {}), [date]: ids })); fireToast("บันทึกลำดับ Statement แล้ว ✓"); } }),
                                 sorted.length > 0 && React.createElement(Pager, { page: currentLedgerPage, setPage: setLedgerPage, total: sorted.length })));
                         })()));
