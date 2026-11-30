@@ -938,50 +938,50 @@ button.portfolio-entry.primary,.pdf-picker{background:#4946af;color:white;border
 .tax-panel details a{display:block;margin-block:8px;color:#4946af;text-decoration:underline}
 
 /* Accounts receivable */
-.due-overview,.due-group{min-width:0;overflow:hidden;background:#fff;border:1px solid #dbe1ee;border-radius:18px;box-shadow:0 3px 12px #202b4810}
-.due-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;background:linear-gradient(112deg,#262958,#3d4088);color:white;padding:18px 20px}
-.due-hero h2{color:#e1e4ff;font-size:15px;font-weight:650;margin:0}
-.due-count{color:#f1f3ff;border:1px solid #ffffff48;padding:3px 10px;border-radius:30px;font-size:12px}
-.due-total{grid-column:1/-1;font-size:clamp(30px,7vw,38px);line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}
-.due-filter{display:flex;align-items:end;gap:10px;padding:12px 16px 14px}
-.due-filter label{display:grid;flex:1 1 0;min-width:0;gap:4px;color:#59657c;font-size:12px;font-weight:600}
-.due-filter :is(input,select){display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:44px;padding:5px 9px;border:1px solid #d8deea;border-radius:9px;background:#f7f8fc;color:#24304b;font:inherit;font-size:16px}
-.due-filter input::-webkit-date-and-time-value{text-align:start;min-width:0}
-.due-groups{display:grid;gap:16px;padding-bottom:54px}
+.due-overview{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:17px 16px;border-radius:15px;background:linear-gradient(110deg,#22264f,#444582);color:#fff}
+.due-summary h2{font-size:14px;font-weight:600;color:#e8e6ff;margin:0 0 5px}
+.due-total{font-size:clamp(29px,7vw,38px);line-height:1.17;letter-spacing:-.03em;overflow-wrap:anywhere}
+.due-period{display:grid;gap:6px;align-content:center;border-inline-start:1px solid #ffffff48;padding-inline-start:12px}
+.due-count{font-size:13px;color:#ebebff}
+.due-filter summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;min-height:40px;border:1px solid #ffffff8f;background:#ffffff10;color:white;padding:6px 10px;border-radius:9px;font-size:14px;font-weight:650}
+.due-filter summary::-webkit-details-marker{display:none}
+.due-filter-fields{position:absolute;right:0;top:calc(100% + 5px);z-index:8;width:min(260px,100%);display:grid;gap:9px;background:white;color:#24304b;padding:12px;border:1px solid #d7dce9;border-radius:13px;box-shadow:0 8px 25px #23264826}
+.due-filter-fields label{display:grid;gap:4px;font-size:13px}
+.due-filter-fields :is(select,input,button){width:100%;min-width:0;min-height:44px;background:#eef0f6;border-radius:8px;padding:6px 9px;font-size:16px}
+.due-filter-fields button{color:white;background:#47459c;font-size:14px;font-weight:700}
+.due-groups{display:grid;gap:14px;padding-bottom:54px}
 .due-group h3,.due-job h4,.due-list{margin:0}
-.due-section-button,.due-job-line,.due-job-actions,.due-bulk{display:flex;align-items:center;gap:8px}
-.due-section-button{width:100%;text-align:start;min-height:58px;background:#f1f3fa;padding:10px 16px;color:#283551}
-.due-section-name{flex:1;min-width:0;font-weight:750;font-size:15px}
-.due-section-name small,.due-job-balance small,.due-bulk small{display:block;font-size:12px;font-weight:500}
-.due-section-name small{color:#606d85;margin-top:1px}
-.due-section-button strong{font-size:15px}
-.due-section-button svg{flex:none;transition:transform .15s}
-.due-section-button[aria-expanded=true] svg{transform:rotate(180deg)}
-.due-list{list-style:none;padding:0}
-.due-job{border-top:1px solid #e1e5ee;padding:12px 16px 7px}
-.due-job.selected{background:#f2f2ff}
-.due-job-line{align-items:flex-start;justify-content:space-between;gap:12px}
-.due-job-info{min-width:0;flex:1}
-.due-job-info time{display:block;color:#647188;font-size:12px}
-.due-job-info h4{font-size:16px;font-weight:700;color:#192642;line-height:1.45;overflow-wrap:anywhere;margin:2px 0 3px}
-.due-tag{display:inline-block;color:#3f5168;background:#edf1f6;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:650}
-.due-job-balance{max-width:48%;text-align:end;overflow-wrap:anywhere}
-.due-job-balance strong{display:block;font-size:19px;line-height:1.4;color:#26354f}
-.due-job-balance small{color:#18705d}
-.due-job-actions{justify-content:flex-end;gap:3px;margin-top:4px;flex-wrap:wrap}
-.due-job-actions button,.due-bulk button{min-height:44px}
-.due-job-actions .due-pick{display:flex;align-items:center;gap:6px;margin-inline-end:auto;padding-right:7px;font-size:12px;color:#515d75}
-.due-checkbox{width:18px;height:18px;display:grid;place-items:center;background:white;border:1.5px solid #99a5b8;border-radius:5px}
-.due-pick[aria-pressed=true] .due-checkbox{background:#4946af;border-color:#4946af;color:white}
-.due-icon{display:grid;place-items:center;width:44px;border-radius:10px;color:#4e5a70}
-.due-icon.remove{color:#a43c55}
-button.due-pay{background:#176b58;color:white;font-size:14px;font-weight:700;border-radius:10px;padding:7px 16px}
+.due-section-button,.due-job-actions,.due-bulk{display:flex;align-items:center;gap:6px}
+.due-section-button{width:100%;padding:12px 10px;min-height:48px;border:1px solid #dde1ee;border-radius:11px;background:#fff;text-align:start;color:#26324c}
+.due-section-button::before{content:"";height:8px;width:8px;flex:none;background:#bf6227;border-radius:50%}
+.upcoming .due-section-button::before{background:#19846d}
+.due-section-name{flex:1;min-width:0;font-size:14px;font-weight:750}.due-group-total{color:#53617c;font-size:12px}
+.due-section-button svg{flex:none}.due-section-button[aria-expanded=true] svg{transform:rotate(180deg)}
+.due-list{display:grid;gap:5px;list-style:none;padding:0;margin-top:5px}
+.due-job{min-width:0;display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto;align-items:center;gap:7px;border:1px solid #dce1ee;border-radius:12px;background:#fff;padding:11px 9px}
+.due-job.selected{border-color:#9390cd;background:#f5f4ff}
+.due-pick{grid-column:1;display:grid;place-items:center;width:100%;height:44px}
+.due-checkbox{width:17px;height:17px;display:grid;place-items:center;border:1.5px solid #a3acc0;border-radius:5px;background:#fff}
+.due-pick[aria-pressed=true] .due-checkbox{background:#4946af;border-color:#4946af;color:#fff}
+.due-date{grid-column:2;display:grid;text-align:center;line-height:1.22;color:#596982;font-size:11px;font-weight:650}
+.due-date b{color:#a74916;font-size:23px}.upcoming .due-date b{color:#13735f}
+.due-job-info{grid-column:3;min-width:0;padding-inline-start:6px;border-inline-start:1px solid #e7e9f0}
+.due-job-info h4{font-size:15px;line-height:1.45;font-weight:700;color:#192642;overflow-wrap:anywhere}
+.due-tag{display:inline-block;margin-top:3px;background:#def1e8;color:#126852;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:650}
+.due-job-info small,.due-bulk small{display:block;margin-top:3px;font-size:12px;color:#53647a}
+.due-job-balance{grid-column:4;min-width:0;text-align:end;max-width:150px;overflow-wrap:anywhere}
+.due-job-balance strong{font-size:19px;line-height:1.3;color:#965813}
+.due-job-actions{justify-content:flex-end;margin-top:4px;gap:3px}
+.due-icon{display:grid;place-items:center;width:32px;min-height:36px;background:#f6f7fb;border:1px solid #d9dfeb;border-radius:8px;color:#536078}
+.due-icon.remove{color:#a43d55}
+button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;font-weight:700;border-radius:8px;padding:6px 9px}
+.due-bulk button{min-height:44px}
 .due-bulk{border:1px solid #c6d9d4;border-radius:14px;padding:8px 12px;background:#edf7f3;flex-wrap:wrap}
 .due-bulk>div{flex:1}.due-bulk small{color:#4b685d}.due-bulk strong{color:#144f40}.due-bulk button:not(.due-pay){padding-inline:10px}
 .due-empty{padding:16px;color:#647188;font-size:14px;margin:0}
 :is(.due-groups,.due-filter,.due-bulk) :is(button,select,input):focus-visible{outline:2px solid #655fc2;outline-offset:-2px}
 .due-total,.due-job-balance,.due-section-button strong,.due-bulk{font-variant-numeric:tabular-nums}
-@media(max-width:360px){.due-filter{flex-wrap:wrap}.due-filter label{flex-basis:125px}.due-job{padding-inline:12px}.due-hero{padding:16px}}
+@media(max-width:365px){.due-job{grid-template-columns:23px 29px minmax(0,1fr) auto;gap:4px;padding:10px 6px}.due-icon{width:28px}.due-job-actions{gap:2px}.due-section-name{font-size:13px}.due-summary h2{font-size:13px}}
 </style>
 </head>
 <body>
@@ -14303,10 +14303,10 @@ function allocationDateAfter(day, months) {
         const [dueSectionsOpen, setDueSectionsOpen] = useState(() => {
             try {
                 const saved = JSON.parse(localStorage.getItem("dos_budget_due_sections") || "null");
-                return { overdue: saved?.overdue !== false, upcoming: saved?.upcoming !== false };
+                return { overdue: saved?.overdue !== false, upcoming: saved?.upcoming === true };
             }
             catch {
-                return { overdue: true, upcoming: true };
+                return { overdue: true, upcoming: false };
             }
         });
         const [dueSel, setDueSel] = useState([]);
@@ -14570,7 +14570,7 @@ function allocationDateAfter(day, months) {
         const upcomingDue = dueInScope.filter(item => !isPastReceivable(item));
         const cashInSum = received.reduce((sum, item) => sum + (item.statementAmount !== undefined ? Number(item.statementAmount) || 0 : Number(item.amount) || 0), 0);
         const workIncomeSum = received.filter(isWorkIncomeItem).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-        const dueSum = dueInScope.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        const pastDueTotal = overdueDue.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
         const expenseSum = transactions.filter(t => t.kind === "out" && inScope(t.date)).reduce((s, t) => s + actualPersonalExpenseAmount(t, transactions), 0);
         const targetMonth = sub === "summary" || mode === "month" ? mk : monthKey(TK);
         const categorySpend = transactions.filter(transaction => transaction.kind === "out" && monthKey(transaction.date) === targetMonth).reduce((totals, transaction) => {
@@ -15244,17 +15244,19 @@ function allocationDateAfter(day, months) {
                                 sorted.length > 0 && React.createElement(Pager, { page: currentLedgerPage, setPage: setLedgerPage, total: sorted.length })));
                         })()));
                 })(),
-            sub === "due" && React.createElement("section",{className:"due-overview","aria-label":"ยอดค้างรับ"},
-                React.createElement("header",{className:"due-hero"},
-                    React.createElement("h2",null,"ยอดค้างรับ"),
-                    React.createElement("span",{className:"due-count"},dueInScope.length+" รายการ"),
-                    React.createElement("strong",{className:"due-total"},fmtBaht(dueSum))),
-                React.createElement("div",{className:"due-filter"},
-                    React.createElement("label",null,"ช่วงเวลาค้างรับ",
-                        React.createElement("select",{value:mode,onChange:e=>setMode(e.target.value)},
-                            React.createElement("option",{value:"total"},"ทุกช่วงเวลา"),React.createElement("option",{value:"month"},"เดือนที่เลือก"))),
-                    mode==="month" && React.createElement("label",null,"เดือน",
-                        React.createElement("input",{type:"month","aria-label":"เดือนค้างรับ",value:mk,onInput: e => { if (/^\d{4}-\d{2}$/.test(e.target.value)) setMk(e.target.value); }, onChange: e => { if (/^\d{4}-\d{2}$/.test(e.target.value)) setMk(e.target.value); }})))),
+            sub === "due" && React.createElement("section",{className:"due-overview","aria-label":"ยอดค้างรับจากงานที่ผ่านมาแล้ว"},
+                React.createElement("div",{className:"due-summary"},
+                    React.createElement("h2",null,"ยอดค้างรับจากงานที่ผ่านมาแล้ว"),
+                    React.createElement("strong",{className:"due-total"},fmtBaht(pastDueTotal))),
+                React.createElement("div",{className:"due-period"},
+                    React.createElement("details",{className:"due-filter"},
+                        React.createElement("summary",{"aria-label":"เลือกช่วงเวลาค้างรับ"},mode==="month"?parseK(mk+"-01").toLocaleDateString("th-TH",{month:"short",year:"numeric"}):"ทุกช่วงเวลา",React.createElement(ChevronDown,{size:15,"aria-hidden":true})),
+                        React.createElement("div",{className:"due-filter-fields"},
+                            React.createElement("label",null,"ช่วงเวลาค้างรับ",React.createElement("select",{value:mode,onChange:e=>setMode(e.target.value)},
+                                React.createElement("option",{value:"total"},"ทุกช่วงเวลา"),React.createElement("option",{value:"month"},"เดือนที่เลือก"))),
+                            mode==="month" && React.createElement("label",null,"เดือน",React.createElement("input",{type:"month","aria-label":"เดือนค้างรับ",value:mk,onChange:e=>{if(/^\d{4}-\d{2}$/.test(e.target.value))setMk(e.target.value);}})),
+                            React.createElement("button",{type:"button",onClick:e=>{const panel=e.currentTarget.closest("details");panel.open=false;panel.querySelector("summary").focus();}},"เสร็จ"))),
+                    React.createElement("span",{className:"due-count"},overdueDue.length+" รายการ"))),
             sub === "due" && dueSel.length > 0 && (() => {
                 const picked = dueInScope.filter(row => !row.paid && dueSel.includes(`${row.kind}:${row.id}`));
                 const total = picked.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
@@ -15270,8 +15272,8 @@ function allocationDateAfter(day, months) {
                     const sectionTotal=list.reduce((sum,item)=>sum+(Number(item.amount)||0),0);
                     return h("section",{key:sectionKey,className:"due-group "+sectionKey},
                         h("h3",null,h("button",{type:"button",className:"due-section-button",onClick:()=>toggleDueSection(sectionKey),"aria-expanded":open},
-                            h("span",{className:"due-section-name"},label,h("small",null,list.length+" รายการ")),
-                            h("strong",null,fmtBaht(sectionTotal)),h(ChevronDown,{size:16,"aria-hidden":true}))),
+                            h("span",{className:"due-section-name"},label),
+                            h("span",{className:"due-group-total"},list.length+" รายการ · "+fmtBaht(sectionTotal)),h(ChevronDown,{size:16,"aria-hidden":true}))),
                         open && (list.length===0
                             ? h("p",{className:"due-empty"},sectionKey==="overdue"?"ไม่มีงานที่ผ่านมาแล้วที่ยังค้างรับ":"ไม่มีงานล่วงหน้าที่รอรับเงิน")
                             : h("ul",{className:"due-list"},list.map(it=>{
@@ -15282,20 +15284,19 @@ function allocationDateAfter(day, months) {
                                 const selId=selectable?dueRowKey(it):null;
                                 const picked=selectable && dueSel.includes(selId);
                                 return h("li",{key:it.key,className:"due-job"+(picked?" selected":"")},
-                                    h("div",{className:"due-job-line"},
-                                        h("div",{className:"due-job-info"},
-                                            h("time",{dateTime:workDate},dt.toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short"})),
-                                            h("h4",null,it.title),
-                                            h("span",{className:"due-tag"},tag.t)),
-                                        h("div",{className:"due-job-balance"},h("strong",null,fmtBaht(it.amount)),
-                                            Number(it.receivedAmount)>0 && h("small",null,"รับแล้ว "+fmtBaht(it.receivedAmount)))),
+                                    selectable && h("button",{type:"button",className:"due-pick","aria-label":picked?"เอาออกจากรายการรับเงิน":"เลือกเพื่อรับเงินรวม","aria-pressed":picked,onClick:()=>toggleDueSel(selId)},
+                                        h("span",{className:"due-checkbox","aria-hidden":true},picked&&h(Check,{size:13}))),
+                                    h("time",{className:"due-date",dateTime:workDate,"aria-label":dt.toLocaleDateString("th-TH",{dateStyle:"full"})},
+                                        h("span",null,["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."][dt.getDay()]),h("b",null,dt.getDate()),h("span",null,dt.toLocaleDateString("th-TH",{month:"short"}))),
+                                    h("div",{className:"due-job-info"},
+                                        h("h4",null,it.title),h("span",{className:"due-tag"},tag.t),
+                                        Number(it.receivedAmount)>0 && h("small",null,"รับแล้ว "+fmtBaht(it.receivedAmount))),
+                                    h("div",{className:"due-job-balance"},h("strong",null,fmtBaht(it.amount)),
                                     h("div",{className:"due-job-actions"},
-                                        selectable && h("button",{type:"button",className:"due-pick","aria-label":picked?"เอาออกจากรายการรับเงิน":"เลือกเพื่อรับเงินรวม","aria-pressed":picked,onClick:()=>toggleDueSel(selId)},
-                                            h("span",{className:"due-checkbox","aria-hidden":true},picked&&h(Check,{size:13})),"เลือก"),
                                         it.kind==="incomeSource" && h(React.Fragment,null,
                                             h("button",{type:"button",className:"due-icon","aria-label":"แก้ยอดที่ตกลงไว้",onClick:()=>setEditExpected({id:it.id,title:it.title,value:String(Number(it.raw?.expectedAmount)||0),received:Math.max(0,(Number(it.raw?.expectedAmount)||0)-(Number(it.amount)||0))})},h(Pencil,{size:16})),
                                             h("button",{type:"button",className:"due-icon remove","aria-label":"ลบรายการ "+it.title,onClick:()=>deleteIncomeSourceOnly?.(it.id)},h(Trash2,{size:16}))),
-                                        h("button",{type:"button",className:"due-pay",onClick:()=>tickDue(it)},"รับเงิน")));
+                                        h("button",{type:"button",className:"due-pay",onClick:()=>tickDue(it)},"รับเงิน"))));
                             }))));
                 })),
             editExpected && (() => {
