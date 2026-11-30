@@ -1067,6 +1067,11 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .due-group:focus-within{outline-offset:2px}
 .due-filter-fields .date-step{color:var(--sage-ink)}
 </style>
+<style>
+.ledger-filter-fields {display:grid;gap:14px;padding-top:8px}
+.ledger-filter-fields > label:not(.flex) {display:grid;gap:6px;font-size:14px;font-weight:600}
+.ledger-filter-fields select,.ledger-filter-fields input[type=search] {min-height:46px;padding:9px 12px;border:1px solid var(--sage-line);border-radius:12px;background:var(--sage-inset);color:var(--sage-ink);font-size:16px;font-weight:400}
+</style>
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark">⚡</div><strong class="boot-title">TaskRoutine</strong><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span><div class="boot-spinner" aria-hidden="true"></div></div></div>
@@ -14429,16 +14434,12 @@ function allocationDateAfter(day, months) {
         }, [props.budgetIncomeSourceRequest?.token]);
         const [editAcc, setEditAcc] = useState(null);
         const [showAccounts, setShowAccounts] = useState(false);
-        const [txFilter, setTxFilter] = useState("all");
-        const [txIncludeChildren, setTxIncludeChildren] = useState(true);
-        const [txPeriod, setTxPeriod] = useState("month");
-        const [txMonth, setTxMonth] = useState(monthKey(TK));
-        const [txSearch, setTxSearch] = useState("");
-        const [txKind, setTxKind] = useState("all");
-        const [txCategory, setTxCategory] = useState("all");
-        const [txDirection, setTxDirection] = useState("all");
+        const defaultLedgerFilters = { period: "all", month: monthKey(TK), search: "", direction: "all", category: "all", account: "all", includeChildren: true };
+        const [ledgerFilters, setLedgerFilters] = useState(defaultLedgerFilters);
+        const [txFilterDraft, setTxFilterDraft] = useState(defaultLedgerFilters);
         const [txFilterOpen, setTxFilterOpen] = useState(false);
-        const [txFilterDraft, setTxFilterDraft] = useState({ direction: "all", category: "all", account: "all" });
+        const { period: txPeriod, month: txMonth, search: txSearch, direction: txDirection, category: txCategory, account: txFilter, includeChildren: txIncludeChildren } = ledgerFilters;
+        const activeFilterCount = [txPeriod !== "all", Boolean(txSearch.trim()), txDirection !== "all", txCategory !== "all", txFilter !== "all"].filter(Boolean).length;
         const [ledgerPage, setLedgerPage] = useState(0);
         const [txnOpen, setTxnOpen] = useState(false);
         const [txnKind, setTxnKind] = useState("out");
@@ -14713,7 +14714,6 @@ function allocationDateAfter(day, months) {
         } : null;
         const closedMonthChanged = !!closedMonthDiff && Object.values(closedMonthDiff).some(value => Math.abs(Number(value) || 0) > 0.009);
         const [reportYear, setReportYear] = useState(String(new Date().getFullYear()));
-        const [transactionSection, setTransactionSection] = useState("all");
         const [closeStep, setCloseStep] = useState("statement");
         const tickDue = (it) => { if (it.kind === "incomeSource") {
             setTxnIncomeSourceId(it.raw.id);
@@ -14757,14 +14757,11 @@ function allocationDateAfter(day, months) {
             return availableTxCategories;
         };
         const openTransactionFilters = () => {
-            setTxFilterDraft({ direction: txDirection, category: txCategory, account: txFilter, includeChildren: txIncludeChildren });
+            setTxFilterDraft(ledgerFilters);
             setTxFilterOpen(true);
         };
         const applyTransactionFilters = () => {
-            setTxDirection(txFilterDraft.direction || "all");
-            setTxCategory(txFilterDraft.category || "all");
-            setTxFilter(txFilterDraft.account || "all");
-            setTxIncludeChildren(txFilterDraft.includeChildren !== false);
+            setLedgerFilters({ ...txFilterDraft, search: txFilterDraft.search.trim() });
             setLedgerPage(0);
             setTxFilterOpen(false);
         };
@@ -14777,7 +14774,11 @@ function allocationDateAfter(day, months) {
             setBudgetView("investment");
         };
         return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
-            React.createElement("h1",{className:"text-2xl font-extrabold",style:{order:-4}},rootMode==="portfolio"?"Portfolio":"บัญชี"),
+            React.createElement("header",{className:"flex items-center justify-between gap-3",style:{order:-4}},
+                React.createElement("h1",{className:"text-2xl font-extrabold"},rootMode==="portfolio"?"Portfolio":"บัญชี"),
+                rootMode==="accounts" && sub==="transactions" && React.createElement("button",{type:"button","aria-haspopup":"dialog","aria-expanded":txFilterOpen,
+                    onClick:openTransactionFilters,className:"si-link flex items-center gap-2",style:{minHeight:44,color:T.purple,background:hex(T.purple,.08)}},
+                    React.createElement(SlidersHorizontal,{size:17,"aria-hidden":true}),"ตัวกรอง", activeFilterCount>0 && " ("+activeFilterCount+")")),
             rootMode==="accounts" && React.createElement("nav",{className:"si-nav","aria-label":"เมนูบัญชี",style:{order:-3}},
                 ...[["overview","ภาพรวม"],["transactions","รายการ"],["due","ค้างรับ"],["reports","รายงาน"]].map(([id,label])=>{
                     const active=["transactions","due"].includes(sub) ? sub : (sub==="monthclose"||budgetView==="reports"?"reports":"overview");
@@ -14899,7 +14900,6 @@ function allocationDateAfter(day, months) {
                     entry("ดูภาษีเงินลงทุน",FileText,()=>setTaxOpen(true)));
             })(),
 
-            sub === "transactions" && React.createElement("div", { className: "flex gap-1.5 p-1.5 rounded-2xl", style: { background: T.surf2, border: `1px solid ${T.border}` } }, [["all", "รายการทั้งหมด"], ["fixed", "ค่าใช้จ่ายประจำ"]].map(([key, label]) => React.createElement("button", { key, onClick: () => setTransactionSection(key), className: "flex-1 py-2.5 rounded-xl text-xs font-bold active:scale-[.98]", style: { minHeight: 42, background: transactionSection === key ? T.purple : "transparent", color: transactionSection === key ? "#fff" : T.sub, boxShadow: transactionSection === key ? "0 1px 3px rgba(35,70,55,.12)" : "none", transition: "all .18s ease" } }, label))),
             sub === "monthclose" && React.createElement("div", { className: "flex gap-1 p-1 rounded-xl", style: { background: T.surf2 } }, [["statement", "1 · Statement"], ["close", "2 · สรุปและปิดเดือน"]].map(([key, label]) => React.createElement("button", { key, onClick: () => setCloseStep(key), className: "flex-1 py-2 rounded-lg text-xs font-bold", style: { background: closeStep === key ? T.green : "transparent", color: closeStep === key ? "#fff" : T.sub } }, label))),
             sub === "monthclose" && closeStep === "statement" && React.createElement(Glass, { className: "p-3", style: { position: "sticky", top: 8, zIndex: 20 }, glowColor: T.blue },
                 React.createElement("div", { className: "text-[10px] font-bold mb-2", style: { color: T.blue } }, "เลือกข้อมูลที่ต้องการเทียบ"),
@@ -15113,7 +15113,7 @@ function allocationDateAfter(day, months) {
                                     React.createElement("div", { className: "text-[9px] mt-2", style: { color } }, `ตรวจแล้ว ${row.matched}/${row.count} · ต้องตรวจ ${row.issues} · Statement ${row.statementsReady ? "ครบ" : "ยังไม่ครบ"}`)));
                         }))));
             })(),
-            (sub === "summary" || (sub === "transactions" && transactionSection === "all")) && (React.createElement(React.Fragment, null,
+            (sub === "summary" || (sub === "transactions")) && (React.createElement(React.Fragment, null,
                 sub === "summary" && budgetView === "accounts" && (() => {
                     const hasAccountFamilies = accounts.some(a => a.parentAccountId);
                     const balanceOf = accId => accountDisplayBalance(accounts.find(a => a.id === accId), accounts, transactions, payments);
@@ -15229,7 +15229,7 @@ function allocationDateAfter(day, months) {
                 (() => {
 
                     return (React.createElement(React.Fragment, null,
-                        sub === "transactions" && transactionSection === "all" && (() => {
+                        sub === "transactions" && (() => {
                             const accName = (id) => accountLabel(accounts.find(a => a.id === id), accounts);
                             let ledger = [];
                             payments.forEach(payment => {
@@ -15259,7 +15259,6 @@ function allocationDateAfter(day, months) {
                                         t.recipientSplits.filter(split => split.settled).forEach(split => ledger.push({ id: `pts-${t.id}-${split.id}`, date: split.settledDate || t.date, createdAt: split.updatedAt || t.updatedAt || t.createdAt || "", title: `ส่งต่อให้ ${split.name}`, amount: Number(split.amount) || 0, dir: "out", accountId: split.settledAccountId || t.accountId, tag: "เงินส่วนของผู้อื่น", tagC: T.blue, kind: "passThrough", passThroughOwner: "txn", splitId: split.id, raw: t }));
                                 }
                             });
-                            const categories = availableTxCategories;
                             const query = txSearch.trim().toLocaleLowerCase("th");
                             /* Payments taken together in one transfer share a batchId.
                                The bank shows one line, so show one line here too — the
@@ -15277,7 +15276,6 @@ function allocationDateAfter(day, months) {
                                 });
                             const filtered = ledger.filter(l => txPeriod === "all" || String(l.date).startsWith(txMonth))
                                 .filter(l => ledgerAccountMatches(l,txFilter,txIncludeChildren,accounts))
-                                .filter(l => txKind === "all" || (l.raw?.kind === "transfer" ? "transfer" : l.dir) === txKind)
                                 .filter(l => txDirection === "all" || (txDirection === "transfer" ? l.raw?.kind === "transfer" : l.dir === txDirection && l.raw?.kind !== "transfer"))
                                 .filter(l => txCategory === "all" || (l.allocationCategories?.length ? l.allocationCategories.includes(txCategory) : l.tag === txCategory))
                                 .filter(l => !query || [l.title, l.tag, l.allocationSummary, l.sharedIncomeText, accName(l.accountId), l.raw?.kind === "transfer" ? accName(l.raw.toAccountId) : "", l.raw?.fromCurrency, l.raw?.toCurrency, l.raw?.note, l.paymentRaw?.note, ...(l.expenseItems || []).flatMap(item => [item.title, item.category])].some(v => String(v || "").toLocaleLowerCase("th").includes(query)));
@@ -15289,45 +15287,10 @@ function allocationDateAfter(day, months) {
                                     || b.index - a.index)
                                 .map(entry => entry.item);
                             const sorted = applyStatementManualOrder(defaultSorted, statementOrder);
-                            const filteredIncome = filtered.filter(l => l.dir === "in" && l.raw?.kind !== "transfer").reduce((sum, l) => {
-                                if (txCategory !== "all" && l.allocationTotals)
-                                    return sum + (l.allocationTotals[txCategory] || 0);
-                                return sum + (l.personalIncome ?? l.amount);
-                            }, 0);
-                            const filteredExpense = filtered.filter(l => l.dir === "out" && l.raw?.kind !== "transfer" && l.kind !== "passThrough").reduce((sum, l) => sum + (l.raw?.investmentFeeFor ? Number(l.raw.amount) || 0 : l.amount), 0);
-                            const filteredTransfers = new Set(filtered.filter(l => l.raw?.kind === "transfer").map(l => l.raw.id)).size;
                             const currentLedgerPage = Math.min(ledgerPage,Math.max(0,Math.ceil(sorted.length/PER_PAGE)-1));
                             const slice = sorted.slice(currentLedgerPage * PER_PAGE, (currentLedgerPage + 1) * PER_PAGE);
-                            return (React.createElement(Glass, { className: "finance-panel p-4" },
-                                React.createElement("div", { className: "flex items-center gap-2 mb-4" },
-                                    React.createElement(History, { size: 15, style: { color: T.sub } }),
-                                    React.createElement("span", { className: "font-bold text-sm" }, "\u0E18\u0E38\u0E23\u0E01\u0E23\u0E23\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"),
-                                    React.createElement("span", { className: "text-[10px] ml-auto px-2 py-1 rounded-full", style: { color: T.sub, background: T.surf2, border: `1px solid ${T.border}` } }, `${sorted.length} รายการ`)),
-                                React.createElement("div", { className: "grid gap-2 mb-3" },
-                                    React.createElement("select", { "aria-label": "ช่วงเวลาธุรกรรม", value: txPeriod, onChange: e => { setTxPeriod(e.target.value); setLedgerPage(0); }, className: "text-xs py-3 px-2 rounded-xl", style: { background: T.surf2, color: T.text, minWidth: 0, flex: 1 } }, React.createElement("option", { value: "month" }, "เลือกเดือน"), React.createElement("option", { value: "all" }, "ทุกช่วงเวลา")),
-                                    txPeriod === "month" && React.createElement(DateInput,{type:"month",label:"เดือนธุรกรรม",value:txMonth,required:true,onChange:value=>{setTxMonth(value);setLedgerPage(0);}})),
-                                React.createElement("div", { className: "relative mb-3" },
-                                    React.createElement(Search, { size: 16, className: "absolute", style: { left: 14, top: 14, color: T.muted } }),
-                                    React.createElement("input", { value: txSearch, onChange: e => { setTxSearch(e.target.value); setLedgerPage(0); }, placeholder: "ค้นหารายการ", className: "w-full rounded-2xl text-xs outline-none", style: { minHeight: 44, paddingTop: 11, paddingRight: 44, paddingBottom: 11, paddingLeft: 42, boxSizing: "border-box", background: T.surf, color: T.text, border: `1px solid ${T.border}`, boxShadow: "inset 0 1px 0 rgba(255,255,255,.8), 0 3px 10px rgba(83,67,43,.05)" } }),
-                                    txSearch && React.createElement("button", { onClick: () => { setTxSearch(""); setLedgerPage(0); }, "aria-label": "ล้างคำค้นหา", className: "absolute w-8 h-8 rounded-xl flex items-center justify-center active:scale-90", style: { right: 6, top: 6, color: T.muted, background: T.surf2 } }, React.createElement(X, { size: 13 }))),
-                                React.createElement("div", { className: "flex gap-1.5 mb-3 p-1.5 rounded-2xl", style: { alignItems: "stretch", background: T.surf2, border: `1px solid ${T.border}` } },
-                                    React.createElement("div", { className: "flex gap-1 flex-1 min-w-0" }, [["all", "ทั้งหมด"], ["in", "รายรับ"], ["out", "รายจ่าย"], ["transfer", "โอนย้าย"]].map(([k, label]) => {
-                                        const on = txKind === k;
-                                        return React.createElement("button", { key: k, onClick: () => { setTxKind(k); setTxDirection("all"); setTxCategory("all"); setLedgerPage(0); }, className: "py-2 px-1 rounded-xl text-[10px] font-bold truncate transition active:scale-95", style: { flex: "1 1 0", minWidth: 0, background: on ? (k === "in" ? T.green : k === "out" ? T.red : k === "transfer" ? TRANSFER_COLOR : T.purple) : "transparent", color: on ? "#fff" : T.sub, boxShadow: on ? "0 4px 10px rgba(83,67,43,.16)" : "none" } }, label);
-                                    })),
-                                    React.createElement("button", { onClick: openTransactionFilters, className: "h-10 px-3 rounded-xl flex items-center gap-1.5 shrink-0 active:scale-95", style: { background: (txCategory !== "all" || txFilter !== "all" || txDirection !== "all") ? hex(T.purple, .16) : "#FFFFFF", color: (txCategory !== "all" || txFilter !== "all" || txDirection !== "all") ? T.purple : T.sub, border: `1px solid ${(txCategory !== "all" || txFilter !== "all" || txDirection !== "all") ? hex(T.purple, .45) : hex(T.border, .9)}`, boxShadow: "0 3px 10px rgba(83,67,43,.08)" } },
-                                        React.createElement(SlidersHorizontal, { size: 14 }),
-                                        React.createElement("span", { className: "text-[10px] font-bold" }, "ตัวกรอง"),
-                                        (txCategory !== "all" || txFilter !== "all" || txDirection !== "all") && React.createElement("span", { className: "rounded-full flex items-center justify-center text-[9px] font-extrabold", style: { width: 18, height: 18, background: T.purple, color: "#fff" } }, (txCategory !== "all" ? 1 : 0) + (txFilter !== "all" ? 1 : 0) + (txDirection !== "all" ? 1 : 0)))),
-                                (txCategory !== "all" || txFilter !== "all" || txDirection !== "all") && React.createElement("div", { className: "flex gap-1.5 overflow-x-auto pb-2 -mx-1 px-1", style: { scrollbarWidth: "none" } },
-                                    txDirection !== "all" && React.createElement("button", { onClick: () => { setTxDirection("all"); setLedgerPage(0); }, className: "px-2.5 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 flex items-center gap-1", style: { background: hex(T.blue, .12), color: T.blue, border: `1px solid ${hex(T.blue, .35)}` } }, `ประเภท: ${{ in: "รายรับ", out: "รายจ่าย", transfer: "โอนย้าย" }[txDirection] || txDirection}`, React.createElement(X, { size: 11 })),
-                                    txCategory !== "all" && React.createElement("button", { onClick: () => { setTxCategory("all"); setLedgerPage(0); }, className: "px-2.5 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 flex items-center gap-1", style: { background: hex(T.purple, .12), color: T.purple, border: `1px solid ${hex(T.purple, .35)}` } }, `หมวด: ${txCategory}`, React.createElement(X, { size: 11 })),
-                                    txFilter !== "all" && React.createElement("button", { onClick: () => { setTxFilter("all"); setLedgerPage(0); }, className: "px-2.5 py-1.5 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0 flex items-center gap-1", style: { background: hex(T.blue, .1), color: T.blue, border: `1px solid ${hex(T.blue, .32)}` } }, `บัญชี: ${accName(txFilter)}${txIncludeChildren && accounts.some(a => a.parentAccountId === txFilter) ? " + บัญชีย่อย" : ""}`, React.createElement(X, { size: 11 }))),
-                                React.createElement("div", { className: "grid grid-cols-3 gap-2 mb-4" },
-                                    [["รับเข้า · บาท", filteredIncome, T.green], ["จ่ายออก · บาท", filteredExpense, T.red], ["โอนย้าย", filteredTransfers, TRANSFER_COLOR]].map(([label, value, color], index) => React.createElement("div", { key: label, className: "rounded-xl min-w-0", style: { padding: "11px 12px", background: T.surf, border: `1px solid ${hex(color, .22)}`, boxShadow: "0 4px 12px rgba(83,67,43,.05)" } },
-                                        React.createElement("div", { className: "text-[9px]", style: { marginBottom: 2, color: T.muted } }, label),
-                                        React.createElement("div", { className: "font-extrabold truncate", style: { color, fontSize: 14, lineHeight: "18px" } }, index === 2 ? `${value.toLocaleString()} ครั้ง` : fmtBaht(value))))),
-                                slice.length === 0 ? React.createElement(Empty, { text: "ไม่พบรายการตามตัวกรอง · ลองเปลี่ยนเดือนหรือบัญชี" }) : React.createElement(TransactionRows, { rows: slice, accounts, onOpen: row => { setTxnActionItem(row); setTxnActionDeleteArmed(false); }, onReorder: (date, ids) => { setStatementOrder(current => ({ ...(current || {}), [date]: ids })); fireToast("บันทึกลำดับ Statement แล้ว ✓"); } }),
+                            return (React.createElement("section", { "aria-label": "รายการธุรกรรม" },
+                                slice.length === 0 ? React.createElement(Empty, { text: activeFilterCount ? "ไม่พบรายการที่ตรงกับตัวกรอง" : "ยังไม่มีรายการบัญชี" }) : React.createElement(TransactionRows, { rows: slice, accounts, onOpen: row => { setTxnActionItem(row); setTxnActionDeleteArmed(false); }, onReorder: (date, ids) => { setStatementOrder(current => ({ ...(current || {}), [date]: ids })); fireToast("บันทึกลำดับ Statement แล้ว ✓"); } }),
                                 sorted.length > 0 && React.createElement(Pager, { page: currentLedgerPage, setPage: setLedgerPage, total: sorted.length })));
                         })()));
                 })(),
@@ -15468,89 +15431,6 @@ function allocationDateAfter(day, months) {
                             React.createElement("div", { className: "text-lg font-extrabold", style: { color: valid ? T.green : T.red } }, fmtBaht(total)))),
                     React.createElement("button", { onClick: submit, disabled: !valid, className: "w-full py-3.5 rounded-xl font-bold", style: { background: T.green, color: "#fff", opacity: valid ? 1 : .4 } }, "บันทึกรับเงิน"));
             })(),
-            sub === "transactions" && transactionSection === "fixed" && (React.createElement(React.Fragment, null, (() => {
-                const mk = monthKey(TK);
-                const active = (fixedCosts || []).filter(fc => fc.kind !== "installment" || fixedCostPaidCount(fc) < Number(fc.installmentTotal || 0));
-                const done = (fixedCosts || []).filter(fc => fc.kind === "installment" && fixedCostPaidCount(fc) >= Number(fc.installmentTotal || 0));
-                const summaryCosts = (fixedCosts || []).filter(fc => fc.kind !== "installment" || fixedCostPaidCount(fc) < Number(fc.installmentTotal || 0) || fixedCostPaidAmountForMonth(fc, mk) > 0);
-                const monthlyTotal = summaryCosts.reduce((sum, fixedCost) => sum + (Number(fixedCost.amount) || 0), 0);
-                const paidThisMonth = summaryCosts.reduce((sum, fixedCost) => sum + Math.min(Number(fixedCost.amount) || 0, fixedCostPaidAmountForMonth(fixedCost, mk)), 0);
-                return (React.createElement(React.Fragment, null,
-                    React.createElement(Glass, { className: "p-4", glowColor: T.orange },
-                        React.createElement("div", { className: "text-[11px]", style: { color: T.muted } }, "\u0E23\u0E27\u0E21\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E1B\u0E23\u0E30\u0E08\u0E33 / \u0E40\u0E14\u0E37\u0E2D\u0E19"),
-                        React.createElement("div", { className: "text-2xl font-extrabold", style: { color: T.orange } }, fmtBaht(monthlyTotal)),
-                        (() => {
-                            const pct = monthlyTotal > 0 ? Math.min(100, Math.round((paidThisMonth / monthlyTotal) * 100)) : 0;
-                            const allPaid = monthlyTotal > 0 && paidThisMonth >= monthlyTotal;
-                            return (React.createElement("div", { className: "mt-2.5" },
-                                React.createElement("div", { className: "flex items-center justify-between mb-1" },
-                                    React.createElement("span", { className: "text-[11px]", style: { color: T.muted } },
-                                        "\u0E08\u0E48\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E19\u0E35\u0E49\u0E41\u0E25\u0E49\u0E27 ",
-                                        fmtBaht(paidThisMonth),
-                                        " / ",
-                                        fmtBaht(monthlyTotal)),
-                                    React.createElement("span", { className: "text-[11px] font-extrabold", style: { color: allPaid ? T.green : T.orange } }, pct, "%")),
-                                React.createElement("div", { className: "h-1.5 rounded-full overflow-hidden", style: { background: T.border } },
-                                    React.createElement("div", { style: { width: `${pct}%`, height: "100%", background: allPaid ? T.green : T.orange } })),
-                                React.createElement("div", { className: "text-[10px] mt-1.5 font-semibold", style: { color: allPaid ? T.green : T.muted } }, monthlyTotal === 0 ? "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E1B\u0E23\u0E30\u0E08\u0E33" : allPaid ? "\uD83C\uDF89 \u0E08\u0E48\u0E32\u0E22\u0E04\u0E23\u0E1A\u0E17\u0E38\u0E01\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E19\u0E35\u0E49\u0E41\u0E25\u0E49\u0E27 \u0E40\u0E22\u0E35\u0E48\u0E22\u0E21\u0E21\u0E32\u0E01!" : `\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E2D\u0E35\u0E01 ${fmtBaht(monthlyTotal - paidThisMonth)} \u0E17\u0E35\u0E48\u0E15\u0E49\u0E2D\u0E07\u0E08\u0E48\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E19\u0E35\u0E49`)));
-                        })()),
-                    React.createElement("div", { className: "space-y-2" },
-                        active.length === 0 && React.createElement(Empty, { text: "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E1B\u0E23\u0E30\u0E08\u0E33 \u2014 \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E48\u0E32\u0E40\u0E0A\u0E48\u0E32 \u0E04\u0E48\u0E32\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E2A\u0E21\u0E32\u0E0A\u0E34\u0E01 \u0E2B\u0E23\u0E37\u0E2D\u0E02\u0E2D\u0E07\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E2D\u0E19\u0E44\u0E14\u0E49" }),
-                        active.map(fc => {
-                            const monthPayments = paymentsForFixedCost(fc.id).filter(transaction => monthKey(transaction.date) === mk);
-                            const latestMonthPayment = [...monthPayments].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))[0];
-                            const paidAmount = fixedCostPaidAmountForMonth(fc, mk);
-                            const remainingAmount = Math.max(0, (Number(fc.amount) || 0) - paidAmount);
-                            const paid = (Number(fc.amount) || 0) > 0 && remainingAmount <= 0.009;
-                            const partial = paidAmount > 0 && !paid;
-                            const isInstallment = fc.kind === "installment";
-                            const paidCount = isInstallment ? fixedCostPaidCount(fc) : 0;
-                            return (React.createElement(Glass, { key: fc.id, className: "p-3.5" },
-                                React.createElement("div", { className: "flex items-center gap-2.5" },
-                                    React.createElement("div", { className: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0", style: { background: hex(T.orange, .16) } },
-                                        React.createElement(Repeat, { size: 16, style: { color: T.orange } })),
-                                    React.createElement("div", { className: "flex-1 min-w-0" },
-                                        React.createElement("div", { className: "font-bold text-sm truncate" }, fc.name),
-                                        React.createElement("div", { className: "text-[10px] mt-0.5", style: { color: T.muted } },
-                                            fmtBaht(fc.amount),
-                                            "/\u0E40\u0E14\u0E37\u0E2D\u0E19 ",
-                                            fc.category && React.createElement("span", { style: { color: T.orange } }, ` · ${fc.category}`),
-                                            Array.isArray(fc.splits) && fc.splits.length > 0 && React.createElement("span", { style: { color: T.blue } }, ` · ${fc.splits.length} รายการย่อย`),
-                                            isInstallment && React.createElement("span", null,
-                                                " \u00B7 \u0E1C\u0E48\u0E2D\u0E19 ",
-                                                paidCount,
-                                                "/",
-                                                fc.installmentTotal,
-                                                " \u0E07\u0E27\u0E14"),
-                                            paid && accounts.find(a => a.id === (latestMonthPayment?.accountId || fc.lastAccountId)) && React.createElement("span", null,
-                                                " \u00B7 ",
-                                                accounts.find(a => a.id === (latestMonthPayment?.accountId || fc.lastAccountId))?.name))),
-                                    React.createElement("button", { onClick: () => setFcModal(fc), "aria-label": "\u0E41\u0E01\u0E49\u0E44\u0E02", className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0", style: { color: T.blue } },
-                                        React.createElement(Pencil, { size: 13 })),
-                                    delFc === fc.id ? (React.createElement("button", { onClick: () => { setFixedCosts(fs => fs.filter(x => x.id !== fc.id)); setDelFc(null); offerUndo?.(`ลบ "${fc.name}" แล้ว`, () => setFixedCosts(fs => [...fs.filter(x => x.id !== fc.id), fc])); }, className: "text-[10px] font-bold px-2 py-1.5 rounded-lg shrink-0", style: { background: T.red, color: "#fff" } }, "\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19\u0E25\u0E1A")) : (React.createElement("button", { onClick: () => setDelFc(fc.id), "aria-label": "\u0E25\u0E1A", className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0", style: { color: T.muted } },
-                                        React.createElement(Trash2, { size: 13 })))),
-                                isInstallment && React.createElement("div", { className: "h-1 rounded-full overflow-hidden mt-2.5", style: { background: T.border } },
-                                    React.createElement("div", { style: { width: `${Math.min(100, Math.round((paidCount / fc.installmentTotal) * 100))}%`, height: "100%", background: T.gold } })),
-                                partial && React.createElement("div", { className: "text-[10px] mt-2", style: { color: T.orange } }, `จ่ายแล้ว ${fmtBaht(paidAmount)} · เหลือ ${fmtBaht(remainingAmount)}`),
-                                React.createElement("button", { onClick: () => !paid && setPayFc({ ...fc, remainingAmount }), disabled: paid, className: "w-full mt-2.5 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5", style: { background: paid ? hex(T.green, .16) : hex(T.orange, .14), color: paid ? T.green : T.orange, border: `1px solid ${paid ? "transparent" : hex(T.orange, .4)}` } }, paid ? React.createElement(React.Fragment, null,
-                                    React.createElement(Check, { size: 13 }),
-                                    " จ่ายครบเดือนนี้แล้ว") : partial ? `จ่ายเพิ่ม · เหลือ ${fmtBaht(remainingAmount)}` : "จ่ายเดือนนี้")));
-                        })),
-                    React.createElement("button", { onClick: () => setFcModal({}), className: "w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[.98]", style: { background: T.surf2, color: T.orange, border: `1px dashed ${hex(T.orange, .5)}` } },
-                        React.createElement(Plus, { size: 16 }),
-                        " \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E1B\u0E23\u0E30\u0E08\u0E33"),
-                    done.length > 0 && (React.createElement(Section, { title: `ผ่อนครบแล้ว (${done.length})`, icon: Check, dot: T.muted },
-                        React.createElement("div", { className: "space-y-2" }, done.map(fc => (React.createElement(Glass, { key: fc.id, className: "p-3 flex items-center gap-2.5", style: { opacity: .6 } },
-                            React.createElement("span", { className: "flex-1 text-sm truncate" }, fc.name),
-                            React.createElement("span", { className: "text-[10px] font-bold px-2 py-1 rounded-full", style: { background: hex(T.green, .14), color: T.green } },
-                                "\u0E1C\u0E48\u0E2D\u0E19\u0E04\u0E23\u0E1A ",
-                                fixedCostPaidCount(fc),
-                                "/",
-                                fc.installmentTotal,
-                                " \u0E07\u0E27\u0E14"),
-                            React.createElement("button", { onClick: () => { setFixedCosts(fs => fs.filter(x => x.id !== fc.id)); offerUndo?.(`ลบ "${fc.name}" แล้ว`, () => setFixedCosts(fs => [...fs.filter(x => x.id !== fc.id), fc])); }, "aria-label": "\u0E25\u0E1A", className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0", style: { color: T.muted } },
-                                React.createElement(Trash2, { size: 13 }))))))))));
-            })())),
             sub === "monthclose" && closeStep === "close" && (React.createElement(React.Fragment, null,
                 React.createElement(Glass, { className: "p-4", glowColor: closedMonthChanged ? T.orange : closedData ? T.green : T.gold },
                     React.createElement(DateInput,{type:"month",value:mk,onChange:setMk,label:"เดือนที่ปิดบัญชี",required:true}),
@@ -15652,25 +15532,29 @@ function allocationDateAfter(day, months) {
                     usage > 0 && React.createElement("div", { className: "mt-3 p-3 rounded-xl text-[10px] leading-relaxed", style: { background: hex(T.orange, .12), color: T.orange, border: `1px solid ${hex(T.orange, .4)}` } }, `บัญชีนี้ถูกอ้างอิงอยู่ ${usage} จุด จึงลบไม่ได้ เพื่อป้องกันรายการเก่าและ Statement กลายเป็นบัญชีว่าง`),
                     React.createElement("button", { disabled: usage > 0, onClick: () => { if (usage > 0) return; setAccounts(as => as.filter(a => a.id !== editAcc.id)); setEditAcc(null); }, className: "w-full py-2.5 rounded-xl font-bold mt-2 disabled:opacity-40", style: { background: hex(T.red, .14), color: T.red, border: `1px solid ${hex(T.red, .5)}` } }, usage > 0 ? "ลบไม่ได้ · บัญชีถูกใช้งานแล้ว" : "ลบบัญชีนี้")); })())),
             txFilterOpen && React.createElement(Sheet, { onClose: () => setTxFilterOpen(false), title: "ตัวกรองธุรกรรม" },
-                React.createElement("div", { className: "rounded-2xl flex items-center gap-3", style: { marginTop: 14, marginBottom: 18, padding: 15, background: hex(T.purple, .09), border: `1px solid ${hex(T.purple, .26)}` } },
-                    React.createElement("div", { className: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0", style: { background: T.surf, color: T.purple, boxShadow: "0 4px 12px rgba(83,67,43,.08)" } }, React.createElement(SlidersHorizontal, { size: 18 })),
-                    React.createElement("div", { className: "min-w-0" },
-                        React.createElement("div", { className: "text-sm font-extrabold" }, "เลือกเฉพาะรายการที่ต้องการดู"),
-                        React.createElement("div", { className: "text-[10px] mt-1", style: { color: T.muted } }, "เลือกหมวดและบัญชี แล้วกดใช้ตัวกรอง"))),
-                React.createElement("div", { className: "space-y-4 rounded-2xl", style: { padding: 15, background: T.surf2, border: `1px solid ${T.border}` } },
+                React.createElement("div", { className: "ledger-filter-fields" },
+                    React.createElement("label",null,"ค้นหารายการ",
+                        React.createElement("input",{type:"search",value:txFilterDraft.search,placeholder:"ชื่อรายการหรือคำค้น",onChange:e=>setTxFilterDraft({...txFilterDraft,search:e.target.value})})),
+                    React.createElement("label",null,"ช่วงเวลา",
+                        React.createElement("select",{value:txFilterDraft.period,onChange:e=>setTxFilterDraft({...txFilterDraft,period:e.target.value})},
+                            React.createElement("option",{value:"all"},"ทุกช่วงเวลา"),React.createElement("option",{value:"month"},"เลือกเดือน"))),
+                    txFilterDraft.period==="month" && React.createElement(DateInput,{type:"month",label:"เดือนธุรกรรม",value:txFilterDraft.month,required:true,onChange:month=>setTxFilterDraft({...txFilterDraft,month})}),
+                    React.createElement("label",null,"ประเภท",
+                        React.createElement("select",{value:txFilterDraft.direction,onChange:e=>setTxFilterDraft({...txFilterDraft,direction:e.target.value,category:"all"})},
+                            [["all","ทั้งหมด"],["in","รายรับ"],["out","รายจ่าย"],["transfer","โอนย้าย"]].map(([value,label])=>React.createElement("option",{key:value,value},label)))),
                     React.createElement("div", null,
                         React.createElement("div", { className: "text-xs font-bold mb-2", style: { color: T.sub } }, "หมวด"),
                         React.createElement("select", { "aria-label": "หมวดที่กรอง", value: txFilterDraft.category, onChange: event => setTxFilterDraft(current => ({ ...current, category: event.target.value })), className: "w-full px-3 py-3 rounded-xl text-sm outline-none", style: { minHeight: 48, background: T.surf2, color: T.text, border: `1px solid ${T.border}`, colorScheme: "light" } },
                             React.createElement("option", { value: "all" }, "ทุกหมวด"),
-                            categoriesForDirection(txFilterDraft.direction && txFilterDraft.direction !== "all" ? txFilterDraft.direction : txKind).map(category => React.createElement("option", { key: category, value: category }, category)))),
+                            categoriesForDirection(txFilterDraft.direction).map(category => React.createElement("option", { key: category, value: category }, category)))),
                     React.createElement("div", null,
                         React.createElement("div", { className: "text-xs font-bold mb-2", style: { color: T.sub } }, "บัญชี"),
                         React.createElement("select", { "aria-label": "บัญชีที่กรอง", value: txFilterDraft.account, onChange: event => setTxFilterDraft(current => ({ ...current, account: event.target.value })), className: "w-full px-3 py-3 rounded-xl text-sm outline-none", style: { minHeight: 48, background: T.surf2, color: T.text, border: `1px solid ${T.border}`, colorScheme: "light" } },
                             React.createElement("option", { value: "all" }, "ทุกบัญชี"),
                             orderedAccounts(accounts).map(account => React.createElement("option", { key: account.id, value: account.id }, accountLabel(account, accounts))))),
-                    React.createElement("label", { className: "flex items-center gap-3 text-sm py-2" }, React.createElement("input", { type: "checkbox", checked: txFilterDraft.includeChildren !== false, onChange: e => setTxFilterDraft(d => ({ ...d, includeChildren: e.target.checked })) }), "รวมบัญชีย่อยของบัญชีที่เลือก")),
+                    accounts.some(account=>account.parentAccountId===txFilterDraft.account) && React.createElement("label", { className: "flex items-center gap-3 text-sm py-2" }, React.createElement("input", { type: "checkbox", checked: txFilterDraft.includeChildren !== false, onChange: e => setTxFilterDraft(d => ({ ...d, includeChildren: e.target.checked })) }), "รวมบัญชีย่อยของบัญชีที่เลือก")),
                 React.createElement("div", { className: "grid grid-cols-2 gap-3", style: { marginTop: 18 } },
-                    React.createElement("button", { onClick: () => setTxFilterDraft({ direction: "all", category: "all", account: "all", includeChildren: true }), className: "rounded-xl text-xs font-bold active:scale-[.98]", style: { minHeight: 48, background: T.surf, color: T.sub, border: `1px solid ${T.border}`, boxShadow: "0 3px 10px rgba(83,67,43,.05)" } }, "ล้างทั้งหมด"),
+                    React.createElement("button", { onClick: () => setTxFilterDraft(defaultLedgerFilters), className: "rounded-xl text-xs font-bold active:scale-[.98]", style: { minHeight: 48, background: T.surf, color: T.sub, border: `1px solid ${T.border}`, boxShadow: "0 3px 10px rgba(83,67,43,.05)" } }, "ล้างทั้งหมด"),
                     React.createElement("button", { onClick: applyTransactionFilters, className: "rounded-xl text-xs font-bold active:scale-[.98]", style: { minHeight: 48, background: T.purple, color: "#fff", boxShadow: "0 7px 18px rgba(173,95,68,.24)" } }, "ใช้ตัวกรอง"))),
             txnActionItem && React.createElement(Sheet, { onClose: () => { setTxnActionItem(null); setTxnActionDeleteArmed(false); }, title: txnActionItem.raw?.kind === "transfer" ? "รายละเอียดการโอน" : txnActionItem.kind === "passThrough" ? "จัดการเงินส่วนของผู้อื่น" : "รายละเอียดรายการ" },
                 React.createElement("div", { className: "p-3 rounded-xl mb-3", style: { background: T.surf2, border: `1px solid ${T.border}` } },
