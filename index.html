@@ -995,14 +995,14 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 <style>
 :root{
   --sage-canvas:#F8F6EF;
-  --sage-paper:#FFFDF8;
+  --sage-paper:#FFFFFF;
   --sage-inset:#F2F0EA;
   --sage-line:#DFDCD6;
   --sage-soft:#EBE9F8;
   --sage-ink:#252336;
   --sage-secondary:#504D60;
   --sage-muted:#696474;
-  --sage-brand:#4946BA;
+  --sage-brand:#742692;
   --sage-focus:#615DAE;
   --sage-edge:#AAA5BB;
   --sage-pale:#E9E6FA;
@@ -1072,6 +1072,33 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .ledger-filter-fields > label:not(.flex) {display:grid;gap:6px;font-size:14px;font-weight:600}
 .ledger-filter-fields select,.ledger-filter-fields input[type=search] {min-height:46px;padding:9px 12px;border:1px solid var(--sage-line);border-radius:12px;background:var(--sage-inset);color:var(--sage-ink);font-size:16px;font-weight:400}
 </style>
+<style>
+:root{--sage-canvas:#f8f6ef;--sage-paper:white;--sage-soft:#eee8f2;--sage-brand:#742692;--ui-font:-apple-system,BlinkMacSystemFont,Thonburi,"Noto Sans Thai",sans-serif}
+.ios-head{display:flex;align-items:center;justify-content:space-between;gap:12px;order:-4;min-height:51px}
+.ios-head h1,.app-shell main h1.text-2xl{font-size:clamp(29px,7vw,36px);line-height:1.22;font-weight:750;letter-spacing:-.035em}
+.ios-head p{color:var(--sage-secondary);margin-top:4px;font-size:14px}
+.ios-actions{display:flex;align-items:center;gap:8px}.ios-add{width:42px;height:42px;border-radius:50%;background:var(--sage-brand);color:white;font:400 30px/1 -apple-system,sans-serif}
+.ios-segments{order:-3}.app-shell .si-nav{display:flex;padding:4px;gap:2px;border:0;background:#eae5ed;border-radius:13px}
+.app-shell .si-nav button{flex:1;min-width:0;min-height:38px;border:0;border-radius:10px;font-size:clamp(12px,3.3vw,15px);line-height:1.25;padding:5px 2px;color:#5d5661}
+.app-shell .si-nav button[aria-current=page]{color:var(--sage-brand)!important;background:white!important;box-shadow:0 1px 5px #34223c1c}
+.ios-link{color:var(--sage-brand);font-size:14px;font-weight:650;display:flex;gap:6px;align-items:center;align-self:flex-end;justify-content:flex-end;min-height:40px}
+.ios-dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:100%;max-width:inherit;background:#faf8f4f5;backdrop-filter:blur(16px);border-top:1px solid #ded9dc;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+.ios-dock>div{display:grid;grid-template-columns:repeat(4,1fr)}
+.ios-dock button{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:51px;gap:3px;font-size:11px;font-weight:600;color:#635c67}
+.ios-dock button[aria-current=page]{color:var(--sage-brand)}.ios-ellipsis{height:21px;line-height:19px;font-size:17px;letter-spacing:1px}
+.ios-calendar,.ios-menu,.ios-agenda{background:white;border-radius:17px;overflow:hidden}
+.ios-calendar{padding:7px 8px 9px}.ios-calendar-bar{display:flex;align-items:center;justify-content:space-between}
+.ios-calendar-bar button{color:var(--sage-brand);font-weight:650;min-height:44px;min-width:42px;font-size:23px}.ios-calendar-bar button:nth-child(2){font-size:16px;color:var(--sage-ink)}
+.ios-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.ios-days small{color:var(--sage-secondary);padding:5px 0;font-size:12px}
+.ios-days button{position:relative;display:grid;place-items:center;min-height:44px;font:inherit}.ios-days button span{display:grid;place-items:center;border-radius:50%;width:33px;height:33px}
+.ios-days [data-outside=true]{color:#9b959e}.ios-days [data-today=true]{color:var(--sage-brand);font-weight:750}.ios-days [aria-pressed=true] span{background:var(--sage-brand);color:white}
+.ios-days i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--sage-brand)}
+.ios-calendar>.ios-link{margin-left:auto;padding-right:10px}
+.ios-menu{margin-top:10px;padding:0 12px}.ios-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:start;font-size:16px}.ios-menu button+button,.ios-agenda>div+div{border-top:1px solid #e9e6e9}
+.ios-agenda>div{align-items:center;padding:4px 8px}.ios-agenda>div>div:first-child>div:nth-child(n+3){display:none}.ios-agenda>div>div:last-child{border:0!important;background:transparent!important;box-shadow:none!important;margin-bottom:0}
+</style>
+
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark">⚡</div><strong class="boot-title">TaskRoutine</strong><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span><div class="boot-spinner" aria-hidden="true"></div></div></div>
@@ -1146,6 +1173,7 @@ try {
     function makeIcon(name) { var node = (window.lucide && window.lucide.icons && window.lucide.icons[name]) || null; return function (props) { var p = props || {}; var size = p.size || 24, color = p.color || "currentColor", style = p.style || {}, className = p.className, sw = p.strokeWidth || 2; if (!node)
         return React.createElement("span", { style: { display: "inline-block", width: size, height: size } }); var children = node.map(function (c, i) { return React.createElement(c[0], Object.assign({ key: i }, c[1])); }); return React.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: color, strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round", style: style, className: className }, children); }; }
     const Home = makeIcon("Home");
+    const MoreIcon = () => React.createElement("span",{className:"ios-ellipsis","aria-hidden":true},"•••");
     const CalendarDays = makeIcon("CalendarDays");
     const Music = makeIcon("Music");
     const BarChart3 = makeIcon("BarChart3");
@@ -1203,9 +1231,9 @@ try {
     const Utensils = makeIcon("Utensils");
     const Cookie = makeIcon("Cookie");
     const T = {
-        bg: "#F8F6EF", surf: "#FFFDF8", surf2: "#F2F0EA", border: "#DFDCD6",
+        bg: "#F8F6EF", surf: "#FFFFFF", surf2: "#F2F0EA", border: "#DFDCD6",
         text: "#252336", sub: "#504D60", muted: "#696474",
-        purple: "#4946BA", blue: "#285A9C", green: "#206A4E", orange: "#A24A1A",
+        purple: "#742692", blue: "#285A9C", green: "#206A4E", orange: "#A24A1A",
         red: "#B63E52", cyan: "#207777", gold: "#906913", pink: "#AB416F",
         violet: "#7653A5", indigo: "#525E99", slate: "#59667E", gray: "#616B7A",
     };
@@ -3127,8 +3155,8 @@ function allocationDateAfter(day, months) {
             return { retryable: true, message: `${action}หมดเวลา · เก็บข้อมูลไว้ในคิวและจะลองใหม่` };
         return { retryable: true, message: `${action}ไม่สำเร็จ · ${raw}` };
     };
-    const APP_TABS = ["today", "calendar", "studio", "budget", "portfolio", "fitness", "settings"];
-    const EVENT_ADD_MENU = [["income", "Income Event", Briefcase], ["no-income", "No-Income Event", CalendarDays], ["booking", "Studio Booking", Music]];
+    const APP_TABS = ["today", "more", "studio", "budget", "portfolio", "fitness", "settings"];
+    const EVENT_ADD_MENU = [["income", "งานที่มีรายรับ", Briefcase], ["no-income", "งานที่ไม่มีรายรับ", CalendarDays], ["booking", "จองห้องซ้อม", Music]];
     const ADD_MENUS = {
         today: [...EVENT_ADD_MENU, ["task-library", "เลือกจากคลังงาน", Target], ["todo", "เพิ่ม To-do (ไม่กำหนดวัน)", Check]],
         calendar: [...EVENT_ADD_MENU, ["task-library", "เลือกจากคลังงาน", Target], ["todo", "เพิ่ม To-do (ไม่กำหนดวัน)", Check]],
@@ -6742,7 +6770,7 @@ function allocationDateAfter(day, months) {
     function App() {
         const [tab, setTab] = useState(() => { try {
             const saved = localStorage.getItem("taskroutine_last_tab");
-            return APP_TABS.includes(saved) ? saved : "today";
+            return saved === "calendar" ? "today" : APP_TABS.includes(saved) ? saved : "today";
         }
         catch {
             return "today";
@@ -6835,7 +6863,7 @@ function allocationDateAfter(day, months) {
         const [fabOpen, setFabOpen] = useState(false);
         const [addSheet, setAddSheet] = useState(null);
         const [libraryPick, setLibraryPick] = useState(null);
-        const [navCompact, setNavCompact] = useState(false);
+
         const [pressedAdd, setPressedAdd] = useState(null);
         const [chromeless, setChromeless] = useState(false);
         const openAdd = (kind) => { setPressedAdd(null); setFabOpen(false); setAddSheet(kind); };
@@ -7458,24 +7486,7 @@ function allocationDateAfter(day, months) {
             const id = setInterval(tick, 30000);
             return () => clearInterval(id);
         }, [events]);
-        useEffect(() => {
-            let last = window.scrollY;
-            const onScroll = () => {
-                const y = window.scrollY;
-                if (y < 40) {
-                    last = y;
-                    setNavCompact(false);
-                    return;
-                }
-                const diff = y - last;
-                if (Math.abs(diff) < 6)
-                    return;
-                last = y;
-                setNavCompact(diff > 0);
-            };
-            window.addEventListener("scroll", onScroll, { passive: true });
-            return () => window.removeEventListener("scroll", onScroll);
-        }, []);
+
         const [, setDayKey] = useState(TK);
         useEffect(() => {
             const check = () => {
@@ -8566,7 +8577,9 @@ function allocationDateAfter(day, months) {
             nutrition, setNutrition, nutriTargets, setNutriTargets, foodLibrary, setFoodLibrary, exPresets, setExPresets, workoutPresets, setWorkoutPresets, accounts, setAccounts, txnCategories, setTxnCategories, renameTxnCategory, deleteTxnCategory, fixedCosts, setFixedCosts, closedMonths, setClosedMonths, statementTotals, setStatementTotals, statementImports, setStatementImports, statementOrder, setStatementOrder, expensePresets, setExpensePresets, incomePresets, setIncomePresets, payerNames, setPayerNames, txnTemplateDefaults, setTxnTemplateDefaults, expenseTargets, setExpenseTargets, investmentPlans, setInvestmentPlans, allocationSettings, setAllocationSettings, taxTypeMap, setTaxTypeMap, foreignTax, setForeignTax,
             exportData, importData, clearAllData, dataMsg, historyEntries, restoreHistory, clearHistory, pwaInstalled, pwaCanPrompt: !!installPrompt, pwaIsIos, requestPwaInstall,
             toggleEvent, delEvent, delEventSeries, editEvent, editEventSeries, shiftEventSeries, addEvent, addBooking, editBooking, updateReconcileStatus, offerUndo, fireToast, openAdd, addSheet, clearAdd, setChromeless, goTab: setTab, todos, addTodo, toggleTodo, delTodo, updateIncomeSourceExpected };
-        const NAV = [["today", Home, "วันนี้"], ["calendar", CalendarDays, "ปฏิทิน"], ["studio", Music, "สตูดิโอ"], ["budget", Wallet, "บัญชี"], ["portfolio", BarChart3, "Portfolio"], ["fitness", Dumbbell, "ฟิตเนส"], ["settings", Settings, "ตั้งค่า"]];
+        const NAV = [["today",CalendarDays,"วันนี้"],["studio",Music,"สตูดิโอ"],["budget",Wallet,"บัญชี"],["more",MoreIcon,"เพิ่มเติม"]];
+        const dockTab = tab === "portfolio" ? "budget" : ["fitness","settings"].includes(tab) ? "more" : tab;
+        const openActions = () => setFabOpen(true);
         if (!loaded) {
             const h=React.createElement;
             return h("main",{className:"app-shell px-4 pt-10",style:{color:T.text}},
@@ -8610,12 +8623,12 @@ function allocationDateAfter(day, months) {
                     React.createElement(Cloud, { size: 13, style: { color: cloudState === "error" ? T.red : cloudState === "conflict" ? T.purple : T.orange } }),
                     React.createElement("span", { className: "font-bold", style: { fontSize: 10, color: T.text } }, cloudState === "error" ? "ซิงก์ไม่สำเร็จ" : cloudState === "conflict" ? "ข้อมูลชนกัน" : "รอซิงก์")),
                 React.createElement("main", { className: "flex-1", style: { paddingBottom: 128 } },
-                    tab === "today" && React.createElement(Today, { ...shared }),
-                    tab === "calendar" && React.createElement(Calendar, { ...shared }),
+                    tab === "today" && React.createElement(Today, { ...shared, openActions }), 
+                    tab === "more" && React.createElement(MorePage,{go:setTab}),
                     tab === "studio" && React.createElement(Studio, { ...shared }),
-                    tab === "budget" && React.createElement(Budget, { ...shared, key:"accounts", rootMode:"accounts" }),
+                    tab === "budget" && React.createElement(Budget, { ...shared, openActions, key:"accounts", rootMode:"accounts" }),
                     tab === "portfolio" && React.createElement(Budget, { ...shared, key:"portfolio", rootMode:"portfolio", portfolioHomeSignal }),
-                    tab === "fitness" && React.createElement(Fitness, { ...shared }),
+                    tab === "fitness" && React.createElement(Fitness, { ...shared, openActions }),
                     tab === "settings" && React.createElement(SettingsPage, { ...shared })),
                 undoInfo && (React.createElement("div", { className: "fixed left-0 right-0 flex justify-center z-50", style: { bottom: 206 } },
                     React.createElement("div", { className: "mx-4 px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-xs font-semibold shadow-lg max-w-md", style: { background: "#2E2A22", color: "#F3EEE4", border: "1px solid #4A443A" } },
@@ -8625,29 +8638,19 @@ function allocationDateAfter(day, months) {
                     React.createElement("div", { className: "mx-4 px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-lg max-w-md", style: { background: toast.kind === "err" ? hex(T.red, .95) : hex(T.green, .95), color: "#fff", border: `1px solid ${toast.kind === "err" ? T.red : T.green}` } },
                         toast.kind === "err" ? React.createElement(AlertCircle, { size: 15 }) : React.createElement(Check, { size: 15 }),
                         React.createElement("span", null, toast.text)))),
-                addMenuFor(tab).length > 0 && !chromeless && React.createElement(React.Fragment, null,
-                    fabOpen && React.createElement("div", { onClick: () => setFabOpen(false), className: "fixed inset-0 z-30" }),
-                    React.createElement("div", { className: "fixed left-0 right-0 flex justify-center z-30", style: { bottom: "calc(84px + env(safe-area-inset-bottom))", pointerEvents: "none" } },
-                        React.createElement("div", { className: "app-shell px-4 flex flex-col items-end", style: { gap: 10 } },
-                            fabOpen && React.createElement("div", { className: "overflow-hidden", style: { pointerEvents: "auto", minWidth: 232, borderRadius: 18, padding: 6, background: T.surf, border: `1px solid ${T.border}`, boxShadow: "0 20px 50px rgba(46,36,22,.26)" } }, addMenuFor(tab).map(([kind, label, Icon]) => React.createElement("button", { key: kind, onClick: () => openAdd(kind), className: "w-full flex items-center text-left", style: { minHeight: 50, gap: 12, padding: "0 18px", borderRadius: 12, background: pressedAdd === kind ? hex(T.purple, .13) : "transparent", transition: "background .14s ease" }, onTouchStart: () => setPressedAdd(kind), onTouchEnd: () => setPressedAdd(null), onTouchCancel: () => setPressedAdd(null), onMouseDown: () => setPressedAdd(kind), onMouseUp: () => setPressedAdd(null), onMouseLeave: () => setPressedAdd(null) },
-                                React.createElement(Icon, { size: 17, style: { color: T.sub, flexShrink: 0 } }),
-                                React.createElement("span", { className: "font-extrabold truncate", style: { fontSize: 12.5, color: T.text } }, label)))),
-                            React.createElement("button", { onClick: () => setFabOpen(v => !v), "aria-label": "เพิ่มงาน", className: "flex items-center justify-center active:scale-90", style: { pointerEvents: "auto", width: 52, height: 52, borderRadius: 999, background: T.purple, color: "#fff", boxShadow: "0 8px 20px rgba(55,49,146,.26)", transform: fabOpen ? "rotate(45deg)" : "none", transition: "transform .16s ease" } },
-                                React.createElement(Plus, { size: 24 }))))),
+                fabOpen && addMenuFor(tab).length > 0 && React.createElement(Sheet, {title:"เพิ่มรายการ",onClose:()=>setFabOpen(false)},
+                    React.createElement("div",{className:"ios-menu"},addMenuFor(tab).map(([kind,label,Icon])=>
+                        React.createElement("button",{key:kind,type:"button",onClick:()=>openAdd(kind)},React.createElement(Icon,{size:19}),label)))) ,
                 addSheet === "booking" && React.createElement(BookingModal, { bookings: bookings, events: events, defaultDate: sel, onClose: () => setAddSheet(null), onSave: booking => { if (addBooking(booking) !== false)
                         setAddSheet(null); } }),
                 addSheet === "todo" && React.createElement(TodoAddSheet, { onClose: clearAdd, onAdd: (title, note) => { if (addTodo(title, note)) { clearAdd(); fireToast("เพิ่ม To-do แล้ว"); } } }),
                 addSheet === "task-library" && React.createElement(TaskLibrarySheet, { edits: taskLibraryEdits, onClose: () => setAddSheet(null), onEdits: setTaskLibraryEdits, onPick: task => { setAddSheet(null); setLibraryPick(task); } }),
                 libraryPick && React.createElement(EventModal, { events: events, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, mode: "add", defaultDate: sel, initial: taskToEventDraft(libraryPick, sel), onClose: () => setLibraryPick(null), onSave: evs => { evs.forEach(addEvent); setLibraryPick(null); }, onSaveSeries: evs => { evs.forEach(addEvent); setLibraryPick(null); } }),
                 ["income", "no-income"].includes(addSheet) && React.createElement(EventModal, { events: events, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, mode: "add", eventKind: addSheet, defaultDate: sel, onClose: () => setAddSheet(null), onSave: evs => { evs.forEach(addEvent); setAddSheet(null); } }),
-                React.createElement("nav", { className: "fixed bottom-0 left-0 right-0 flex justify-center z-30", style: { paddingBottom: "env(safe-area-inset-bottom)" } },
-                    React.createElement("div", { className: "app-shell", style: { padding: navCompact ? "6px 8px 10px" : "8px 8px 12px", background: `linear-gradient(to top, ${T.bg}, ${hex(T.bg, .85)} 70%, transparent)`, transition: "padding .18s ease" } },
-                        React.createElement("div", { className: "main-dock flex items-center justify-around rounded-2xl", style: { padding: navCompact ? 4 : 6, background: T.surf, border: `1px solid ${T.border}`, transition: "padding .18s ease" } }, NAV.map(([id, Icon, label]) => {
-                            const on = tab === id;
-                            return (React.createElement("button", { key: id, onClick: () => { if(on&&id==="portfolio")setPortfolioHomeSignal(value=>value+1);setTab(id); }, "aria-label": label, "aria-current": on ? "page" : undefined, className: "flex-1 min-w-0 flex flex-col items-center px-0.5 rounded-xl active:scale-90", style: { background: on ? hex(T.purple, .14) : "transparent", gap: navCompact ? 0 : 2, paddingTop: navCompact ? 4 : 6, paddingBottom: navCompact ? 4 : 6, transition: "padding .18s ease, gap .18s ease, background .18s ease" } },
-                                React.createElement(Icon, { size: navCompact ? 16 : 18, style: { color: on ? T.purple : T.muted } }),
-                                React.createElement("span", { className: "font-semibold truncate w-full text-center", style: { fontSize: "clamp(7.5px,2.25vw,9px)", color: on ? T.text : T.muted, maxHeight: navCompact ? 0 : 14, opacity: navCompact ? 0 : 1, overflow: "hidden", transition: "max-height .18s ease, opacity .18s ease" } }, label)));
-                        })))))));
+                !chromeless && React.createElement("nav",{className:"ios-dock","aria-label":"เมนูหลัก"},
+                    React.createElement("div",null,NAV.map(([id,Icon,label])=>React.createElement("button",{
+                        key:id,type:"button","aria-current":dockTab===id?"page":undefined,onClick:()=>setTab(id)
+                    },React.createElement(Icon,{size:21}),label)))))));
     }
     /* Single source of truth for the bell list and the home-screen badge.
        Returns plain data; Today attaches the tap actions by kind. */
@@ -8799,11 +8802,52 @@ function allocationDateAfter(day, months) {
                 React.createElement("input", { value: note, onChange: event => setNote(event.target.value), onKeyDown: event => { if (event.key === "Enter") submit(); }, placeholder: "โน้ต (ไม่บังคับ)", className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none mb-4", style: fieldStyle })),
             React.createElement(SaveBtn, { onClick: submit, disabled: !title.trim() }, "เพิ่มลงรายการ"));
     }
+    function PageHead({title,subtitle,onAdd,children}) {
+        const h=React.createElement;
+        return h("header",{className:"ios-head"},h("div",null,h("h1",null,title),subtitle&&h("p",null,subtitle)),
+            h("div",{className:"ios-actions"},children,onAdd&&h("button",{type:"button",className:"ios-add","aria-label":"เพิ่มรายการ",onClick:onAdd},"+")));
+    }
+    function SegmentTabs({label,items,value,onChange}) {
+        const h=React.createElement;
+        return h("nav",{className:"si-nav ios-segments","aria-label":label},
+            items.map(([id,name])=>h("button",{key:id,type:"button","aria-current":value===id?"page":undefined,onClick:()=>onChange(id)},name)));
+    }
+    function MorePage({go}) {
+        const h=React.createElement;
+        return h("div",{className:"px-4 pt-5 pb-8"},h(PageHead,{title:"เพิ่มเติม"}),
+            h("div",{className:"ios-menu"},[["fitness",Dumbbell,"ฟิตเนสและโภชนาการ"],["settings",Settings,"ตั้งค่า"]].map(([id,Icon,label])=>
+                h("button",{key:id,onClick:()=>go(id)},h(Icon,{size:20}),label,h(ChevronRight,{size:16,style:{marginLeft:"auto"}})))));
+    }
+    function DayPicker({sel,setSel,events}) {
+        const h=React.createElement;
+        const [expanded,setExpanded]=useState(false);
+        const day=parseK(sel);
+        const first=expanded?new Date(day.getFullYear(),day.getMonth(),1):day;
+        const offset=(first.getDay()+6)%7;
+        const start=addDays(first,-offset);
+        const monthLength=new Date(day.getFullYear(),day.getMonth()+1,0).getDate();
+        const count=expanded?7*Math.ceil((offset+monthLength)/7):7;
+        const occupied=useMemo(()=>new Set(events.map(e=>e.date)),[events]);
+        const move=step=>setSel(dkey(expanded?new Date(day.getFullYear(),day.getMonth()+step,1):addDays(day,step*7)));
+        return h("section",{className:"ios-calendar","aria-label":"เลือกวันที่"},
+            h("div",{className:"ios-calendar-bar"},h("button",{type:"button","aria-label":"ย้อนช่วงเวลา",onClick:()=>move(-1)},"‹"),
+                h("button",{type:"button","aria-expanded":expanded,onClick:()=>setExpanded(v=>!v)},day.toLocaleDateString("th-TH",{month:"long",year:"numeric"}),expanded?" ▴":" ▾"),
+                h("button",{type:"button","aria-label":"ช่วงเวลาถัดไป",onClick:()=>move(1)},"›")),
+            h("div",{className:"ios-days"},["จ","อ","พ","พฤ","ศ","ส","อา"].map(name=>h("small",{key:name},name)),
+                Array.from({length:count},(_,i)=>{
+                    const d=addDays(start,i),k=dkey(d),marked=occupied.has(k);
+                    return h("button",{key:k,type:"button","aria-label":d.toLocaleDateString("th-TH",{dateStyle:"full"})+(marked?" มีรายการ":""),"aria-pressed":k===sel,
+                        "data-outside":d.getMonth()!==day.getMonth(),"data-today":k===TK,onClick:()=>setSel(k)},h("span",null,d.getDate()),marked&&h("i",{"aria-hidden":true}));
+                })),sel!==TK&&h("button",{type:"button",className:"ios-link",onClick:()=>setSel(TK)},"กลับวันนี้"));
+    }
+
     function Today(props) {
         const { sel, setSel, events, todayEvents, addEvent, editEvent, shiftEventSeries, exportEventICS } = props;
         const d = parseK(sel);
         const [notifOpen, setNotifOpen] = useState(false);
         const [wrapOpen, setWrapOpen] = useState(false);
+        const [calendarTools,setCalendarTools]=useState(false);
+        const [allTodos,setAllTodos]=useState(false);
         const [todoOpen, setTodoOpen] = useState(() => { try {
             return localStorage.getItem("tr_todo_open") !== "off";
         }
@@ -8862,8 +8906,7 @@ function allocationDateAfter(day, months) {
         const NOTIF_TONE = { soon: T.orange, run: T.violet, todo: T.blue, due: T.green, sync: T.red };
         const NOTIF_GROUP = { soon: "ใกล้ถึงเวลา", run: "กำลังทำอยู่", todo: "ยังไม่เสร็จ", due: "เงินค้างรับ", sync: "ระบบ" };
         return (React.createElement("div", { className: "px-4 pb-8", style: { paddingTop: "calc(10px + env(safe-area-inset-top))", display: "flex", flexDirection: "column", gap: "14px" } },
-            React.createElement("div", { className: "flex items-center justify-between" },
-                React.createElement("h1", { className: "text-2xl font-bold" }, "วันนี้"),
+            React.createElement(PageHead,{title:"วันนี้",subtitle:d.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),onAdd:props.openActions},
                 React.createElement("button", { onClick: () => setNotifOpen(true), "aria-label": `การแจ้งเตือน ${notifications.length} รายการ`, className: "flex items-center justify-center active:scale-90", style: { position: "relative", width: 38, height: 38, borderRadius: 999, background: T.surf, border: `1px solid ${T.border}` } },
                     React.createElement(Bell, { size: 18, style: { color: notifications.length ? T.purple : T.muted } }),
                     notifications.length > 0 && React.createElement("span", { className: "font-extrabold flex items-center justify-center", style: { position: "absolute", top: -4, right: -4, minWidth: 18, height: 18, padding: "0 5px", borderRadius: 999, fontSize: 10, background: T.red, color: "#fff" } }, notifications.length > 99 ? "99+" : notifications.length))),
@@ -8877,11 +8920,57 @@ function allocationDateAfter(day, months) {
                         React.createElement("span", { className: "text-sm font-extrabold truncate", style: { display: "block" } }, item.title),
                         React.createElement("span", { className: "text-[11px] truncate", style: { display: "block", color: T.muted } }, item.detail)),
                     React.createElement(ChevronRight, { size: 15, style: { color: T.muted, flexShrink: 0 } })))))),
-            React.createElement(Glass,{className:"day-banner calendar-banner"},
-                React.createElement(DateInput,{value:sel,onChange:setSel,label:"วันที่ของตารางงาน",required:true}),
-                React.createElement("div",{className:"banner-caption"},
-                    React.createElement("small",null,todayEvents.length?"เสร็จแล้ว "+todayEvents.filter(e=>e.status==="done").length+" จาก "+todayEvents.length+" งาน":"ยังไม่มีงานในตาราง"),
-                    sel!==TK && React.createElement("button",{className:"si-link",onClick:()=>setSel(TK)},"วันนี้"))),
+            React.createElement(DayPicker,{sel,setSel,events}),
+            React.createElement(Section, { title: sel===TK?"ตารางวันนี้":d.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long"}), icon: Clock }, timedEvents.length === 0 ? React.createElement(Glass, { className: "text-center", style: { border: `1px dashed ${hex(T.purple, .42)}`, background: `linear-gradient(145deg, ${T.surf}, ${hex(T.purple, .06)})`, padding: "28px 20px" } },
+                React.createElement("div", { className: "mx-auto flex items-center justify-center", style: { width: 48, height: 48, borderRadius: 16, background: hex(T.purple, .13), color: T.purple, border: `1px solid ${hex(T.purple, .3)}` } }, React.createElement(CalendarDays, { size: 23 })),
+                React.createElement("div", { className: "font-extrabold", style: { fontSize: 17, marginTop: 14 } }, "ยังไม่มีงานในวันที่เลือก"),
+                React.createElement("div", { style: { fontSize: 12, marginTop: 6, lineHeight: 1.6, color: T.muted } }, "แตะ + ด้านบนเพื่อเพิ่มงาน")) :
+                React.createElement("div", {className:"ios-agenda"}, timedEvents.map((e, ei) => {
+                    const ET = EVENT_TYPES[e.type];
+                    const done = e.status === "done";
+                    const lastRow = ei === timedEvents.length - 1;
+                    return (React.createElement("div", { key: e.id, className: "flex gap-2.5" },
+                        React.createElement("div", { className: "flex flex-col items-center shrink-0 pt-3", style: { width: 50 } },
+                            React.createElement("div", { className: "text-sm font-extrabold tabular-nums leading-none", style: { color: done ? T.muted : T.text } }, e.startTime || "—"),
+                            React.createElement("div", { className: "text-[11px] font-semibold tabular-nums mt-1", style: { color: done ? T.muted : T.sub } }, e.endTime || ""),
+                            React.createElement("div", { className: "w-3 h-3 rounded-full mt-1.5 shrink-0", style: { background: done ? T.surf2 : ET.color, border: `2px solid ${ET.color}`, boxShadow: done ? "none" : `0 0 8px ${hex(ET.color, .8)}` } }),
+                            !lastRow && React.createElement("div", { className: "w-0.5 flex-1 my-0.5 rounded-full", style: { background: `linear-gradient(${hex(ET.color, .55)}, ${hex(T.border, .6)})`, minHeight: 14 } })),
+                        React.createElement(Glass, { className: "flex-1 p-3 mb-2.5", style: { opacity: done ? 0.55 : 1, border: `1px solid ${done ? T.border : hex(ET.color, .45)}`, borderLeft: `4px solid ${done ? T.border : ET.color}` } },
+                            React.createElement("div", { className: "flex items-center gap-2" },
+                                React.createElement("div", { className: "flex-1 min-w-0" },
+                                    React.createElement("div", { className: "font-bold text-[15px] truncate", style: { textDecoration: done ? "line-through" : "none" } }, e.title),
+                                    React.createElement("div", { className: "flex items-center gap-1.5 mt-1 flex-wrap" },
+                                        React.createElement("span", { className: "inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full", style: { background: hex(ET.color, .16), color: ET.color } },
+                                            React.createElement(ET.Icon, { size: 10 }),
+                                            ET.label),
+                                        e.income > 0 && React.createElement("span", { className: "text-[10px] font-bold", style: { color: T.gold } },
+                                            "\u0E3F",
+                                            bahtNumber(e.income)),
+                                        e.location && React.createElement("button", { onClick: () => openMaps(e.location), className: "inline-flex items-center gap-0.5 text-[10px] font-semibold", style: { color: T.blue } },
+                                            React.createElement(MapPin, { size: 11 }),
+                                            e.location))),
+                                React.createElement("div", { className: "flex items-center gap-1.5 shrink-0" },
+                                    React.createElement("button", { onClick: () => props.toggleEvent(e.id), "aria-label": "\u0E17\u0E33\u0E40\u0E2A\u0E23\u0E47\u0E08", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: done ? ET.color : "transparent", border: `2px solid ${done ? ET.color : T.border}` } }, done && React.createElement(Check, { size: 15, color: "#fff" })),
+                                    e.startTime && React.createElement("button", { onClick: () => exportEventICS(e), "aria-label": e.icsAdded ? "ส่งออกปฏิทินแล้ว" : "ส่งออกไปยังปฏิทิน", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: e.icsAdded ? hex(T.green, .22) : T.surf2, color: T.green, border: `1px solid ${e.icsAdded ? T.green : T.border}` } }, e.icsAdded ? React.createElement(Check, { size: 14 }) : React.createElement(CalendarPlus, { size: 14 })),
+                                    React.createElement("button", { onClick: () => e.bookingId ? props.openStudioBooking(e.bookingId) : setEditEv(e), "aria-label": e.bookingId ? "แก้ไขที่ Studio" : "แก้ไข event", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: T.surf2, color: e.bookingId ? T.purple : T.sub, border: `1px solid ${T.border}` } },
+                                        React.createElement(Pencil, { size: 13 })))))));
+                }))),
+            React.createElement("div",{className:"ios-task-label"},React.createElement("h2",null,"สิ่งที่ต้องทำ"),React.createElement("button",{className:"ios-link",onClick:()=>setAllTodos(true)},"ดูทั้งหมด")),
+            React.createElement("div", { className: "rounded-2xl overflow-hidden", style: { background: T.surf, border: `1px solid ${T.border}` } },
+                React.createElement("button", { onClick: toggleTodoPanel, className: "w-full flex items-center gap-2.5 px-3.5 text-left", style: { minHeight: 52 } },
+                    React.createElement("span", { className: "shrink-0 flex items-center justify-center", style: { width: 30, height: 30, borderRadius: 9, background: hex(T.purple, .14), color: T.purple } }, React.createElement(Check, { size: 15 })),
+                    React.createElement("span", { className: "flex-1 min-w-0" },
+                        React.createElement("span", { className: "text-sm font-extrabold", style: { display: "block" } }, "งานค้าง"),
+                        React.createElement("span", { className: "text-[10px]", style: { display: "block", color: T.muted } }, openTodos.length ? `${openTodos.length} อย่างที่ยังไม่ได้ทำ` : "เคลียร์หมดแล้ว")),
+                    React.createElement(ChevronDown, { size: 16, style: { color: T.muted, transform: todoOpen ? "rotate(180deg)" : "none", transition: "transform .2s" } })),
+                todoOpen && React.createElement("div", { className: "px-3.5 pb-3", style: { borderTop: `1px solid ${T.border}` } }, openTodos.length === 0
+                    ? React.createElement("div", { className: "text-center text-[11px]", style: { padding: "16px 0", color: T.muted } }, "ยังไม่มีอะไรค้าง — เพิ่มได้จากปุ่ม +")
+                    : openTodos.map((todo, index) => React.createElement("div", { key: todo.id, className: "flex items-center gap-2.5", style: { minHeight: 46, borderTop: index ? `1px solid ${T.border}` : "none" } },
+                        React.createElement("button", { onClick: () => props.toggleTodo(todo.id), "aria-label": "ทำเสร็จแล้ว", className: "shrink-0 flex items-center justify-center active:scale-90", style: { width: 22, height: 22, borderRadius: 7, border: `1.5px solid ${T.border}`, background: "transparent" } }),
+                        React.createElement("span", { className: "flex-1 min-w-0" },
+                            React.createElement("span", { className: "text-[13px] font-bold truncate", style: { display: "block" } }, todo.title),
+                            todo.note && React.createElement("span", { className: "text-[10px] truncate", style: { display: "block", color: T.muted } }, todo.note)),
+                        React.createElement("button", { onClick: () => props.delTodo(todo.id), "aria-label": "ลบ", className: "shrink-0 flex items-center justify-center active:scale-90", style: { width: 28, height: 28, borderRadius: 8, color: T.muted } }, React.createElement(X, { size: 13 })))))),
             (ongoing || nextUp) && (() => {
                 const cur = ongoing || nextUp;
                 const ET = EVENT_TYPES[cur.e.type];
@@ -8935,55 +9024,6 @@ function allocationDateAfter(day, months) {
                             e.note && React.createElement("div", { className: "text-[10px] truncate", style: { color: T.muted } }, e.note)),
                         React.createElement("span", { className: "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full", style: { background: hex(EVENT_TYPES[e.type]?.color || T.sub, .14), color: EVENT_TYPES[e.type]?.color || T.sub } }, (EVENT_TYPES[e.type] || {}).label || "Goal"));
                 }))),
-            React.createElement(Section, { title: "ตารางวันนี้", icon: Clock }, timedEvents.length === 0 ? React.createElement(Glass, { className: "text-center", style: { border: `1px dashed ${hex(T.purple, .42)}`, background: `linear-gradient(145deg, ${T.surf}, ${hex(T.purple, .06)})`, padding: "28px 20px" } },
-                React.createElement("div", { className: "mx-auto flex items-center justify-center", style: { width: 48, height: 48, borderRadius: 16, background: hex(T.purple, .13), color: T.purple, border: `1px solid ${hex(T.purple, .3)}` } }, React.createElement(CalendarDays, { size: 23 })),
-                React.createElement("div", { className: "font-extrabold", style: { fontSize: 17, marginTop: 14 } }, "วันนี้ยังไม่มีงาน"),
-                React.createElement("div", { style: { fontSize: 12, marginTop: 6, lineHeight: 1.6, color: T.muted } }, "กดปุ่ม + มุมขวาล่างเพื่อเพิ่ม Event แรก")) :
-                React.createElement("div", null, timedEvents.map((e, ei) => {
-                    const ET = EVENT_TYPES[e.type];
-                    const done = e.status === "done";
-                    const lastRow = ei === timedEvents.length - 1;
-                    return (React.createElement("div", { key: e.id, className: "flex gap-2.5" },
-                        React.createElement("div", { className: "flex flex-col items-center shrink-0 pt-3", style: { width: 50 } },
-                            React.createElement("div", { className: "text-sm font-extrabold tabular-nums leading-none", style: { color: done ? T.muted : T.text } }, e.startTime || "—"),
-                            React.createElement("div", { className: "text-[11px] font-semibold tabular-nums mt-1", style: { color: done ? T.muted : T.sub } }, e.endTime || ""),
-                            React.createElement("div", { className: "w-3 h-3 rounded-full mt-1.5 shrink-0", style: { background: done ? T.surf2 : ET.color, border: `2px solid ${ET.color}`, boxShadow: done ? "none" : `0 0 8px ${hex(ET.color, .8)}` } }),
-                            !lastRow && React.createElement("div", { className: "w-0.5 flex-1 my-0.5 rounded-full", style: { background: `linear-gradient(${hex(ET.color, .55)}, ${hex(T.border, .6)})`, minHeight: 14 } })),
-                        React.createElement(Glass, { className: "flex-1 p-3 mb-2.5", style: { opacity: done ? 0.55 : 1, border: `1px solid ${done ? T.border : hex(ET.color, .45)}`, borderLeft: `4px solid ${done ? T.border : ET.color}` } },
-                            React.createElement("div", { className: "flex items-center gap-2" },
-                                React.createElement("div", { className: "flex-1 min-w-0" },
-                                    React.createElement("div", { className: "font-bold text-[15px] truncate", style: { textDecoration: done ? "line-through" : "none" } }, e.title),
-                                    React.createElement("div", { className: "flex items-center gap-1.5 mt-1 flex-wrap" },
-                                        React.createElement("span", { className: "inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full", style: { background: hex(ET.color, .16), color: ET.color } },
-                                            React.createElement(ET.Icon, { size: 10 }),
-                                            ET.label),
-                                        e.income > 0 && React.createElement("span", { className: "text-[10px] font-bold", style: { color: T.gold } },
-                                            "\u0E3F",
-                                            bahtNumber(e.income)),
-                                        e.location && React.createElement("button", { onClick: () => openMaps(e.location), className: "inline-flex items-center gap-0.5 text-[10px] font-semibold", style: { color: T.blue } },
-                                            React.createElement(MapPin, { size: 11 }),
-                                            e.location))),
-                                React.createElement("div", { className: "flex items-center gap-1.5 shrink-0" },
-                                    React.createElement("button", { onClick: () => props.toggleEvent(e.id), "aria-label": "\u0E17\u0E33\u0E40\u0E2A\u0E23\u0E47\u0E08", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: done ? ET.color : "transparent", border: `2px solid ${done ? ET.color : T.border}` } }, done && React.createElement(Check, { size: 15, color: "#fff" })),
-                                    e.startTime && React.createElement("button", { onClick: () => exportEventICS(e), "aria-label": e.icsAdded ? "ส่งออกปฏิทินแล้ว" : "ส่งออกไปยังปฏิทิน", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: e.icsAdded ? hex(T.green, .22) : T.surf2, color: T.green, border: `1px solid ${e.icsAdded ? T.green : T.border}` } }, e.icsAdded ? React.createElement(Check, { size: 14 }) : React.createElement(CalendarPlus, { size: 14 })),
-                                    React.createElement("button", { onClick: () => e.bookingId ? props.openStudioBooking(e.bookingId) : setEditEv(e), "aria-label": e.bookingId ? "แก้ไขที่ Studio" : "แก้ไข event", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: T.surf2, color: e.bookingId ? T.purple : T.sub, border: `1px solid ${T.border}` } },
-                                        React.createElement(Pencil, { size: 13 })))))));
-                }))),
-            React.createElement("div", { className: "rounded-2xl overflow-hidden", style: { background: T.surf2, border: `1px solid ${T.border}` } },
-                React.createElement("button", { onClick: toggleTodoPanel, className: "w-full flex items-center gap-2.5 px-3.5 text-left", style: { minHeight: 52 } },
-                    React.createElement("span", { className: "shrink-0 flex items-center justify-center", style: { width: 30, height: 30, borderRadius: 9, background: hex(T.purple, .14), color: T.purple } }, React.createElement(Check, { size: 15 })),
-                    React.createElement("span", { className: "flex-1 min-w-0" },
-                        React.createElement("span", { className: "text-sm font-extrabold", style: { display: "block" } }, "To-do"),
-                        React.createElement("span", { className: "text-[10px]", style: { display: "block", color: T.muted } }, openTodos.length ? `${openTodos.length} อย่างที่ยังไม่ได้ทำ` : "เคลียร์หมดแล้ว")),
-                    React.createElement(ChevronDown, { size: 16, style: { color: T.muted, transform: todoOpen ? "rotate(180deg)" : "none", transition: "transform .2s" } })),
-                todoOpen && React.createElement("div", { className: "px-3.5 pb-3", style: { borderTop: `1px solid ${T.border}` } }, openTodos.length === 0
-                    ? React.createElement("div", { className: "text-center text-[11px]", style: { padding: "16px 0", color: T.muted } }, "ยังไม่มีอะไรค้าง — เพิ่มได้จากปุ่ม +")
-                    : openTodos.map((todo, index) => React.createElement("div", { key: todo.id, className: "flex items-center gap-2.5", style: { minHeight: 46, borderTop: index ? `1px solid ${T.border}` : "none" } },
-                        React.createElement("button", { onClick: () => props.toggleTodo(todo.id), "aria-label": "ทำเสร็จแล้ว", className: "shrink-0 flex items-center justify-center active:scale-90", style: { width: 22, height: 22, borderRadius: 7, border: `1.5px solid ${T.border}`, background: "transparent" } }),
-                        React.createElement("span", { className: "flex-1 min-w-0" },
-                            React.createElement("span", { className: "text-[13px] font-bold truncate", style: { display: "block" } }, todo.title),
-                            todo.note && React.createElement("span", { className: "text-[10px] truncate", style: { display: "block", color: T.muted } }, todo.note)),
-                        React.createElement("button", { onClick: () => props.delTodo(todo.id), "aria-label": "ลบ", className: "shrink-0 flex items-center justify-center active:scale-90", style: { width: 28, height: 28, borderRadius: 8, color: T.muted } }, React.createElement(X, { size: 13 })))))),
             React.createElement("button", { onClick: () => setWrapOpen(true), className: "w-full font-extrabold flex items-center justify-center gap-2 active:scale-[.98]", style: { minHeight: 48, borderRadius: 14, background: T.surf, color: T.text, border: `1px solid ${T.border}`, boxShadow: "0 6px 18px rgba(83,67,43,.06)" } },
                 React.createElement(Moon, { size: 16, style: { color: T.purple } }),
                 "จบวัน · ดูสรุป"),
@@ -9012,6 +9052,12 @@ function allocationDateAfter(day, months) {
                             React.createElement("span", { className: "shrink-0 text-[10px]", style: { color: T.muted } }, e.isGoal ? "เป้าหมาย" : (e.startTime || "—")))))),
                     r.left.length === 0 && React.createElement("div", { className: "text-center text-sm", style: { padding: "18px 0", color: T.green } }, "เคลียร์ครบทุกอย่างแล้ว 🎉"));
             })()),
+            React.createElement("button",{className:"ios-link",onClick:()=>setCalendarTools(true)},"เครื่องมือปฏิทินและส่งออก"),
+            allTodos && React.createElement(Sheet,{title:"สิ่งที่ต้องทำทั้งหมด",onClose:()=>setAllTodos(false)},
+                React.createElement("div",{className:"ios-menu"},(props.todos||[]).length?(props.todos||[]).map(t=>
+                    React.createElement("button",{key:t.id,type:"button","aria-pressed":!!t.done,onClick:()=>props.toggleTodo(t.id)},
+                        React.createElement("span",{style:{color:T.purple}},t.done?"✓":"○"),t.title)):React.createElement("p",null,"ยังไม่มีสิ่งที่ต้องทำ"))),
+            calendarTools && React.createElement(Sheet,{title:"เครื่องมือปฏิทิน",onClose:()=>setCalendarTools(false)},React.createElement(Calendar,props)),
             rescheduleEv && React.createElement(RescheduleModal, { item: rescheduleEv.event, initialDate: rescheduleEv.targetDate, events, onClose: () => setRescheduleEv(null), onSaveOne: targetDate => { editEvent(rescheduleEv.event.id, { date: targetDate }); setRescheduleEv(null); }, onSaveSeries: rescheduleEv.event.seriesId ? targetDate => { shiftEventSeries(rescheduleEv.event, targetDate); setRescheduleEv(null); } : null }),
             editEv && React.createElement(EventModal, { events: events, txnCategories: props.txnCategories, setTxnCategories: props.setTxnCategories, onRenameCategory: props.renameTxnCategory, onDeleteCategory: props.deleteTxnCategory, mode: "edit", initial: editEv, onClose: () => setEditEv(null), onSave: (patch) => { editEvent(editEv.id, patch); setEditEv(null); }, onSaveSeries: editEv.seriesId ? (patch) => { props.editEventSeries(editEv, patch); setEditEv(null); } : null, onDelete: () => { if (props.delEvent(editEv.id) !== false) setEditEv(null); }, onDeleteSeries: editEv.seriesId ? () => { if (props.delEventSeries(editEv) !== false) setEditEv(null); } : null })));
     }
@@ -9859,7 +9905,7 @@ function allocationDateAfter(day, months) {
         };
         const selectStyle = { minHeight: 46, background: T.surf, color: T.text, border: `1px solid ${T.border}`, colorScheme: "light", boxShadow: "0 3px 10px rgba(83,67,43,.05)" };
         return React.createElement("div", { className: "settings-forms px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
-            React.createElement("h1", { className: "text-2xl font-extrabold", style: { lineHeight: 1.15, letterSpacing: "-0.02em" } }, "ตั้งค่า"),
+            React.createElement(PageHead,{title:"ตั้งค่า"}),
             React.createElement(Glass, { className: "p-3", glowColor: authUser ? T.green : undefined },
                 React.createElement("div", { className: "flex items-center gap-2.5" },
                     React.createElement("span", { className: "w-9 h-9 rounded-xl flex items-center justify-center shrink-0", style: { background: authUser ? hex(T.green, .16) : T.surf2 } }, authUser ? React.createElement(Check, { size: 17, style: { color: T.green } }) : React.createElement(User, { size: 17, style: { color: T.muted } })),
@@ -10241,14 +10287,8 @@ function allocationDateAfter(day, months) {
             (queueDate>todayKey || (queueDate===todayKey && toMin(booking.startTime)>=now.getHours()*60+now.getMinutes())));
 
         return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
-            React.createElement("div", { className: "flex items-center justify-between" },
-                React.createElement("h1", { className: "text-2xl font-extrabold", style: { lineHeight: 1.15, letterSpacing: "-0.02em" } }, "Blurryroom Studio")),
-            React.createElement("div", { className: "flex gap-1 p-1.5 rounded-2xl", style: { background: T.surf, border: `1px solid ${hex(T.border, .86)}`, boxShadow: "none" } }, [["overview", BarChart3, "คิวห้องซ้อม"], ["booking", History, "การจอง"], ["bands", Gift, "วง/ลูกค้า"], ["finance", Wallet, "การเงิน"]].map(([k, Ic, l]) => {
-                const on = sub === k;
-                return React.createElement("button", { key: k, onClick: () => setSub(k), className: "flex-1 min-w-0 py-2.5 px-1 rounded-xl text-[10px] font-bold whitespace-nowrap active:scale-95 flex items-center justify-center gap-1", style: { minHeight: 42, background: on ? T.purple : "transparent", color: on ? "#fff" : T.sub, border: "1px solid transparent", boxShadow: on ? "0 1px 3px rgba(35,70,55,.12)" : "none", transition: "all .18s ease" } },
-                    React.createElement(Ic, { size: 13 }),
-                    l);
-            })),
+            h(PageHead,{title:"สตูดิโอ",onAdd:()=>setOpen(true)}),
+            h(SegmentTabs,{label:"เมนูสตูดิโอ",value:sub,onChange:setSub,items:[["overview","ตารางจอง"],["booking","การจอง"],["bands","วง/ลูกค้า"],["finance","การเงิน"]]}),
             sub === "overview" && h(Glass,{className:"studio-queue-panel"},
                 h("header",{className:"sage-banner studio-queue-banner calendar-banner"},
                     h(DateInput,{label:"วันที่ดูคิว",value:queueDate,onChange:setQueueDate,required:true}),
@@ -14774,21 +14814,14 @@ function allocationDateAfter(day, months) {
             setBudgetView("investment");
         };
         return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
-            React.createElement("header",{className:"flex items-center justify-between gap-3",style:{order:-4}},
-                React.createElement("h1",{className:"text-2xl font-extrabold"},rootMode==="portfolio"?"Portfolio":"บัญชี"),
-                rootMode==="accounts" && sub==="transactions" && React.createElement("button",{type:"button","aria-haspopup":"dialog","aria-expanded":txFilterOpen,
-                    onClick:openTransactionFilters,className:"si-link flex items-center gap-2",style:{minHeight:44,color:T.purple,background:hex(T.purple,.08)}},
-                    React.createElement(SlidersHorizontal,{size:17,"aria-hidden":true}),"ตัวกรอง", activeFilterCount>0 && " ("+activeFilterCount+")")),
-            rootMode==="accounts" && React.createElement("nav",{className:"si-nav","aria-label":"เมนูบัญชี",style:{order:-3}},
-                ...[["overview","ภาพรวม"],["transactions","รายการ"],["due","ค้างรับ"],["reports","รายงาน"]].map(([id,label])=>{
-                    const active=["transactions","due"].includes(sub) ? sub : (sub==="monthclose"||budgetView==="reports"?"reports":"overview");
-                    return React.createElement("button",{key:id,"aria-current":active===id?"page":undefined,style:{flex:1,minWidth:0,whiteSpace:"nowrap"},onClick:()=>{
-                        const section=["transactions","due"].includes(id);
-                        if(section){setSub(id);return;}
-                        setSub("summary");
-                        setBudgetView(id);
-                    }},label);
-                })),
+            React.createElement(PageHead,{title:rootMode==="portfolio"?"พอร์ตลงทุน":"บัญชี",onAdd:rootMode==="accounts"?props.openActions:null}),
+            rootMode==="accounts" && React.createElement(SegmentTabs,{label:"เมนูบัญชี",
+                items:[["overview","ภาพรวม"],["transactions","รายการ"],["due","ค้างรับ"],["reports","รายงาน"]],
+                value:["transactions","due"].includes(sub)?sub:(sub==="monthclose"||budgetView==="reports"?"reports":"overview"),
+                onChange:id=>{if(["transactions","due"].includes(id)){setSub(id);return;}setSub("summary");setBudgetView(id);}
+            }),
+            rootMode==="accounts" && sub==="summary" && budgetView==="overview" && React.createElement("button",{className:"ios-link",style:{order:-1},onClick:()=>props.goTab("portfolio")},"พอร์ตลงทุน ›"),
+            rootMode==="accounts" && sub==="transactions" && React.createElement("button",{type:"button",className:"ios-link",style:{order:-1},"aria-haspopup":"dialog","aria-expanded":txFilterOpen,onClick:openTransactionFilters},React.createElement(SlidersHorizontal,{size:16}),"ตัวกรอง",activeFilterCount>0&&" ("+activeFilterCount+")"),
             rootMode==="accounts" && (sub==="monthclose" || sub==="summary" && budgetView==="reports") && React.createElement("nav",{className:"si-nav","aria-label":"เมนูย่อยรายงาน",style:{order:-2}},
                 React.createElement("button",{type:"button","aria-current":sub==="summary"?"page":undefined,onClick:()=>{setSub("summary");setBudgetView("reports");}},"สรุปรายงาน"),
                 React.createElement("button",{type:"button","aria-current":sub==="monthclose"?"page":undefined,onClick:()=>setSub("monthclose")},"Statement / ปิดเดือน")),
@@ -16327,7 +16360,7 @@ function allocationDateAfter(day, months) {
             const grouped = ex.ss && idx > 0 && active.exercises[idx - 1].ss === ex.ss;
             const allDone = ex.sets.length > 0 && ex.sets.every(sx => sx.st === "done");
             const isActiveEx = ex.sets.some(sx => sx.st === "active");
-            return (React.createElement(Glass, { key: ex.id, ...exerciseDnd.rowProps(idx), className: "p-0 overflow-hidden", style: { position: "relative", zIndex: exerciseDnd.activeIndex === idx ? 50 : 1, opacity: exerciseDnd.activeIndex === idx ? .18 : 1, touchAction: "pan-y", background: exerciseDnd.activeIndex === idx ? hex(T.blue, .06) : (inSS ? "#F9F4E9" : "#FFFDF8"), border: "none", borderBottom: idx < active.exercises.length - 1 ? `1px solid ${T.border}` : "none", borderRadius: 0, boxShadow: exerciseDnd.activeIndex === idx ? `inset 3px 0 0 ${T.blue}` : "none" } },
+            return (React.createElement(Glass, { key: ex.id, ...exerciseDnd.rowProps(idx), className: "p-0 overflow-hidden", style: { position: "relative", zIndex: exerciseDnd.activeIndex === idx ? 50 : 1, opacity: exerciseDnd.activeIndex === idx ? .18 : 1, touchAction: "pan-y", background: exerciseDnd.activeIndex === idx ? hex(T.blue, .06) : (inSS ? "#F9F4E9" : "#FFFFFF"), border: "none", borderBottom: idx < active.exercises.length - 1 ? `1px solid ${T.border}` : "none", borderRadius: 0, boxShadow: exerciseDnd.activeIndex === idx ? `inset 3px 0 0 ${T.blue}` : "none" } },
                 React.createElement("div", { className: "w-full p-3 flex items-center gap-2", style: { background: isActiveEx ? hex(T.gold, .2) : allDone ? hex(T.green, .09) : "transparent", borderLeft: `3px solid ${isActiveEx ? T.gold : "transparent"}` } },
                     React.createElement("button", { onClick: () => setOpenEx(o => ({ ...o, [ex.id]: !o[ex.id] })), className: "flex items-center gap-2 flex-1 min-w-0 text-left" },
                         allDone
@@ -16521,7 +16554,7 @@ function allocationDateAfter(day, months) {
                         estMin,
                         " \u0E19\u0E32\u0E17\u0E35")))),
             active.exercises.length === 0 && React.createElement(Empty, { text: "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E17\u0E48\u0E32 \u2014 \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E49\u0E32\u0E19\u0E25\u0E48\u0E32\u0E07" }),
-            active.exercises.length > 0 && React.createElement(Glass, { className: "p-0 overflow-hidden", style: { background: "#FFFDF8", border: `1px solid ${T.border}`, boxShadow: "0 3px 12px rgba(77,68,56,.06)" } }, blocks.map((blk, bi) => blk.items.length > 1 ? (() => {
+            active.exercises.length > 0 && React.createElement(Glass, { className: "p-0 overflow-hidden", style: { background: "#FFFFFF", border: `1px solid ${T.border}`, boxShadow: "0 3px 12px rgba(77,68,56,.06)" } }, blocks.map((blk, bi) => blk.items.length > 1 ? (() => {
                 const members = blk.items.map(({ ex }) => ex);
                 const roundsTotal = Math.max(...members.map(ex => ex.sets.length));
                 let doneRounds = 0;
@@ -17344,7 +17377,7 @@ function allocationDateAfter(day, months) {
                     ["carb", "คาร์บ", "g", T.gold, "max"],
                     ["fat", "ไขมัน", "g", T.cyan, "max"],
                 ];
-                return React.createElement("div", { className: "p-3.5 rounded-2xl", style: { background: "#FFFDF8", border: `1px solid ${T.border}` } },
+                return React.createElement("div", { className: "p-3.5 rounded-2xl", style: { background: "#FFFFFF", border: `1px solid ${T.border}` } },
                     React.createElement("div", { className: "flex items-center gap-2 mb-2.5" },
                         React.createElement("span", { className: "text-sm font-extrabold" }, "สรุปสัปดาห์ · 7 วัน"),
                         React.createElement("span", { className: "text-[10px] ml-auto", style: { color: T.muted } }, `บันทึกไว้ ${loggedDays.length}/7 วัน`)),
@@ -17616,20 +17649,8 @@ function allocationDateAfter(day, months) {
         const setDay = (d, patch) => setDraft(s => ({ ...s, [d]: { ...(s[d] || { kind: "rest", parts: [] }), ...patch } }));
         const togPart = (d, p) => setDraft(s => { const cur = s[d] || { kind: "weight", parts: [] }; const parts = cur.parts || []; return { ...s, [d]: { ...cur, parts: parts.includes(p) ? parts.filter(x => x !== p) : [...parts, p] } }; });
         return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
-            !focusMode && React.createElement("div", { className: "flex items-end justify-between" },
-                React.createElement("h1", { className: "text-2xl font-extrabold", style: { lineHeight: 1.15, letterSpacing: "-0.02em" } }, "ฟิตเนส"),
-                React.createElement("div", { className: "text-sm font-extrabold", style: { color: T.purple } },
-                    EN_D[today.getDay()],
-                    " ",
-                    React.createElement("span", { style: { color: T.text } }, today.getDate()),
-                    " ",
-                    React.createElement("span", { className: "font-bold", style: { color: T.sub } }, EN_M[today.getMonth()]))),
-            !focusMode && React.createElement("div", { className: "flex gap-1 p-1.5 rounded-2xl", style: { background: T.surf, border: `1px solid ${hex(T.border, .86)}`, boxShadow: "none" } }, [["today", Dumbbell, "บันทึกวันนี้"], ["history", History, "ประวัติ"], ["nutrition", Flame, "โภชนาการ"], ["week", CalendarDays, "ตารางสัปดาห์"]].map(([k, Ic, l]) => {
-                const on = sub === k;
-                return React.createElement("button", { key: k, onClick: () => setSub(k), className: "flex-1 min-w-0 py-2.5 px-1 rounded-xl text-[10px] font-bold whitespace-nowrap active:scale-95 flex items-center justify-center gap-1", style: { minHeight: 42, background: on ? T.green : "transparent", color: on ? "#18200f" : T.sub, border: "1px solid transparent", boxShadow: on ? "0 5px 13px rgba(92,126,61,.23)" : "none", transition: "all .18s ease" } },
-                    React.createElement(Ic, { size: 13 }),
-                    l);
-            })),
+            !focusMode && React.createElement(PageHead,{title:"ฟิตเนส",onAdd:props.openActions}),
+            !focusMode && React.createElement(SegmentTabs,{label:"เมนูฟิตเนส",value:sub,onChange:setSub,items:[["today","บันทึกวันนี้"],["history","ประวัติ"],["nutrition","โภชนาการ"],["week","รายสัปดาห์"]]}),
             (sub === "today" || sub === "history") && (React.createElement(WorkoutLog, { view: sub, workouts: workouts, updateWorkouts: updateWorkouts, events: events, exPresets: exPresets, setExPresets: setExPresets, workoutPresets: workoutPresets, setWorkoutPresets: setWorkoutPresets, offerUndo: offerUndo, addSheet: props.addSheet, clearAdd: props.clearAdd, onActiveChange: setFocusMode, onManagePresets: () => setPresetManagerOpen(true) })),
             sub === "today" && !focusMode && (() => { const row7 = Array.from({ length: 7 }, (_, i) => { const dt = addDays(today, -6 + i); const k = dkey(dt); return { dn: TH_D[dt.getDay()], trained: workouts.some(w => w.date === k), vol: workouts.filter(w => w.date === k).reduce((sum, w) => sum + (w.exercises || []).reduce((s2, e) => s2 + (e.sets || []).reduce((s3, st) => s3 + workoutSetVolume(st) + dropsOf(st).reduce((v, d) => v + workoutSetVolume(d), 0), 0), 0), 0) }; }); const trainCount = row7.filter(x => x.trained).length; const volArr = row7.map(x => x.vol); const volSum = volArr.reduce((a, b) => a + b, 0); const maxVol = Math.max(1, ...volArr); return React.createElement("details",{className:"si-fold"},React.createElement("summary",null,"ความก้าวหน้า · สถิติ 7 วัน"),
                 React.createElement("div", { className: "grid grid-cols-2 gap-2.5" }, [["Session 7 วัน", `${trainCount}`, "วัน", T.green, Dumbbell], ["Volume 7 วัน", volSum >= 1000 ? (volSum / 1000).toFixed(1) + "k" : `${volSum}`, "kg", T.cyan, TrendingUp]].map(([lab, val, unit, c, Ic], i) => React.createElement(Glass, { key: i, className: "p-3 text-center" },
