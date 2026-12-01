@@ -1107,11 +1107,12 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .st-day{display:block;border:1px solid var(--sage-line);border-radius:15px;overflow:hidden;background:white;margin:0 0 12px}
 .st-day>.st-date{display:block;text-align:start;background:var(--sage-soft);color:var(--sage-ink);font-weight:650;font-size:13px;padding:5px 12px}
 .st-day .st-frame{border:0;border-radius:0}
-.st-day .st-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto 10px;align-items:center;justify-content:stretch;gap:9px;height:auto;min-height:64px;padding:10px 12px}
+.st-day .st-row{display:grid;grid-template-columns:minmax(0,1fr) auto 10px;align-items:center;justify-content:stretch;gap:9px;height:auto;min-height:64px;padding:10px 12px}
 .statement-glyph{display:grid;place-items:center;width:36px;height:36px;border-radius:10px}.statement-glyph svg{width:20px;height:20px}
 .statement-copy,.statement-value{display:grid;min-width:0;overflow-wrap:anywhere}.statement-copy strong{font-size:15px;line-height:1.4}.statement-account,.statement-copy small{font-size:12px;color:var(--sage-secondary)}
 .statement-value{text-align:right;font-size:14px;max-width:clamp(88px,32vw,160px);font-variant-numeric:tabular-nums;font-weight:700}.statement-arrow{color:var(--sage-muted);font-size:18px}
 </style>
+<style>.statement-meta{display:flex;align-items:center;gap:3px 6px;flex-wrap:wrap;min-width:0;font-size:12px;color:var(--sage-secondary)}.statement-title strong{color:var(--sage-ink)}.statement-copy{gap:3px}.statement-part{font-variant-numeric:tabular-nums}</style>
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark">⚡</div><strong class="boot-title">TaskRoutine</strong><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span><div class="boot-spinner" aria-hidden="true"></div></div></div>
@@ -13837,20 +13838,6 @@ function allocationDateAfter(day, months) {
                 h("span",{className:"shortcut-icon",style:{backgroundColor:item.color}},h(AccountGlyph,{name:item.icon})),
                 h("strong",null,item.short||item.title),item.short&&h("small",null,"(ตามหมวดหมู่)"))));
     }
-    function statementGlyph(row){
-        if(row.raw?.kind==="transfer")return "transfer";
-        if(row.kind==="incomeSource" && row.raw?.sourceType==="studio" && !(row.bankLineParts?.length>1))
-            return row.raw.subtype==="teaching"?"drum":"music";
-        const categories=Object.keys(row.allocationTotals||{});
-        const labels=categories.length?categories:row.allocationCategories||[];
-        if(labels.length>1)return "layers";
-        const name=labels[0]||row.tag||"";
-        if(/อาหาร|เครื่องดื่ม|food|meal/i.test(name))return "food";
-        if(/เดินทาง|โดยสาร|น้ำมัน|transport|fuel/i.test(name))return "car";
-        if(/สอนกลอง/.test(name))return "drum";
-        if(/ห้องซ้อม|ดนตรี|studio|music/i.test(name))return "music";
-        return row.dir==="in"?"in":"out";
-    }
     function BudgetHome({ accounts, transactions, payments, incomeSources = [], income, expense, cashIn, onManageAccount, onAddAccount, onAdd }) {
         const usable = spendableAccountTotals(accounts,transactions,payments);
         const availableAccounts=accounts.filter(a=>!a.archived);
@@ -14014,6 +14001,19 @@ function allocationDateAfter(day, months) {
                     h("li", { key: category, className: "flex justify-between gap-3 py-1" },
                         h("span", { style: { overflowWrap: "anywhere" } }, category), showAmount(total))))));
     }
+    function statementBreakdown(row,currency){
+        const format=part=>part.label+" "+compactStatementMoney(part.amount,currency);
+        if(row.expenseItems?.length>1)return row.expenseItems.map(item=>format({label:item.title===item.category?item.category:item.title+" · "+item.category,amount:item.amount}));
+        const parts=row.incomeParts||[];
+        if(parts.length>1 || parts.some(part=>part.recipient)){
+            return parts.filter(part=>Number(part.amount)>0).map(part=>format({label:part.recipient?
+                (part.settled?"ส่วนของ ":"รอส่งให้ ")+(part.label||"ไม่ระบุชื่อ"):part.label==="Tips"?"ทิป":part.label||row.tag,amount:part.amount}));
+        }
+        const split=row.raw?.pocketSplit;
+        if(row.raw?.kind==="out" && split?.studio>0 && split?.personal>0)return [
+            format({label:"ห้องซ้อม",amount:split.studio}),format({label:"ส่วนตัว",amount:split.personal})];
+        return [];
+    }
     function StatementDayRows({ date, rows, accounts, onOpen, onReorder }) {
         const h=React.createElement;
         const dnd = useLongPressSort(rows, (from, to) => onReorder(date, reorderListItem(rows, from, to).map(row => String(row.id))), `statement-${String(date).replace(/[^a-zA-Z0-9_-]/g, "-")}`, 320, false, true);
@@ -14033,7 +14033,10 @@ function allocationDateAfter(day, months) {
                         const flow=transfer?investmentDirection(t,accounts):"none";
                         const fullHeading=transfer?(["invest","withdraw"].includes(t.transferPurpose)?"โอนย้ายบัญชี":TRANSFER_PURPOSES[t.transferPurpose]||"โอนย้ายบัญชี"):row.title;
                         const heading=transfer && t.transferPurpose==="exchange" ? "แลกเงิน" : fullHeading;
-                        const category=statementCategoryText(row,currency);
+                        const category=transfer?"โอนย้าย":row.allocationCategories?.filter(Boolean).join(" + ")||row.tag||"อื่นๆ";
+                        const breakdown=statementBreakdown(row,currency);
+                        const badge=a=>h(AccountBadge,{account:a,accounts});
+                        const banner=transfer?h("span",{className:"statement-meta","data-transfer-route":true},badge(from),"→",badge(to)):badge(account);
                         const active=dnd.activeIndex===index,armed=dnd.armedIndex===index;
                         const twoAmounts=transfer && (fc!==tc || Math.abs(Number(t.amount)-transferReceived(t))>.005);
                         return h("button",{key:row.id,type:"button",className:row.sharedIncomeText?"st-row has-income-shares":"st-row",...dnd.itemProps(index),
@@ -14043,10 +14046,10 @@ function allocationDateAfter(day, months) {
                             style:{...dnd.itemStyle(index),touchAction:rows.length>1?"none":"pan-y",margin:0,
                                 background:active||armed?hex(T.blue,.06):T.surf,color:T.text,border:"none",borderTop:index?`1px solid ${T.border}`:"none",
                                 outline:active||armed?`1px solid ${T.blue}`:"none",outlineOffset:-1}},
-                            h("span",{className:"statement-glyph",style:{color,background:hex(color,.1)}},h(AccountGlyph,{name:statementGlyph(row)})),
-                            h("span",{className:"statement-copy"},h("strong",null,heading),
-                                transfer?h("span",{className:"statement-account","data-transfer-route":true},accountLabel(from,accounts)," → ",accountLabel(to,accounts)):
-                                    h("span",{className:"statement-account"},accountLabel(account,accounts)),
+                            h("span",{className:"statement-copy"},
+                                h("span",{className:"statement-meta statement-title"},h("strong",null,heading),breakdown.length>0&&banner),
+                                h("span",{className:"statement-meta"},category,breakdown.length===0&&banner),
+                                breakdown.map((line,i)=>h("small",{key:i,className:"statement-part"},line)),
                                 flow!=="none" && h("small",{"data-investment-flow":flow},INVESTMENT_FLOWS[flow])),
                             h("span",{className:"statement-value",style:{color:transfer?T.blue:row.dir==="in"?T.green:T.text}},
                                 twoAmounts?h(React.Fragment,null,h("span",null,"−"+moneyIn(t.amount,fc)),h("span",null,"→ +"+moneyIn(transferReceived(t),tc))):
