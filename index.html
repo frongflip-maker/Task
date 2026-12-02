@@ -1154,15 +1154,35 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .agenda-title{font-size:16px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
 .agenda-content .agenda-status{border-radius:6px;max-width:100%;line-height:1.5}
 .balance-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:16px 0 0;padding:0}
-.balance-metric{container-type:inline-size;min-width:0;background:#fff;border-radius:10px;padding:10px 12px;color:#463578}
+.balance-metric{min-width:0;background:#fff;border-radius:10px;padding:10px 12px;color:#463578}
 .balance-metric.income{color:#11603e}.balance-metric.expense{color:#a52a36}
 .balance-metric dt{font-size:14px;font-weight:650;line-height:1.5}
-.balance-metric dd{margin:3px 0 0;font-variant-numeric:tabular-nums;font-size:12px;font-size:min(21px,var(--amount-size));font-weight:700;line-height:1.35;white-space:nowrap}
+.balance-metric dd{margin:3px 0 0;font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:-.025em;overflow-x:auto;font-weight:700;line-height:1.35;white-space:nowrap}
 @media(max-width:460px){.balance-metric{padding:9px 5px}.balance-metrics{gap:6px}}
 </style>
 <style>
 .studio-book-button{display:block;position:static;width:100%;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--sage-brand);color:white;font-size:15px;font-weight:650}
 .studio-queue-line .schedule-start,.statement-arrow{color:var(--sage-brand)}
+</style>
+<style>
+.forward-entry,.forward-list button{width:100%;border-radius:12px;padding:12px;text-align:start}
+.forward-entry{display:flex;justify-content:space-between;gap:8px;background:var(--sage-soft);color:var(--sage-brand);font-weight:700;margin-bottom:12px}
+.forward-list{display:grid;gap:6px}.forward-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;border:1px solid var(--sage-line);overflow-wrap:anywhere}
+.forward-list button[aria-pressed=true]{border-color:var(--sage-brand);background:var(--sage-soft)}
+.forward-list small{grid-column:1/-1;color:var(--sage-secondary)}
+</style>
+<style>
+.st-day>.st-date,.studio-queue-banner.calendar-banner,.ios-calendar-bar,.app-date-bar{background:var(--banner)!important;color:white!important;border-color:transparent!important}
+.app-date-bar{--date-step-bg:rgba(255,255,255,.14)!important}
+.calendar-banner .app-date-bar{background:transparent!important;color:white!important;--date-step-bg:rgba(255,255,255,.14)!important}
+.studio-queue-banner .banner-caption,.studio-queue-banner .banner-caption h2,.studio-queue-banner .studio-next small{color:#f1ecff}
+.studio-queue-banner .studio-next{border-color:#ffffff45}
+.app-date-bar .date-step,.ios-calendar-bar button,.ios-calendar-bar button:nth-child(2){color:white}
+.ios-calendar-bar{margin:-7px -8px 5px;padding:3px 8px}
+.st-day>.st-date{padding:7px 12px}
+.statement-value{justify-items:end;align-content:center;row-gap:4px}
+.statement-value .statement-meta{justify-content:flex-end}
+.statement-meta:empty{display:none}
 </style>
 </head>
 <body>
@@ -10575,7 +10595,7 @@ function allocationDateAfter(day, months) {
             open && React.createElement(BookingModal, { defaultDate: sub==="overview"?queueDate:TK, bookings: bookings, events: events, onClose: () => setOpen(false), onSave: (b) => { if (addBooking(b) !== false) setOpen(false); } }),
             editBk && React.createElement(BookingModal, { bookings: bookings, events: events, initial: editBk, onClose: () => setEditBk(null), onSave: (b) => { if (editBooking(editBk.id, b) !== false) setEditBk(null); } }),
             redeemCustomer && React.createElement(BookingModal, { bookings: bookings, events: events, loyaltyCustomer: redeemCustomer, onClose: () => setRedeemCustomer(null), onSave: (booking) => { if (addBooking(booking) !== false) setRedeemCustomer(null); } }),
-            txnOpen && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, studioMode: true, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onClose: () => setTxnOpen(false), onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); } }),
+            txnOpen && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, incomeSources, onForwardTransaction:updateTxn, onUpdateIncomeSourcePayment:props.updateIncomeSourcePayment, studioMode: true, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onClose: () => setTxnOpen(false), onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); } }),
             editTxn && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: editTxn, studioMode: editTxn.kind === "out" && !!editTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, onClose: () => setEditTxn(null), onSave: (list) => { const saved = applyEditedTransactionList(editTxn.id, list, updateTxn, addTxn); if (saved) setEditTxn(null); return saved; } }),
             editCustomer && React.createElement(CustomerProfileModal, { initial: editCustomer, onClose: () => setEditCustomer(null), onSave: profile => { updateCustomerProfile(editCustomer.customerId, profile); setEditCustomer(null); }, onDelete: () => { deleteCustomerProfile(editCustomer.customerId); setEditCustomer(null); } }),
             loyaltyEdit && React.createElement(LoyaltyAdjustModal, { group: loyaltyEdit, onClose: () => setLoyaltyEdit(null), onSave: remainingHours => { setLoyaltyRemaining(loyaltyEdit.customerId, remainingHours); setLoyaltyEdit(null); } }),
@@ -10998,9 +11018,66 @@ function allocationDateAfter(day, months) {
           children,
         );
     }
+    function pendingForwardRows(payments, transactions, sources) {
+        const rows = [];
+        const sourceNames = new globalThis.Map(sources.map(source => [source.id, source.title]));
+        function add(owner, field, entry, index, title, name) {
+            if (entry.settled || !(Number(entry.amount) > 0)) return;
+            rows.push({
+                key: JSON.stringify([field, owner.id, entry.id || index]), owner, field, index,
+                title, name: name || "ไม่ระบุชื่อ", amount: Number(entry.amount),
+            });
+        }
+        for (const payment of payments)
+            (payment.allocations || []).forEach((entry, index) => {
+                if (entry.role === "pass_through") add(payment, "allocations", entry, index,
+                    sourceNames.get(payment.incomeSourceId) || payment.payer || "รับเงิน", entry.recipientName || entry.name);
+            });
+        for (const txn of transactions)
+            if (txn.kind === "in") (txn.recipientSplits || []).forEach((entry, index) =>
+                add(txn, "recipientSplits", entry, index, txn.title || "รายรับ", entry.name));
+        return rows.sort((a,b) => String(b.owner.date || "").localeCompare(String(a.owner.date || "")));
+    }
+    function ForwardExpense({rows, accounts, date, onBack, onClose, updatePayment, updateTransaction}) {
+        const h = React.createElement;
+        const [selected, select] = useState("");
+        const [paidOn, setPaidOn] = useState(date || TK);
+        const [accountId, setAccount] = useState("");
+        const [error, setError] = useState("");
+        const row = rows.find(item => item.key === selected);
+        const eligible = accounts.filter(a => !a.archived && accountCurrency(a) === "THB");
+        const valid = row && paidOn && (!row.owner.date || paidOn >= row.owner.date) && eligible.some(a => a.id === accountId);
+        const save = () => {
+            if (!valid) return;
+            const updated = row.owner[row.field].map((entry,index) => index === row.index
+                ? {...entry, settled:true, settledDate:paidOn, settledAccountId:accountId} : entry);
+            const ok = row.field === "allocations"
+                ? updatePayment(row.owner.id, {...row.owner, allocations:updated})
+                : updateTransaction(row.owner.id, {recipientSplits:updated});
+            if (ok) onClose();
+            else setError("บันทึกไม่สำเร็จ กรุณาตรวจยอดต้นทางและบัญชีที่จ่าย");
+        };
+        return h(Sheet,{title:"ส่งต่อเงินที่รับไว้",onClose:onBack},
+            h(Label,null,"เลือกยอดรอส่งต่อ"),
+            rows.length ? h("div",{className:"forward-list"},rows.map(item=>{
+                const account = accounts.find(a=>a.id===item.owner.accountId);
+                return h("button",{type:"button",key:item.key,"aria-pressed":item.key===selected,onClick:()=>{
+                    select(item.key);setError("");
+                    setAccount(eligible.some(a=>a.id===item.owner.accountId)?item.owner.accountId:"");
+                }},h("strong",null,item.name),h("b",null,fmtBaht(item.amount)),
+                    h("small",null,[item.title,item.owner.date && calendarDateText(item.owner.date),account?.name].filter(Boolean).join(" · ")));
+            })) : h("p",null,"ไม่มียอดรอส่งต่อ"),
+            row && h("div",{className:"mt-3"},h(Label,null,"วันที่ส่งเงิน"),h(DateInput,{value:paidOn,min:row.owner.date,onChange:setPaidOn,required:true}),
+                h(Label,null,"บัญชีที่จ่ายออก"),h("select",{className:"w-full p-2 rounded-xl",value:accountId,onChange:e=>setAccount(e.target.value)},
+                h("option",{value:""},"เลือกบัญชี"),eligible.map(a=>h("option",{key:a.id,value:a.id},accountLabel(a,accounts))))),
+            error && h("p",{role:"alert"},error),
+            row && h(SaveBtn,{disabled:!valid,onClick:save},"ยืนยันส่งต่อ "+fmtBaht(row.amount)),
+            h("button",{type:"button",className:"ios-link",onClick:onBack},"กลับไปกรอกรายจ่าย"));
+    }
     function TxnModal({
       onClose,
       onSave: saveTransactions,
+      onForwardTransaction = null,
       draftOwnerId = "local",
       accounts,
       transactions = [],
@@ -11954,6 +12031,14 @@ function allocationDateAfter(day, months) {
             ),
         );
       };
+      const [forwardOpen, setForwardOpen] = useState(false);
+      const canForward = f.kind === "out" && !initial && !paymentEditMode && onForwardTransaction && onUpdateIncomeSourcePayment;
+      const forwardRows = useMemo(() => canForward ? pendingForwardRows(payments,transactions,incomeSources) : [],
+          [canForward,payments,transactions,incomeSources]);
+      if (forwardOpen && canForward) return React.createElement(ForwardExpense,{
+          rows:forwardRows, accounts, date:f.date, onBack:()=>setForwardOpen(false), onClose,
+          updatePayment:onUpdateIncomeSourcePayment, updateTransaction:onForwardTransaction
+      });
       return React.createElement(
         Sheet,
         {
@@ -11968,6 +12053,8 @@ function allocationDateAfter(day, months) {
               ? "เพิ่มรายจ่ายห้องซ้อม"
               : f.kind === "in" ? "เพิ่มรายรับ" : f.kind === "transfer" ? "เพิ่มการโอนย้าย" : "เพิ่มรายจ่าย",
         },
+        canForward && React.createElement("button",{type:"button",className:"forward-entry",onClick:()=>setForwardOpen(true)},
+            "ส่งต่อเงินที่รับไว้", React.createElement("span",null,forwardRows.length+" ยอด ›")),
         savedDraft && React.createElement("div", {className:"mb-3"},
           React.createElement("div", {className:"flex gap-2"},
 
@@ -13905,7 +13992,7 @@ function allocationDateAfter(day, months) {
                     [["รายได้", income, "income"], ["รายจ่าย", expense, "expense"], ["เงินสุทธิ", income-expense, "net"]].map(([label, value, kind]) =>
                         React.createElement("div", { key:kind, className:"balance-metric " + kind },
                             React.createElement("dt", null, label),
-                            React.createElement("dd", {style:{"--amount-size":(150 / fmtBaht(value).length)+"cqw"}}, fmtBaht(value)))))),
+                            React.createElement("dd", null, fmtBaht(value)))))),
             React.createElement("section", { className: "finance-panel p-3 rounded-2xl", style: { order:2,minWidth:0,background:T.surf,border:`1px solid ${T.border}` } },
                 React.createElement("div",{className:"flex items-center justify-between gap-2"},
                     React.createElement("div",{className:"flex items-center gap-2 text-xs font-extrabold"},React.createElement(Star,{size:16,style:{color:T.green}}),"บัญชีโปรด"),
@@ -14105,11 +14192,12 @@ function allocationDateAfter(day, months) {
                                 background:active||armed?hex(T.blue,.06):T.surf,color:T.text,border:"none",borderTop:index?`1px solid ${T.border}`:"none",
                                 outline:active||armed?`1px solid ${T.blue}`:"none",outlineOffset:-1}},
                             h("span",{className:"statement-copy"},
-                                h("span",{className:"statement-meta statement-title"},h("strong",null,heading),(summary||breakdown.length>0)?banner:null),
-                                h("span",{className:"statement-meta"},summary||(category!==heading?category:null),!summary&&breakdown.length===0&&banner),
+                                h("span",{className:"statement-meta statement-title"},h("strong",null,heading)),
+                                h("span",{className:"statement-meta"},summary||(category!==heading?category:null)),
                                 !summary && breakdown.length===1 && h("small",{className:"statement-part"},breakdown[0]),
                                 flow!=="none" && h("small",{"data-investment-flow":flow},INVESTMENT_FLOWS[flow])),
                             h("span",{className:"statement-value",style:{color:transfer?T.blue:row.dir==="in"?"#00662E":"#B22135"}},
+                                banner,
                                 twoAmounts?h(React.Fragment,null,h("span",null,"−"+moneyIn(t.amount,fc)),h("span",null,"→ +"+moneyIn(transferReceived(t),tc))):
                                     transfer?moneyIn(t.amount,fc):(row.dir==="in"?"+":"−")+moneyIn(row.amount,currency)),
                             h("span",{className:"statement-arrow","aria-hidden":true},"›"));
@@ -15791,7 +15879,7 @@ function allocationDateAfter(day, months) {
                 if (saved) fireToast("บันทึกการแก้ไขแล้ว");
                 return saved;
             }, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, onClose: () => setEditIncomePayment(null), onSave: () => {} }),
-            txnOpen && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", key: txnIncomeSourceId || txnKind, initialKind: txnKind, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourceId: txnIncomeSourceId, onSaveIncomeSourcePayment: addIncomeSourcePayment, onUpdateIncomeSourcePayment: updateIncomeSourcePayment, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, bookings, onSavePaidStudioBookingIncome: addPaidStudioBookingIncome, onSaveManualIncome: addManualIncomeWithAllocations, onClose: () => { setTxnOpen(false); setTxnIncomeSourceId(""); }, onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); setTxnIncomeSourceId(""); } }),
+            txnOpen && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", key: txnIncomeSourceId || txnKind, onForwardTransaction:updateTxn, initialKind: txnKind, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourceId: txnIncomeSourceId, onSaveIncomeSourcePayment: addIncomeSourcePayment, onUpdateIncomeSourcePayment: updateIncomeSourcePayment, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, bookings, onSavePaidStudioBookingIncome: addPaidStudioBookingIncome, onSaveManualIncome: addManualIncomeWithAllocations, onClose: () => { setTxnOpen(false); setTxnIncomeSourceId(""); }, onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); setTxnIncomeSourceId(""); } }),
             refundExpense && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: { title: refundExpense.title, amount: refundExpense.amount, kind: "in", date: TK, accountId: accounts.find(a => !a.archived && accountCurrency(a) === "THB")?.id || null, category: txnCategories.income?.[0] || "อื่นๆ", taxable: false, payer: refundExpense.payer || "", moneyType: "reimbursement", linkedExpenseId: refundExpense.id, note: `รับคืนจากรายการ ${refundExpense.raw?.title || "สำรองจ่าย"}` }, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setRefundExpense(null), onSave: (list) => { list.forEach(addTxn); setRefundExpense(null); } }),
             duplicateTxn && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: duplicateTxn, duplicateMode: true, additionalReceiptMode: !!duplicateTxn._receiveMore, studioMode: !!duplicateTxn.studioExpense, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setDuplicateTxn(null), onSave: (list) => {
                 const receipts = duplicateTxn._receiveMore ? list.map(row => row.kind === "in" ? { ...row, receiptParentId: duplicateTxn.receiptParentId } : row) : list;
