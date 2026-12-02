@@ -1096,7 +1096,7 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .ios-days i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--sage-brand)}
 .ios-calendar>.ios-link{margin-left:auto;padding-right:10px}
 .ios-menu{margin-top:10px;padding:0 12px}.ios-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:start;font-size:16px}.ios-menu button+button,.ios-agenda>div+div{border-top:1px solid #e9e6e9}
-.ios-agenda>div{align-items:center;padding:4px 8px}.ios-agenda>div>div:first-child>div:nth-child(n+3){display:none}.ios-agenda>div>div:last-child{border:0!important;background:transparent!important;box-shadow:none!important;margin-bottom:0}
+.ios-agenda>div{align-items:center;padding:4px 8px}.ios-agenda>div>div:last-child{border:0!important;background:transparent!important;box-shadow:none!important;margin-bottom:0}
 </style>
 
 <style>
@@ -1114,6 +1114,41 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 </style>
 <style>.statement-meta{display:flex;align-items:center;gap:3px 6px;flex-wrap:wrap;min-width:0;font-size:12px;color:var(--sage-secondary)}.statement-title strong{color:var(--sage-ink)}.statement-copy{gap:3px}.statement-part{font-variant-numeric:tabular-nums}</style>
 <style>.ios-task-label{display:flex;align-items:center;justify-content:space-between}.ios-task-label h2{font-size:20px;font-weight:700}.today-task-group{background:white;border:1px solid var(--sage-line);border-radius:16px;overflow:hidden}.today-task-group>button+button{border-top:1px solid var(--sage-line)}.agenda-status{background:var(--sage-soft);color:var(--sage-brand);font-size:13px;font-weight:650;border-radius:8px;padding:4px 9px;margin-top:7px;width:fit-content}</style>
+
+<style>
+:root{--schedule-red:#a33146;--schedule-tint:#fbf0f1}
+.ios-head p,.ios-calendar-bar button:nth-child(2){color:var(--schedule-red)}
+.ios-days [aria-pressed=true] span{background:var(--schedule-red)}
+.schedule-time{display:grid;align-content:center;justify-items:start;gap:3px;flex:none;width:5rem;padding:4px 8px 4px 0;border-inline-end:1px solid var(--sage-line);font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.schedule-start{color:var(--schedule-red);font-size:16px;font-weight:740}
+.schedule-end{display:flex;align-items:center;gap:3px;color:var(--sage-secondary);font-size:12px;font-weight:550}
+.schedule-end abbr{font-size:10px;color:var(--schedule-red);background:var(--schedule-tint);border-radius:4px;padding:2px;text-decoration:none}
+.ios-agenda>div{gap:12px;padding:12px 14px}
+.ios-agenda>div>div:last-child{min-width:0;padding:0}
+.ios-agenda .truncate{white-space:normal;overflow-wrap:anywhere}
+.studio-queue-banner.calendar-banner{background:var(--schedule-tint)!important;color:var(--sage-ink);border-radius:0}
+.studio-queue-banner .app-date-bar{color:var(--schedule-red)!important;--date-step-bg:#ffffffb8!important}
+.studio-queue-banner .banner-caption,.studio-queue-banner .studio-next small{color:var(--sage-secondary)}
+.studio-queue-banner .banner-caption h2{color:var(--sage-ink)}
+.studio-queue-banner .studio-next{border-color:var(--sage-line)}
+.studio-queue-body{padding-top:0}
+.studio-queue-body details:first-child{border-top:0!important}
+.studio-queue-line{padding:16px 0;gap:12px}
+.queue-booking-copy{min-width:0}.queue-booking-copy strong{font-size:16px;line-height:1.4}
+.queue-booking-copy small{margin-top:3px;color:var(--sage-secondary);font-size:13px;line-height:1.45}
+.queue-payment{display:flex;align-items:center;justify-content:end;gap:4px;max-width:8rem;text-align:end;font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.queue-payment svg{flex:none}.studio-queue-body details[open] .queue-payment svg{transform:rotate(180deg)}
+.st-day>.st-date{color:var(--schedule-red);background:var(--schedule-tint)}
+@media(max-width:430px){
+    .ios-agenda>div,.studio-queue-line{gap:8px}
+    .schedule-time{width:4.45rem}
+    .ios-agenda>div{padding:12px 10px}
+    .ios-agenda .agenda-status{font-size:12px}
+    .studio-queue-line{grid-template-columns:auto minmax(0,1fr)}
+    .studio-queue-line .schedule-time{grid-row:span 2;align-self:stretch}
+    .queue-payment{grid-column:2;justify-self:start;max-width:100%;text-align:start}
+}
+</style>
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark">⚡</div><strong class="boot-title">TaskRoutine</strong><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span><div class="boot-spinner" aria-hidden="true"></div></div></div>
@@ -1536,8 +1571,9 @@ try {
     const normalizeIncomeCategories = values => [...CORE_INCOME_CATEGORIES, ...[...new Set((values || []).map(normalizeIncomeCategory))].filter(value => !CORE_INCOME_CATEGORIES.includes(value))];
     const isStudioIncome = transaction => transaction?.kind === "in" && normalizeIncomeCategory(transaction.category) === "Studio";
     const isStudioRevenue = transaction => isStudioIncome(transaction) && (transaction.moneyType || "work_income") === "work_income";
-    const TH_M = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
-    const TH_D = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+    const DATE_LOCALE = "en-GB-u-ca-gregory";
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     let today = new Date();
     const dkey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const parseK = (k) => { const [y, m, dd] = k.split("-").map(Number); return new Date(y, m - 1, dd); };
@@ -2054,7 +2090,7 @@ function allocationDateAfter(day, months) {
         const equivalent=(n,unit,label)=>h("span",{className:"pa-calc-equivalent","aria-label":label},"("+cash(n,unit)+" "+unit+")");
         const currencySelect=(value,onChange,label)=>h("select",{"aria-label":label,value,onChange:e=>onChange(e.target.value)},
             ...["THB","USD"].map(unit=>h("option",{value:unit,key:unit},unit)));
-        const day=v=>v?new Date(v+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"—";
+        const day=v=>v?new Date(v+"T12:00:00").toLocaleDateString(DATE_LOCALE,{day:"numeric",month:"short",year:"numeric"}):"—";
         const card=(title,...children)=>h("section",{className:"pa-card"},h("h3",null,title),...children);
         const line=(label,value,className="")=>h("div",{className:"pa-line"},h("span",null,label),h("strong",{className},value));
         const note=body=>h("p",{className:"pa-note"},body);
@@ -3530,7 +3566,7 @@ function allocationDateAfter(day, months) {
         if(item.kind==="trade" && item.pnl<=0)return {status:"excluded",reason:"ขายไม่มีกำไร ไม่ใช้หักกลบกำไรอื่น"};
         if(!item.sourceCountry)return {status:"pending",reason:"ยังไม่ระบุประเทศแหล่งเงินได้"};
         if(item.sourceCountry==="TH")return {status:"domestic",reason:"เงินได้แหล่งไทย แยกจากรายได้ต่างประเทศ"};
-        if(Number(item.year)<2024)return {status:"excluded",reason:"เกิดก่อน 1 ม.ค. 2567"};
+        if(Number(item.year)<2024)return {status:"excluded",reason:"เกิดก่อน 1 Jan 2024"};
         const resident=taxResidentStatus(state,item.year);
         if(resident==="unknown")return {status:"pending",reason:"ยังไม่ระบุจำนวนวันที่อยู่ไทยในปีเกิดรายได้"};
         if(resident==="nonresident")return {status:"excluded",reason:"ปีเกิดรายได้อยู่ไทยไม่ถึง 180 วัน"};
@@ -3702,7 +3738,7 @@ function allocationDateAfter(day, months) {
         const update=fn=>setForeignTax(old=>fn(normalizeForeignTax(old)));
         const years=[...new Set([String(new Date().getFullYear()),...report.items.map(i=>i.year),...report.records.map(r=>String(r.date).slice(0,4)),...report.exchange.map(t=>String(t.date).slice(0,4)),...Object.keys(state.residency)])].filter(y=>/^\d{4}$/.test(y)).sort().reverse();
         const exchangeIds=new Set(report.exchange.map(t=>t.id));
-        const yearInput=h(FinanceSelect,{label:"ปีภาษี",value:year,onChange:v=>{setYear(v);setLimit(30);setMessage("");},options:Object.fromEntries(years.map(y=>[y,String(Number(y)+543)+" / "+y]))});
+        const yearInput=h(FinanceSelect,{label:"ปีภาษี",value:year,onChange:v=>{setYear(v);setLimit(30);setMessage("");},options:Object.fromEntries(years.map(y=>[y,y]))});
         const candidateTransfers=transactions.filter(t=>t.kind==="transfer" && String(t.date).startsWith(year) && !report.records.some(r=>r.linkedTransferId===t.id) && !state.exchangeExclusions[t.id] && !exchangeIds.has(t.id) &&
             (taxAccountLocation(accounts.find(a=>a.id===t.fromAccountId))==="foreign" || accountCurrency(accounts.find(a=>a.id===t.fromAccountId))!=="THB"))
             .sort((a,b)=>b.date.localeCompare(a.date));
@@ -3882,7 +3918,7 @@ function allocationDateAfter(day, months) {
         }
         function settings(){
             return h(React.Fragment,null,
-                box("การอยู่ไทย",h(Input,{label:"จำนวนวันที่อยู่ไทยในปี "+(Number(year)+543),type:"number",value:state.residency[year]??"",onChange:v=>update(old=>({...old,residency:{...old.residency,[year]:v===""?"":Number(v)}})),placeholder:"0–366 วัน ตามที่อยู่จริง"}),
+                box("การอยู่ไทย",h(Input,{label:"จำนวนวันที่อยู่ไทยในปี "+year,type:"number",value:state.residency[year]??"",onChange:v=>update(old=>({...old,residency:{...old.residency,[year]:v===""?"":Number(v)}})),placeholder:"0–366 วัน ตามที่อยู่จริง"}),
                     note(({unknown:"ยังไม่ยืนยัน",resident:"ตั้งแต่ 180 วันขึ้นไป",nonresident:"ต่ำกว่า 180 วัน"})[taxResidentStatus(state,year)])),
                 box("อัตราแลกเปลี่ยน",h(FinanceSelect,{label:"แหล่งอัตราซื้อ",value:state.rateMethod,disabled:state.remittances.some(r=>r.status==="confirmed"),options:{bot_buying:"ธปท. อัตราซื้อถัวเฉลี่ย",bank_buying:"ธนาคารพาณิชย์ อัตราซื้อ"},onChange:v=>update(old=>({...old,rateMethod:v}))}),note(state.remittances.some(r=>r.status==="confirmed")?"ล็อกแหล่งอัตราซื้อแล้ว เพราะมีรายการยืนยัน":"กรอกอัตราและหลักฐานตามวันนำเข้าแต่ละครั้ง")),
                 box("บัญชีและแหล่งรายได้",...accounts.map(a=>h("button",{type:"button",key:a.id,className:"tax-account",onClick:()=>{setProfile({...a,taxLocation:taxAccountLocation(a),custodyCountry:a.custodyCountry||"",taxIncomeCountry:a.taxIncomeCountry||""});setMessage("");}},rowTitle(accountLabel(a,accounts),({TH:"บัญชีในไทย",foreign:"บัญชีต่างประเทศ",unknown:"รอยืนยันที่ตั้ง"})[taxAccountLocation(a)]+" · แหล่งรายได้ "+(a.taxIncomeCountry||"รอยืนยัน")),h(ChevronRight,{size:16,"aria-hidden":true})))));
@@ -4120,8 +4156,8 @@ function allocationDateAfter(day, months) {
         const dnd=useLongPressSort(items,(from,to)=>onReorder(day,reorderListItem(items,from,to).map(r=>r.id)),"portfolio-"+day,320,false,true);
         const manual=items.some(r=>Number.isFinite(r.manualOrder));
         return h("section",{className:"pf-day","aria-label":"รายการวันที่ "+day},
-            h("time",{dateTime:day},parseK(day).toLocaleDateString("th-TH",{weekday:"short"}),h("strong",null,parseK(day).getDate()),
-                parseK(day).toLocaleDateString("th-TH",{month:"short"}),h("div",null,parseK(day).getFullYear()+543)),
+            h("time",{dateTime:day},parseK(day).toLocaleDateString(DATE_LOCALE,{weekday:"short"}),h("strong",null,parseK(day).getDate()),
+                parseK(day).toLocaleDateString(DATE_LOCALE,{month:"short"}),h("div",null,parseK(day).getFullYear())),
             h("div",null,
                 (dnd.dragging || manual) && h("div",{className:"pf-order-status",role:"status"},
                     h("span",null,dnd.dragging?"กำลังลาก · ปล่อยเพื่อวาง":"ใช้ลำดับที่จัดเอง"),
@@ -5019,7 +5055,7 @@ function allocationDateAfter(day, months) {
             }
             return h("div",{className:"pf-stack"},
                 h(FinanceSelect,{label:"ปีของกำไร/ขาดทุน",value:year,onChange:setYear,
-                    options:Object.fromEntries([["all","ทุกปี"],...Array.from(new Set(entries.filter(r=>r.type==="sell").map(r=>r.date.slice(0,4)))).sort().reverse().map(y=>[y,String(Number(y)+543)])])}),
+                    options:Object.fromEntries([["all","ทุกปี"],...Array.from(new Set(entries.filter(r=>r.type==="sell").map(r=>r.date.slice(0,4)))).sort().reverse().map(y=>[y,y])])}),
                 h("section",{className:"pf-receipt"},h("strong",null,"ผลจากการขาย · "+currency),
                     pair("กำไรรวม",money(gains)),pair("ขาดทุนรวม",money(Math.abs(losses))),
                     pair(known.length===sales.length?"สุทธิ":"สุทธิเฉพาะรายการที่รู้ต้นทุน",sales.length?label(gains+losses):"ยังไม่มีรายการขาย"),
@@ -5027,8 +5063,8 @@ function allocationDateAfter(day, months) {
                 text("ต้นทุนเฉลี่ยถ่วงน้ำหนัก รวมค่าซื้อขายที่อยู่ในรายการซื้อและขาย · ล่าสุดอยู่บนสุด"),
                 !sales.length && text("เมื่อบันทึกขาย ระบบจะแสดงกำไรหรือขาดทุนของแต่ละครั้งที่นี่"),
                 ...Array.from(byDay,([day,list])=>h("section",{key:day,className:"pf-day","aria-label":"กำไรขาดทุนวันที่ "+day},
-                    h("time",{dateTime:day},parseK(day).toLocaleDateString("th-TH",{weekday:"short"}),h("strong",null,parseK(day).getDate()),
-                        parseK(day).toLocaleDateString("th-TH",{month:"short"}),h("div",null,parseK(day).getFullYear()+543)),
+                    h("time",{dateTime:day},parseK(day).toLocaleDateString(DATE_LOCALE,{weekday:"short"}),h("strong",null,parseK(day).getDate()),
+                        parseK(day).toLocaleDateString(DATE_LOCALE,{month:"short"}),h("div",null,parseK(day).getFullYear())),
                     h("div",{className:"pf-day-list"},list.map(row=>{
                         const gain=book.realized.get(row.id), received=portfolioCash(row);
                         const removedUnits=Number(row.units)+(row.feeUnit==="asset"?Number(row.fee)||0:0);
@@ -5951,7 +5987,7 @@ function allocationDateAfter(day, months) {
             const {quote,price:current,stale,cross,fx}=item.market;
             if (!quote) return note("ยังไม่มีราคาสำหรับ "+item.stock.symbol);
             const source=quote.source==="api"?"Market API":quote.source==="manual"?"Manual Price":"ราคาใน Statement";
-            const update=quote.updatedAt?new Date(quote.updatedAt).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}):"";
+            const update=quote.updatedAt?new Date(quote.updatedAt).toLocaleString(DATE_LOCALE,{dateStyle:"short",timeStyle:"short"}):"";
             return note(source+" · วันที่ราคา "+quote.date+(update?" · บันทึก "+update:"")+
                 (cross?" · "+quote.value+" "+quote.currency+(fx?" · เรท "+fx.value+" ("+fx.date+")":" · รอเรท USD/THB"):"")+
                 (stale?" · ราคา/เรทเก่าตั้งแต่ 2 วัน ระบบพักการประเมินแนวรับ":"")+
@@ -6336,7 +6372,7 @@ function allocationDateAfter(day, months) {
             onTrade(account.id,{kind:"sgov",type,id:uid(),symbol:"SGOV",strategy_id:type==="dividend"?"":strategy});
         }
         const status=market.quote?(market.quote.source==="api"?"Market API":market.quote.source==="manual"?"Manual Price":"ราคาใน Statement")+" · "+market.quote.date+
-            (market.quote.updatedAt?" · "+new Date(market.quote.updatedAt).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}):"")+
+            (market.quote.updatedAt?" · "+new Date(market.quote.updatedAt).toLocaleString(DATE_LOCALE,{dateStyle:"short",timeStyle:"short"}):"")+
             (market.stale?" · ราคา/เรทเก่าตั้งแต่ 2 วัน":""):"ยังไม่มีราคา SGOV";
         const settingFields=[
             ["annualYield","Estimated annual yield (%)"],["duration","อีกกี่วันถึงจะใช้เงิน"],["buyFee","ค่าคอมซื้อ (USD)"],
@@ -7245,7 +7281,7 @@ function allocationDateAfter(day, months) {
             if (!await saveHistoryCheckpoint(buildSnapshot(), "ก่อนกู้คืนข้อมูล", true)) return false;
             cloudApplying.current = false;
             applySnapshot(snapshot);
-            setDataMsg(`กู้คืนข้อมูลจาก ${new Date(entry.at).toLocaleString("th-TH")} แล้ว ✓`);
+            setDataMsg(`กู้คืนข้อมูลจาก ${new Date(entry.at).toLocaleString(DATE_LOCALE)} แล้ว ✓`);
             fireToast("กู้คืนข้อมูลแล้ว");
             return true;
         };
@@ -8835,6 +8871,15 @@ function allocationDateAfter(day, months) {
             h("div",{className:"ios-menu"},[["fitness",Dumbbell,"ฟิตเนสและโภชนาการ"],["settings",Settings,"ตั้งค่า"]].map(([id,Icon,label])=>
                 h("button",{key:id,onClick:()=>go(id)},h(Icon,{size:20}),label,h(ChevronRight,{size:16,style:{marginLeft:"auto"}})))));
     }
+    function ScheduleTime({start, end}) {
+        const h = React.createElement;
+        const nextDay = start && end && toMin(end) < toMin(start);
+        return h("span", {className:"schedule-time"},
+            start ? h("time", {className:"schedule-start", dateTime:start}, start) : "—",
+            end && h("span", {className:"schedule-end"},
+                h("time", {dateTime:end}, end),
+                nextDay && h("abbr", {title:"สิ้นสุดในวันถัดไป", "aria-label":"สิ้นสุดในวันถัดไป"}, "+1d")));
+    }
     function DayPicker({sel,setSel,events}) {
         const h=React.createElement;
         const [expanded,setExpanded]=useState(false);
@@ -8848,12 +8893,12 @@ function allocationDateAfter(day, months) {
         const move=step=>setSel(dkey(expanded?new Date(day.getFullYear(),day.getMonth()+step,1):addDays(day,step*7)));
         return h("section",{className:"ios-calendar","aria-label":"เลือกวันที่"},
             h("div",{className:"ios-calendar-bar"},h("button",{type:"button","aria-label":"ย้อนช่วงเวลา",onClick:()=>move(-1)},"‹"),
-                h("button",{type:"button","aria-expanded":expanded,onClick:()=>setExpanded(v=>!v)},day.toLocaleDateString("th-TH",{month:"long",year:"numeric"}),expanded?" ▴":" ▾"),
+                h("button",{type:"button","aria-expanded":expanded,onClick:()=>setExpanded(v=>!v)},day.toLocaleDateString(DATE_LOCALE,{month:"long",year:"numeric"}),expanded?" ▴":" ▾"),
                 h("button",{type:"button","aria-label":"ช่วงเวลาถัดไป",onClick:()=>move(1)},"›")),
-            h("div",{className:"ios-days"},["จ","อ","พ","พฤ","ศ","ส","อา"].map(name=>h("small",{key:name},name)),
+            h("div",{className:"ios-days"},[...WEEKDAYS.slice(1), WEEKDAYS[0]].map(name=>h("small",{key:name},name)),
                 Array.from({length:count},(_,i)=>{
                     const d=addDays(start,i),k=dkey(d),marked=occupied.has(k);
-                    return h("button",{key:k,type:"button","aria-label":d.toLocaleDateString("th-TH",{dateStyle:"full"})+(marked?" มีรายการ":""),"aria-pressed":k===sel,
+                    return h("button",{key:k,type:"button","aria-label":d.toLocaleDateString(DATE_LOCALE,{dateStyle:"full"})+(marked?" มีรายการ":""),"aria-pressed":k===sel,
                         "data-outside":d.getMonth()!==day.getMonth(),"data-today":k===TK,onClick:()=>setSel(k)},h("span",null,d.getDate()),marked&&h("i",{"aria-hidden":true}));
                 })),sel!==TK&&h("button",{type:"button",className:"ios-link",onClick:()=>setSel(TK)},"กลับวันนี้"));
     }
@@ -8931,7 +8976,7 @@ function allocationDateAfter(day, months) {
         const NOTIF_TONE = { soon: T.orange, run: T.violet, todo: T.blue, due: T.green, sync: T.red };
         const NOTIF_GROUP = { soon: "ใกล้ถึงเวลา", run: "กำลังทำอยู่", todo: "ยังไม่เสร็จ", due: "เงินค้างรับ", sync: "ระบบ" };
         return (React.createElement("div", { className: "px-4 pb-8", style: { paddingTop: "calc(10px + env(safe-area-inset-top))", display: "flex", flexDirection: "column", gap: "14px" } },
-            React.createElement(PageHead,{title:"วันนี้",subtitle:d.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),onAdd:props.openActions},
+            React.createElement(PageHead,{title:"วันนี้",subtitle:d.toLocaleDateString(DATE_LOCALE,{weekday:"long",day:"numeric",month:"long",year:"numeric"}),onAdd:props.openActions},
                 React.createElement("button", { onClick: () => setNotifOpen(true), "aria-label": `การแจ้งเตือน ${notifications.length} รายการ`, className: "flex items-center justify-center active:scale-90", style: { position: "relative", width: 38, height: 38, borderRadius: 999, background: T.surf, border: `1px solid ${T.border}` } },
                     React.createElement(Bell, { size: 18, style: { color: notifications.length ? T.purple : T.muted } }),
                     notifications.length > 0 && React.createElement("span", { className: "font-extrabold flex items-center justify-center", style: { position: "absolute", top: -4, right: -4, minWidth: 18, height: 18, padding: "0 5px", borderRadius: 999, fontSize: 10, background: T.red, color: "#fff" } }, notifications.length > 99 ? "99+" : notifications.length))),
@@ -8946,21 +8991,16 @@ function allocationDateAfter(day, months) {
                         React.createElement("span", { className: "text-[11px] truncate", style: { display: "block", color: T.muted } }, item.detail)),
                     React.createElement(ChevronRight, { size: 15, style: { color: T.muted, flexShrink: 0 } })))))),
             React.createElement(DayPicker,{sel,setSel,events}),
-            React.createElement(Section, { title: sel===TK?"ตารางวันนี้":d.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long"}), icon: Clock }, agenda.length === 0 ? React.createElement(Glass, { className: "text-center", style: { border: `1px dashed ${hex(T.purple, .42)}`, background: `linear-gradient(145deg, ${T.surf}, ${hex(T.purple, .06)})`, padding: "28px 20px" } },
+            React.createElement(Section, { title: sel===TK?"ตารางวันนี้":d.toLocaleDateString(DATE_LOCALE,{weekday:"long",day:"numeric",month:"long"}), icon: Clock }, agenda.length === 0 ? React.createElement(Glass, { className: "text-center", style: { border: `1px dashed ${hex(T.purple, .42)}`, background: `linear-gradient(145deg, ${T.surf}, ${hex(T.purple, .06)})`, padding: "28px 20px" } },
                 React.createElement("div", { className: "mx-auto flex items-center justify-center", style: { width: 48, height: 48, borderRadius: 16, background: hex(T.purple, .13), color: T.purple, border: `1px solid ${hex(T.purple, .3)}` } }, React.createElement(CalendarDays, { size: 23 })),
                 React.createElement("div", { className: "font-extrabold", style: { fontSize: 17, marginTop: 14 } }, "ยังไม่มีงานในวันที่เลือก"),
                 React.createElement("div", { style: { fontSize: 12, marginTop: 6, lineHeight: 1.6, color: T.muted } }, "แตะ + ด้านบนเพื่อเพิ่มงาน")) :
-                React.createElement("div", {className:"ios-agenda"}, agenda.map((e, ei) => {
+                React.createElement("div", {className:"ios-agenda"}, agenda.map(e => {
                     const ET = EVENT_TYPES[e.type];
                     const done = e.status === "done";
                     const status=statusFor(e);
-                    const lastRow = ei === agenda.length - 1;
                     return (React.createElement("div", { key: e.id, className: "flex gap-2.5" },
-                        React.createElement("div", { className: "flex flex-col items-center shrink-0 pt-3", style: { width: 50 } },
-                            React.createElement("div", { className: "text-sm font-extrabold tabular-nums leading-none", style: { color: done ? T.muted : T.text } }, e.startTime || "—"),
-                            React.createElement("div", { className: "text-[11px] font-semibold tabular-nums mt-1", style: { color: done ? T.muted : T.sub } }, (e.endTime || "")+(overnight(e)?" (+1 วัน)":"")),
-                            React.createElement("div", { className: "w-3 h-3 rounded-full mt-1.5 shrink-0", style: { background: done ? T.surf2 : ET.color, border: `2px solid ${ET.color}`, boxShadow: done ? "none" : `0 0 8px ${hex(ET.color, .8)}` } }),
-                            !lastRow && React.createElement("div", { className: "w-0.5 flex-1 my-0.5 rounded-full", style: { background: `linear-gradient(${hex(ET.color, .55)}, ${hex(T.border, .6)})`, minHeight: 14 } })),
+                        React.createElement(ScheduleTime, {start:e.startTime, end:e.endTime}),
                         React.createElement(Glass, { className: "flex-1 p-3 mb-2.5", style: { opacity: done ? 0.55 : 1, border: `1px solid ${done ? T.border : hex(ET.color, .45)}`, borderLeft: `4px solid ${done ? T.border : ET.color}` } },
                             React.createElement("div", { className: "flex items-center gap-2" },
                                 React.createElement("div", { className: "flex-1 min-w-0" },
@@ -9083,8 +9123,8 @@ function allocationDateAfter(day, months) {
                 setSel(dkey(addDays(d, dir * (view === "week" ? 7 : 1))));
             }
         };
-        const headerLabel = view === "month" ? `${TH_M[d.getMonth()]} ${d.getFullYear()}`
-            : view === "week" ? `${week[0].getDate()} ${TH_M[week[0].getMonth()]} – ${week[6].getDate()} ${TH_M[week[6].getMonth()]}`
+        const headerLabel = view === "month" ? `${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`
+            : view === "week" ? `${week[0].getDate()} ${MONTHS_SHORT[week[0].getMonth()]} – ${week[6].getDate()} ${MONTHS_SHORT[week[6].getMonth()]}`
                 : calendarDateText(sel);
         const monthCells = useMemo(() => {
             const first = new Date(d.getFullYear(), d.getMonth(), 1);
@@ -9145,12 +9185,12 @@ function allocationDateAfter(day, months) {
                 const on = k === sel;
                 const n = countOn(k);
                 return (React.createElement("button", { key: k, onClick: () => setSel(k), className: "flex-1 py-2 rounded-xl flex flex-col items-center gap-1 transition", style: { background: on ? T.purple : T.surf, border: `1px solid ${on ? T.purple : T.border}` } },
-                    React.createElement("span", { className: "text-[9px]", style: { color: on ? "#fff" : T.muted } }, TH_D[wd.getDay()]),
+                    React.createElement("span", { className: "text-[9px]", style: { color: on ? "#fff" : T.muted } }, WEEKDAYS[wd.getDay()]),
                     React.createElement("span", { className: "text-base font-bold", style: { color: on ? "#fff" : T.text } }, wd.getDate()),
                     React.createElement("span", { className: "w-1 h-1 rounded-full", style: { background: n ? (on ? "#fff" : T.purple) : "transparent" } })));
             }))),
             view === "month" && (React.createElement("div", null,
-                React.createElement("div", { className: "grid grid-cols-7 gap-1 mb-1" }, TH_D.map((wd, i) => React.createElement("div", { key: i, className: "text-center text-[10px] font-semibold py-1", style: { color: T.muted } }, wd))),
+                React.createElement("div", { className: "grid grid-cols-7 gap-1 mb-1" }, WEEKDAYS.map((wd, i) => React.createElement("div", { key: i, className: "text-center text-[10px] font-semibold py-1", style: { color: T.muted } }, wd))),
                 React.createElement("div", { className: "grid grid-cols-7 gap-1" }, monthCells.map((cell, i) => {
                     if (!cell)
                         return React.createElement("div", { key: i, className: "aspect-square" });
@@ -9171,11 +9211,11 @@ function allocationDateAfter(day, months) {
                 return (React.createElement("div", { key: k },
                     React.createElement("button", { onClick: () => { setSel(k); setView("day"); }, className: "flex items-center gap-2 mb-1.5 w-full text-left" },
                         React.createElement("span", { className: "text-xs font-bold", style: { color: on ? T.purple : T.sub } },
-                            TH_D[wd.getDay()],
+                            WEEKDAYS[wd.getDay()],
                             " ",
                             wd.getDate(),
                             " ",
-                            TH_M[wd.getMonth()]),
+                            MONTHS_SHORT[wd.getMonth()]),
                         React.createElement("span", { className: "h-px flex-1", style: { background: T.border } }),
                         React.createElement("span", { className: "text-[10px]", style: { color: T.muted } }, evs.length ? `${evs.length} รายการ` : "ว่าง")),
                     evs.length > 0 && React.createElement("div", { className: "space-y-2" }, evs.map(EventRow))));
@@ -9408,7 +9448,7 @@ function allocationDateAfter(day, months) {
                             const on = repeatFreq === k;
                             return React.createElement("button", { key: k, onClick: () => setRepeatFreq(k), className: "flex-1 py-2 rounded-lg text-xs font-bold", style: { background: on ? T.purple : T.surf, color: on ? "#fff" : T.sub, border: `1px solid ${on ? T.purple : T.border}` } }, l);
                         })),
-                        repeatFreq === "days" && React.createElement("div", { className: "flex", style: { gap: 4 } }, TH_D.map((label, index) => {
+                        repeatFreq === "days" && React.createElement("div", { className: "flex", style: { gap: 4 } }, WEEKDAYS.map((label, index) => {
                             const on = repeatDays.includes(index);
                             return React.createElement("button", { key: index, type: "button", onClick: () => setRepeatDays(current => on ? current.filter(d => d !== index) : [...current, index]), className: "flex-1 font-bold", style: { minHeight: 34, borderRadius: 9, fontSize: 11, background: on ? T.purple : T.surf, color: on ? "#fff" : T.sub, border: `1px solid ${on ? T.purple : T.border}` } }, label);
                         })),
@@ -9504,7 +9544,7 @@ function allocationDateAfter(day, months) {
     const PER_PAGE = 10;
     const monthKey = (dk) => (dk || "").slice(0, 7);
     const addMonthKey = (mk, delta) => { const [y, m] = mk.split("-").map(Number); const d = new Date(y, m - 1 + delta, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
-    const monthLabel = (mk) => { const [y, m] = mk.split("-").map(Number); return `${TH_M[m - 1]} ${y}`; };
+    const monthLabel = (mk) => { const [y, m] = mk.split("-").map(Number); return `${MONTHS_SHORT[m - 1]} ${y}`; };
     /* Rounds to 2dp first so float noise (1199.9999997) never leaks into the UI,
        then shows decimals only when there actually are any. */
     /* ── One bank line ────────────────────────────────────────────────────────────
@@ -10047,7 +10087,7 @@ function allocationDateAfter(day, months) {
                 React.createElement(Label, null, "ข้อมูลที่ต้องการ"),
                 React.createElement("select", { value: dataset, onChange: e => { setDataset(e.target.value); setType("all"); setAccount("all"); setCategory("all"); setReconcileFilter("all"); }, className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none mb-3", style: selectStyle }, React.createElement("option", { value: "finance" }, "บัญชี · รายรับ/รายจ่าย/ภาษี"), React.createElement("option", { value: "booking" }, "รายการ Studio · ห้องซ้อม/สอน"), React.createElement("option", { value: "due" }, "รายการค้างรับ"), React.createElement("option", { value: "closed" }, "สรุปปิดบัญชีรายเดือน")),
                 React.createElement(Label, null, "ช่วงเวลา"),
-                React.createElement("select", { value: period, onChange: e => setPeriod(e.target.value), className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none mb-2", style: selectStyle }, React.createElement("option", { value: "month" }, "เลือกเดือนย้อนหลัง"), React.createElement("option", { value: "h1" }, "ครึ่งปีแรก (ม.ค.–มิ.ย.)"), React.createElement("option", { value: "h2" }, "ครึ่งปีหลัง (ก.ค.–ธ.ค.)"), React.createElement("option", { value: "year" }, "ทั้งปี"), React.createElement("option", { value: "custom" }, "กำหนดวันที่เอง")),
+                React.createElement("select", { value: period, onChange: e => setPeriod(e.target.value), className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none mb-2", style: selectStyle }, React.createElement("option", { value: "month" }, "เลือกเดือนย้อนหลัง"), React.createElement("option", { value: "h1" }, "ครึ่งปีแรก (Jan–Jun)"), React.createElement("option", { value: "h2" }, "ครึ่งปีหลัง (Jul–Dec)"), React.createElement("option", { value: "year" }, "ทั้งปี"), React.createElement("option", { value: "custom" }, "กำหนดวันที่เอง")),
                 period === "month" && React.createElement(DateInput,{type:"month",value:month,onChange:setMonth,required:true,className:"mb-3"}),
                 ["h1", "h2", "year"].includes(period) && React.createElement(Input, { label: "ปี ค.ศ.", value: year, onChange: setYear, type: "number", placeholder: String(now.getFullYear()) }),
                 period === "custom" && React.createElement("div", { className: "grid gap-2 mb-3" }, React.createElement(DateInput, { label:"ตั้งแต่วันที่",value: customStart, onChange: setCustomStart }), React.createElement(DateInput, { label:"ถึงวันที่",value: customEnd, onChange: setCustomEnd })),
@@ -10102,7 +10142,7 @@ function allocationDateAfter(day, months) {
                     React.createElement("div", { className: "flex items-start gap-3" },
                         React.createElement("div", { className: "flex-1 min-w-0" },
                             React.createElement("div", { className: "text-sm font-extrabold" }, entry.reason || "จุดกู้คืน"),
-                            React.createElement("div", { className: "text-[11px] mt-1", style: { color: T.muted } }, new Date(entry.at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }))),
+                            React.createElement("div", { className: "text-[11px] mt-1", style: { color: T.muted } }, new Date(entry.at).toLocaleString(DATE_LOCALE, { dateStyle: "medium", timeStyle: "short" }))),
                         restoreConfirm === entry.id ? React.createElement("div", { className: "flex gap-1.5 shrink-0" },
                             React.createElement("button", { onClick: () => setRestoreConfirm(null), className: "px-2.5 py-2 rounded-lg text-[11px] font-bold", style: { background: T.surf, color: T.sub, border: `1px solid ${T.border}` } }, "ยกเลิก"),
                             React.createElement("button", { onClick: () => { restoreHistory?.(entry.id); setRestoreConfirm(null); }, className: "px-2.5 py-2 rounded-lg text-[11px] font-bold", style: { background: T.orange, color: "#fff" } }, "ยืนยัน")) : React.createElement("button", { onClick: () => setRestoreConfirm(entry.id), className: "px-3 py-2 rounded-lg text-[11px] font-bold shrink-0", style: { background: T.surf, color: T.orange, border: `1px solid ${hex(T.orange, .35)}` } }, "กู้คืน")))),
@@ -10111,7 +10151,7 @@ function allocationDateAfter(day, months) {
                         React.createElement("button", { onClick: () => setClearHistoryConfirm(false), className: "py-2.5 rounded-xl text-xs font-bold", style: { background: T.surf2, color: T.sub } }, "ยกเลิก"),
                         React.createElement("button", { onClick: () => { clearHistory?.(); setClearHistoryConfirm(false); }, className: "py-2.5 rounded-xl text-xs font-bold", style: { background: T.red, color: "#fff" } }, "ยืนยันล้างประวัติ")) : React.createElement("button", { onClick: () => setClearHistoryConfirm(true), className: "w-full py-2.5 rounded-xl text-xs font-bold", style: { background: hex(T.red, .1), color: T.red, border: `1px solid ${hex(T.red, .35)}` } }, "ล้างเฉพาะประวัติ"))));
     }
-    const shortDate = (dk) => { const d = parseK(dk); return `${d.getDate()} ${TH_M[d.getMonth()]}`; };
+    const shortDate = (dk) => { const d = parseK(dk); return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`; };
     const openMaps = (loc) => { if (!loc)
         return; window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}`, "_blank", "noopener"); };
     const Pager = ({ page, setPage, total }) => {
@@ -10310,10 +10350,10 @@ function allocationDateAfter(day, months) {
                     const status=free ? "ฟรี" : !source ? "รอตรวจยอด" : due>0 ? "ค้าง "+fmtBaht(due) : "รับครบ";
                     return h("details",{key:booking.id,style:{borderTop:"1px solid "+T.border}},
                         h("summary",{className:"studio-queue-line"},
-                            h("span",{className:"tabular-nums"},h("strong",null,booking.startTime),h("small",null,booking.endTime)),
-                            h("span",null,h("strong",null,booking.bandName),h("small",null,
+                            h(ScheduleTime,{start:booking.startTime,end:booking.endTime}),
+                            h("span",{className:"queue-booking-copy"},h("strong",null,booking.bandName),h("small",null,
                                 studioServiceLabel(booking.studioService)+" · "+hoursBetween(booking.startTime,booking.endTime)+" ชม. · "+fmtBaht(source?.expectedAmount ?? booking.totalPrice))),
-                            h("span",{className:"text-right font-bold text-xs",style:{color:due>0?T.gold:T.sub}},status," ⌄")),
+                            h("span",{className:"queue-payment"},h("span",{style:{color:due>0?T.gold:T.sub}},status),h(ChevronDown,{size:14,"aria-hidden":true}))),
                         h("div",{className:"pb-3"},
                             h("div",{className:"pf-pair"},h("span",null,"รับแล้ว (ตัดยอดงาน)"),h("strong",null,fmtBaht(sourceReceived(source)))),
                             history.map(payment=>h("div",{className:"pf-pair",key:payment.id},
@@ -10431,9 +10471,9 @@ function allocationDateAfter(day, months) {
                             if (mk !== lastMonth) {
                                 lastMonth = mk;
                                 out.push(React.createElement("div", { key: "mh-" + mk, className: "text-[11px] font-bold px-1 pt-1 pb-0.5", style: { color: T.muted } },
-                                    TH_M[dt.getMonth()],
+                                    MONTHS_SHORT[dt.getMonth()],
                                     " ",
-                                    dt.getFullYear() + 543));
+                                    dt.getFullYear()));
                             }
                             const future = b.date > TK;
                             const isToday = b.date === TK;
@@ -10449,9 +10489,9 @@ function allocationDateAfter(day, months) {
                             out.push(React.createElement(Glass, { key: b.id, className: "p-3", style: { opacity: archived || b.cancelled ? 0.55 : 1 }, glowColor: !paidNow && !future && !isInactive ? T.orange : undefined },
                                 React.createElement("div", { className: "flex items-center gap-2.5" },
                                     React.createElement("div", { className: "w-11 text-center shrink-0" },
-                                        React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, TH_D[dt.getDay()]),
+                                        React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, WEEKDAYS[dt.getDay()]),
                                         React.createElement("div", { className: "text-base font-bold leading-none", style: { color: isToday ? T.green : T.text } }, dt.getDate()),
-                                        React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, TH_M[dt.getMonth()])),
+                                        React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, MONTHS_SHORT[dt.getMonth()])),
                                     React.createElement("div", { className: "flex-1 min-w-0" },
                                         React.createElement("div", { className: "flex items-center gap-1.5" },
                                             React.createElement("span", { className: "font-bold text-sm truncate" }, b.bandName),
@@ -10482,7 +10522,7 @@ function allocationDateAfter(day, months) {
                                         b.loyaltyFree ? "สิทธิ์ฟรี" : (paidNow ? "ดูการรับเงิน" : (sourceReceived(bookingSource) > 0 ? "รับเพิ่ม" : "รับเงิน"))),
                                     React.createElement("button", { disabled: isInactive, onClick: () => setEditBk(b), "aria-label": "แก้ไขการจอง", className: "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 disabled:opacity-40", style: { color: T.blue, background: T.surf2 } },
                                         React.createElement(Pencil, { size: 13 })),
-                                    React.createElement("button", { onClick: () => { const hrs = hoursBetween(b.startTime, b.endTime) || (Number(b.allHours) || 0); const dObj = parseK(b.date); const lines = ["🎸 ยืนยันการจอง", `วง: ${b.bandName || "-"}`, `วัน${TH_D[dObj.getDay()]} ${dObj.getDate()} ${TH_M[dObj.getMonth()]} · ${b.startTime || "-"}–${b.endTime || "-"}${hrs ? ` (${hrs} ชม.)` : ""}`, b.loyaltyFree ? `${studioServiceLabel(b.studioService)} · ใช้สิทธิ์ฟรี (${b.loyaltyRedeemHours || 5} ชม.)` : `${studioServiceLabel(b.studioService)} · ${Number(b.ratePerHour) || 0}฿/ชม. = ${Number(b.totalPrice) || 0}฿`]; copyText(lines.join("\n"), () => setSlipCopied(b.id)); }, "aria-label": "คัดลอกสลิปยืนยันจอง", title: "คัดลอกสลิปยืนยันจอง", className: "w-8 h-8 rounded-lg flex items-center justify-center shrink-0", style: { color: slipCopied === b.id ? T.green : T.gold, background: T.surf2 } },
+                                    React.createElement("button", { onClick: () => { const hrs = hoursBetween(b.startTime, b.endTime) || (Number(b.allHours) || 0); const dObj = parseK(b.date); const lines = ["🎸 ยืนยันการจอง", `วง: ${b.bandName || "-"}`, `${WEEKDAYS[dObj.getDay()]} ${dObj.getDate()} ${MONTHS_SHORT[dObj.getMonth()]} · ${b.startTime || "-"}–${b.endTime || "-"}${hrs ? ` (${hrs} ชม.)` : ""}`, b.loyaltyFree ? `${studioServiceLabel(b.studioService)} · ใช้สิทธิ์ฟรี (${b.loyaltyRedeemHours || 5} ชม.)` : `${studioServiceLabel(b.studioService)} · ${Number(b.ratePerHour) || 0}฿/ชม. = ${Number(b.totalPrice) || 0}฿`]; copyText(lines.join("\n"), () => setSlipCopied(b.id)); }, "aria-label": "คัดลอกสลิปยืนยันจอง", title: "คัดลอกสลิปยืนยันจอง", className: "w-8 h-8 rounded-lg flex items-center justify-center shrink-0", style: { color: slipCopied === b.id ? T.green : T.gold, background: T.surf2 } },
                                         slipCopied === b.id ? React.createElement(Check, { size: 13 }) : React.createElement(Copy, { size: 13 })),
                                     delBookC === b.id ? (protectedBooking ? React.createElement("div", { className: "flex items-center gap-1" },
                                         !b.cancelled && !(b.loyaltyFree && bkDone) && React.createElement("button", { onClick: () => { cancelBooking(b.id); setDelBookC(null); }, className: "text-[9px] font-bold px-2 py-1.5 rounded-lg", style: { background: hex(T.red, .16), color: T.red, border: `1px solid ${hex(T.red, .4)}` } }, "ยกเลิก"),
@@ -10503,9 +10543,9 @@ function allocationDateAfter(day, months) {
                         const accountLabel = accName(raw.accountId);
                         return (React.createElement(Glass, { key: t.id, className: "p-3 flex items-center gap-3" },
                             React.createElement("div", { className: "w-11 text-center shrink-0" },
-                                React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, TH_D[parseK(t.date).getDay()]),
+                                React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, WEEKDAYS[parseK(t.date).getDay()]),
                                 React.createElement("div", { className: "text-base font-bold leading-none" }, parseK(t.date).getDate()),
-                                React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, TH_M[parseK(t.date).getMonth()])),
+                                React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, MONTHS_SHORT[parseK(t.date).getMonth()])),
                             React.createElement("div", { className: "flex-1 min-w-0" },
                                 React.createElement("div", { className: "font-semibold text-sm flex items-center gap-1.5 min-w-0" }, React.createElement("span", { className: "truncate" }, raw.title)),
                                 React.createElement("div", { className: "text-[10px] flex items-center gap-1.5 flex-wrap", style: { color: out ? T.red : T.green } },
@@ -10541,9 +10581,9 @@ function allocationDateAfter(day, months) {
                     const pi = payInfo(b);
                     return (React.createElement(Glass, { key: b.id, className: "p-3 flex items-center gap-3", style: { opacity: future ? 0.85 : 1 } },
                         React.createElement("div", { className: "w-11 text-center shrink-0" },
-                            React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, TH_D[dt.getDay()]),
+                            React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, WEEKDAYS[dt.getDay()]),
                             React.createElement("div", { className: "text-base font-bold leading-none" }, dt.getDate()),
-                            React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, TH_M[dt.getMonth()])),
+                            React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, MONTHS_SHORT[dt.getMonth()])),
                         React.createElement("div", { className: "flex-1 min-w-0" },
                             React.createElement("div", { className: "text-sm font-semibold flex items-center gap-1.5" },
                                 React.createElement(Pill, { color: b.studioService === "teaching" ? T.blue : T.purple }, studioServiceLabel(b.studioService)),
@@ -11919,7 +11959,7 @@ function allocationDateAfter(day, months) {
 
             React.createElement("button", {type:"button", onClick:restoreDraft, disabled:!savedDraft, className:"flex-1 py-2.5 rounded-xl text-xs font-bold", style:{background:T.surf2, color:savedDraft?T.blue:T.muted, border:`1px solid ${T.border}`}}, "ดึงข้อมูลจากดราฟ"),
             savedDraft && React.createElement("button", {type:"button", onClick:()=>{setDraftMessage(clearDraft() ? "ลบดราฟแล้ว" : "ลบดราฟไม่สำเร็จ กรุณาลองอีกครั้ง");}, className:"px-3 rounded-xl text-xs", style:{color:T.red}}, "ลบดราฟ")),
-          savedDraft && React.createElement("p", {className:"text-[10px] mt-1", style:{color:T.muted}}, `ดราฟในอุปกรณ์นี้ · ${new Date(savedDraft.savedAt).toLocaleString("th-TH")}`)),
+          savedDraft && React.createElement("p", {className:"text-[10px] mt-1", style:{color:T.muted}}, `ดราฟในอุปกรณ์นี้ · ${new Date(savedDraft.savedAt).toLocaleString(DATE_LOCALE)}`)),
 
 
         React.createElement(
@@ -14019,10 +14059,10 @@ function allocationDateAfter(day, months) {
         const day=parseK(date);
 
         return h("section",{className:"st-day","data-statement-day":date},
-            h("time",{className:"st-date",dateTime:date},day.toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"})),
+            h("time",{className:"st-date",dateTime:date},day.toLocaleDateString(DATE_LOCALE,{weekday:"short",day:"numeric",month:"short",year:"numeric"})),
             h("div",{style:{minWidth:0}},
                 dnd.dragging && h("div",{className:"st-status",role:"status"},"กำลังลาก · ปล่อยเพื่อวาง"),
-                h("div",{className:"st-frame",role:"group","aria-label":`รายการวันที่ ${day.toLocaleDateString("en-GB")}`,"data-statement-day-frame":true},
+                h("div",{className:"st-frame",role:"group","aria-label":`รายการวันที่ ${day.toLocaleDateString(DATE_LOCALE)}`,"data-statement-day-frame":true},
                     rows.map((row,index)=>{
                         const t=row.raw||{},transfer=t.kind==="transfer";
                         const account=accounts.find(a=>a.id===row.accountId),currency=accountCurrency(account);
@@ -15288,7 +15328,7 @@ function allocationDateAfter(day, months) {
                                 on && React.createElement("rect", { x: x - groupW * .44, y: 4, width: groupW * .88, height: chartH - 8, rx: 10, fill: hex(T.blue, .09) }),
                                 React.createElement("rect", { x: x - barW - 2, y: Math.min(incY, zeroY), width: barW, height: Math.max(2, Math.abs(zeroY - incY)), rx: 5, fill: T.green, opacity: on ? 1 : .68 }),
                                 React.createElement("rect", { x: x + 2, y: Math.min(expY, zeroY), width: barW, height: Math.max(2, Math.abs(zeroY - expY)), rx: 5, fill: T.red, opacity: on ? 1 : .68 }),
-                                React.createElement("text", { x, y: chartH - 9, textAnchor: "middle", fontSize: 10, fontWeight: on ? 700 : 500, fill: on ? T.text : T.muted }, TH_M[Number(row.mk.slice(5, 7)) - 1]),
+                                React.createElement("text", { x, y: chartH - 9, textAnchor: "middle", fontSize: 10, fontWeight: on ? 700 : 500, fill: on ? T.text : T.muted }, MONTHS_SHORT[Number(row.mk.slice(5, 7)) - 1]),
                                 React.createElement("rect", { x: x - groupW / 2, y: 0, width: groupW, height: chartH, fill: "transparent" })); }),
                             React.createElement("polyline", { points: netPoints, fill: "none", stroke: T.blue, strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" }),
                             cfData.map((row, index) => React.createElement("circle", { key: `net-${row.mk}`, cx: xAt(index), cy: yAt(row.net), r: row.mk === selMk ? 5 : 3.5, fill: T.surf, stroke: T.blue, strokeWidth: 2 }))) : React.createElement("div", { className: "flex items-center justify-center text-[11px]", style: { height: 120, color: T.muted } }, "ยังไม่มีข้อมูลย้อนหลัง"),
@@ -15415,8 +15455,8 @@ function allocationDateAfter(day, months) {
                                 return h("li",{key:it.key,className:"due-job"+(picked?" selected":"")},
                                     selectable && h("button",{type:"button",className:"due-pick","aria-label":picked?"เอาออกจากรายการรับเงิน":"เลือกเพื่อรับเงินรวม","aria-pressed":picked,onClick:()=>toggleDueSel(selId)},
                                         h("span",{className:"due-checkbox","aria-hidden":true},picked&&h(Check,{size:13}))),
-                                    h("time",{className:"due-date",dateTime:workDate,"aria-label":dt.toLocaleDateString("th-TH",{dateStyle:"full"})},
-                                        h("span",null,["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."][dt.getDay()]),h("b",null,dt.getDate()),h("span",null,dt.toLocaleDateString("th-TH",{month:"short"}))),
+                                    h("time",{className:"due-date",dateTime:workDate,"aria-label":dt.toLocaleDateString(DATE_LOCALE,{dateStyle:"full"})},
+                                        h("span",null,WEEKDAYS[dt.getDay()]),h("b",null,dt.getDate()),h("span",null,dt.toLocaleDateString(DATE_LOCALE,{month:"short"}))),
                                     h("div",{className:"due-job-info"},
                                         h("h4",null,it.title),h("span",{className:"due-tag"},tag.t),
                                         Number(it.receivedAmount)>0 && h("small",null,"รับแล้ว "+fmtBaht(it.receivedAmount))),
@@ -17374,13 +17414,13 @@ function allocationDateAfter(day, months) {
                 calTg > 0 && gt("protein") > 0 ? React.createElement(React.Fragment, null,
                     React.createElement("div", { className: "grid grid-cols-2 gap-2 mt-2.5" },
                         React.createElement("div", { className: "px-2.5 py-2 rounded-xl", style: { background: T.surf } },
-                            React.createElement("div", { className: "text-[9px] font-bold", style: { color: T.gold } }, `${TH_D[selectedTrend.dt.getDay()]} ${selectedTrend.dt.getDate()} ${TH_M[selectedTrend.dt.getMonth()]} · CALORIES`),
+                            React.createElement("div", { className: "text-[9px] font-bold", style: { color: T.gold } }, `${WEEKDAYS[selectedTrend.dt.getDay()]} ${selectedTrend.dt.getDate()} ${MONTHS_SHORT[selectedTrend.dt.getMonth()]} · CALORIES`),
                             React.createElement("div", { className: "flex items-baseline gap-1 mt-0.5" },
                                 React.createElement("span", { className: "text-base font-extrabold tabular-nums", style: { color: selectedTrend.calPct > 100 ? T.red : T.text } }, Math.round(selectedTrend.cal).toLocaleString()),
                                 React.createElement("span", { className: "text-[10px]", style: { color: T.muted } }, `/ ${calTg.toLocaleString()} kcal`),
                                 React.createElement("span", { className: "text-[9px] font-bold ml-auto", style: { color: selectedTrend.calPct > 100 ? T.red : T.gold } }, `${Math.round(selectedTrend.calPct)}%`))),
                         React.createElement("div", { className: "px-2.5 py-2 rounded-xl", style: { background: T.surf } },
-                            React.createElement("div", { className: "text-[9px] font-bold", style: { color: T.green } }, `${TH_D[selectedTrend.dt.getDay()]} ${selectedTrend.dt.getDate()} ${TH_M[selectedTrend.dt.getMonth()]} · PROTEIN`),
+                            React.createElement("div", { className: "text-[9px] font-bold", style: { color: T.green } }, `${WEEKDAYS[selectedTrend.dt.getDay()]} ${selectedTrend.dt.getDate()} ${MONTHS_SHORT[selectedTrend.dt.getMonth()]} · PROTEIN`),
                             React.createElement("div", { className: "flex items-baseline gap-1 mt-0.5" },
                                 React.createElement("span", { className: "text-base font-extrabold tabular-nums" }, r1(selectedTrend.pro)),
                                 React.createElement("span", { className: "text-[10px]", style: { color: T.muted } }, `/ ${r1(gt("protein"))} g`),
@@ -17395,7 +17435,7 @@ function allocationDateAfter(day, months) {
                                 React.createElement("div", { className: "w-full flex-1 flex items-end justify-center", style: { gap: 3, minHeight: 88 } },
                                     React.createElement("div", { className: "rounded-t-md", title: `Calories ${Math.round(item.calPct)}%`, style: { width: "40%", height: trendBarHeight(item.calPct), background: item.cal ? (calOverTarget ? T.red : T.gold) : T.border, opacity: selected ? 1 : .72, boxShadow: selected && item.cal ? `0 0 7px ${hex(calOverTarget ? T.red : T.gold, .45)}` : "none" } }),
                                     React.createElement("div", { className: "rounded-t-md", title: `Protein ${Math.round(item.proPct)}%`, style: { width: "40%", height: trendBarHeight(item.proPct), background: item.pro ? T.green : T.border, opacity: selected ? 1 : .72, boxShadow: selected && item.pro ? `0 0 7px ${hex(T.green, .45)}` : "none" } })),
-                                React.createElement("span", { className: "text-[9px] font-extrabold", style: { color: selected ? T.text : T.muted } }, TH_D[item.dt.getDay()]),
+                                React.createElement("span", { className: "text-[9px] font-extrabold", style: { color: selected ? T.text : T.muted } }, WEEKDAYS[item.dt.getDay()]),
                                 React.createElement("span", { className: "font-bold", style: { fontSize: 8, color: selected ? T.gold : T.muted } }, item.dt.getDate()));
                         }))),
                     React.createElement("div", { className: "flex items-center justify-center gap-3 mt-2 text-[9px]", style: { color: T.muted } },
@@ -17584,7 +17624,7 @@ function allocationDateAfter(day, months) {
                 React.createElement("div", { className: "text-[10px] text-center mt-1", style: { color: T.muted } }, "แตะปุ่มลูกศรวนเพื่อรวมท่ากับท่าบน · 2 ท่า = Superset · 3 ท่าขึ้นไป = Circuit")),
             React.createElement(SaveBtn, { disabled: !valid, onClick: save }, initial ? "บันทึกการแก้ไข" : "บันทึกชุดท่า")));
     }
-    const TH_DAY_FULL = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์", "เสาร์"];
+    const WEEKDAYS_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
     const W = (...parts) => ({ kind: "weight", parts });
     const REST = { kind: "rest", parts: [] };
@@ -17698,7 +17738,7 @@ function allocationDateAfter(day, months) {
             !focusMode && React.createElement(PageHead,{title:"ฟิตเนส",onAdd:props.openActions}),
             !focusMode && React.createElement(SegmentTabs,{label:"เมนูฟิตเนส",value:sub,onChange:setSub,items:[["today","บันทึกวันนี้"],["history","ประวัติ"],["nutrition","โภชนาการ"],["week","รายสัปดาห์"]]}),
             (sub === "today" || sub === "history") && (React.createElement(WorkoutLog, { view: sub, workouts: workouts, updateWorkouts: updateWorkouts, events: events, exPresets: exPresets, setExPresets: setExPresets, workoutPresets: workoutPresets, setWorkoutPresets: setWorkoutPresets, offerUndo: offerUndo, addSheet: props.addSheet, clearAdd: props.clearAdd, onActiveChange: setFocusMode, onManagePresets: () => setPresetManagerOpen(true) })),
-            sub === "today" && !focusMode && (() => { const row7 = Array.from({ length: 7 }, (_, i) => { const dt = addDays(today, -6 + i); const k = dkey(dt); return { dn: TH_D[dt.getDay()], trained: workouts.some(w => w.date === k), vol: workouts.filter(w => w.date === k).reduce((sum, w) => sum + (w.exercises || []).reduce((s2, e) => s2 + (e.sets || []).reduce((s3, st) => s3 + workoutSetVolume(st) + dropsOf(st).reduce((v, d) => v + workoutSetVolume(d), 0), 0), 0), 0) }; }); const trainCount = row7.filter(x => x.trained).length; const volArr = row7.map(x => x.vol); const volSum = volArr.reduce((a, b) => a + b, 0); const maxVol = Math.max(1, ...volArr); return React.createElement("details",{className:"si-fold"},React.createElement("summary",null,"ความก้าวหน้า · สถิติ 7 วัน"),
+            sub === "today" && !focusMode && (() => { const row7 = Array.from({ length: 7 }, (_, i) => { const dt = addDays(today, -6 + i); const k = dkey(dt); return { dn: WEEKDAYS[dt.getDay()], trained: workouts.some(w => w.date === k), vol: workouts.filter(w => w.date === k).reduce((sum, w) => sum + (w.exercises || []).reduce((s2, e) => s2 + (e.sets || []).reduce((s3, st) => s3 + workoutSetVolume(st) + dropsOf(st).reduce((v, d) => v + workoutSetVolume(d), 0), 0), 0), 0) }; }); const trainCount = row7.filter(x => x.trained).length; const volArr = row7.map(x => x.vol); const volSum = volArr.reduce((a, b) => a + b, 0); const maxVol = Math.max(1, ...volArr); return React.createElement("details",{className:"si-fold"},React.createElement("summary",null,"ความก้าวหน้า · สถิติ 7 วัน"),
                 React.createElement("div", { className: "grid grid-cols-2 gap-2.5" }, [["Session 7 วัน", `${trainCount}`, "วัน", T.green, Dumbbell], ["Volume 7 วัน", volSum >= 1000 ? (volSum / 1000).toFixed(1) + "k" : `${volSum}`, "kg", T.cyan, TrendingUp]].map(([lab, val, unit, c, Ic], i) => React.createElement(Glass, { key: i, className: "p-3 text-center" },
                     React.createElement("div", { className: "w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-1.5", style: { background: hex(c, .16) } }, React.createElement(Ic, { size: 15, style: { color: c } })),
                     React.createElement("div", { className: "text-lg font-extrabold leading-none" }, val, React.createElement("span", { className: "text-[10px] font-bold ml-0.5", style: { color: T.muted } }, unit)),
@@ -17816,7 +17856,7 @@ function allocationDateAfter(day, months) {
                     React.createElement("div", { className: "flex items-center justify-between mb-1" },
                         React.createElement("span", { className: "font-bold text-sm" },
                             "\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C\u0E19\u0E35\u0E49 \u00B7 \u0E40\u0E23\u0E34\u0E48\u0E21",
-                            TH_DAY_FULL[fitnessStartDay],
+                            WEEKDAYS_LONG[fitnessStartDay],
                             " ",
                             shortDate(weekKey)),
                         confirmed ? React.createElement(Pill, { color: T.green, solid: true },
@@ -17827,7 +17867,7 @@ function allocationDateAfter(day, months) {
                         const isRest = !plan || !plan.kind || plan.kind === "rest";
                         const isToday = dkey(wd) === TK;
                         return (React.createElement("div", { key: dkey(wd), className: "flex items-center gap-2 text-xs" },
-                            React.createElement("span", { className: "w-14 shrink-0 font-semibold", style: { color: isToday ? T.green : T.sub } }, TH_DAY_FULL[wd.getDay()]),
+                            React.createElement("span", { className: "w-14 shrink-0 font-semibold", style: { color: isToday ? T.green : T.sub } }, WEEKDAYS_LONG[wd.getDay()]),
                             React.createElement("span", { className: "flex-1", style: { color: isRest ? T.muted : T.text } }, isRest ? "REST DAY" : planTitle(plan))));
                     })),
                     planDaysCount === 0
@@ -17852,7 +17892,7 @@ function allocationDateAfter(day, months) {
                         React.createElement(Label, null, "\u0E27\u0E31\u0E19\u0E40\u0E23\u0E34\u0E48\u0E21\u0E2A\u0E31\u0E1B\u0E14\u0E32\u0E2B\u0E4C"),
                         React.createElement("div", { className: "flex gap-1 flex-wrap" }, WEEK_ORDER.map(d => {
                             const on = fitnessStartDay === d;
-                            return React.createElement("button", { key: d, onClick: () => setFitnessStartDay(d), className: "px-2 py-1 rounded-lg text-[11px] font-bold", style: { background: on ? hex(T.purple, .2) : T.surf2, color: on ? T.text : T.sub, border: `1px solid ${on ? T.purple : T.border}` } }, TH_D[d]);
+                            return React.createElement("button", { key: d, onClick: () => setFitnessStartDay(d), className: "px-2 py-1 rounded-lg text-[11px] font-bold", style: { background: on ? hex(T.purple, .2) : T.surf2, color: on ? T.text : T.sub, border: `1px solid ${on ? T.purple : T.border}` } }, WEEKDAYS[d]);
                         }))),
                     React.createElement("div", { className: "mb-3" },
                         React.createElement(Label, null, "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e15\u0e32\u0e23\u0e32\u0e07\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08\u0e23\u0e39\u0e1b (\u0e01\u0e14\u0e41\u0e25\u0e49\u0e27\u0e41\u0e01\u0e49\u0e15\u0e48\u0e2d\u0e44\u0e14\u0e49)"),
@@ -17864,7 +17904,7 @@ function allocationDateAfter(day, months) {
                         const cur = draft[d] || { kind: "rest", parts: [] };
                         return (React.createElement("div", { key: d, className: "p-2.5 rounded-xl", style: { background: T.surf2, border: `1px solid ${T.border}` } },
                             React.createElement("div", { className: "flex items-center gap-2 mb-1.5" },
-                                React.createElement("span", { className: "w-14 text-xs font-bold", style: { color: T.sub } }, TH_DAY_FULL[d]),
+                                React.createElement("span", { className: "w-14 text-xs font-bold", style: { color: T.sub } }, WEEKDAYS_LONG[d]),
                                 React.createElement("div", { className: "flex gap-1 flex-1" }, [["rest", "REST DAY"], ["weight", "GYM"], ["sport", "SPORTS"]].map(([k, l]) => {
                                     const on = cur.kind === k;
                                     return React.createElement("button", { key: k, onClick: () => setDay(d, { kind: k }), className: "flex-1 py-1.5 rounded-lg text-[10px] font-bold", style: { background: on ? (k === "rest" ? T.slate : T.green) : "transparent", color: on ? "#fff" : T.sub, border: `1px solid ${on ? (k === "rest" ? T.slate : T.green) : T.border}` } }, l);
@@ -17967,8 +18007,8 @@ function allocationDateAfter(day, months) {
     function calendarDateText(value, type="date") {
         if (!value) return type==="month" ? "เลือกเดือน" : "เลือกวันที่";
         const date=parseK(type==="month" ? value+"-01" : value);
-        return type==="month" ? TH_M[date.getMonth()]+" "+date.getFullYear()
-            : TH_D[date.getDay()]+" "+date.getDate()+" "+TH_M[date.getMonth()]+" "+date.getFullYear();
+        return type==="month" ? MONTHS_SHORT[date.getMonth()]+" "+date.getFullYear()
+            : WEEKDAYS[date.getDay()]+" "+date.getDate()+" "+MONTHS_SHORT[date.getMonth()]+" "+date.getFullYear();
     }
     function DateInput({value,onChange,type="date",label,disabled=false,required=false,min,max,className="",style,caption,onStep,onCenter,unit}) {
         const h=React.createElement;
@@ -17991,7 +18031,7 @@ function allocationDateAfter(day, months) {
             onCenter ? h("button",{type:"button",className:"date-center",onClick:onCenter,title:"กลับวันนี้"},text)
                 : h("span",{className:"date-center"},
                     h("span",{"aria-hidden":true},text),
-                    h("input",{type,value:value || "",min,max,required,disabled,"aria-label":accessibleLabel,
+                    h("input",{type,lang:"en-GB",value:value || "",min,max,required,disabled,"aria-label":accessibleLabel,
                         onClick:e=>{try{e.currentTarget.showPicker?.();}catch{}},
                         onChange:e=>{const key=e.target.value;if(key ? allowed(key) : !required)onChange(key);}})),
             arrow(1,ChevronRight));
