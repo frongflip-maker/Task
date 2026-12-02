@@ -1149,6 +1149,17 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
     .queue-payment{grid-column:2;justify-self:start;max-width:100%;text-align:start}
 }
 </style>
+<style>
+.agenda-content{flex:1;min-width:0}
+.agenda-title{font-size:16px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.agenda-content .agenda-status{border-radius:6px;max-width:100%;line-height:1.5}
+.balance-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.balance-metric{flex:1 1 0;min-width: min-content;max-width:100%;background:#fff;border-radius:10px;padding:10px 12px;color:#463578}
+.balance-metric.income{color:#11603e}.balance-metric.expense{color:#a52a36}
+.balance-metric dt{font-size:14px;font-weight:650;line-height:1.5}
+.balance-metric dd{margin:3px 0 0;font-variant-numeric:tabular-nums;font-size:clamp(18px,4.8vw,23px);font-weight:750;line-height:1.3;overflow-wrap:break-word}
+@media(max-width:460px){.balance-metric{padding:9px 8px}.balance-metrics{gap:6px}}
+</style>
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark">⚡</div><strong class="boot-title">TaskRoutine</strong><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span><div class="boot-spinner" aria-hidden="true"></div></div></div>
@@ -9001,10 +9012,10 @@ function allocationDateAfter(day, months) {
                     const status=statusFor(e);
                     return (React.createElement("div", { key: e.id, className: "flex gap-2.5" },
                         React.createElement(ScheduleTime, {start:e.startTime, end:e.endTime}),
-                        React.createElement(Glass, { className: "flex-1 p-3 mb-2.5", style: { opacity: done ? 0.55 : 1, border: `1px solid ${done ? T.border : hex(ET.color, .45)}`, borderLeft: `4px solid ${done ? T.border : ET.color}` } },
+                        React.createElement("div", { className: "agenda-content", style: { opacity: done ? 0.55 : 1 } },
                             React.createElement("div", { className: "flex items-center gap-2" },
                                 React.createElement("div", { className: "flex-1 min-w-0" },
-                                    React.createElement("div", { className: "font-bold text-[15px] truncate", style: { textDecoration: done ? "line-through" : "none" } }, e.title),
+                                    React.createElement("div", { className: "agenda-title", style: { textDecoration: done ? "line-through" : "none" } }, e.title),
                                     React.createElement("div", { className: "flex items-center gap-1.5 mt-1 flex-wrap" },
                                         React.createElement("span", { className: "inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full", style: { background: hex(ET.color, .16), color: ET.color } },
                                             React.createElement(ET.Icon, { size: 10 }),
@@ -13887,7 +13898,11 @@ function allocationDateAfter(day, months) {
                 React.createElement("span", { className: "text-xs font-semibold", style: { color: T.sub } }, "ยอดเงินรวมในบัญชี"),
                 (Object.entries(usable).length ? Object.entries(usable) : [["THB",0]]).map(([currency,value]) => React.createElement("div", { key: currency, className: "font-extrabold tabular-nums", style: { fontSize: currency === "THB" ? "clamp(30px,8vw,44px)" : 24, lineHeight: 1.3, letterSpacing: "-.03em", color: value < 0 ? "#FFC6CC" : "#FFFFFF" } }, moneyIn(value,currency))),
                 React.createElement("p", { className: "text-[11px] mt-1", style: { color: T.muted } }, "รวมเงินส่วนตัวและเงินห้องซ้อมในบัญชีที่เปิดแยกกระเป๋า · แยกยอดห้องซ้อมไว้ดูรายละเอียด"),
-                React.createElement("div", { className: "grid grid-cols-3 gap-2 mt-4 pt-4", style: { borderTop: `1px solid ${hex(T.green,.22)}` } }, [["รายได้",income,T.green],["รายจ่าย",expense,T.orange],["เงินสุทธิ",income-expense,income-expense>=0?T.green:T.red]].map(([label,value,color]) => React.createElement("div", { key: label,className:"min-w-0 p-2.5 rounded-xl",style:{color:color===T.red?"#FFD4CF":color===T.orange?"#FFE2BD":"#E1F4DE",background:hex(T.surf,.76),border:`1px solid ${T.border}`}}, React.createElement("div", { className: "text-[10px] truncate", style: { color: T.sub } }, label), React.createElement("div", { className: "font-extrabold text-sm mt-1 tabular-nums truncate", style: { color } }, fmtBaht(value)))))),
+                React.createElement("dl", { className: "balance-metrics" },
+                    [["รายได้", income, "income"], ["รายจ่าย", expense, "expense"], ["เงินสุทธิ", income-expense, "net"]].map(([label, value, kind]) =>
+                        React.createElement("div", { key:kind, className:"balance-metric " + kind },
+                            React.createElement("dt", null, label),
+                            React.createElement("dd", null, fmtBaht(value)))))),
             React.createElement("section", { className: "finance-panel p-3 rounded-2xl", style: { order:2,minWidth:0,background:T.surf,border:`1px solid ${T.border}` } },
                 React.createElement("div",{className:"flex items-center justify-between gap-2"},
                     React.createElement("div",{className:"flex items-center gap-2 text-xs font-extrabold"},React.createElement(Star,{size:16,style:{color:T.green}}),"บัญชีโปรด"),
