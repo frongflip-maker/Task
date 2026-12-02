@@ -16008,7 +16008,6 @@ function allocationDateAfter(day, months) {
         o.stop(t0 + 0.16);
     }
     catch { } }
-    let _pendingBeep = false;
     function beepTone(ctx) {
         const t = ctx.currentTime;
         const ringBell = (t0) => {
@@ -16030,28 +16029,16 @@ function allocationDateAfter(day, months) {
         };
         [0, 0.9, 1.8].forEach(off => ringBell(t + off));
     }
-    function beep() {
+    function playRestBell(isCurrent) {
         try {
-            if (navigator.vibrate)
-                navigator.vibrate([120, 200, 120, 200, 120]);
+            if (document.hidden || !isCurrent()) return;
+            navigator.vibrate?.([120, 200, 120, 200, 120]);
             const ctx = ensureAudio();
-            if (!ctx) return;
-            if (document.hidden) { _pendingBeep = true; return; }
-            if (ctx.state === "running")
-                beepTone(ctx);
-            else
-                ctx.resume().then(() => beepTone(ctx)).catch(() => { _pendingBeep = true; });
-        }
-        catch { }
+            const play = () => { if (ctx && !document.hidden && isCurrent()) beepTone(ctx); };
+            if (ctx?.state === "running") play();
+            else ctx?.resume().then(play).catch(() => {});
+        } catch {}
     }
-    document.addEventListener("visibilitychange", () => { try {
-        if (document.hidden || !_pendingBeep) return;
-        _pendingBeep = false;
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        (ctx.state === "running" ? Promise.resolve() : ctx.resume()).then(() => beepTone(ctx)).catch(() => { });
-        if (navigator.vibrate) navigator.vibrate([120, 200, 120, 200, 120]);
-    } catch { } });
     function requestNotifyPermission() { try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => { }); } catch { } }
     function showAppNotification(title, options = {}) {
         try {
@@ -16085,38 +16072,67 @@ function allocationDateAfter(day, months) {
         const [left, setLeft] = useState(90);
         const [running, setRunning] = useState(false);
         const endRef = React.useRef(null);
-        const firedRef = React.useRef(false);
-        /* iOS suspends timers the moment the app goes to the background, so the
-           interval simply stops. Remember that we were away and announce the
-           finished rest as soon as the app is alive again. */
-        const wasHiddenRef = React.useRef(false);
-        const compute = React.useCallback(() => {
-            if (endRef.current == null) return;
-            const l = Math.max(0, Math.ceil((endRef.current - Date.now()) / 1000));
-            setLeft(prev => { if (l !== prev && l > 0 && l <= 3) countTick(l); return l; });
-            if (l <= 0 && !firedRef.current) { firedRef.current = true; endRef.current = null; setRunning(false); beep(); if (wasHiddenRef.current) notifyRestDone(); wasHiddenRef.current = false; }
+        const timeout = React.useRef(null);
+        const round = React.useRef(0);
+        const previous = React.useRef(90);
+        const cancel = () => {
+            clearTimeout(timeout.current);
+            round.current++;
+            endRef.current = null;
+        };
+        const tick = React.useCallback(function updateRest() {
+            clearTimeout(timeout.current);
+            const due = endRef.current;
+            if (due == null) return;
+            const remaining = due - Date.now();
+            const seconds = Math.max(0, Math.ceil(remaining / 1000));
+            const changed = previous.current !== seconds;
+            previous.current = seconds;
+            setLeft(seconds);
+            if (remaining <= 0) {
+                endRef.current = null;
+                setRunning(false);
+                const token = round.current;
+                const timely = () => token === round.current && Date.now() - due < 2000;
+                if (document.hidden) notifyRestDone();
+                else if (timely()) playRestBell(timely);
+                return;
+            }
+            timeout.current = setTimeout(updateRest, remaining - (seconds - 1) * 1000);
+            if (changed && seconds <= 3 && !document.hidden) countTick(seconds);
         }, []);
         useEffect(() => {
-            if (!running) return;
-            const id = setInterval(compute, 250);
-            const onWake = () => { ensureAudio(); compute(); };
-            const onHide = () => { try {
-                if (document.hidden || document.visibilityState === "hidden")
-                    wasHiddenRef.current = true;
-            }
-            catch (error) { wasHiddenRef.current = true; } };
-            onHide();
-            document.addEventListener("visibilitychange", onHide);
-            document.addEventListener("visibilitychange", onWake);
-            window.addEventListener("focus", onWake);
-            window.addEventListener("pageshow", onWake);
-            return () => { clearInterval(id); document.removeEventListener("visibilitychange", onHide); document.removeEventListener("visibilitychange", onWake); window.removeEventListener("focus", onWake); window.removeEventListener("pageshow", onWake); };
-        }, [running, compute]);
-        const pick = (s) => { setTotal(s); setLeft(s); setRunning(false); endRef.current = null; };
-        const start = () => { ensureAudio(); unlockSpeech(); requestNotifyPermission(); const dur = left > 0 ? left : total; if (left <= 0) setLeft(total); endRef.current = Date.now() + (left > 0 ? left : total) * 1000; firedRef.current = false; setRunning(true); };
-        const pause = () => { if (endRef.current != null) { setLeft(Math.max(0, Math.ceil((endRef.current - Date.now()) / 1000))); endRef.current = null; } setRunning(false); };
-        const adj = (d) => { setLeft(l => Math.max(0, l + d)); setTotal(t => Math.max(5, t + d)); if (endRef.current != null) endRef.current = Math.max(Date.now(), endRef.current + d * 1000); };
-        const restart = (s) => { ensureAudio(); unlockSpeech(); requestNotifyPermission(); const dur = typeof s === "number" ? s : total; setTotal(dur); setLeft(dur); endRef.current = Date.now() + dur * 1000; firedRef.current = false; setRunning(true); };
+            const wake = () => { if (!document.hidden && endRef.current != null) tick(); };
+            document.addEventListener("visibilitychange", wake);
+            window.addEventListener("pageshow", wake);
+            window.addEventListener("focus", wake);
+            return () => {
+                cancel();
+                document.removeEventListener("visibilitychange", wake);
+                window.removeEventListener("pageshow", wake);
+                window.removeEventListener("focus", wake);
+            };
+        }, [tick]);
+        const pick = s => { cancel(); setTotal(s); setLeft(s); setRunning(false); };
+        const begin = seconds => {
+            cancel();
+            endRef.current = Date.now() + seconds * 1000;
+            previous.current = seconds;
+            setRunning(true);
+            tick();
+            ensureAudio(); unlockSpeech(); requestNotifyPermission();
+        };
+        const start = () => begin(left > 0 ? left : total);
+        const pause = () => {
+            if (endRef.current != null) setLeft(Math.max(0, Math.ceil((endRef.current - Date.now()) / 1000)));
+            cancel(); setRunning(false);
+        };
+        const adj = d => {
+            setTotal(t => Math.max(5, t + d));
+            if (endRef.current == null) setLeft(l => Math.max(0, l + d));
+            else { endRef.current += d * 1000; tick(); }
+        };
+        const restart = s => { const duration = typeof s === "number" ? s : total; setTotal(duration); begin(duration); };
         return { total, left, running, setRunning, pick, start, pause, adj, restart };
     }
     const NumBox = ({ value, onChange, suffix, w = 54, max }) => (React.createElement("input", { type: "number", inputMode: "decimal", step: "any", max: max, value: value, onChange: e => { const raw = e.target.value; if (typeof max === "number" && raw !== "" && Number(raw) > max) { onChange(String(max)); return; } onChange(raw); }, className: "px-1 py-1.5 rounded-lg text-sm font-bold text-center outline-none", style: { background: T.surf, color: T.text, border: `1px solid ${T.border}`, width: w, flexShrink: 0, minWidth: 0 } }));
