@@ -1126,19 +1126,19 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .ios-agenda>div{gap:12px;padding:12px 14px}
 .ios-agenda>div>div:last-child{min-width:0;padding:0}
 .ios-agenda .truncate{white-space:normal;overflow-wrap:anywhere}
-.studio-queue-banner.calendar-banner{background:var(--schedule-tint)!important;color:var(--sage-ink);border-radius:0}
-.studio-queue-banner .app-date-bar{color:var(--schedule-red)!important;--date-step-bg:#ffffffb8!important}
+.studio-queue-banner.calendar-banner{background:#f1ebf7!important;color:var(--sage-ink);border-radius:0}
+.studio-queue-banner .app-date-bar{color:var(--sage-brand)!important;--date-step-bg:#ffffffb8!important}
 .studio-queue-banner .banner-caption,.studio-queue-banner .studio-next small{color:var(--sage-secondary)}
 .studio-queue-banner .banner-caption h2{color:var(--sage-ink)}
 .studio-queue-banner .studio-next{border-color:var(--sage-line)}
-.studio-queue-body{padding-top:0}
+.studio-queue-body{padding:14px 16px 16px}
 .studio-queue-body details:first-child{border-top:0!important}
 .studio-queue-line{padding:16px 0;gap:12px}
 .queue-booking-copy{min-width:0}.queue-booking-copy strong{font-size:16px;line-height:1.4}
 .queue-booking-copy small{margin-top:3px;color:var(--sage-secondary);font-size:13px;line-height:1.45}
 .queue-payment{display:flex;align-items:center;justify-content:end;gap:4px;max-width:8rem;text-align:end;font-size:12px;font-weight:650;overflow-wrap:anywhere}
 .queue-payment svg{flex:none}.studio-queue-body details[open] .queue-payment svg{transform:rotate(180deg)}
-.st-day>.st-date{color:var(--schedule-red);background:var(--schedule-tint)}
+.st-day>.st-date{color:var(--sage-brand);background:#f1ebf7}
 @media(max-width:430px){
     .ios-agenda>div,.studio-queue-line{gap:8px}
     .schedule-time{width:4.45rem}
@@ -1153,12 +1153,16 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .agenda-content{flex:1;min-width:0}
 .agenda-title{font-size:16px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
 .agenda-content .agenda-status{border-radius:6px;max-width:100%;line-height:1.5}
-.balance-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
-.balance-metric{flex:1 1 0;min-width: min-content;max-width:100%;background:#fff;border-radius:10px;padding:10px 12px;color:#463578}
+.balance-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:16px 0 0;padding:0}
+.balance-metric{container-type:inline-size;min-width:0;background:#fff;border-radius:10px;padding:10px 12px;color:#463578}
 .balance-metric.income{color:#11603e}.balance-metric.expense{color:#a52a36}
 .balance-metric dt{font-size:14px;font-weight:650;line-height:1.5}
-.balance-metric dd{margin:3px 0 0;font-variant-numeric:tabular-nums;font-size:clamp(18px,4.8vw,23px);font-weight:750;line-height:1.3;overflow-wrap:break-word}
-@media(max-width:460px){.balance-metric{padding:9px 8px}.balance-metrics{gap:6px}}
+.balance-metric dd{margin:3px 0 0;font-variant-numeric:tabular-nums;font-size:12px;font-size:min(21px,var(--amount-size));font-weight:700;line-height:1.35;white-space:nowrap}
+@media(max-width:460px){.balance-metric{padding:9px 5px}.balance-metrics{gap:6px}}
+</style>
+<style>
+.studio-book-button{display:block;position:static;width:100%;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--sage-brand);color:white;font-size:15px;font-weight:650}
+.studio-queue-line .schedule-start,.statement-arrow{color:var(--sage-brand)}
 </style>
 </head>
 <body>
@@ -10347,8 +10351,7 @@ function allocationDateAfter(day, months) {
                 h("header",{className:"sage-banner studio-queue-banner calendar-banner"},
                     h(DateInput,{label:"วันที่ดูคิว",value:queueDate,onChange:setQueueDate,required:true}),
                     h("div",{className:"banner-caption"},
-                        h("h2",null,"คิวห้องซ้อม"),
-                        h("span",null,queue.length ? queue.length+" รายการ" : "ยังไม่มีการจอง")),
+                        h("span",null,queue.length ? queue.length+" คิว" : "ยังไม่มีการจอง")),
                     nextInQueue && h("div",{className:"studio-next"},
                         h("div",null,h("small",null,"คิวถัดไป"),h("strong",null,nextInQueue.bandName)),
                         h("span",null,nextInQueue.startTime+"–"+nextInQueue.endTime))),
@@ -10374,7 +10377,7 @@ function allocationDateAfter(day, months) {
                                 source && !free && due>0 && h("button",{type:"button",onClick:()=>openIncomeSourceBudget?.(source.id)},(history.length?"รับเพิ่ม ":"รับเงิน ")+fmtBaht(due)),
                                 h("button",{type:"button",onClick:()=>setEditBk(booking)},"แก้ไขการจอง"))));
                 }),
-                h("button",{type:"button",className:"si-link w-full",onClick:()=>setOpen(true)},"+ จองห้องซ้อม"))),
+                h("button",{type:"button",className:"studio-book-button",onClick:()=>setOpen(true)},"+ จองห้องซ้อม"))),
             sub === "finance" && (React.createElement(React.Fragment, null,
                 React.createElement(Glass, { className: "p-4" },
                     React.createElement("div", { className: "flex items-center gap-1.5 p-1.5 rounded-2xl mb-4", style: { background: T.surf2, border: `1px solid ${T.border}` } }, [["total", "รวมทั้งหมด"], ["month", "รายเดือน"]].map(([k, l]) => {
@@ -13902,7 +13905,7 @@ function allocationDateAfter(day, months) {
                     [["รายได้", income, "income"], ["รายจ่าย", expense, "expense"], ["เงินสุทธิ", income-expense, "net"]].map(([label, value, kind]) =>
                         React.createElement("div", { key:kind, className:"balance-metric " + kind },
                             React.createElement("dt", null, label),
-                            React.createElement("dd", null, fmtBaht(value)))))),
+                            React.createElement("dd", {style:{"--amount-size":(150 / fmtBaht(value).length)+"cqw"}}, fmtBaht(value)))))),
             React.createElement("section", { className: "finance-panel p-3 rounded-2xl", style: { order:2,minWidth:0,background:T.surf,border:`1px solid ${T.border}` } },
                 React.createElement("div",{className:"flex items-center justify-between gap-2"},
                     React.createElement("div",{className:"flex items-center gap-2 text-xs font-extrabold"},React.createElement(Star,{size:16,style:{color:T.green}}),"บัญชีโปรด"),
@@ -14065,7 +14068,7 @@ function allocationDateAfter(day, months) {
             ...parts.map(part=>part.recipient?"เงินส่วนของผู้อื่น":part.label)
         ].filter(Boolean));
         const count=Math.max(partCount,row.expenseItems?.length||0,parts.length,row.bankLineParts?.length||0,1);
-        if(count<3 && categories.size<3)return "";
+        if(count<2 && categories.size<2)return "";
         return Math.max(categories.size,1)+" หมวด · "+count+" รายการ";
     }
     function StatementDayRows({ date, rows, accounts, onOpen, onReorder }) {
@@ -14103,8 +14106,8 @@ function allocationDateAfter(day, months) {
                                 outline:active||armed?`1px solid ${T.blue}`:"none",outlineOffset:-1}},
                             h("span",{className:"statement-copy"},
                                 h("span",{className:"statement-meta statement-title"},h("strong",null,heading),(summary||breakdown.length>0)?banner:null),
-                                h("span",{className:"statement-meta"},summary||category,!summary&&breakdown.length===0&&banner),
-                                !summary && breakdown.map((line,i)=>h("small",{key:i,className:"statement-part"},line)),
+                                h("span",{className:"statement-meta"},summary||(category!==heading?category:null),!summary&&breakdown.length===0&&banner),
+                                !summary && breakdown.length===1 && h("small",{className:"statement-part"},breakdown[0]),
                                 flow!=="none" && h("small",{"data-investment-flow":flow},INVESTMENT_FLOWS[flow])),
                             h("span",{className:"statement-value",style:{color:transfer?T.blue:row.dir==="in"?"#00662E":"#B22135"}},
                                 twoAmounts?h(React.Fragment,null,h("span",null,"−"+moneyIn(t.amount,fc)),h("span",null,"→ +"+moneyIn(transferReceived(t),tc))):
