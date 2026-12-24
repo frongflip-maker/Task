@@ -5249,7 +5249,16 @@ function allocationDateAfter(day, months) {
                     error && h("p",{role:"alert",style:{color:T.red}},error)));
     }
 
-    function nativeAccountBalance(account, transactions, payments, onMovement, asOf=dkey(new Date())) {
+    // ส่วนของบิลรายจ่ายที่หักจากบัญชีย่อยห้องซ้อมจริง
+function pocketChildPart(t) {
+  if (t?.kind !== "out" || !t.pocketAccountId) return 0;
+  return Math.max(0, Math.min(Number(t.amount) || 0, Number(t.pocketSplit?.studio) || 0));
+}
+// ยอดที่บัญชีย่อยอื่นช่วยจ่ายในบิลเดียวกัน
+function billFundingRows(t) {
+  return t?.kind === "out" && Array.isArray(t.funding) ? t.funding.filter(r => r?.accountId && Number(r.amount) > 0) : [];
+}
+function nativeAccountBalance(account, transactions, payments, onMovement, asOf=dkey(new Date())) {
         let balance = 0;
         const add = (delta,date,row) => { balance += delta; if (onMovement) onMovement(delta,date,row); };
         add(Number(account?.startBalance) || 0,"");
@@ -5266,7 +5275,14 @@ function allocationDateAfter(day, months) {
             if (t.kind === "transfer") {
                 if (t.fromAccountId === account.id) add(-(Number(t.amount) || 0),t.date,t);
                 if (t.toAccountId === account.id) add(transferReceived(t),t.date,t);
-            } else if (t.accountId === account.id) add((t.kind === "in" ? 1 : -1) * nativeAmount(t),t.date,t);
+            } else {
+  const childPart = pocketChildPart(t);
+  const funding = billFundingRows(t);
+  const funded = funding.reduce((sum,r) => sum + Number(r.amount), 0);
+  if (t.accountId === account.id) add((t.kind === "in" ? 1 : -1) * nativeAmount(t) + childPart + funded,t.date,t);
+  funding.forEach(r => { if (r.accountId === account.id) add(-Number(r.amount),t.date,t); });
+  if (childPart && t.pocketAccountId === account.id) add(-childPart,t.date,t);
+}
             if (t.kind === "in") (t.recipientSplits || []).filter(a => a.settled && (a.settledAccountId || t.accountId) === account.id).forEach(a => add(-(Number(a.amount) || 0),a.settledDate || t.date));
         });
         return balance;
@@ -6802,7 +6818,9 @@ function allocationDateAfter(day, months) {
                 if (t.pocketOwner !== "studio") return;
                 if (t.fromAccountId === accountId) value -= Number(t.amount)||0;
                 if (t.toAccountId === accountId) value += transferReceived(t);
-            } else if (t.accountId === accountId) {
+            } else if (t.kind === "out" && t.pocketAccountId) {
+  if (t.pocketAccountId === accountId) value -= pocketChildPart(t);
+} else if (t.accountId === accountId) {
                 if (t.kind === "out") value -= studioBillPart(t);
                 else if (t.kind === "in") {
                     if (t.moneyType === "reimbursement" && t.linkedExpenseId) {
@@ -11112,6 +11130,8 @@ function allocationDateAfter(day, months) {
     }) {
       const [expensePocket,setExpensePocket]=useState(initial?.pocketSplit ? Number(initial.pocketSplit.studio)===0?"personal":Number(initial.pocketSplit.personal)===0?"studio":"mixed" : initial?.studioExpense||studioMode?"studio":"personal");
       const [studioPart,setStudioPart]=useState(String(initial?.pocketSplit?.studio??""));
+const [pocketTouched,setPocketTouched]=useState(false);
+const [fundingDraft,setFundingDraft]=useState(()=>(initial?.funding||[]).map(r=>({accountId:r.accountId,amount:String(r.amount)})));
       const [transferPocket,setTransferPocket]=useState(initial?.pocketOwner||"personal");
       const paymentEditMode = !!initialIncomeSourcePayment;
       const effectiveInitialIncomeSourceId = initialIncomeSourcePayment?.incomeSourceId || initialIncomeSourceId || "";
@@ -11609,7 +11629,28 @@ function allocationDateAfter(day, months) {
               onwardValid;
       const billStudio = expensePocket==="studio"?Number(f.amount)||0:expensePocket==="mixed"?Number(studioPart):0;
       const billPersonal = (Number(f.amount)||0)-billStudio;
-      const pocketValid = f.kind!=="out" || (Number.isFinite(billStudio)&&billStudio>=0&&billPersonal>=0);
+      // รายการเก่าที่ยังไม่ผูกบัญชีย่อย จะผูกก็ต่อเมื่อผู้ใช้กดแก้การแบ่งเอง
+const pocketLinkAllowed = !editMode || !!initial?.pocketAccountId || pocketTouched;
+const pocketChild = f.kind==="out" && pocketLinkAllowed ? accounts.find(a=>a.parentAccountId===f.accountId && (a.id===initial?.pocketAccountId || (a.pocketEnabled && !a.archived && accountCurrency(a)==="THB" && !isInvestmentAccount(a)))) || null : null;
+const pocketParent = pocketChild ? accounts.find(a=>a.id===f.accountId) : null;
+const pocketOthers = (transactions||[]).filter(t=>!(editMode && t.id===initial.id));
+const leftOf = account => account ? Math.round(nativeAccountBalance(account,pocketOthers,payments||[])*100)/100 : 0;
+const mainAccount = accounts.find(a=>a.id===f.accountId);
+const fundingChoices = f.kind==="out" && mainAccount ? accounts.filter(a=>a.parentAccountId===mainAccount.id && a.id!==pocketChild?.id && accountCurrency(a)==="THB" && ((initial?.funding||[]).some(r=>r.accountId===a.id) || (!a.pocketEnabled && !a.archived && !isInvestmentAccount(a)))) : [];
+const fundingRows = fundingDraft.filter(r=>fundingChoices.some(a=>a.id===r.accountId));
+const fundingSum = Math.round(fundingRows.reduce((sum,r)=>sum+(Number(r.amount)||0),0)*100)/100;
+const mainPay = Math.round(((Number(f.amount)||0)-(pocketChild?billStudio:0)-fundingSum)*100)/100;
+const pocketMainLeft = leftOf(pocketParent);
+const pocketRoomLeft = leftOf(pocketChild);
+const shortRow = fundingRows.find(r=>Number(r.amount)>leftOf(accounts.find(a=>a.id===r.accountId))+.009);
+const pocketError = f.kind!=="out" ? ""
+  : !(Number.isFinite(billStudio)&&billStudio>=0&&billPersonal>=0) ? "ส่วนห้องซ้อมต้องอยู่ระหว่าง 0 ถึงยอดบิลรวม"
+  : fundingRows.some(r=>!(Number(r.amount)>0)) ? "กรอกยอดของบัญชีย่อยที่เลือกให้ครบ"
+  : fundingRows.length && mainPay<-.009 ? "ยอดจากบัญชีย่อยรวมกันเกินยอดบิล"
+  : shortRow ? `เงินใน ${accounts.find(a=>a.id===shortRow.accountId)?.name} ไม่พอ`
+  : pocketChild && billStudio>pocketRoomLeft+.009 ? `เงินใน ${pocketChild.name} ไม่พอ`
+  : (pocketChild || fundingRows.length) && mainPay>leftOf(mainAccount)+.009 ? "เงินส่วนบัญชีหลักไม่พอ" : "";
+const pocketValid = !pocketError;
       const initialAdvancedOpen = !!(
         initial &&
         (Number(initial.reimbursableAmount) > 0 ||
@@ -11654,7 +11695,7 @@ function allocationDateAfter(day, months) {
       const closeAfterSave = () => { clearDraft(); onClose(); };
       const saveDraft = () => {
         const value = {version:1, savedAt:new Date().toISOString(), f, linkedIncomeSourceId, linkedPaymentType, linkedAllocations, splitAccounts,
-          studioBookingForm, expensePocket, studioPart, transferPocket, transferOnward, onwardAccountId, onwardNote, advancedOpen};
+          studioBookingForm, expensePocket, studioPart, transferPocket, transferOnward, onwardAccountId, onwardNote, advancedOpen, fundingDraft, pocketTouched};
         try { localStorage.setItem(draftKey, JSON.stringify(value)); setSavedDraft(value); setDraftMessage("เซฟดราฟแล้ว · ยังไม่ลงบัญชี"); }
         catch { setDraftMessage("เซฟดราฟไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม"); }
       };
@@ -11664,7 +11705,7 @@ function allocationDateAfter(day, months) {
         if (value.linkedIncomeSourceId && !incomeSources.some(source => source.id === value.linkedIncomeSourceId)) { setDraftMessage("งานที่ดราฟนี้เชื่อมไว้ถูกลบแล้ว กรุณาตรวจรายการเดิม"); return; }
         setF(value.f); setLinkedIncomeSourceId(value.linkedIncomeSourceId || ""); setLinkedPaymentType(value.linkedPaymentType || "full");
         setLinkedAllocations(value.linkedAllocations); setSplitAccounts(!!value.splitAccounts);
-        setStudioBookingForm(value.studioBookingForm); setExpensePocket(value.expensePocket); setStudioPart(value.studioPart);
+        setStudioBookingForm(value.studioBookingForm); setExpensePocket(value.expensePocket); setStudioPart(value.studioPart); setFundingDraft(value.fundingDraft||[]); setPocketTouched(!!value.pocketTouched);
         setTransferPocket(value.transferPocket); setTransferOnward(!!value.transferOnward); setOnwardAccountId(value.onwardAccountId); setOnwardNote(value.onwardNote || "");
         setAdvancedOpen(!!value.advancedOpen); setReceiptError(""); setDupConfirm(false); setDraftMessage("ดึงดราฟแล้ว · ตรวจข้อมูลก่อนบันทึก");
       };
@@ -13121,11 +13162,18 @@ function allocationDateAfter(day, months) {
                     ),
                 ),
             ),
-        !isTransfer && f.kind === "out" && (advancedOpen || studioMode || expensePocket !== "personal" || accounts.find(a => a.id === f.accountId)?.pocketEnabled) && React.createElement("div", { style: { marginBottom: 14 } },
+        !isTransfer && f.kind === "out" && fundingChoices.length>0 && React.createElement("div", { style: { marginBottom: 14 } },
+  React.createElement(Label, null, "จ่ายร่วมจากบัญชีย่อยอื่น"),
+  React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 } }, fundingChoices.map(a => { const on = fundingRows.some(r=>r.accountId===a.id); return React.createElement("button", { key: a.id, type: "button", "aria-pressed": on, onClick: () => setFundingDraft(rows => on ? rows.filter(r=>r.accountId!==a.id) : [...rows,{accountId:a.id,amount:""}]), style: { padding: "9px 12px", borderRadius: 10, fontSize: 12, fontWeight: 700, background: on ? hex(T.purple,.12) : T.surf2, color: on ? T.purple : T.sub, border: `1px solid ${on ? T.purple : T.border}` } }, a.name); })),
+  fundingRows.map(r => { const a = fundingChoices.find(x=>x.id===r.accountId); return React.createElement(Input, { key: r.accountId, label: `จาก ${a.name} (บาท) · มี ${moneyIn(leftOf(a))}`, type: "number", value: r.amount, onChange: v => setFundingDraft(rows => rows.map(x=>x.accountId===r.accountId?{...x,amount:v}:x)), placeholder: "0" }); }),
+  fundingRows.length>0 && React.createElement("p", { style: { color: pocketValid ? T.sub : T.red, fontSize: 11 } }, pocketError || `จาก ${mainAccount.name} ${moneyIn(mainPay)}${pocketChild && billStudio>0 ? ` · ${pocketChild.name} ${moneyIn(billStudio)}` : ""}`)),
+!isTransfer && f.kind === "out" && (advancedOpen || studioMode || expensePocket !== "personal" || accounts.find(a => a.id === f.accountId)?.pocketEnabled || pocketChild) && React.createElement("div", { style: { marginBottom: 14 } },
             React.createElement(Label, null, "หักเงินจากส่วนไหน"),
-            React.createElement("div", { style: { display: "flex", gap: 6, marginBottom: 8 } }, [["personal", "ส่วนตัว"], ["studio", "ห้องซ้อม"], ["mixed", "แบ่งกัน"]].map(([value, label]) => React.createElement("button", { key: value, type: "button", onClick: () => setExpensePocket(value), style: { flex: 1, padding: "10px 5px", borderRadius: 10, fontSize: 12, fontWeight: 700, background: expensePocket === value ? hex(T.purple,.12) : T.surf2, color: expensePocket === value ? T.purple : T.sub, border: `1px solid ${expensePocket === value ? T.purple : T.border}` } }, label))),
-            expensePocket === "mixed" && React.createElement(Input, { label: "ส่วนห้องซ้อม (บาท)", type: "number", value: studioPart, onChange: setStudioPart, placeholder: "เช่น 600" }),
-            expensePocket === "mixed" && React.createElement("p", { style: { color: pocketValid ? T.sub : T.red, fontSize: 11 } }, pocketValid ? `ห้องซ้อม ${moneyIn(billStudio)} · ส่วนตัว ${moneyIn(billPersonal)}` : "ส่วนห้องซ้อมต้องอยู่ระหว่าง 0 ถึงยอดบิลรวม")),
+            React.createElement("div", { style: { display: "flex", gap: 6, marginBottom: 8 } }, [["personal", "ส่วนตัว"], ["studio", "ห้องซ้อม"], ["mixed", "แบ่งกัน"]].map(([value, label]) => React.createElement("button", { key: value, type: "button", onClick: () => { setExpensePocket(value); setPocketTouched(true); }, style: { flex: 1, padding: "10px 5px", borderRadius: 10, fontSize: 12, fontWeight: 700, background: expensePocket === value ? hex(T.purple,.12) : T.surf2, color: expensePocket === value ? T.purple : T.sub, border: `1px solid ${expensePocket === value ? T.purple : T.border}` } }, label))),
+            expensePocket === "mixed" && pocketChild && React.createElement(Input, { label: `จาก ${pocketParent.name} (บาท)`, type: "number", value: studioPart===""?"":String(mainPay), onChange: v => { setPocketTouched(true); setStudioPart(v===""?"":String(Math.round(((Number(f.amount)||0)-fundingSum-Number(v))*100)/100)); }, placeholder: "เช่น 400" }),
+expensePocket === "mixed" && React.createElement(Input, { label: pocketChild ? `จาก ${pocketChild.name} (บาท)` : "ส่วนห้องซ้อม (บาท)", type: "number", value: studioPart, onChange: v => { setPocketTouched(true); setStudioPart(v); }, placeholder: pocketChild ? "เช่น 100" : "เช่น 600" }),
+pocketChild && React.createElement("p", { style: { color: T.sub, fontSize: 11 } }, `ใช้ได้: ${pocketParent.name} ${moneyIn(pocketMainLeft)} · ${pocketChild.name} ${moneyIn(pocketRoomLeft)}`),
+(expensePocket === "mixed" || pocketError) && React.createElement("p", { style: { color: pocketValid ? T.sub : T.red, fontSize: 11 } }, pocketError || `ห้องซ้อม ${moneyIn(billStudio)} · ส่วนตัว ${moneyIn(billPersonal)}`)),
         pocketRouting && f.kind === "in" && React.createElement("p",{className:"text-[11px] mb-3 leading-relaxed",style:{color:T.muted}},"บัญชีนี้แยกกระเป๋าอยู่ หากต้องโอนต่อ ให้บันทึกรับเงินก่อน แล้วใช้เมนูโอนย้ายเพื่อเลือกว่าส่วนตัวหรือห้องซ้อม"),
         isTransfer && (fromAcc?.pocketEnabled||toAcc?.pocketEnabled||initial?.pocketOwner==="studio")&&React.createElement(TxnSectionCard,{title:"ส่วนของเงินที่โอน",subtitle:"ย้ายเงินจริงระหว่างบัญชี โดยรักษาว่าเงินเป็นของส่วนไหน",color:T.purple},React.createElement(FinanceSelect,{label:"เงินโอนเป็นของ",value:transferPocket,options:{personal:"ส่วนตัว",studio:"Blurryroom Studio"},onChange:setTransferPocket})),
         !linkedIncomeSource && !isTransfer && (f.sharedExpense || f.splitExpense || f.sharedIncome || transferOnward || linkedAllocations.length > 1) && (f.kind === "out" && f.splitExpense
@@ -13418,6 +13466,8 @@ function allocationDateAfter(day, months) {
                         : [],
                     studioExpense: f.kind === "out" ? billStudio>0 : undefined,
                     pocketSplit: f.kind === "out" ? {studio:billStudio,personal:billPersonal} : undefined,
+pocketAccountId: pocketChild && billStudio>0 ? pocketChild.id : undefined,
+funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId:r.accountId,amount:Number(r.amount)})) : undefined,
                     fixedCostId: editMode ? initial?.fixedCostId || undefined : undefined,
                     note: f.note.trim(),
                   },
@@ -14009,7 +14059,7 @@ function allocationDateAfter(day, months) {
         if (selected === "all") return true;
         const ids = new Set([selected]);
         if (includeChildren) accounts.filter(a => a.parentAccountId === selected).forEach(a => ids.add(a.id));
-        return (row.raw?.kind === "transfer" ? [row.raw.fromAccountId,row.raw.toAccountId] : [row.accountId]).some(id => ids.has(id));
+        return (row.raw?.kind === "transfer" ? [row.raw.fromAccountId,row.raw.toAccountId] : [row.accountId,row.raw?.pocketAccountId,...billFundingRows(row.raw).map(r=>r.accountId)]).some(id => ids.has(id));
     }
     function collapseLedgerFees(rows) {
         const parents = new Set(rows.filter(r => r.raw?.kind === "transfer").map(r => r.raw.id));
@@ -14808,7 +14858,7 @@ function allocationDateAfter(day, months) {
                 paymentAllocationRows(payment).filter(allocation => allocation.role === "pass_through" && allocation.settled && allocation.settledAccountId === accountId).forEach(() => count += 1);
             });
             transactions.forEach(transaction => {
-                if (transaction.accountId === accountId || transaction.fromAccountId === accountId || transaction.toAccountId === accountId)
+                if (transaction.accountId === accountId || transaction.pocketAccountId === accountId || billFundingRows(transaction).some(r => r.accountId === accountId) || transaction.fromAccountId === accountId || transaction.toAccountId === accountId)
                     count += 1;
                 (transaction.recipientSplits || []).forEach(split => { if (split.settledAccountId === accountId) count += 1; });
             });
