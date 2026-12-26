@@ -18169,12 +18169,20 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
         });
         const save=next=>{ setRows(next); try { localStorage.setItem(KEY,JSON.stringify(next)); } catch (e) {} };
         const change=(id,field,value)=>save(rows.map(r=>r.id===id?{...r,[field]:value}:r));
-        const total=Math.max(0,Number(principal)||0);
+        const total=Math.round(Math.max(0,Number(principal)||0));
         const usedPct=Math.round(rows.reduce((sum,r)=>sum+Math.max(0,Number(r.pct)||0),0)*100)/100;
         const leftPct=Math.round((100-usedPct)*100)/100;
-        const baht=n=>"฿"+n.toLocaleString("en-US",{maximumFractionDigits:2});
+        const baht=n=>"฿"+n.toLocaleString("en-US",{maximumFractionDigits:0});
         const cols="minmax(0,1fr) 58px 84px 24px";
         const box={width:"100%",minWidth:0,fontSize:16,padding:"8px",borderRadius:10,border:`1px solid ${T.border}`,background:T.surf,color:T.text};
+        // แจกเป็นบาทเต็ม: ปัดลงก่อน แล้วแจกบาทที่เหลือให้ช่องที่มีเศษมากที่สุด
+        const exact=rows.map(r=>total*Math.max(0,Number(r.pct)||0)/100);
+        const shares=exact.map(n=>usedPct>100?Math.round(n):Math.floor(n+1e-9));
+        if(usedPct<=100){
+            let spare=Math.round(total*usedPct/100)-shares.reduce((sum,n)=>sum+n,0);
+            exact.map((n,i)=>[n-shares[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,i])=>{ if(spare>0&&exact[i]>0){ shares[i]+=1; spare-=1; } });
+        }
+        const leftBaht=total-shares.reduce((sum,n)=>sum+n,0);
         const h=React.createElement;
         return open ? h(Sheet,{title:"คำนวณแบ่งเงิน",onClose},
                 h(Input,{label:"เงินต้น (บาท)",type:"number",value:principal,onChange:setPrincipal,placeholder:"เช่น 2000"}),
@@ -18183,11 +18191,11 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                 rows.map((r,i)=>h("div",{key:r.id,style:{display:"grid",gridTemplateColumns:cols,gap:6,alignItems:"center",marginBottom:8}},
                     h("input",{type:"text","aria-label":`ชื่อช่อง ${i+1}`,defaultValue:r.name,placeholder:"ชื่อ",onChange:e=>change(r.id,"name",e.target.value),style:box}),
                     h("input",{type:"number",inputMode:"decimal","aria-label":`เปอร์เซ็นต์ช่อง ${i+1}`,value:r.pct,placeholder:"%",onChange:e=>change(r.id,"pct",e.target.value),style:{...box,textAlign:"right"}}),
-                    h("strong",{style:{textAlign:"right",fontSize:13,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}},baht(total*Math.max(0,Number(r.pct)||0)/100)),
+                    h("strong",{style:{textAlign:"right",fontSize:13,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}},baht(shares[i])),
                     h("button",{type:"button","aria-label":`ลบช่อง ${i+1}`,onClick:()=>save(rows.filter(x=>x.id!==r.id)),style:{color:T.red,fontWeight:700,padding:"8px 0"}},"✕"))),
                 h("button",{type:"button",className:"ios-link",onClick:()=>save([...rows,newRow()])},"+ เพิ่มช่อง"),
                 h("p",{role:"status",style:{marginTop:10,fontWeight:700,color:leftPct<0?T.red:T.sub}},
-                    leftPct<0 ? `เกิน 100% อยู่ ${-leftPct}% (${baht(total*-leftPct/100)})` : `แบ่งแล้ว ${usedPct}% · เหลือ ${leftPct}% (${baht(total*leftPct/100)})`)) : null;
+                    leftPct<0 ? `เกิน 100% อยู่ ${-leftPct}% (${baht(Math.abs(leftBaht))})` : `แบ่งแล้ว ${usedPct}% · เหลือ ${leftPct}% (${baht(leftBaht)})`)) : null;
     }
     function Input({ label, value, onChange, placeholder, type = "text" }) {
         const inputRef=useNativeTextCommit(value,onChange);
