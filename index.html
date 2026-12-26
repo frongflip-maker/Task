@@ -1002,7 +1002,7 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
   --sage-ink:#252336;
   --sage-secondary:#504D60;
   --sage-muted:#696474;
-  --sage-brand:#742692;
+  --sage-brand:#484383;
   --sage-focus:#615DAE;
   --sage-edge:#AAA5BB;
   --sage-pale:#E9E6FA;
@@ -1073,7 +1073,7 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .ledger-filter-fields select,.ledger-filter-fields input[type=search] {min-height:46px;padding:9px 12px;border:1px solid var(--sage-line);border-radius:12px;background:var(--sage-inset);color:var(--sage-ink);font-size:16px;font-weight:400}
 </style>
 <style>
-:root{--sage-canvas:#f8f6ef;--sage-paper:white;--sage-soft:#eee8f2;--sage-brand:#742692;--ui-font:-apple-system,BlinkMacSystemFont,Thonburi,"Noto Sans Thai",sans-serif}
+:root{--sage-canvas:#f8f6ef;--sage-paper:white;--sage-soft:#ecebf7;--sage-brand:#484383;--ui-font:-apple-system,BlinkMacSystemFont,Thonburi,"Noto Sans Thai",sans-serif}
 .ios-head{display:flex;align-items:center;justify-content:space-between;gap:12px;order:-4;min-height:51px}
 .ios-head h1,.app-shell main h1.text-2xl{font-size:clamp(29px,7vw,36px);line-height:1.22;font-weight:750;letter-spacing:-.035em}
 .ios-head p{color:var(--sage-secondary);margin-top:4px;font-size:14px}
@@ -1129,7 +1129,7 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .ios-agenda>div{gap:12px;padding:12px 14px}
 .ios-agenda>div>div:last-child{min-width:0;padding:0}
 .ios-agenda .truncate{white-space:normal;overflow-wrap:anywhere}
-.studio-queue-banner.calendar-banner{background:#f1ebf7!important;color:var(--sage-ink);border-radius:0}
+.studio-queue-banner.calendar-banner{background:#ecebf7!important;color:var(--sage-ink);border-radius:0}
 .studio-queue-banner .app-date-bar{color:var(--sage-brand)!important;--date-step-bg:#ffffffb8!important}
 .studio-queue-banner .banner-caption,.studio-queue-banner .studio-next small{color:var(--sage-secondary)}
 .studio-queue-banner .banner-caption h2{color:var(--sage-ink)}
@@ -1141,7 +1141,7 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .queue-booking-copy small{margin-top:3px;color:var(--sage-secondary);font-size:13px;line-height:1.45}
 .queue-payment{display:flex;align-items:center;justify-content:end;gap:4px;max-width:8rem;text-align:end;font-size:12px;font-weight:650;overflow-wrap:anywhere}
 .queue-payment svg{flex:none}.studio-queue-body details[open] .queue-payment svg{transform:rotate(180deg)}
-.st-day>.st-date{color:var(--sage-brand);background:#f1ebf7}
+.st-day>.st-date{color:var(--sage-brand);background:#ecebf7}
 @media(max-width:430px){
     .ios-agenda>div,.studio-queue-line{gap:8px}
     .schedule-time{width:4.45rem}
@@ -1186,6 +1186,19 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .statement-value{justify-items:end;align-content:center;row-gap:4px}
 .statement-value .statement-meta{justify-content:flex-end}
 .statement-meta:empty{display:none}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ui-font:"Prompt",-apple-system,BlinkMacSystemFont,Thonburi,"Noto Sans Thai",sans-serif;--card-shadow:0 8px 24px rgba(48,45,94,.09)}
+body,.app-shell{font-family:var(--ui-font)}
+.st-day,.due-group,.finance-panel,.ui-portfolio-accounts,.today-task-group,.pf-day-list,.pf-assets{border-radius:22px!important;box-shadow:var(--card-shadow)!important}
+.day-banner,.balance-banner{border-radius:28px;box-shadow:0 12px 28px rgba(48,45,94,.22)!important}
+.form-save,.studio-book-button,.ios-add{border-radius:999px!important}
+.account-shortcuts .shortcut-icon{border-radius:18px}
+.ios-dock{bottom:calc(8px + env(safe-area-inset-bottom))!important;width:calc(100% - 20px)!important;padding:4px 6px!important;border:1px solid var(--sage-line)!important;border-radius:28px;background:#fffffff5!important;box-shadow:0 10px 28px rgba(48,45,94,.18)}
+.ios-dock>div{grid-template-columns:repeat(5,1fr)!important}
+.ios-dock button[aria-current=page]{background:var(--sage-soft);border-radius:20px}
+.ios-dock .dock-add span{display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--banner);color:#fff;font-size:28px;line-height:1;box-shadow:0 6px 16px rgba(48,45,94,.35);border:3px solid #fff}
 </style>
 </head>
 <body>
@@ -1321,7 +1334,7 @@ try {
     const T = {
         bg: "#F8F6EF", surf: "#FFFFFF", surf2: "#F2F0EA", border: "#DFDCD6",
         text: "#252336", sub: "#504D60", muted: "#696474",
-        purple: "#742692", blue: "#285A9C", green: "#206A4E", orange: "#A24A1A",
+        purple: "#484383", blue: "#285A9C", green: "#206A4E", orange: "#A24A1A",
         red: "#B63E52", cyan: "#207777", gold: "#906913", pink: "#AB416F",
         violet: "#7653A5", indigo: "#525E99", slate: "#59667E", gray: "#616B7A",
     };
@@ -8757,9 +8770,9 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 libraryPick && React.createElement(EventModal, { events: events, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, mode: "add", defaultDate: sel, initial: taskToEventDraft(libraryPick, sel), onClose: () => setLibraryPick(null), onSave: evs => { evs.forEach(addEvent); setLibraryPick(null); }, onSaveSeries: evs => { evs.forEach(addEvent); setLibraryPick(null); } }),
                 ["income", "no-income"].includes(addSheet) && React.createElement(EventModal, { events: events, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, mode: "add", eventKind: addSheet, defaultDate: sel, onClose: () => setAddSheet(null), onSave: evs => { evs.forEach(addEvent); setAddSheet(null); } }),
                 !chromeless && React.createElement("nav",{className:"ios-dock","aria-label":"เมนูหลัก"},
-                    React.createElement("div",null,NAV.map(([id,Icon,label])=>React.createElement("button",{
+                    React.createElement("div",null,((items)=>[...items.slice(0,2),React.createElement("button",{key:"add",type:"button",className:"dock-add","aria-label":"บันทึกรายการ",onClick:openActions},React.createElement("span",{"aria-hidden":true},"+"),"บันทึก"),...items.slice(2)])(NAV.map(([id,Icon,label])=>React.createElement("button",{
                         key:id,type:"button","aria-current":dockTab===id?"page":undefined,onClick:()=>{if(id==="budget" && tab==="budget"){setBudgetVisit(v=>v+1);window.scrollTo(0,0);}setTab(id);}
-                    },React.createElement(Icon,{size:21}),label)))))));
+                    },React.createElement(Icon,{size:21}),label))))))));
     }
     /* Single source of truth for the bell list and the home-screen badge.
        Returns plain data; Today attaches the tap actions by kind. */
