@@ -14052,26 +14052,60 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                 h("strong",null,item.short||item.title),item.short&&h("small",null,"(ตามหมวดหมู่)")))),
             h(SplitCalculator,{open:splitOpen,onClose:()=>setSplitOpen(false)}));
     }
-    /* ครอปกลางเป็นจัตุรัส ย่อเหลือ 128px ก่อนเก็บลงบัญชี */
+    /* วาดรูปลงกรอบจัตุรัส: zoom 1 = เต็มกรอบพอดี, x/y เป็นสัดส่วนของกรอบ */
+    function drawAvatar(canvas,img,view) {
+        const size=canvas.width, ctx=canvas.getContext("2d");
+        const scale=size/Math.min(img.width,img.height)*view.zoom, w=img.width*scale, hgt=img.height*scale;
+        ctx.fillStyle="#fff"; ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img,(size-w)/2+view.x*size,(size-hgt)/2+view.y*size,w,hgt);
+    }
+    const avatarZoom = z => Math.min(4,Math.max(.4,z));
+    function AvatarCropper({ img, onCancel, onDone }) {
+        const h=React.createElement;
+        const [view,setView]=useState({zoom:1,x:0,y:0});
+        const canvas=React.useRef(null), pointers=React.useRef(new window.Map());
+        useEffect(()=>{ if(canvas.current) drawAvatar(canvas.current,img,view); },[img,view]);
+        const down=e=>{ e.currentTarget.setPointerCapture?.(e.pointerId); pointers.current.set(e.pointerId,[e.clientX,e.clientY]); };
+        const up=e=>pointers.current.delete(e.pointerId);
+        const move=e=>{
+            const map=pointers.current, prev=map.get(e.pointerId);
+            if(!prev) return;
+            const size=e.currentTarget.getBoundingClientRect().width||240;
+            const other=[...map.entries()].find(([id])=>id!==e.pointerId)?.[1];
+            const next=[e.clientX,e.clientY];
+            map.set(e.pointerId,next);
+            if(other){
+                const before=Math.hypot(prev[0]-other[0],prev[1]-other[1]), after=Math.hypot(next[0]-other[0],next[1]-other[1]);
+                if(before>0) setView(v=>({...v,zoom:avatarZoom(v.zoom*after/before)}));
+            }else setView(v=>({...v,x:v.x+(next[0]-prev[0])/size,y:v.y+(next[1]-prev[1])/size}));
+        };
+        const save=()=>{ const out=document.createElement("canvas"); out.width=out.height=128; drawAvatar(out,img,view); onDone(out.toDataURL("image/jpeg",.85)); };
+        const sheet=h(Sheet,{title:"จัดรูป",onClose:onCancel},
+            h("canvas",{ref:canvas,width:480,height:480,onPointerDown:down,onPointerMove:move,onPointerUp:up,onPointerCancel:up,"aria-label":"ลากเพื่อขยับรูป",
+                style:{display:"block",width:240,height:240,margin:"0 auto",borderRadius:"50%",border:`2px solid ${T.border}`,touchAction:"none",cursor:"grab"}}),
+            h("label",{style:{display:"flex",alignItems:"center",gap:10,margin:"16px 0",fontSize:20,color:T.sub}},"−",
+                h("input",{type:"range",min:.4,max:4,step:.01,value:view.zoom,"aria-label":"ซูม",onChange:e=>setView(v=>({...v,zoom:Number(e.target.value)})),style:{flex:1}}),"+"),
+            h("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}},
+                h("button",{type:"button",onClick:onCancel,style:{minHeight:44,borderRadius:99,background:T.surf2,fontWeight:700}},"ยกเลิก"),
+                h("button",{type:"button",onClick:save,style:{minHeight:44,borderRadius:99,background:T.purple,color:"#fff",fontWeight:700}},"ใช้รูปนี้")));
+        return typeof ReactDOM!=="undefined"&&ReactDOM.createPortal ? ReactDOM.createPortal(sheet,document.body) : sheet;
+    }
     function AccountAvatar({ account, onPick }) {
         const h=React.createElement;
+        const [picked,setPicked]=useState(null);
         const load=event=>{
             const file=event.target.files?.[0]; event.target.value="";
             if(!file) return;
             const url=URL.createObjectURL(file), img=new window.Image();
-            img.onload=()=>{
-                const side=Math.min(img.width,img.height), canvas=document.createElement("canvas");
-                canvas.width=canvas.height=128;
-                const ctx=canvas.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,128,128);
-                ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,128,128);
-                URL.revokeObjectURL(url); onPick(account.id,canvas.toDataURL("image/jpeg",.85));
-            };
+            img.onload=()=>{ URL.revokeObjectURL(url); setPicked(img); };
             img.onerror=()=>{ URL.revokeObjectURL(url); window.alert("เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น"); };
             img.src=url;
         };
-        return h("label",{className:"acct-avatar"},
-            h("span",null,account.avatar?h("img",{src:account.avatar,alt:""}):h(Wallet,{size:18})),
-            h("input",{type:"file",accept:"image/*",className:"sr-only","aria-label":"เลือกรูปบัญชี "+account.name,onChange:load}));
+        return h(React.Fragment,null,
+            h("label",{className:"acct-avatar"},
+                h("span",null,account.avatar?h("img",{src:account.avatar,alt:""}):h(Wallet,{size:18})),
+                h("input",{type:"file",accept:"image/*","aria-label":"เลือกรูปบัญชี "+account.name,onChange:load})),
+            picked&&h(AvatarCropper,{img:picked,onCancel:()=>setPicked(null),onDone:data=>{onPick(account.id,data);setPicked(null);}}));
     }
     function BudgetHome({ accounts, transactions, payments, incomeSources = [], income, expense, cashIn, onManageAccount, onAddAccount, onAdd, onOpenStatement, onAvatar }) {
         const usable = spendableAccountTotals(accounts,transactions,payments);
