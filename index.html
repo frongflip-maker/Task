@@ -1187,10 +1187,8 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .statement-value .statement-meta{justify-content:flex-end}
 .statement-meta:empty{display:none}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ui-font:"Prompt",-apple-system,BlinkMacSystemFont,Thonburi,"Noto Sans Thai",sans-serif;--card-shadow:0 8px 24px rgba(48,45,94,.09)}
-body,.app-shell{font-family:var(--ui-font)}
+:root{--card-shadow:0 8px 24px rgba(48,45,94,.09)}
 .st-day,.due-group,.finance-panel,.ui-portfolio-accounts,.today-task-group,.pf-day-list,.pf-assets{border-radius:22px!important;box-shadow:var(--card-shadow)!important}
 .day-banner,.balance-banner{border-radius:28px;box-shadow:0 12px 28px rgba(48,45,94,.22)!important}
 .form-save,.studio-book-button,.ios-add{border-radius:999px!important}
@@ -1199,6 +1197,18 @@ body,.app-shell{font-family:var(--ui-font)}
 .ios-dock>div{grid-template-columns:repeat(5,1fr)!important}
 .ios-dock button[aria-current=page]{background:var(--sage-soft);border-radius:20px}
 .ios-dock .dock-add span{display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--banner);color:#fff;font-size:28px;line-height:1;box-shadow:0 6px 16px rgba(48,45,94,.35);border:3px solid #fff}
+</style>
+<style>
+.acct-list,.acct-share{display:grid;gap:12px;min-width:0}
+.acct-card,.acct-share{background:#fff;border:1px solid var(--sage-line);border-radius:22px;box-shadow:var(--card-shadow);padding:14px}
+.acct-share h2{font-size:14px;font-weight:700}.acct-share p{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:4px}
+.acct-bar{display:block;height:8px;border-radius:99px;background:var(--sage-soft);overflow:hidden}.acct-bar i{display:block;height:100%;background:var(--banner)}
+.acct-head,.acct-child{display:flex;align-items:center;gap:8px;min-width:0}
+.acct-star{min-width:36px;min-height:44px;color:var(--sage-brand)}
+.acct-open{display:grid;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.acct-head .acct-open small{font-size:12px;color:var(--sage-muted)}.acct-head .acct-open b{font-size:24px;margin-top:4px}
+.acct-card summary{margin-top:10px;padding-top:10px;border-top:1px solid var(--sage-line);font-size:12px;color:var(--sage-secondary);cursor:pointer}
+.acct-children{display:grid;gap:8px;margin-top:8px}
+.acct-child{background:var(--sage-soft);border-radius:16px;padding:10px 12px}.acct-child .acct-open{display:flex;justify-content:space-between;gap:8px;font-size:14px;min-height:32px;align-items:center}
 </style>
 </head>
 <body>
@@ -14035,23 +14045,36 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                 h("strong",null,item.short||item.title),item.short&&h("small",null,"(ตามหมวดหมู่)")))),
             h(SplitCalculator,{open:splitOpen,onClose:()=>setSplitOpen(false)}));
     }
-    function BudgetHome({ accounts, transactions, payments, incomeSources = [], income, expense, cashIn, onManageAccount, onAddAccount, onAdd }) {
+    function BudgetHome({ accounts, transactions, payments, incomeSources = [], income, expense, cashIn, onManageAccount, onAddAccount, onAdd, onOpenStatement }) {
         const usable = spendableAccountTotals(accounts,transactions,payments);
         const availableAccounts=accounts.filter(a=>!a.archived);
         const [favoriteId,setFavoriteId]=useState(()=>{try{return localStorage.getItem("taskroutine_favorite_account")||"";}catch{return "";}});
-        const [showAllAccounts,setShowAllAccounts]=useState(false);
         const favorite=availableAccounts.find(a=>a.id===favoriteId)||null;
         const chooseFavorite=id=>{setFavoriteId(id);try{localStorage.setItem("taskroutine_favorite_account",id);}catch{}};
-        const favoriteBalance=favorite?accountDisplayBalance(favorite,accounts,transactions,payments):null;
-        const remainingAccounts=orderedAccounts(availableAccounts).filter(a=>a.id!==favorite?.id);
-        const accountBanner=(account,isFavorite=false)=>{
-            const balance=accountDisplayBalance(account,accounts,transactions,payments);
-            return React.createElement("div",{key:account.id,className:"ui-account-list-row"+(isFavorite?" is-favorite":"")+(accountParent(account,accounts)&&!isFavorite?" is-child":""),style:{background:isFavorite?hex(T.green,.09):T.surf2,border:`1px solid ${isFavorite?hex(T.green,.34):T.border}`}},
-                React.createElement("div",{className:"flex items-center gap-3"},
-                    React.createElement("span",{className:"w-9 h-9 rounded-xl flex items-center justify-center shrink-0",style:{background:isFavorite?hex(T.green,.14):T.surf,color:isFavorite?T.green:T.muted}},React.createElement(Wallet,{size:17})),
-                    React.createElement("span",{className:"min-w-0 flex-1"},React.createElement("strong",{className:"block text-sm truncate"},account.name),React.createElement("small",{className:"block text-[10px] mt-0.5",style:{color:T.muted}},accountCurrency(account)+(isFavorite?" · บัญชีโปรด":" · ยอดเงินรวม"))),
-                    React.createElement("strong",{className:"ui-account-list-value",style:{color:balance<0?T.red:isFavorite?T.green:T.text}},moneyIn(balance,accountCurrency(account))),React.createElement("button",{type:"button",onClick:()=>onManageAccount(account),"aria-label":"แก้ไขบัญชี "+accountLabel(account,accounts),className:"ui-account-edit"},React.createElement(Pencil,{size:16}))));
-        };
+        const h=React.createElement;
+        const money=(account,value)=>moneyIn(value,accountCurrency(account));
+        const roots=availableAccounts.filter(a=>!availableAccounts.some(p=>p.id===a.parentAccountId)).sort((x,y)=>(y.id===favorite?.id)-(x.id===favorite?.id));
+        const families=roots.map(account=>{
+            const children=availableAccounts.filter(c=>c.parentAccountId===account.id);
+            const own=nativeAccountBalance(account,transactions,payments);
+            const total=Math.round(children.filter(c=>accountCurrency(c)===accountCurrency(account)&&!isInvestmentAccount(c)).reduce((sum,c)=>sum+nativeAccountBalance(c,transactions,payments),own)*100)/100;
+            return {account,children,own,total};
+        });
+        const shareRows=families.filter(f=>accountCurrency(f.account)==="THB"&&isSpendableAccount(f.account)&&f.total>0);
+        const shareSum=shareRows.reduce((sum,f)=>sum+f.total,0);
+        const editButton=account=>h("button",{type:"button",className:"ui-account-edit","aria-label":"แก้ไขบัญชี "+accountLabel(account,accounts),onClick:()=>onManageAccount(account)},h(Pencil,{size:16}));
+        const accountCard=({account,children,own,total})=>h("article",{key:account.id,className:"acct-card"},
+            h("div",{className:"acct-head"},
+                h("button",{type:"button",className:"acct-star","aria-label":"ตั้งเป็นบัญชีโปรด "+account.name,"aria-pressed":account.id===favorite?.id,onClick:()=>chooseFavorite(account.id===favorite?.id?"":account.id)},h(Star,{size:16,fill:account.id===favorite?.id?"currentColor":"none"})),
+                h("button",{type:"button",className:"acct-open",onClick:()=>onOpenStatement(account.id,true)},
+                    h("strong",null,account.name),h("small",null,accountCurrency(account)+" · ดู Statement ›"),
+                    h("b",{style:{color:total<0?T.red:T.text}},money(account,total))),
+                editButton(account)),
+            children.length>0&&h("details",{open:children.length<=3},
+                h("summary",null,`บัญชีย่อย ${children.length} · เงินส่วนบัญชีหลัก ${money(account,own)}`),
+                h("div",{className:"acct-children"},children.map(child=>{const value=nativeAccountBalance(child,transactions,payments);return h("div",{key:child.id,className:"acct-child"},
+                    h("button",{type:"button",className:"acct-open",onClick:()=>onOpenStatement(child.id,false)},h("strong",null,child.name),h("b",{style:{color:value<0?T.red:T.text}},money(child,value))),
+                    editButton(child));}))));
         return React.createElement(React.Fragment,null,
             React.createElement("section", { className: "balance-banner", style: { order: 1 } },
                 React.createElement("span", { className: "text-xs font-semibold", style: { color: T.sub } }, "ยอดเงินรวมในบัญชี"),
@@ -14062,18 +14085,28 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                         React.createElement("div", { key:kind, className:"balance-metric " + kind },
                             React.createElement("dt", null, label),
                             React.createElement("dd", null, fmtBaht(value)))))),
-            React.createElement("section", { className: "finance-panel p-3 rounded-2xl", style: { order:2,minWidth:0,background:T.surf,border:`1px solid ${T.border}` } },
-                React.createElement("div",{className:"flex items-center justify-between gap-2"},
-                    React.createElement("div",{className:"flex items-center gap-2 text-xs font-extrabold"},React.createElement(Star,{size:16,style:{color:T.green}}),"บัญชีโปรด"),
-                    React.createElement("button",{type:"button",onClick:()=>setShowAllAccounts(value=>!value),"aria-expanded":showAllAccounts,className:"text-[10px] font-bold py-1 flex items-center gap-1",style:{color:T.purple}},showAllAccounts?"ย่อบัญชี":"บัญชีทั้งหมด",React.createElement(ChevronDown,{size:14,style:{transform:showAllAccounts?"rotate(180deg)":"none",transition:"transform .18s"}}))),
-                availableAccounts.length?React.createElement("select",{value:favorite?.id||"",onChange:e=>chooseFavorite(e.target.value),"aria-label":"เลือกบัญชีโปรด",className:"w-full mt-2 px-3 py-2.5 rounded-xl text-xs font-bold",style:{minWidth:0,background:T.surf2,color:T.text,border:`1px solid ${T.border}`}},React.createElement("option",{value:""},"เลือกบัญชีโปรด"),...availableAccounts.map(a=>React.createElement("option",{key:a.id,value:a.id},accountLabel(a,accounts)))):React.createElement("p",{className:"text-xs mt-2",style:{color:T.muted}},"ยังไม่มีบัญชี"),
-                favorite?React.createElement("div",{className:"mt-2"},accountBanner(favorite,true)):React.createElement("div",{className:"mt-2 p-3 rounded-xl text-xs",style:{background:T.surf2,color:T.muted,border:`1px solid ${T.border}`}},"เลือกบัญชีโปรดเพื่อแสดงยอดบัญชีที่ใช้บ่อย"),
-                showAllAccounts&&React.createElement("div",{className:"ui-account-list mt-2 pt-2","data-testid":"all-accounts-inline",style:{borderTop:`1px solid ${T.border}`}},
-                    remainingAccounts.length?remainingAccounts.map(a=>accountBanner(a,false)):React.createElement("p",{className:"text-xs py-2 text-center",style:{color:T.muted}},"ไม่มีบัญชีอื่น"),React.createElement("button",{type:"button",onClick:onAddAccount,className:"ui-account-add"},React.createElement(Plus,{size:16}),"เพิ่มบัญชี"))),
-            React.createElement("button", { onClick: onAdd, className: "w-full py-3 rounded-xl text-sm font-bold", style: { order: 4, background: T.purple, color: "#fff" } }, "+ บันทึกรายการ"));
+            shareRows.length>1&&h("section",{className:"acct-share",style:{order:2}},
+                h("h2",null,"สัดส่วนเงินแต่ละบัญชี"),
+                shareRows.map(f=>{const pct=Math.round(f.total/shareSum*100);return h("div",{key:f.account.id},
+                    h("p",null,h("span",null,f.account.name),h("strong",null,pct+"%")),
+                    h("span",{className:"acct-bar"},h("i",{style:{width:pct+"%"}})));})),
+            h("section",{className:"acct-list",style:{order:4}},
+                families.length?families.map(accountCard):h("p",{style:{color:T.muted}},"ยังไม่มีบัญชี"),
+                h("button",{type:"button",onClick:onAddAccount,className:"ui-account-add"},h(Plus,{size:16}),"เพิ่มบัญชี")),
+            React.createElement("button", { onClick: onAdd, className: "w-full py-3 rounded-xl text-sm font-bold", style: { order: 5, background: T.purple, color: "#fff" } }, "+ บันทึกรายการ"));
     }
 
 
+    function billShareFor(t, selected, includeChildren, accounts) {
+        if (selected === "all" || t?.kind !== "out" || !(t.pocketAccountId || billFundingRows(t).length)) return null;
+        const ids = new Set([selected]);
+        if (includeChildren) accounts.filter(a => a.parentAccountId === selected).forEach(a => ids.add(a.id));
+        const parts = billFundingRows(t).map(r => [r.accountId,Number(r.amount)]);
+        if (t.pocketAccountId) parts.push([t.pocketAccountId,pocketChildPart(t)]);
+        parts.push([t.accountId,Number(t.amount)-parts.reduce((sum,p)=>sum+p[1],0)]);
+        const share = Math.round(parts.filter(p=>ids.has(p[0])).reduce((sum,p)=>sum+p[1],0)*100)/100;
+        return Math.abs(share-Number(t.amount))<.005 ? null : share;
+    }
     function ledgerAccountMatches(row, selected, includeChildren, accounts) {
         if (selected === "all") return true;
         const ids = new Set([selected]);
@@ -14270,7 +14303,8 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                             h("span",{className:"statement-value",style:{color:transfer?T.blue:row.dir==="in"?"#00662E":"#B22135"}},
                                 banner,
                                 twoAmounts?h(React.Fragment,null,h("span",null,"−"+moneyIn(t.amount,fc)),h("span",null,"→ +"+moneyIn(transferReceived(t),tc))):
-                                    transfer?moneyIn(t.amount,fc):(row.dir==="in"?"+":"−")+moneyIn(row.amount,currency)),
+                                    transfer?moneyIn(t.amount,fc):(row.dir==="in"?"+":"−")+moneyIn(row.displayAmount??row.amount,currency),
+                                    row.displayAmount!=null&&h("small",{style:{display:"block",color:T.muted,fontWeight:500}},"จากบิล "+moneyIn(row.amount,currency))),
                             h("span",{className:"statement-arrow","aria-hidden":true},"›"));
                     }))));
     }
@@ -15076,7 +15110,7 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
             else if(id==="transactions" || id==="due"){
                 setSub(id);
                 if(id==="transactions"){
-                    setLedgerFilters(f=>({...f,period:"month",month:mk}));setLedgerPage(0);
+                    setLedgerFilters(f=>({...f,period:"month",month:mk,account:"all",includeChildren:true}));setLedgerPage(0);
                 }
             }else{setSub("summary");setBudgetView(id);}
             window.scrollTo(0,0);
@@ -15464,7 +15498,7 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                                 React.createElement("button", { onClick: () => setPayFc({ ...fc, remainingAmount: remaining }), className: "px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0", style: { background: hex(T.green, .16), color: T.green, border: `1px solid ${hex(T.green, .5)}` } }, "จ่าย")))))));
                 })())),
                 sub === "summary" && budgetView === "overview" && transactions.some(t => pendingIncomeValuation(t) && monthKey(t.date) === mk) && React.createElement("p", { style: { padding: 12, borderRadius: 12, fontSize: 12, lineHeight: 1.7, background: hex(T.blue,.08), color: T.sub } }, `มีรายรับต่างสกุล ${transactions.filter(t => pendingIncomeValuation(t) && monthKey(t.date) === mk).length} รายการที่ยังไม่ระบุเรท · ยอดเงินจริงเข้าบัญชีแล้ว แต่ยังไม่รวมในรายรับเงินบาท`),
-                rootMode === "accounts" && sub === "summary" && budgetView === "overview" && React.createElement(BudgetHome, { accounts, transactions, payments, incomeSources, income: workIncomeSum, expense: expenseSum, cashIn: cashInSum, month: mk, onManageAccount: setEditAcc, onAddAccount:()=>setEditAcc({id:null,name:"",startBalance:0}), onAdd: () => { setTxnKind("out"); setTxnOpen(true); } }),
+                rootMode === "accounts" && sub === "summary" && budgetView === "overview" && React.createElement(BudgetHome, { accounts, transactions, payments, incomeSources, income: workIncomeSum, expense: expenseSum, cashIn: cashInSum, month: mk, onManageAccount: setEditAcc, onAddAccount:()=>setEditAcc({id:null,name:"",startBalance:0}), onAdd: () => { setTxnKind("out"); setTxnOpen(true); }, onOpenStatement:(account,includeChildren)=>{setLedgerFilters({...defaultLedgerFilters,period:"month",month:mk,account,includeChildren});setLedgerPage(0);setSub("transactions");window.scrollTo(0,0);} }),
                 isHome && React.createElement(AccountShortcuts,{onSelect:openAccountMenu}),
                 sub==="summary" && ["expense","income"].includes(budgetView) && React.createElement(BudgetCategories, { key: budgetView+mk, side:budgetView, incomeRows: incomeCategoryRows, expenseRows: expenseCategoryRows, setExpenseTargets, month: mk }),
                 sub === "summary" && budgetView === "reports" && (() => {
@@ -15583,7 +15617,10 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                                     || String(b.item.createdAt || "").localeCompare(String(a.item.createdAt || ""))
                                     || b.index - a.index)
                                 .map(entry => entry.item);
-                            const sorted = applyStatementManualOrder(defaultSorted, statementOrder);
+                            const sorted = applyStatementManualOrder(defaultSorted, statementOrder).map(row => {
+                                const share = billShareFor(row.raw,txFilter,txIncludeChildren,accounts);
+                                return share === null ? row : { ...row, displayAmount: share };
+                            });
                             const currentLedgerPage = Math.min(ledgerPage,Math.max(0,Math.ceil(sorted.length/PER_PAGE)-1));
                             const slice = sorted.slice(currentLedgerPage * PER_PAGE, (currentLedgerPage + 1) * PER_PAGE);
                             return (React.createElement("section", { "aria-label": "รายการธุรกรรม" },
