@@ -1078,6 +1078,9 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .ios-head h1,.app-shell main h1.text-2xl{font-size:clamp(29px,7vw,36px);line-height:1.22;font-weight:750;letter-spacing:-.035em}
 .ios-head p{color:var(--sage-secondary);margin-top:4px;font-size:14px}
 .ios-actions{display:flex;align-items:center;gap:8px}.ios-add{width:42px;height:42px;border-radius:50%;background:var(--sage-brand);color:white;font:400 30px/1 -apple-system,sans-serif}
+.page-wrap{padding-top:calc(10px + env(safe-area-inset-top))}
+.page-wrap>.ios-head{margin-bottom:-4px}
+.page-wrap:not(.flex)>.ios-head{margin-bottom:14px}
 .ios-segments{order:-3}.app-shell .si-nav{display:flex;padding:4px;gap:2px;border:0;background:#eae5ed;border-radius:13px}
 .app-shell .si-nav button{flex:1;min-width:0;min-height:38px;border:0;border-radius:10px;font-size:clamp(12px,3.3vw,15px);line-height:1.25;padding:5px 2px;color:#5d5661}
 .app-shell .si-nav button[aria-current=page]{color:var(--sage-brand)!important;background:white!important;box-shadow:0 1px 5px #34223c1c}
@@ -8920,7 +8923,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
     }
     function MorePage({go}) {
         const h=React.createElement;
-        return h("div",{className:"px-4 pt-5 pb-8"},h(PageHead,{title:"เพิ่มเติม"}),
+        return h("div",{className:"page-wrap px-4 pb-8"},h(PageHead,{title:"เพิ่มเติม"}),
             h("div",{className:"ios-menu"},[["fitness",Dumbbell,"ฟิตเนสและโภชนาการ"],["settings",Settings,"ตั้งค่า"]].map(([id,Icon,label])=>
                 h("button",{key:id,onClick:()=>go(id)},h(Icon,{size:20}),label,h(ChevronRight,{size:16,style:{marginLeft:"auto"}})))));
     }
@@ -9217,9 +9220,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                         e.bookingId ? React.createElement("button", { onClick: () => props.openStudioBooking(e.bookingId), "aria-label": "จัดการการจองที่ Studio", title:"จัดการการจอง", style: { color: T.purple } }, React.createElement(Music, { size: 22 })) : confirmDel === e.id ? (React.createElement("button", { onClick: () => { delEvent(e.id); setConfirmDel(null); }, className: "text-xs font-bold", style: { background: T.red, color: "#fff" } }, "ลบ?")) : (React.createElement("button", { onClick: () => setConfirmDel(e.id), "aria-label": "ลบ event", title:"ลบ", style: { color: T.red, background:hex(T.red,.08) } },
                             React.createElement(Trash2, { size: 22 }))))))));
         };
-        return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
-            React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
-                React.createElement("h1", { className: "text-2xl font-extrabold", style: { lineHeight: 1.15, letterSpacing: "-0.02em" } }, "ปฏิทิน")),
+        return (React.createElement("div", { className: "page-wrap px-4 pb-8 flex flex-col", style: { gap: 18 } },
+            React.createElement(PageHead,{title:"ปฏิทิน"}),
             React.createElement("details",{className:"si-fold",style:{order:2}},React.createElement("summary",null,"ส่งออกปฏิทิน"), React.createElement("div", { className: "flex gap-1.5 p-1.5 rounded-2xl", style: { background: T.surf2, border: `1px solid ${T.border}` } },
                     React.createElement("button", { onClick: () => exportDayICS(sel), className: "flex-1 text-[11px] font-bold px-2.5 py-2.5 rounded-xl flex items-center justify-center gap-1 active:scale-95", style: { minHeight: 40, background: T.surf, color: T.green, border: `1px solid ${hex(T.green, .3)}`, boxShadow: "0 3px 10px rgba(83,67,43,.05)" } },
                         React.createElement(CalendarPlus, { size: 12 }),
@@ -10000,7 +10002,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             downloadCSV(`TaskRoutine_${dataset}_${accountLabel}_${typeLabel}_${reconcileLabel}_${range.label}.csv`, rows);
         };
         const selectStyle = { minHeight: 46, background: T.surf, color: T.text, border: `1px solid ${T.border}`, colorScheme: "light", boxShadow: "0 3px 10px rgba(83,67,43,.05)" };
-        return React.createElement("div", { className: "settings-forms px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
+        return React.createElement("div", { className: "settings-forms page-wrap px-4 pb-8 flex flex-col", style: { gap: 18 } },
             React.createElement(PageHead,{title:"ตั้งค่า"}),
             React.createElement(Glass, { className: "p-3", glowColor: authUser ? T.green : undefined },
                 React.createElement("div", { className: "flex items-center gap-2.5" },
@@ -10382,7 +10384,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const nextInQueue=queue.find(booking=>!booking.done && booking.bookingStatus!=="Completed" &&
             (queueDate>todayKey || (queueDate===todayKey && toMin(booking.startTime)>=now.getHours()*60+now.getMinutes())));
 
-        return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
+        return (React.createElement("div", { className: "page-wrap px-4 pb-8 flex flex-col", style: { gap: 18 } },
             h(PageHead,{title:"สตูดิโอ",onAdd:()=>setOpen(true)}),
             h(SegmentTabs,{label:"เมนูสตูดิโอ",value:sub,onChange:setSub,items:[["overview","ตารางจอง"],["booking","การจอง"],["bands","วง/ลูกค้า"],["finance","การเงิน"]]}),
             sub === "overview" && h(Glass,{className:"studio-queue-panel"},
@@ -14243,7 +14245,9 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                                 outline:active||armed?`1px solid ${T.blue}`:"none",outlineOffset:-1}},
                             h("span",{className:"statement-copy"},
                                 h("span",{className:"statement-meta statement-title"},h("strong",null,heading)),
-                                h("span",{className:"statement-meta"},summary||(category!==heading?category:null)),
+                                h("span",{className:"statement-meta"},breakdown.length===2 && summary.endsWith(" 2 รายการ") && (row.expenseItems?.length===2 || row.incomeParts?.length>=2)
+                                    ? breakdown.map(part=>part.replace(/^ทิป /,"Tips ")).join(" · ")
+                                    : summary||(category!==heading?category:null)),
                                 !summary && breakdown.length===1 && h("small",{className:"statement-part"},breakdown[0]),
                                 flow!=="none" && h("small",{"data-investment-flow":flow},INVESTMENT_FLOWS[flow])),
                             h("span",{className:"statement-value",style:{color:transfer?T.blue:row.dir==="in"?"#00662E":"#B22135"}},
@@ -15060,11 +15064,12 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
             }else{setSub("summary");setBudgetView(id);}
             window.scrollTo(0,0);
         }
-        return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
+        return (React.createElement("div", { className: "page-wrap px-4 pb-8 flex flex-col", style: { gap: 18 } },
             !isHome && React.createElement("div",{className:"account-subnav"},
                 React.createElement("button",{type:"button",className:"ios-link","aria-label":"กลับหน้าภาพรวมบัญชี",onClick:backHome},React.createElement(ChevronLeft,{size:18}),"บัญชี"),
                 sub==="transactions" && React.createElement("button",{type:"button",className:"ios-link","aria-haspopup":"dialog","aria-expanded":txFilterOpen,onClick:openTransactionFilters},React.createElement(SlidersHorizontal,{size:17}),"ตัวกรอง",activeFilterCount>0&&" ("+activeFilterCount+")")),
             React.createElement(PageHead,{title:pageTitle,onAdd:isHome?props.openActions:null}),
+            isHome && React.createElement(SplitCalculator),
             sub==="summary" && budgetView==="reports" && React.createElement("button",{type:"button",className:"ios-link",onClick:()=>{setSub("monthclose");window.scrollTo(0,0);}},"กระทบยอด / ปิดเดือน ›"),
             rootMode==="portfolio" && sub==="summary" && ["investment","allocation"].includes(budgetView) && React.createElement(React.Fragment,null,
                 React.createElement("nav",{className:"si-nav","aria-label":"เมนู Portfolio",
@@ -17906,7 +17911,7 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
         const planDaysCount = WEEK_ORDER.filter(d => { const p = (fitnessSplit || {})[d]; return p && p.kind && p.kind !== "rest"; }).length;
         const setDay = (d, patch) => setDraft(s => ({ ...s, [d]: { ...(s[d] || { kind: "rest", parts: [] }), ...patch } }));
         const togPart = (d, p) => setDraft(s => { const cur = s[d] || { kind: "weight", parts: [] }; const parts = cur.parts || []; return { ...s, [d]: { ...cur, parts: parts.includes(p) ? parts.filter(x => x !== p) : [...parts, p] } }; });
-        return (React.createElement("div", { className: "px-4 pt-5 pb-8 flex flex-col", style: { gap: 18 } },
+        return (React.createElement("div", { className: "page-wrap px-4 pb-8 flex flex-col", style: { gap: 18 } },
             !focusMode && React.createElement(PageHead,{title:"ฟิตเนส",onAdd:props.openActions}),
             !focusMode && React.createElement(SegmentTabs,{label:"เมนูฟิตเนส",value:sub,onChange:setSub,items:[["today","บันทึกวันนี้"],["history","ประวัติ"],["nutrition","โภชนาการ"],["week","รายสัปดาห์"]]}),
             (sub === "today" || sub === "history") && (React.createElement(WorkoutLog, { view: sub, workouts: workouts, updateWorkouts: updateWorkouts, events: events, exPresets: exPresets, setExPresets: setExPresets, workoutPresets: workoutPresets, setWorkoutPresets: setWorkoutPresets, offerUndo: offerUndo, addSheet: props.addSheet, clearAdd: props.clearAdd, onActiveChange: setFocusMode, onManagePresets: () => setPresetManagerOpen(true) })),
@@ -18147,6 +18152,37 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
             };
         },[]);
         return ref;
+    }
+    /* เครื่องคำนวณแบ่งเงิน: คำนวณอย่างเดียว ไม่แตะยอดในบัญชี */
+    function SplitCalculator() {
+        const KEY="taskroutine-split-calc";
+        const newRow=(name="",pct="")=>({id:Math.random().toString(36).slice(2),name,pct});
+        const [open,setOpen]=useState(false);
+        const [principal,setPrincipal]=useState("");
+        const [rows,setRows]=useState(()=>{
+            try { const saved=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(saved)&&saved.length) return saved; } catch (e) {}
+            return [newRow("ค่าใช้จ่ายส่วนตัว","50"),newRow("ค่าประกัน","20")];
+        });
+        const save=next=>{ setRows(next); try { localStorage.setItem(KEY,JSON.stringify(next)); } catch (e) {} };
+        const change=(id,field,value)=>save(rows.map(r=>r.id===id?{...r,[field]:value}:r));
+        const total=Math.max(0,Number(principal)||0);
+        const usedPct=Math.round(rows.reduce((sum,r)=>sum+Math.max(0,Number(r.pct)||0),0)*100)/100;
+        const leftPct=Math.round((100-usedPct)*100)/100;
+        const baht=n=>"฿"+n.toLocaleString("en-US",{maximumFractionDigits:2});
+        const h=React.createElement;
+        return h(React.Fragment,null,
+            h("button",{type:"button",className:"ios-link",onClick:()=>setOpen(true)},"คำนวณแบ่งเงิน ›"),
+            open && h(Sheet,{title:"คำนวณแบ่งเงิน",onClose:()=>setOpen(false)},
+                h(Input,{label:"เงินต้น (บาท)",type:"number",value:principal,onChange:setPrincipal,placeholder:"เช่น 2000"}),
+                rows.map((r,i)=>h("div",{key:r.id,style:{border:`1px solid ${T.border}`,borderRadius:14,padding:12,marginBottom:10}},
+                    h(Input,{label:`ชื่อช่อง ${i+1}`,value:r.name,onChange:v=>change(r.id,"name",v),placeholder:"เช่น ค่าประกัน"}),
+                    h(Input,{label:"จำนวน %",type:"number",value:r.pct,onChange:v=>change(r.id,"pct",v),placeholder:"เช่น 20"}),
+                    h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},
+                        h("strong",{style:{fontSize:18}},baht(total*Math.max(0,Number(r.pct)||0)/100)),
+                        h("button",{type:"button",onClick:()=>save(rows.filter(x=>x.id!==r.id)),style:{color:T.red,fontSize:12,fontWeight:700,padding:8}},"ลบ")))),
+                h("button",{type:"button",className:"ios-link",onClick:()=>save([...rows,newRow()])},"+ เพิ่มช่อง"),
+                h("p",{role:"status",style:{marginTop:10,fontWeight:700,color:leftPct<0?T.red:T.sub}},
+                    leftPct<0 ? `เกิน 100% อยู่ ${-leftPct}% (${baht(total*-leftPct/100)})` : `แบ่งแล้ว ${usedPct}% · เหลือ ${leftPct}% (${baht(total*leftPct/100)})`)));
     }
     function Input({ label, value, onChange, placeholder, type = "text" }) {
         const inputRef=useNativeTextCommit(value,onChange);
