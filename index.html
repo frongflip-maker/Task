@@ -3335,8 +3335,17 @@ function allocationDateAfter(day, months) {
         const remainingHours = Math.max(0, earnedHours - redeemedHours + adjustment);
         return { earnedHours, redeemedHours, adjustment, remainingHours, freeRewards: Math.floor(remainingHours / 5), progressHours: remainingHours % 5 };
     };
+    const LOAN_OUT_TYPES = ["lend", "repay"];
+    const outMoneyType = f => LOAN_OUT_TYPES.includes(f.moneyType) ? f.moneyType : f.sharedExpense ? "advance" : "";
+    const MONEY_TYPE_HINTS = { borrow: "ไม่นับเป็นรายได้", reimbursement: "ไม่นับเป็นรายได้", refund: "ไม่นับเป็นรายได้", personal: "ไม่นับเป็นรายได้", repay: "ไม่นับเป็นรายจ่าย", lend: "ไม่นับเป็นรายจ่าย · ตั้งเป็นยอดรอรับคืน", advance: "นับเป็นรายจ่ายเฉพาะส่วนที่ไม่ได้รับคืน" };
+    const applyMoneyType = (f, value) => {
+        if (f.kind === "in") return { ...f, title: f.linkedExpenseId && /^รับคืน: /.test(f.title) ? "" : f.title, moneyType: value, paymentStage: value === "work_income" ? f.paymentStage : "", taxable: value === "work_income", linkedExpenseId: "", category: value === "borrow" ? "ยืมเงิน" : f.category === "ยืมเงิน" ? "Work" : f.category };
+        const loan = LOAN_OUT_TYPES.includes(value);
+        return { ...f, title: f.linkedExpenseId && /^คืนเงิน: /.test(f.title) ? "" : f.title, moneyType: value, sharedExpense: value === "advance", reimbursableAmount: "", personalAmount: "", owedBy: "", linkedExpenseId: "", splitExpense: loan ? false : f.splitExpense, category: value === "lend" ? "ให้ยืม" : value === "repay" ? "คืนเงินยืม" : ["ให้ยืม", "คืนเงินยืม"].includes(f.category) ? "" : f.category };
+    };
+    const borrowRepaid = (borrowId, transactions) => transactions.filter(t => t.kind === "out" && t.moneyType === "repay" && t.linkedExpenseId === borrowId).reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
     const reimbursementReceived = (expenseId, transactions) => transactions.filter(transaction => transaction.kind === "in" && transaction.moneyType === "reimbursement" && transaction.linkedExpenseId === expenseId).reduce((sum, transaction) => sum + (Number(transaction.amount) || 0), 0);
-    const actualPersonalExpenseAmount = (transaction, transactions) => transaction?.kind === "out" ? Math.max(0, (Number(transaction.amount) || 0) - reimbursementReceived(transaction.id, transactions)) : 0;
+    const actualPersonalExpenseAmount = (transaction, transactions) => transaction?.kind === "out" && !LOAN_OUT_TYPES.includes(transaction.moneyType) ?  Math.max(0, (Number(transaction.amount) || 0) - reimbursementReceived(transaction.id, transactions)) : 0;
     const passThroughTotal = transaction => (transaction?.recipientSplits || []).reduce((sum, split) => sum + (Number(split.amount) || 0), 0);
     const personalIncomeAmount = transaction => transaction?.kind === "in" ? Math.max(0, (Number(transaction.amount) || 0) - passThroughTotal(transaction)) : 0;
     const isWorkIncomeItem = item => (item?.moneyType || "work_income") === "work_income";
@@ -9988,10 +9997,10 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const grossIn = inRows.reduce((s, r) => s + (Number(r.gross) || 0), 0);
         const passThroughIn = inRows.reduce((s, r) => s + (Number(r.deduction) || 0), 0);
         const reimburseIn = inRows.filter(r => r.moneyType === "reimbursement").reduce((s, r) => s + (Number(r.amount) || 0), 0);
-        const realIncome = inRows.filter(r => r.moneyType !== "reimbursement").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const realIncome = inRows.filter(r => (r.moneyType || "work_income") === "work_income").reduce((s, r) => s + (Number(r.amount) || 0), 0);
         const grossOut = outRows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
         const reimbursedBack = outRows.reduce((s, r) => s + (Number(r.reimbursableAmount) || 0), 0);
-        const realExpense = outRows.reduce((s, r) => s + (r.personalAmount !== undefined ? Number(r.personalAmount) || 0 : Number(r.amount) || 0), 0);
+        const realExpense = outRows.filter(r => !LOAN_OUT_TYPES.includes(r.moneyType)).reduce((s, r) => s + (r.personalAmount !== undefined ? Number(r.personalAmount) || 0 : Number(r.amount) || 0), 0);
         const passThroughOut = finalRows.filter(r => r.direction === "pass_through").reduce((s, r) => s + (Number(r.amount) || 0), 0);
         const netReal = realIncome - realExpense;
         const buildExportRows = () => {
@@ -10027,7 +10036,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             const buckets = {};
             let unmapped = 0;
             const yearPrefix = `${taxYear}-`;
-            financeRows.filter(r => r.direction === "in" && String(r.date || "").startsWith(yearPrefix) && r.moneyType !== "reimbursement").forEach(row => {
+            financeRows.filter(r => r.direction === "in" && String(r.date || "").startsWith(yearPrefix) && (r.moneyType || "work_income") === "work_income").forEach(row => {
                 const totals = row.allocationTotals && Object.keys(row.allocationTotals).length ? row.allocationTotals : { [row.category]: row.amount };
                 Object.entries(totals).forEach(([category, value]) => {
                     const money = Number(value) || 0;
@@ -11251,7 +11260,7 @@ const [fundingDraft,setFundingDraft]=useState(()=>(initial?.funding||[]).map(r=>
               fxBuyPrice: duplicateMode ? "" : initial.fxExchangeRate ?? initial.fxBuyPrice ?? "",
               fxCostOverride: duplicateMode ? "" : initial.fxCostOverride ?? "",
               sourceRateTHB: duplicateMode ? "" : initial.sourceRateTHB || "",
-              sharedExpense: Number(initial.reimbursableAmount) > 0,
+              sharedExpense: initial.moneyType !== "lend" && Number(initial.reimbursableAmount) > 0,
               personalAmount: initial.personalAmount ?? initial.amount ?? "",
               reimbursableAmount: initial.reimbursableAmount || "",
               owedBy: initial.owedBy || "",
@@ -11510,7 +11519,8 @@ const [fundingDraft,setFundingDraft]=useState(()=>(initial?.funding||[]).map(r=>
           Number(transaction.reimbursableAmount) >
             reimbursementReceived(transaction.id, transactions),
       );
-      const [payerManageOpen, setPayerManageOpen] = useState(false);
+      const outstandingBorrows = transactions.filter(t => t.kind === "in" && t.moneyType === "borrow" && Number(t.amount) > borrowRepaid(t.id, transactions));
+            const [payerManageOpen, setPayerManageOpen] = useState(false);
       const payerOptions = payerNames;
       const [templateHint, setTemplateHint] = useState("");
       const [dupConfirm, setDupConfirm] = useState(false);
@@ -11558,11 +11568,11 @@ const [fundingDraft,setFundingDraft]=useState(()=>(initial?.funding||[]).map(r=>
         setF(current => ({
           ...current,
           title: cleanTitle,
-          category: defaults?.category || current.category,
-          accountId: defaults?.accountId || current.accountId,
+          category: ["borrow","lend","repay"].includes(current.moneyType) ? current.category : defaults?.category || current.category,
+                      accountId: defaults?.accountId || current.accountId,
           payer: defaults?.payer ?? current.payer,
           taxable: defaults?.taxable !== undefined ? defaults.taxable : current.taxable,
-          moneyType: defaults?.moneyType || current.moneyType,
+          moneyType: current.moneyType,
           reconcileStatus: "unchecked",
           note: defaults?.note ?? current.note,
           studioService: defaults?.studioService || current.studioService,
@@ -11717,7 +11727,6 @@ const pocketValid = !pocketError;
           initial.payer ||
           initial.note ||
           initial.paymentStage ||
-          (initial.moneyType && initial.moneyType !== "work_income") ||
           (initial.reconcileStatus && initial.reconcileStatus !== "unchecked") ||
           initial.taxable === false)
       );
@@ -11735,7 +11744,6 @@ const pocketValid = !pocketError;
             !!f.payer.trim(),
             !!f.note.trim(),
             !!f.paymentStage,
-            f.moneyType !== "work_income",
             f.reconcileStatus !== "unchecked",
             f.kind === "in" && !f.taxable,
             transferOnward,
@@ -12179,9 +12187,9 @@ const pocketValid = !pocketError;
                 style: { background: T.surf2 },
               },
               [
-                ["out", "รายจ่าย", T.red],
-                ["in", "รายรับ", T.green],
-                ["transfer", "โอนย้าย", TRANSFER_COLOR],
+                ["out", "เงินออก", T.red],
+["in", "เงินเข้า", T.green],
+["transfer", "โอนย้าย", TRANSFER_COLOR],
               ].map(([k, l, c]) => {
                 const on = f.kind === k;
                 return React.createElement(
@@ -12190,7 +12198,8 @@ const pocketValid = !pocketError;
                     key: k,
                     type: "button",
                     onClick: () => {
-                      if (k !== "in") {
+                    if (k === f.kind) return;
+                    if (k !== "in") {
                         setLinkedIncomeSourceId("");
                         setLinkedAllocations([]);
                                       }
@@ -12199,7 +12208,13 @@ const pocketValid = !pocketError;
                         kind: k,
                         transferPurpose: k === "transfer" && f.kind !== "transfer" ? "general" : f.transferPurpose || "general",
                         category: k === "in" ? "Work" : "",
-                        paymentStage: k === "in" ? f.paymentStage : "",
+                      moneyType: k === "in" ? "work_income" : "",
+                      sharedExpense: false,
+                      reimbursableAmount: "",
+                      personalAmount: "",
+                      owedBy: "",
+                      linkedExpenseId: "",
+paymentStage: k === "in" ? f.paymentStage : "",
                         taxable: true,
                       });
                       setAdvancedOpen(false);
@@ -12214,6 +12229,29 @@ const pocketValid = !pocketError;
                 );
               }),
             ),
+        !studioMode && !isTransfer && !linkedIncomeSource && !paymentEditMode && React.createElement("div", { className: "mb-3" },
+          React.createElement(Label, null, "ประเภท"),
+          React.createElement("div", { role: "group", "aria-label": "ประเภทรายการ", style: { display: "flex", flexWrap: "wrap", gap: 6 } },
+            (f.kind === "in"
+              ? [["work_income", "รายได้"], ["borrow", "ยืมมา"], ["reimbursement", "รับคืน"], ["refund", "ร้านคืนเงิน"], ["personal", "อื่น ๆ"]]
+              : [["", "จ่าย"], ["repay", "คืนเงินที่ยืม"], ["lend", "ให้ยืม"], ["advance", "สำรองจ่าย"]]
+            ).map(([value, label]) => {
+              const on = f.kind === "in" ? f.moneyType === value : outMoneyType(f) === value;
+              return React.createElement("button", { key: value || "expense", type: "button", "aria-pressed": on, onClick: () => { if (!on) setF(current => applyMoneyType(current, value)); }, style: { flex: "1 0 30%", padding: "10px 6px", borderRadius: 10, fontSize: 12, fontWeight: 700, background: on ? hex(T.purple, .14) : T.surf2, color: on ? T.purple : T.sub, border: `1px solid ${on ? T.purple : T.border}` } }, label);
+            })),
+          MONEY_TYPE_HINTS[f.kind === "in" ? f.moneyType : outMoneyType(f)] && React.createElement("p", { className: "text-[11px] mt-1", style: { color: T.muted } }, MONEY_TYPE_HINTS[f.kind === "in" ? f.moneyType : outMoneyType(f)]),
+          f.kind === "in" && f.moneyType === "borrow" && React.createElement("div", { className: "mt-2" }, React.createElement(Input, { label: "ยืมจากใคร", value: f.payer, onChange: v => setF(current => ({ ...current, payer: v })), placeholder: "เช่น เพื่อน / แม่" })),
+          f.kind === "in" && f.moneyType === "reimbursement" && React.createElement("div", { className: "mt-2" },
+            React.createElement(Label, null, "รับคืนของรายการไหน"),
+            React.createElement("select", { value: f.linkedExpenseId, onChange: event => { const linkedExpenseId = event.target.value; const expense = outstandingExpenses.find(item => item.id === linkedExpenseId); setF(current => ({ ...current, linkedExpenseId, title: expense ? `รับคืน: ${expense.title}` : current.title, amount: expense ? String(round2(Number(expense.reimbursableAmount) - reimbursementReceived(expense.id, transactions))) : current.amount, payer: expense?.owedBy || current.payer })); }, className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none", style: { background: T.surf2, color: T.text, border: `1px solid ${T.border}` } },
+              React.createElement("option", { value: "" }, "ไม่เชื่อมรายการ"),
+              outstandingExpenses.map(expense => React.createElement("option", { key: expense.id, value: expense.id }, `${expense.title} · เหลือ ${fmtBaht(Math.max(0, Number(expense.reimbursableAmount) - reimbursementReceived(expense.id, transactions)))}`)))),
+          f.kind === "out" && f.moneyType === "repay" && React.createElement("div", { className: "mt-2" },
+            React.createElement(Label, null, "คืนของรายการไหน"),
+            React.createElement("select", { value: f.linkedExpenseId, onChange: event => { const linkedExpenseId = event.target.value; const loan = outstandingBorrows.find(item => item.id === linkedExpenseId); setF(current => ({ ...current, linkedExpenseId, title: loan ? `คืนเงิน: ${loan.title}` : current.title, amount: loan ? String(round2(loan.amount - borrowRepaid(loan.id, transactions))) : current.amount })); }, className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none", style: { background: T.surf2, color: T.text, border: `1px solid ${T.border}` } },
+              React.createElement("option", { value: "" }, "ไม่เชื่อมรายการ"),
+              outstandingBorrows.map(loan => React.createElement("option", { key: loan.id, value: loan.id }, `${loan.title}${loan.payer ? ` · ${loan.payer}` : ""} · เหลือ ${fmtBaht(round2(loan.amount - borrowRepaid(loan.id, transactions)))}`)))),
+          f.kind === "out" && f.moneyType === "lend" && React.createElement("div", { className: "mt-2" }, React.createElement(Input, { label: "ให้ใครยืม", value: f.owedBy, onChange: v => setF(current => ({ ...current, owedBy: v })), placeholder: "เช่น เพื่อน A" }))),
         React.createElement(TxnDateField,{value:f.date,onChange:value=>setF(current=>({...current,date:value})),color:txnColor,label:linkedIncomeSource?"วันที่รับเงิน":"วันที่ทำรายการ"}),
           !studioMode && f.kind === "in" && !duplicateMode && !paymentEditMode && activeIncomeSources.length > 0 && React.createElement("details", { open: linkedIncomeSource ? true : undefined, style: { marginBottom: 8, fontSize: 12 } },
             React.createElement("summary", { style: { color: T.blue, padding: "8px 0", cursor: "pointer" } }, linkedIncomeSource ? "งานค้างรับที่เลือก" : "+ รับเงินจากงานค้างรับ"),
@@ -12420,6 +12458,11 @@ const pocketValid = !pocketError;
                 templateHint && React.createElement("div", { className: "text-[10px] font-semibold -mt-1 mb-1", style: { color: T.green } }, templateHint),
                 (advancedOpen || linkedAllocations.length > 1) && renderManualIncomeAllocation(),
               ),
+          !studioMode && !isTransfer && f.kind === "out" && f.sharedExpense && React.createElement("div", { className: "mb-3" },
+            React.createElement("div", { className: "grid grid-cols-2 gap-2" },
+              React.createElement(Input, { label: "ส่วนของฉัน ฿", type: "number", value: f.personalAmount, placeholder: "200", onChange: v => setF(current => ({ ...current, personalAmount: v, reimbursableAmount: String(round2(Math.max(0, (Number(current.amount) || 0) - (Number(v) || 0)))) })) }),
+              React.createElement(Input, { label: "ต้องรับคืน ฿", type: "number", value: f.reimbursableAmount, placeholder: "800", onChange: v => setF(current => ({ ...current, reimbursableAmount: v, personalAmount: String(round2(Math.max(0, (Number(current.amount) || 0) - (Number(v) || 0)))) })) })),
+            React.createElement(Input, { label: "รับคืนจากใคร (ไม่บังคับ)", value: f.owedBy, onChange: v => setF(current => ({ ...current, owedBy: v })), placeholder: "เช่น เพื่อน / แฟน" })),
               React.createElement(
                 TxnSectionCard,
                 {
@@ -12428,7 +12471,7 @@ const pocketValid = !pocketError;
                   subtitle: "กำหนดบัญชีและหมวดให้ตรงกับเงินจริง",
                   color: txnColor,
                 },
-                !studioMode && !linkedIncomeSource && !rowCategoriesActive &&
+                !studioMode && !linkedIncomeSource && !rowCategoriesActive && !["borrow","lend","repay"].includes(f.moneyType) &&
                   React.createElement(CatPicker, {
                     label: "หมวด",
                     color: f.kind === "in" ? T.green : T.red,
@@ -12466,122 +12509,6 @@ const pocketValid = !pocketError;
                   allowForeign: f.kind === "in" && !studioMode && !linkedIncomeSource && !studioBookingLinkActive && !f.sharedIncome && !splitAccounts && linkedAllocations.length <= 1,
                   onChange: (v) => setF({ ...f, accountId: v }),
                 }),
-                !studioMode && f.kind === "in" && !linkedIncomeSource && React.createElement(React.Fragment, null,
-                      React.createElement(
-                        "div",
-                        { className: "mb-3" },
-                        React.createElement(Label, null, "ประเภทเงินเข้า"),
-                        React.createElement(
-                          "select",
-                          {
-                            value: f.moneyType,
-                            onChange: (e) => {
-                              const moneyType = e.target.value;
-                              setF({
-                                ...f,
-                                moneyType,
-                                paymentStage:
-                                  moneyType === "work_income" ? f.paymentStage : "",
-                                taxable: moneyType === "work_income",
-                                linkedExpenseId:
-                                  moneyType === "reimbursement"
-                                    ? f.linkedExpenseId
-                                    : "",
-                              });
-                            },
-                            className:
-                              "w-full px-3 py-2.5 rounded-xl text-sm outline-none",
-                            style: {
-                              background: T.surf2,
-                              color: T.text,
-                              border: `1px solid ${T.border}`,
-                              
-                            },
-                          },
-                          React.createElement(
-                            "option",
-                            { value: "work_income" },
-                            "รายได้จากงาน",
-                          ),
-                          React.createElement(
-                            "option",
-                            { value: "reimbursement" },
-                            "เงินคืนค่าใช้จ่ายที่สำรองจ่าย",
-                          ),
-                          React.createElement(
-                            "option",
-                            { value: "refund" },
-                            "เงินคืนจากร้าน / Refund",
-                          ),
-                          React.createElement(
-                            "option",
-                            { value: "personal" },
-                            "เงินส่วนตัว/อื่น ๆ",
-                          ),
-                        ),
-                      ),
-                      f.moneyType === "reimbursement" &&
-                        React.createElement(
-                          "div",
-                          { className: "mb-3" },
-                          React.createElement(
-                            Label,
-                            null,
-                            "เชื่อมกับรายจ่ายที่สำรองไว้",
-                          ),
-                          React.createElement(
-                            "select",
-                            {
-                              value: f.linkedExpenseId,
-                              onChange: (e) => {
-                                const linkedExpenseId = e.target.value;
-                                const expense = outstandingExpenses.find(
-                                  (item) => item.id === linkedExpenseId,
-                                );
-                                const remaining = expense
-                                  ? Math.max(
-                                      0,
-                                      Number(expense.reimbursableAmount) -
-                                        reimbursementReceived(
-                                          expense.id,
-                                          transactions,
-                                        ),
-                                    )
-                                  : 0;
-                                setF({
-                                  ...f,
-                                  linkedExpenseId,
-                                  title: expense
-                                    ? `รับคืน: ${expense.title}`
-                                    : f.title,
-                                  amount: expense ? String(remaining) : f.amount,
-                                  payer: expense?.owedBy || f.payer,
-                                });
-                              },
-                              className:
-                                "w-full px-3 py-2.5 rounded-xl text-sm outline-none",
-                              style: {
-                                background: T.surf2,
-                                color: T.text,
-                                border: `1px solid ${T.border}`,
-                                
-                              },
-                            },
-                            React.createElement(
-                              "option",
-                              { value: "" },
-                              "ไม่เชื่อมรายการ",
-                            ),
-                            outstandingExpenses.map((expense) =>
-                              React.createElement(
-                                "option",
-                                { key: expense.id, value: expense.id },
-                                `${expense.title} · เหลือ ${fmtBaht(Math.max(0, Number(expense.reimbursableAmount) - reimbursementReceived(expense.id, transactions)))}`,
-                              ),
-                            ),
-                          ),
-                        ),
-                ),
                 foreignIncome && React.createElement("details", { open: Number(f.sourceRateTHB) > 0 ? true : undefined, style: { marginBottom: 12 } },
                     React.createElement("summary", { style: { cursor: "pointer", fontSize: 12, color: T.sub, padding: "8px 0" } }, "เรทอ้างอิงเงินบาท (ไม่บังคับ)"),
                     React.createElement(Input, { label: `เรทอ้างอิง · 1 ${incomeCurrency} = กี่บาท (ไม่บังคับ)`, type: "number", value: f.sourceRateTHB || "", onChange: v => setF(current => ({ ...current, sourceRateTHB: v })), placeholder: "เว้นว่างได้ เพิ่มภายหลังได้" }),
@@ -12646,7 +12573,7 @@ const pocketValid = !pocketError;
                   ),
               ),
                   !studioMode &&
-                    f.kind === "out" &&
+                    f.kind === "out" && !["lend","repay"].includes(f.moneyType) &&
                     React.createElement(
                       "div",
                       {
@@ -12911,121 +12838,6 @@ const pocketValid = !pocketError;
                     subtitle: "เปิดใช้เฉพาะกรณีที่รายการมีเงื่อนไขพิเศษ",
                     color: T.orange,
                   },
-                  !studioMode &&
-                    f.kind === "out" &&
-                    React.createElement(
-                      "div",
-                      {
-                        className: "mb-3 p-3 rounded-xl",
-                        style: {
-                          background: T.surf2,
-                          border: `1px solid ${T.border}`,
-                        },
-                      },
-                      React.createElement(
-                        "button",
-                        {
-                          type: "button",
-                          onClick: () =>
-                            setF({
-                              ...f,
-                              sharedExpense: !f.sharedExpense,
-                              reimbursableAmount: !f.sharedExpense
-                                ? f.reimbursableAmount
-                                : "",
-                              personalAmount: !f.sharedExpense
-                                ? f.personalAmount
-                                : "",
-                              owedBy: !f.sharedExpense ? f.owedBy : "",
-                            }),
-                          className: "flex items-center gap-3 w-full",
-                        },
-                        React.createElement(
-                          "span",
-                          {
-                            className: "w-11 h-6 rounded-full relative shrink-0",
-                            style: {
-                              background: f.sharedExpense ? T.orange : T.muted,
-                              border: `1px solid ${f.sharedExpense ? T.orange : T.sub}`,
-                            },
-                          },
-                          React.createElement("span", {
-                            className:
-                              "absolute w-5 h-5 rounded-full transition-all",
-                            style: {
-                              top: "1px",
-                              left: f.sharedExpense ? "22px" : "1px",
-                              background: T.surf,
-                              boxShadow: `0 1px 4px ${hex(T.text, 0.28)}`,
-                            },
-                          }),
-                        ),
-                        React.createElement(
-                          "div",
-                          { className: "text-left" },
-                          React.createElement(
-                            "div",
-                            { className: "text-xs font-bold" },
-                            "สำรองจ่ายแทนผู้อื่น",
-                          ),
-                          React.createElement(
-                            "div",
-                            { className: "text-[10px]", style: { color: T.muted } },
-                            "แยกส่วนที่เป็นค่าใช้จ่ายของฉันกับยอดที่ต้องรับคืน",
-                          ),
-                        ),
-                      ),
-                      f.sharedExpense &&
-                        React.createElement(
-                          "div",
-                          { className: "grid grid-cols-2 gap-2 mt-3" },
-                          React.createElement(Input, {
-                            label: "ส่วนของฉัน ฿",
-                            value: f.personalAmount,
-                            onChange: (v) =>
-                              setF({
-                                ...f,
-                                personalAmount: v,
-                                reimbursableAmount: String(
-                                  round2(
-                                    Math.max(
-                                      0,
-                                      (Number(f.amount) || 0) - (Number(v) || 0),
-                                    ),
-                                  ),
-                                ),
-                              }),
-                            placeholder: "600",
-                            type: "number",
-                          }),
-                          React.createElement(Input, {
-                            label: "ต้องรับคืน ฿",
-                            value: f.reimbursableAmount,
-                            onChange: (v) =>
-                              setF({
-                                ...f,
-                                reimbursableAmount: v,
-                                personalAmount: String(
-                                  round2(
-                                    Math.max(
-                                      0,
-                                      (Number(f.amount) || 0) - (Number(v) || 0),
-                                    ),
-                                  ),
-                                ),
-                              }),
-                            placeholder: "600",
-                            type: "number",
-                          }),
-                        ),
-                      f.sharedExpense &&
-                        React.createElement(Input, {
-                          label: "รับคืนจากใคร (ไม่บังคับ)",
-                          value: f.owedBy,
-                          onChange: (v) => setF({ ...f, owedBy: v }),
-                          placeholder: "เช่น เพื่อน / แฟน",
-                        }),
-                    ),
                   !studioMode &&
                     f.kind === "in" &&
                     React.createElement(
@@ -13440,10 +13252,12 @@ pocketChild && React.createElement("p", { style: { color: T.sub, fontSize: 11 } 
                 /* When the expense is split, any sub-item ticked as paid for someone
                    else defines the reimbursable amount exactly — no pro-rata guessing. */
                 const splitReimbursable =
-                  f.kind === "out" && f.splitExpense
-                    ? (f.splits || []).filter(split => split.reimbursable).reduce((sum, split) => sum + (Number(split.amount) || 0), 0)
+                  f.kind === "out" && f.splitExpense && !LOAN_OUT_TYPES.includes(f.moneyType)
+                      ? (f.splits || []).filter(split => split.reimbursable).reduce((sum, split) => sum + (Number(split.amount) || 0), 0)
                     : 0;
-                const reimbursableAmount = splitReimbursable > 0
+                const reimbursableAmount = f.kind === "out" && LOAN_OUT_TYPES.includes(f.moneyType)
+                    ? (f.moneyType === "lend" ? Number(f.amount) || 0 : 0)
+                    : splitReimbursable > 0
                   ? Math.min(Number(f.amount) || 0, splitReimbursable)
                   : f.kind === "out" && f.sharedExpense
                     ? Math.min(
@@ -13483,10 +13297,10 @@ pocketChild && React.createElement("p", { style: { color: T.sub, fontSize: 11 } 
                     category: normalizedCategory || (studioMode ? "Studio" : "อื่นๆ"),
                     taxable: f.kind === "in" ? f.taxable : true,
                     payer: f.kind === "in" ? f.payer.trim() : "",
-                    moneyType: f.kind === "in" ? f.moneyType : "",
+                    moneyType: f.kind === "in" ? f.moneyType : outMoneyType(f),
                     reconcileStatus: f.kind === "in" ? f.reconcileStatus : "",
                     linkedExpenseId:
-                      f.kind === "in" && f.moneyType === "reimbursement"
+                      (f.kind === "in" && f.moneyType === "reimbursement") || (f.kind === "out" && f.moneyType === "repay")
                         ? f.linkedExpenseId
                         : "",
                     recipientSplits:
@@ -13510,9 +13324,9 @@ pocketChild && React.createElement("p", { style: { color: T.sub, fontSize: 11 } 
                         ? Math.max(0, (Number(f.amount) || 0) - reimbursableAmount)
                         : undefined,
                     owedBy:
-                      f.kind === "out" && f.sharedExpense ? f.owedBy.trim() : "",
+                      f.kind === "out" && (f.sharedExpense || f.moneyType === "lend") ? f.owedBy.trim() : "",
                     splits:
-                      f.kind === "out" && f.splitExpense
+                      f.kind === "out" && f.splitExpense && !LOAN_OUT_TYPES.includes(f.moneyType)
                         ? f.splits.map((split) => ({
                             id: split.id || uid(),
                             title: split.title.trim(),
@@ -15072,7 +14886,8 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
         const expenseSum = transactions.filter(t => t.kind === "out" && inScope(t.date)).reduce((s, t) => s + actualPersonalExpenseAmount(t, transactions), 0);
         const targetMonth = sub === "summary" || mode === "month" ? mk : monthKey(TK);
         const categorySpend = transactions.filter(transaction => transaction.kind === "out" && monthKey(transaction.date) === targetMonth).reduce((totals, transaction) => {
-            const personal = actualPersonalExpenseAmount(transaction, transactions);
+                if (LOAN_OUT_TYPES.includes(transaction.moneyType)) return totals;
+                const personal = actualPersonalExpenseAmount(transaction, transactions);
             const paid = Number(transaction.amount) || 0;
             if (Array.isArray(transaction.splits) && transaction.splits.length) {
                 /* Sub-items ticked as paid for someone else are not your spending, so
