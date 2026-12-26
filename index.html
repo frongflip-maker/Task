@@ -13992,9 +13992,11 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
         {id:"portfolio",title:"Portfolio",icon:"chart",color:"#7247af"},
         {id:"income",title:"รายรับ (ตามหมวดหมู่)",short:"รายรับ",icon:"in",color:"#25744e"},
         {id:"expense",title:"รายจ่าย (ตามหมวดหมู่)",short:"รายจ่าย",icon:"out",color:"#bc513e"},
-        {id:"reports",title:"รายงานบัญชี",icon:"report",color:"#51458d"}
+        {id:"reports",title:"รายงานบัญชี",icon:"report",color:"#51458d"},
+        {id:"split",title:"แบ่งเงิน",icon:"calc",color:"#1f6f78"}
     ];
     const accountIconPaths={
+        calc:"M5 3h14v18H5z M8 7h8 M8 12h1 M15 12h1 M8 17h1 M15 17h1",
         statement:"M5 3h14v18H5z M8 7h8 M8 11h8 M8 15h5",
         clock:"M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 7v5l4 2",
         chart:"M3 19h18 M5 15l5-5 4 2 6-8 M16 4h4v4",
@@ -14013,10 +14015,12 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
     }
     function AccountShortcuts({onSelect}){
         const h=React.createElement;
-        return h("nav",{className:"account-shortcuts","aria-label":"เมนูบัญชี"},ACCOUNT_SHORTCUTS.map(item=>
-            h("button",{key:item.id,type:"button","aria-label":item.title,onClick:()=>onSelect(item.id)},
+        const [splitOpen,setSplitOpen]=useState(false);
+        return h(React.Fragment,null,h("nav",{className:"account-shortcuts","aria-label":"เมนูบัญชี"},ACCOUNT_SHORTCUTS.map(item=>
+            h("button",{key:item.id,type:"button","aria-label":item.title,onClick:()=>item.id==="split"?setSplitOpen(true):onSelect(item.id)},
                 h("span",{className:"shortcut-icon",style:{backgroundColor:item.color}},h(AccountGlyph,{name:item.icon})),
-                h("strong",null,item.short||item.title),item.short&&h("small",null,"(ตามหมวดหมู่)"))));
+                h("strong",null,item.short||item.title),item.short&&h("small",null,"(ตามหมวดหมู่)")))),
+            h(SplitCalculator,{open:splitOpen,onClose:()=>setSplitOpen(false)}));
     }
     function BudgetHome({ accounts, transactions, payments, incomeSources = [], income, expense, cashIn, onManageAccount, onAddAccount, onAdd }) {
         const usable = spendableAccountTotals(accounts,transactions,payments);
@@ -15069,7 +15073,7 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                 React.createElement("button",{type:"button",className:"ios-link","aria-label":"กลับหน้าภาพรวมบัญชี",onClick:backHome},React.createElement(ChevronLeft,{size:18}),"บัญชี"),
                 sub==="transactions" && React.createElement("button",{type:"button",className:"ios-link","aria-haspopup":"dialog","aria-expanded":txFilterOpen,onClick:openTransactionFilters},React.createElement(SlidersHorizontal,{size:17}),"ตัวกรอง",activeFilterCount>0&&" ("+activeFilterCount+")")),
             React.createElement(PageHead,{title:pageTitle,onAdd:isHome?props.openActions:null}),
-            isHome && React.createElement(SplitCalculator),
+            
             sub==="summary" && budgetView==="reports" && React.createElement("button",{type:"button",className:"ios-link",onClick:()=>{setSub("monthclose");window.scrollTo(0,0);}},"กระทบยอด / ปิดเดือน ›"),
             rootMode==="portfolio" && sub==="summary" && ["investment","allocation"].includes(budgetView) && React.createElement(React.Fragment,null,
                 React.createElement("nav",{className:"si-nav","aria-label":"เมนู Portfolio",
@@ -18154,10 +18158,10 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
         return ref;
     }
     /* เครื่องคำนวณแบ่งเงิน: คำนวณอย่างเดียว ไม่แตะยอดในบัญชี */
-    function SplitCalculator() {
+    function SplitCalculator({open,onClose}) {
         const KEY="taskroutine-split-calc";
         const newRow=(name="",pct="")=>({id:Math.random().toString(36).slice(2),name,pct});
-        const [open,setOpen]=useState(false);
+        
         const [principal,setPrincipal]=useState("");
         const [rows,setRows]=useState(()=>{
             try { const saved=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(saved)&&saved.length) return saved; } catch (e) {}
@@ -18169,20 +18173,21 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
         const usedPct=Math.round(rows.reduce((sum,r)=>sum+Math.max(0,Number(r.pct)||0),0)*100)/100;
         const leftPct=Math.round((100-usedPct)*100)/100;
         const baht=n=>"฿"+n.toLocaleString("en-US",{maximumFractionDigits:2});
+        const cols="minmax(0,1fr) 58px 84px 24px";
+        const box={width:"100%",minWidth:0,fontSize:16,padding:"8px",borderRadius:10,border:`1px solid ${T.border}`,background:T.surf,color:T.text};
         const h=React.createElement;
-        return h(React.Fragment,null,
-            h("button",{type:"button",className:"ios-link",onClick:()=>setOpen(true)},"คำนวณแบ่งเงิน ›"),
-            open && h(Sheet,{title:"คำนวณแบ่งเงิน",onClose:()=>setOpen(false)},
+        return open ? h(Sheet,{title:"คำนวณแบ่งเงิน",onClose},
                 h(Input,{label:"เงินต้น (บาท)",type:"number",value:principal,onChange:setPrincipal,placeholder:"เช่น 2000"}),
-                rows.map((r,i)=>h("div",{key:r.id,style:{border:`1px solid ${T.border}`,borderRadius:14,padding:12,marginBottom:10}},
-                    h(Input,{label:`ชื่อช่อง ${i+1}`,value:r.name,onChange:v=>change(r.id,"name",v),placeholder:"เช่น ค่าประกัน"}),
-                    h(Input,{label:"จำนวน %",type:"number",value:r.pct,onChange:v=>change(r.id,"pct",v),placeholder:"เช่น 20"}),
-                    h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},
-                        h("strong",{style:{fontSize:18}},baht(total*Math.max(0,Number(r.pct)||0)/100)),
-                        h("button",{type:"button",onClick:()=>save(rows.filter(x=>x.id!==r.id)),style:{color:T.red,fontSize:12,fontWeight:700,padding:8}},"ลบ")))),
+                h("div",{style:{display:"grid",gridTemplateColumns:cols,gap:6,fontSize:11,fontWeight:700,color:T.sub,marginBottom:4}},
+                    h("span",null,"ชื่อ"),h("span",{style:{textAlign:"right"}},"%"),h("span",{style:{textAlign:"right"}},"บาท"),h("span")),
+                rows.map((r,i)=>h("div",{key:r.id,style:{display:"grid",gridTemplateColumns:cols,gap:6,alignItems:"center",marginBottom:8}},
+                    h("input",{type:"text","aria-label":`ชื่อช่อง ${i+1}`,defaultValue:r.name,placeholder:"ชื่อ",onChange:e=>change(r.id,"name",e.target.value),style:box}),
+                    h("input",{type:"number",inputMode:"decimal","aria-label":`เปอร์เซ็นต์ช่อง ${i+1}`,value:r.pct,placeholder:"%",onChange:e=>change(r.id,"pct",e.target.value),style:{...box,textAlign:"right"}}),
+                    h("strong",{style:{textAlign:"right",fontSize:13,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}},baht(total*Math.max(0,Number(r.pct)||0)/100)),
+                    h("button",{type:"button","aria-label":`ลบช่อง ${i+1}`,onClick:()=>save(rows.filter(x=>x.id!==r.id)),style:{color:T.red,fontWeight:700,padding:"8px 0"}},"✕"))),
                 h("button",{type:"button",className:"ios-link",onClick:()=>save([...rows,newRow()])},"+ เพิ่มช่อง"),
                 h("p",{role:"status",style:{marginTop:10,fontWeight:700,color:leftPct<0?T.red:T.sub}},
-                    leftPct<0 ? `เกิน 100% อยู่ ${-leftPct}% (${baht(total*-leftPct/100)})` : `แบ่งแล้ว ${usedPct}% · เหลือ ${leftPct}% (${baht(total*leftPct/100)})`)));
+                    leftPct<0 ? `เกิน 100% อยู่ ${-leftPct}% (${baht(total*-leftPct/100)})` : `แบ่งแล้ว ${usedPct}% · เหลือ ${leftPct}% (${baht(total*leftPct/100)})`)) : null;
     }
     function Input({ label, value, onChange, placeholder, type = "text" }) {
         const inputRef=useNativeTextCommit(value,onChange);
