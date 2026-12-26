@@ -1199,18 +1199,23 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 .ios-dock .dock-add span{display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--banner);color:#fff;font-size:28px;line-height:1;box-shadow:0 6px 16px rgba(48,45,94,.35);border:3px solid #fff}
 </style>
 <style>
-.acct-list{display:grid;gap:8px;min-width:0;grid-template-columns:minmax(0,1fr)}
-.acct-track{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:2px 2px 14px;scrollbar-width:none}
+.acct-list{display:grid;gap:4px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.acct-add{justify-self:end;display:flex;align-items:center;gap:4px;min-height:36px;font-size:13px;font-weight:700;color:var(--sage-brand)}
+.acct-track{display:flex;align-items:stretch;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:2px 2px 10px;scrollbar-width:none}
 .acct-track::-webkit-scrollbar{display:none}
-.acct-card{flex:0 0 68%;height:190px;display:flex;flex-direction:column;min-width:0;scroll-snap-align:start;color:#fff;border-radius:28px;box-shadow:0 8px 18px rgba(35,30,70,.2);padding:14px 16px}
-.acct-top{display:flex;align-items:center;gap:2px;margin-bottom:10px}.acct-icon{margin-right:auto}
-.acct-star,.acct-arrow,.acct-card .ui-account-edit{min-width:34px;min-height:40px;color:#fff!important;background:transparent!important;border:0!important}.acct-arrow{font-size:20px}
-.acct-open{display:grid;width:100%;min-width:0;text-align:left}
-.acct-card>.acct-open strong{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acct-card>.acct-open b{font-size:23px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acct-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;min-height:34px;font-size:12px}
-.acct-chip{background:#ffffff2b;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.acct-card{flex:0 0 68%;height:136px;display:flex;flex-direction:column;min-width:0;scroll-snap-align:start;background:var(--sage-soft);border:1px solid #d9d6ef;border-radius:22px;padding:10px 12px}
+.acct-top{display:flex;align-items:center;gap:8px;min-width:0}
+.acct-avatar{flex:none;display:block;width:40px;height:40px;border-radius:50%;padding:2px;border:2px solid var(--sage-brand);cursor:pointer;background:#fff}
+.acct-avatar>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--sage-brand);color:#fff}.acct-avatar img{width:100%;height:100%;object-fit:cover}
+.acct-avatar input{display:none}
+.acct-name{display:grid;flex:1;min-width:0;text-align:left;line-height:1.35}.acct-name strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acct-name small{font-size:11px;color:var(--sage-muted)}
+.acct-arrow{flex:none;min-width:28px;min-height:36px;font-size:19px;color:var(--sage-brand)}
+.acct-balance{text-align:left;font-size:23px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-foot{display:flex;align-items:center;justify-content:flex-end;gap:2px;margin-top:auto;min-height:32px}
+.acct-chip{margin-right:auto;background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--sage-brand);white-space:nowrap}
+.acct-star,.acct-card .ui-account-edit{min-width:32px;min-height:32px;color:var(--sage-brand)!important;background:transparent!important;border:0!important}
 .acct-children{display:grid;gap:8px}
-.acct-child{display:flex;align-items:center;gap:4px;min-width:0;background:var(--sage-soft);border-radius:16px;padding:8px 10px}.acct-child .acct-open{flex:1;display:flex;justify-content:space-between;gap:8px;font-size:14px;overflow-wrap:anywhere}
+.acct-child{display:flex;align-items:center;gap:8px;min-width:0;background:var(--sage-soft);border-radius:16px;padding:8px 10px}.acct-child .acct-open{display:flex;flex:1;min-width:0;justify-content:space-between;gap:8px;text-align:left;font-size:14px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -14047,7 +14052,28 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                 h("strong",null,item.short||item.title),item.short&&h("small",null,"(ตามหมวดหมู่)")))),
             h(SplitCalculator,{open:splitOpen,onClose:()=>setSplitOpen(false)}));
     }
-    function BudgetHome({ accounts, transactions, payments, incomeSources = [], income, expense, cashIn, onManageAccount, onAddAccount, onAdd, onOpenStatement }) {
+    /* ครอปกลางเป็นจัตุรัส ย่อเหลือ 128px ก่อนเก็บลงบัญชี */
+    function AccountAvatar({ account, onPick }) {
+        const h=React.createElement;
+        const load=event=>{
+            const file=event.target.files?.[0]; event.target.value="";
+            if(!file) return;
+            const url=URL.createObjectURL(file), img=new window.Image();
+            img.onload=()=>{
+                const side=Math.min(img.width,img.height), canvas=document.createElement("canvas");
+                canvas.width=canvas.height=128;
+                const ctx=canvas.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,128,128);
+                ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,128,128);
+                URL.revokeObjectURL(url); onPick(account.id,canvas.toDataURL("image/jpeg",.85));
+            };
+            img.onerror=()=>{ URL.revokeObjectURL(url); window.alert("เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น"); };
+            img.src=url;
+        };
+        return h("label",{className:"acct-avatar"},
+            h("span",null,account.avatar?h("img",{src:account.avatar,alt:""}):h(Wallet,{size:18})),
+            h("input",{type:"file",accept:"image/*",className:"sr-only","aria-label":"เลือกรูปบัญชี "+account.name,onChange:load}));
+    }
+    function BudgetHome({ accounts, transactions, payments, incomeSources = [], income, expense, cashIn, onManageAccount, onAddAccount, onAdd, onOpenStatement, onAvatar }) {
         const usable = spendableAccountTotals(accounts,transactions,payments);
         const availableAccounts=accounts.filter(a=>!a.archived);
         const [childrenOf,setChildrenOf]=useState(null);
@@ -14064,23 +14090,21 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
             return {account,children,own,total};
         });
         const editButton=account=>h("button",{type:"button",className:"ui-account-edit","aria-label":"แก้ไขบัญชี "+accountLabel(account,accounts),onClick:()=>onManageAccount(account)},h(Pencil,{size:16}));
-        const CARD_COLORS=[["#302d5e","#5a52a3"],["#14605c","#2b8f87"],["#8a4f12","#b9771f"],["#8f3429","#c2574a"],["#1f4a8a","#3f74c4"],["#6e2a5c","#a34a8b"]];
-        const accountCard=({account,children,total},i)=>{const [from,to]=CARD_COLORS[i%CARD_COLORS.length];return h("article",{key:account.id,className:"acct-card",style:{background:`linear-gradient(135deg,${from},${to})`}},
+        const accountCard=({account,children,total})=>h("article",{key:account.id,className:"acct-card"},
             h("div",{className:"acct-top"},
-                h("span",{className:"acct-icon"},h(Wallet,{size:22})),
-                h("button",{type:"button",className:"acct-star","aria-label":"ตั้งเป็นบัญชีโปรด "+account.name,"aria-pressed":account.id===favorite?.id,onClick:()=>chooseFavorite(account.id===favorite?.id?"":account.id)},h(Star,{size:16,fill:account.id===favorite?.id?"currentColor":"none"})),
-                editButton(account),
+                h(AccountAvatar,{account,onPick:onAvatar}),
+                h("button",{type:"button",className:"acct-name",onClick:()=>onOpenStatement(account.id,true)},h("strong",null,account.name),h("small",null,accountCurrency(account))),
                 h("button",{type:"button",className:"acct-arrow","aria-label":"ดู Statement "+account.name,onClick:()=>onOpenStatement(account.id,true)},"↗")),
-            h("button",{type:"button",className:"acct-open",onClick:()=>onOpenStatement(account.id,true)},
-                h("strong",null,account.name),
-                h("b",{style:{color:total<0?"#ffd0d5":"#fff"}},money(account,total))),
+            h("button",{type:"button",className:"acct-balance",style:{color:total<0?T.red:T.text},onClick:()=>onOpenStatement(account.id,true)},money(account,total)),
             h("div",{className:"acct-foot"},
-                h("small",null,accountCurrency(account)),
-                children.length>0&&h("button",{type:"button",className:"acct-chip","aria-haspopup":"dialog",onClick:()=>setChildrenOf(account.id)},`บัญชีย่อย ${children.length} ›`)));};
+                children.length>0&&h("button",{type:"button",className:"acct-chip","aria-haspopup":"dialog",onClick:()=>setChildrenOf(account.id)},`บัญชีย่อย ${children.length} ›`),
+                h("button",{type:"button",className:"acct-star","aria-label":"ตั้งเป็นบัญชีโปรด "+account.name,"aria-pressed":account.id===favorite?.id,onClick:()=>chooseFavorite(account.id===favorite?.id?"":account.id)},h(Star,{size:16,fill:account.id===favorite?.id?"currentColor":"none"})),
+                editButton(account)));
         const openFamily=families.find(f=>f.account.id===childrenOf);
         const childrenSheet=openFamily&&h(Sheet,{title:"บัญชีย่อย · "+openFamily.account.name,onClose:()=>setChildrenOf(null)},
             h("p",{style:{fontSize:13,color:T.sub,marginBottom:10}},"เงินส่วนบัญชีหลัก "+money(openFamily.account,openFamily.own)),
             h("div",{className:"acct-children"},openFamily.children.map(child=>{const value=nativeAccountBalance(child,transactions,payments);return h("div",{key:child.id,className:"acct-child"},
+                h(AccountAvatar,{account:child,onPick:onAvatar}),
                 h("button",{type:"button",className:"acct-open",onClick:()=>{setChildrenOf(null);onOpenStatement(child.id,false);}},h("span",null,child.name),h("strong",{style:{color:value<0?T.red:T.text}},money(child,value))),
                 h("button",{type:"button",className:"ui-account-edit","aria-label":"แก้ไขบัญชี "+child.name,onClick:()=>{setChildrenOf(null);onManageAccount(child);}},h(Pencil,{size:16})));})));
         return React.createElement(React.Fragment,null,
@@ -14094,8 +14118,8 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                             React.createElement("dt", null, label),
                             React.createElement("dd", null, fmtBaht(value)))))),
             h("section",{className:"acct-list",style:{order:2}},
-                families.length?h("div",{className:"acct-track"},families.map(accountCard)):h("p",{style:{color:T.muted}},"ยังไม่มีบัญชี"),
-                h("button",{type:"button",onClick:onAddAccount,className:"ui-account-add"},h(Plus,{size:16}),"เพิ่มบัญชี")),
+                h("button",{type:"button",onClick:onAddAccount,className:"acct-add"},h(Plus,{size:15}),"เพิ่มบัญชี"),
+                families.length?h("div",{className:"acct-track"},families.map(accountCard)):h("p",{style:{color:T.muted}},"ยังไม่มีบัญชี")),
             childrenSheet,
             React.createElement("button", { onClick: onAdd, className: "w-full py-3 rounded-xl text-sm font-bold", style: { order: 5, background: T.purple, color: "#fff" } }, "+ บันทึกรายการ"));
     }
@@ -15502,7 +15526,7 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
                                 React.createElement("button", { onClick: () => setPayFc({ ...fc, remainingAmount: remaining }), className: "px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0", style: { background: hex(T.green, .16), color: T.green, border: `1px solid ${hex(T.green, .5)}` } }, "จ่าย")))))));
                 })())),
                 sub === "summary" && budgetView === "overview" && transactions.some(t => pendingIncomeValuation(t) && monthKey(t.date) === mk) && React.createElement("p", { style: { padding: 12, borderRadius: 12, fontSize: 12, lineHeight: 1.7, background: hex(T.blue,.08), color: T.sub } }, `มีรายรับต่างสกุล ${transactions.filter(t => pendingIncomeValuation(t) && monthKey(t.date) === mk).length} รายการที่ยังไม่ระบุเรท · ยอดเงินจริงเข้าบัญชีแล้ว แต่ยังไม่รวมในรายรับเงินบาท`),
-                rootMode === "accounts" && sub === "summary" && budgetView === "overview" && React.createElement(BudgetHome, { accounts, transactions, payments, incomeSources, income: workIncomeSum, expense: expenseSum, cashIn: cashInSum, month: mk, onManageAccount: setEditAcc, onAddAccount:()=>setEditAcc({id:null,name:"",startBalance:0}), onAdd: () => { setTxnKind("out"); setTxnOpen(true); }, onOpenStatement:(account,includeChildren)=>{setLedgerFilters({...defaultLedgerFilters,period:"month",month:mk,account,includeChildren});setLedgerPage(0);setSub("transactions");window.scrollTo(0,0);} }),
+                rootMode === "accounts" && sub === "summary" && budgetView === "overview" && React.createElement(BudgetHome, { accounts, transactions, payments, incomeSources, income: workIncomeSum, expense: expenseSum, cashIn: cashInSum, month: mk, onManageAccount: setEditAcc, onAddAccount:()=>setEditAcc({id:null,name:"",startBalance:0}), onAdd: () => { setTxnKind("out"); setTxnOpen(true); }, onAvatar:(id,avatar)=>setAccounts(list=>list.map(a=>a.id===id?{...a,avatar}:a)), onOpenStatement:(account,includeChildren)=>{setLedgerFilters({...defaultLedgerFilters,period:"month",month:mk,account,includeChildren});setLedgerPage(0);setSub("transactions");window.scrollTo(0,0);} }),
                 isHome && React.createElement(AccountShortcuts,{onSelect:openAccountMenu}),
                 sub==="summary" && ["expense","income"].includes(budgetView) && React.createElement(BudgetCategories, { key: budgetView+mk, side:budgetView, incomeRows: incomeCategoryRows, expenseRows: expenseCategoryRows, setExpenseTargets, month: mk }),
                 sub === "summary" && budgetView === "reports" && (() => {
@@ -15824,6 +15848,7 @@ funding: f.kind === "out" && fundingRows.length ? fundingRows.map(r=>({accountId
             taxOpen && React.createElement(Sheet,{title:"ภาษีเงินลงทุน",onClose:()=>setTaxOpen(false)},React.createElement(ForeignTaxPanel,{accounts,transactions,payments,setAccounts,foreignTax,setForeignTax})),
             editAcc && (React.createElement(Sheet, { onClose: () => setEditAcc(null), title: editAcc.id ? "แก้ไขบัญชี" : "เพิ่มบัญชี" },
                 React.createElement(Input, { label: "\u0E0A\u0E37\u0E48\u0E2D\u0E1A\u0E31\u0E0D\u0E0A\u0E35", value: editAcc.name, onChange: v => setEditAcc({ ...editAcc, name: v }), placeholder: "\u0E40\u0E0A\u0E48\u0E19 \u0E01\u0E2A\u0E34\u0E01\u0E23\u0E44\u0E17\u0E22, \u0E40\u0E07\u0E34\u0E19\u0E2A\u0E14" }),
+                editAcc.avatar && React.createElement("button",{type:"button",className:"ios-link",onClick:()=>setEditAcc({...editAcc,avatar:""})},"ลบรูปบัญชี"),
                 React.createElement(FinanceSelect, { label: "ประเภทบัญชี", value: editAcc.accountType || "bank", options: ACCOUNT_TYPES, onChange: v => setEditAcc({ ...editAcc, accountType: v, spendable: !["investment", "broker"].includes(v) }) }),
                 React.createElement(FinanceSelect, { label: "สกุลเงิน · บัญชีมีประวัติแล้วเปลี่ยนไม่ได้", value: accountCurrency(editAcc), options: { THB: "THB · บาท", USD: "USD · ดอลลาร์สหรัฐ" }, disabled: !!editAcc.id && accountUsageCount(editAcc.id) > 0, onChange: v => setEditAcc({ ...editAcc, currency: v }) }),
                 React.createElement("p", { className: "text-[10px] mb-3", style: { color: T.muted } }, "USD รับเงินและโอนได้ · รายจ่ายทั่วไปใช้ THB"),
