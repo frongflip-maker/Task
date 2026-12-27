@@ -1573,18 +1573,213 @@ body,button,input,select,textarea,.app-shell{font-family:var(--ui-font)!importan
 .ah-page .ah-chg.up{color:#0B5E3B}.ah-page .ah-chg.down{color:#8E1A3D}.ah-page .ah-chg span{color:#3E4A66}
 .ah-page .ah-total-other{color:#3E4A66}
 .ah-page .ios-head .ah-eye{background:rgba(255,255,255,.7)}
-
-/* ── Round 15: entry pages on the peach theme, full-width month bar, smaller business list icons ── */
-#root .ios-calendar-bar{width:calc(100% + 16px);max-width:none;max-inline-size:none}
-.sheet-full [data-sheet-body]:has(.en-body){background:linear-gradient(180deg,#FBE8DC 0%,#FAF0EA 45%,#F8EDE6 100%)!important}
-.en-card,.en-body>.p-3,.en-body>.entry-zone{border-color:var(--sage-line)!important}
-.en-list .en-ar,.en-seg button:not([aria-pressed=true]),.en-sp input,.en-ret button:not([aria-pressed=true]),.en-select,.ow-card,.en-rw,.en-rn input,.en-pp input,.en-ot,.en-jobs,.en-memo>div+div,.en-memo>.en-line+*,.en-memo>*+.en-line,.bz-li,.bz-fix{border-color:var(--sage-line)}
-.en-sw:not([aria-checked=true]) i{background:#A08C80}
-.en-body :is(.en-lab,small){color:var(--sage-secondary)}
-.bz-li .icon3d{width:28px}
+/* ── Phase 2: Today page ── */
+.td-page{position:relative}
+.td-bg{position:absolute;z-index:-1;max-width:none!important;left:-16px;right:-16px;top:-400px;height:840px;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#F6BFA6 0px,#F6BFA6 400px,#F8C9B3 520px,#FAD7C6 660px,#FCE6DA 760px,rgba(252,230,218,0) 840px)}
+.td-bg svg{position:absolute;left:0;right:0;top:400px;width:100%;height:640px;display:block;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 380px,transparent 620px);mask-image:linear-gradient(180deg,#000 0,#000 380px,transparent 620px)}
+.td-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.td-datetag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(255,255,255,.9);font-size:14px;font-weight:600;color:#172343}
+.td-datetag svg{color:#A8442A}
+.td-banner{position:relative;padding:44px 14px 14px}
+.td-frame{position:absolute;inset:0;z-index:0;pointer-events:none}
+.td-frame svg{display:block;width:100%;height:100%;overflow:visible}
+.td-banner>*:not(.td-frame){position:relative;z-index:1}
+.td-banner>.td-peek{position:absolute;right:8%;top:-80px;width:150px;height:150px;z-index:2;pointer-events:none;animation:td-peek 3.2s ease-in-out infinite}
+.td-peek svg{width:150px;height:150px}
+@keyframes td-peek{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.td-btop{display:flex;align-items:center;gap:6px}
+.td-btxt{flex:1;min-width:0}
+.td-bcount{font-size:22px;font-weight:700;line-height:1.25;color:#172343}
+.td-bcount em{font-style:normal;color:#A8442A}
+.td-bsub{font-size:14px;color:#46526E;margin-top:2px}
+.td-ring{position:relative;width:52px;height:52px;flex:none;align-self:flex-end;margin-bottom:-2px}
+.td-ring svg{display:block}.td-ring circle{transition:stroke-dasharray .6s}
+.td-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:#172343}
+.td-now{margin-top:12px;background:rgba(255,251,248,.94);border-radius:24px;padding:14px;box-shadow:0 6px 18px -10px rgba(168,68,42,.25),0 0 0 1px rgba(255,255,255,.9)}
+.td-nowtop{display:flex;align-items:center;gap:10px}
+.td-nowtop .icon3d{flex:none}
+.td-nowx{flex:1;min-width:0}
+.td-live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1D4ED8}
+.td-live i{width:8px;height:8px;border-radius:50%;background:#FF6B7A;animation:td-ping 1.6s infinite}
+.td-live.next{color:#A8442A}.td-live.next i{background:#A8442A;animation:none}
+@keyframes td-ping{0%{box-shadow:0 0 0 0 rgba(255,107,122,.6)}70%{box-shadow:0 0 0 8px rgba(255,107,122,0)}100%{box-shadow:0 0 0 0 rgba(255,107,122,0)}}
+.td-nowtitle{font-size:17px;font-weight:700;line-height:1.3;color:#172343;overflow-wrap:anywhere}
+.td-nowtime{font-size:14px;color:#5A6785}.td-nowtime b{color:#172343;font-weight:700}.td-nowtime span{white-space:nowrap}
+.td-donebtn{margin-left:auto;width:40px;height:40px;border-radius:50%;border:2px solid #E3D3C8;background:#fff;display:grid;place-items:center;color:#fff;flex:none;padding:0}
+.td-donebtn:active{background:#1A7F52;border-color:#1A7F52}
+.td-bar{position:relative;height:10px;border-radius:99px;background:#E1E7F4;overflow:hidden;margin-top:10px}
+.td-bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:#1D4ED8;transition:width .6s}
+.td-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:td-shine 1.8s linear infinite}
+@keyframes td-shine{to{transform:translateX(100%)}}
+.td-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.td-chip{border:0;text-align:left;background:rgba(255,251,248,.94);border-radius:20px;padding:10px 12px;box-shadow:0 6px 16px -10px rgba(168,68,42,.22),0 0 0 1px rgba(255,255,255,.9);min-width:0}
+.td-chip small{display:block;font-size:12px;color:#5A6785;font-weight:600}
+.td-chip b{display:block;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#172343}
+.td-chip.in b{color:#1A7F52}.td-chip.due b{color:#B4234F}
+.td-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px -4px}
+.td-sh h2{margin:0;font-size:18px;font-weight:700;color:#172343}
+.td-n{font-size:13px;font-weight:600;color:#5A6785;white-space:nowrap}
+.td-card{background:#fff;border-radius:22px}
+.td-empty{text-align:center;padding:22px 12px;color:#5A6785;font-size:14px}
+.td-empty b{display:block;color:#172343;font-size:16px;margin-top:4px}
+.td-ag{padding:4px 12px}
+.td-row{position:relative;display:flex;align-items:center;border-top:1px solid #EFE6DF}
+.td-row:first-child{border-top:0}
+.td-open{flex:1;min-width:0;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:10px;align-items:center;border:0;background:none;padding:13px 0;text-align:left;color:inherit;font:inherit;border-radius:14px}
+.td-open:active{background:rgba(168,68,42,.05)}
+.td-tm{font-size:19px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.2px;color:#172343}
+.td-x{min-width:0;display:flex;flex-direction:column;gap:3px}
+.td-nm{display:flex;align-items:center;gap:7px;min-width:0;font-size:16px;font-weight:600;line-height:1.3;color:#172343}
+.td-nm i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none}
+.td-nm>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.td-sub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-width:0;font-size:13px;color:#5A6785;white-space:nowrap;padding-left:29px}
+.td-cat{font-weight:600}
+.td-money{color:#1A7F52;font-weight:700}
+.td-off{display:inline-block;padding:0 7px;border-radius:99px;background:#FBE6EC;color:#B4234F;font-size:11.5px;font-weight:700;line-height:20px}
+.td-row.done .td-tm,.td-row.done .td-nm>span,.td-row.off .td-tm,.td-row.off .td-nm>span{color:#A99C96}
+.td-row.done .td-nm i,.td-row.off .td-nm i{opacity:.55}
+.td-row.off .td-nm>span{text-decoration:line-through}
+.td-row.done .td-sub,.td-row.off .td-sub{opacity:.75}
+.td-row.isnow .td-tm{color:#1D4ED8}
+.td-row.isnow::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#1D4ED8}
+.td-cb{flex:none;position:relative;width:26px;height:26px;margin:0 2px 0 8px;border-radius:50%;border:2px solid #D9C5B8;background:#fff;padding:0;display:grid;place-items:center;color:#fff}
+.td-cb::before{content:"";position:absolute;inset:-9px}
+.td-cb[aria-pressed=true]{background:#1A7F52;border-color:#1A7F52}
+.td-row.off .td-cb{opacity:.45}
+/* detail sheet (rendered outside the page) */
+.td-dhead{display:flex;align-items:center;gap:10px;margin:-2px 0 12px}
+.td-dhead i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.td-dhead small{display:block;font-size:12.5px;font-weight:600}
+.td-dst{display:inline-flex;align-items:center;margin-bottom:10px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:#E7EDFB;color:#1D4ED8}
+.td-dst.next{background:#FBEADF;color:#A8442A}.td-dst.ok{background:#E3F3EA;color:#1A7F52}.td-dst.off{background:#FBE6EC;color:#B4234F}
+.td-dl{margin:0;border-radius:16px;background:#F9F4F0;padding:2px 12px}
+.td-dl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #EFE6DF;font-size:14px}
+.td-dl>div:first-child{border-top:0}
+.td-dl dt{color:#5A6785;white-space:nowrap;flex:none}.td-dl dd{margin:0;font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere;color:#172343}
+.td-dl dd.td-money{color:#1A7F52}
+.td-dl abbr{text-decoration:none;color:#A8442A;font-size:12px;font-weight:700;margin-left:4px}
+.td-loc{border:0;background:none;padding:0;display:inline-flex;align-items:center;gap:3px;color:#1D4ED8;font:inherit;font-weight:600;text-align:right}
+.td-dact{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.td-dact button{min-height:46px;border-radius:14px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14.5px;font-weight:600;background:#F6EEE8;color:#172343}
+.td-dact button.pri{background:#A8442A;color:#fff}
+.td-dact button.wide{grid-column:1/-1}
+.td-dact button[data-added=true]{color:#1A7F52}
+@media (max-width:360px){
+  .td-open{grid-template-columns:52px minmax(0,1fr);column-gap:8px}.td-tm{font-size:17px}.td-nm{font-size:15px}.td-sub{font-size:12.5px}
+  .td-banner>.td-peek{width:124px;height:124px;top:-62px;right:3%}.td-peek svg{width:124px;height:124px}
+  .td-datetag{font-size:13px;padding:5px 11px;gap:5px}.td-chip b{font-size:15px}.td-bcount{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.td-banner>.td-peek,.td-live i,.td-bar i::after{animation:none!important}.td-bar i,.td-ring circle{transition:none!important}}
+.td-page .ios-calendar-bar{max-width:none!important}
+/* the sync status pill sits at the top centre on every page; on Today it would cover the date tag, so it moves under it */
+.app-shell:has(.td-page)>button.absolute.z-40.rounded-full{left:16px!important;--tw-translate-x:0!important;transform:none!important;margin-top:40px}
+/* ── Phase 3: business page ── */
+.bq-page .bz-chips{margin-inline:-16px;padding:2px 16px 4px;max-width:none!important}
+.bq-page .bz-chips button{border:0;background:rgba(255,255,255,.85);max-width:220px;font-size:14.5px;min-height:46px;padding:5px 14px 5px 6px}
+.bq-page .bz-chips button>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.bq-page .bz-chips .icon3d{width:34px;height:34px;flex:none}
+.bq-page .bz-chips [aria-pressed=true]{background:#A8442A;color:#fff;max-width:min(300px,calc(100vw - 48px))}
+.bq-page .bz-chips .add{background:transparent;border:1.5px dashed #D49A86;color:#A8442A;padding:5px 14px}
+.bq-page .si-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border:0;border-radius:18px;background:rgba(246,236,229,.9)!important}
+.app-shell .bq-page .si-nav button{min-height:40px;border-radius:14px;font-size:14px;font-weight:600;color:#5A6785;white-space:nowrap;padding:0 2px;background:none!important}
+.app-shell .bq-page .si-nav button[aria-current=page]{background:#fff!important;color:#A8442A!important;box-shadow:0 1px 2px rgba(23,35,67,.08)!important}
+.bq-hero{background:linear-gradient(135deg,#BC563C 0%,#A8442A 55%,#9A3C24 100%);color:#fff;border-radius:24px;padding:12px 14px 14px}
+.bq-mbar{display:flex;align-items:center;gap:4px}
+.bq-mbar button{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none}
+.bq-mbar .m{flex:1;width:auto;background:none;font-weight:700;font-size:15px}
+.bq-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.bq-lab span{font-size:14px;opacity:.9}
+.bq-lab button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:99px;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600}
+.bq-hero strong{display:block;font-size:clamp(28px,9vw,38px);line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bq-hero small{display:block;font-size:13px;opacity:.88;margin-top:2px}
+.bq-page .bz-eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bq-page .bz-eq>div{background:#fff;border:0;border-radius:18px;padding:10px 12px;box-shadow:none}
+.bq-page .bz-eq small{display:block;font-size:12px;color:#5A6785;font-weight:600}
+.bq-page .bz-eq b{display:block;font-size:15.5px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bq-page .pl,.bq-dl .pl,.bq-stats .pl{color:#1A7F52}.bq-page .mi,.bq-stats .mi{color:#B4234F}
+.bq-notice{display:flex;align-items:center;gap:10px;width:100%;border:0;text-align:left;background:#FFF4E8;border-radius:18px;padding:10px 12px;color:#7A3A12}
+.bq-notice>span{flex:1;min-width:0}.bq-notice b{display:block;font-size:14px}.bq-notice small{display:block;font-size:12.5px}
+.bq-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px -4px}
+.bq-sh h2{margin:0;font-size:18px;font-weight:700;color:#172343}
+.bq-sh span{font-size:13px;font-weight:600;color:#5A6785;white-space:nowrap}
+.bq-card{background:#fff;border-radius:22px;padding:2px 14px}
+.bq-li{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:11px 0;border-top:1px solid #EFE6DF}
+.bq-card>.bq-li:first-child,.bq-card>.bq-row:first-child,.bq-card>.bq-mh+.bq-row{border-top:0}
+.bq-li .en-av{width:36px;height:36px;flex:none}
+.bq-li .icon3d{width:32px;height:32px;flex:none}
+.bq-li>span,.bq-tx{flex:1;min-width:0}
+.bq-li b{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#172343}
+.bq-li small{display:block;font-size:13px;color:#5A6785;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bq-li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;flex:none;max-width:46%;color:#172343}
+.bq-entries .bq-li em,.bq-page .bq-card .bz-li em{max-width:46%}
+.bq-page .bq-entries .bz-li{padding:11px 0;border-top:1px solid #EFE6DF;gap:10px}
+.bq-page .bq-entries .bz-li:first-of-type{border-top:0}
+.bq-page .bq-entries .bz-li .icon3d{width:32px;height:32px}
+.bq-page .bq-entries .bz-li b{font-size:15px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bq-page .bq-entries .bz-li small{font-size:13px;color:#5A6785;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bq-page .bq-entries .bz-li>span{overflow-wrap:normal}
+.bq-page .bq-entries .bz-li em{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bq-empty{text-align:center;padding:20px 8px;color:#5A6785;font-size:14px;display:flex;flex-direction:column;align-items:center}
+.bq-empty b{display:block;color:#172343;font-size:15.5px;margin-top:4px}
+.bq-more{border:0;background:none;color:#5A6785;font-size:13.5px;font-weight:600;min-height:40px;width:100%}
+.bq-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bq-two button{min-height:48px;border-radius:16px;border:0;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.bq-two .in{background:#E3F3EA;color:#1A7F52}.bq-two .out{background:#FBE6EC;color:#B4234F}
+/* Studio */
+.bq-strip{background:#fff;border-radius:22px;overflow:hidden}
+.bq-stripbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:linear-gradient(135deg,#BC563C,#A8442A 55%,#9A3C24);color:#fff}
+.bq-stripbar button{border:0;background:none;color:#fff;height:46px;font-size:20px}
+.bq-stripbar .m{font-size:15.5px;font-weight:700}
+.bq-pick{padding:10px 12px 0}
+.bq-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:8px 6px 10px}
+.bq-days small{text-align:center;font-size:12px;color:#5A6785}
+.bq-days button{border:0;background:none;height:44px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;font-weight:600;position:relative;color:#172343}
+.bq-days button[data-today=true]{color:#A8442A}
+.bq-days button[aria-pressed=true]{background:#A8442A;color:#fff}
+.bq-days button i{position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:#A8442A}
+.bq-days button[aria-pressed=true] i{background:#fff}
+.bq-back{border:0;background:none;color:#A8442A;font-weight:600;font-size:14px;margin:-6px 0 8px;width:100%;min-height:36px}
+.bq-next{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.78);font-size:14px}
+.bq-next small{display:block;color:#5A6785;font-size:12.5px}.bq-next b{font-size:15px}.bq-next .t{white-space:nowrap;flex:none}
+.bq-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:12px 0;border-top:1px solid #EFE6DF;color:#172343}
+.bq-tm{width:58px;flex:none;font-size:19px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.bq-dt{width:44px;flex:none;text-align:center;line-height:1.1}
+.bq-dt small{display:block;font-size:11.5px;color:#5A6785}.bq-dt b{display:block;font-size:19px}.bq-dt b.today{color:#A8442A}
+.bq-tx b{display:block;font-size:15.5px;font-weight:600;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bq-tx small{display:flex;flex-wrap:wrap;gap:0 8px;font-size:13px;color:#5A6785}
+.bq-tx small i{font-style:normal;font-weight:600}
+.bq-row.off .bq-tx b,.bq-row.off .bq-tm,.bq-row.arc .bq-tx b,.bq-row.arc .bq-dt b{color:#A99C96}
+.bq-row.off .bq-tx b{text-decoration:line-through}
+.bq-mh{font-size:12.5px;font-weight:700;color:#5A6785;padding:12px 0 2px}
+.bq-st{flex:none;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;font-style:normal}
+.bq-st.due{background:#FFF1E3;color:#A24A1A}.bq-st.ok{background:#E3F3EA;color:#1A7F52}.bq-st.free{background:#FFF6D6;color:#7A5A00}.bq-st.wait{background:#EEF1F6;color:#5A6785}.bq-st.off{background:#FBE6EC;color:#B4234F}
+.bq-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:13px;font-weight:700;font-style:normal;background:#7653A5}
+.bq-loy{display:flex!important;gap:3px;margin-top:5px;width:78px}
+.bq-loy i{flex:1;height:5px;border-radius:99px;background:#EDE4DE}.bq-loy i.on{background:#D99A1E}
+.bq-li em>small{font-weight:600}
+.bq-big{min-height:50px;border-radius:16px;border:0;background:#A8442A;color:#fff;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+/* sheets (rendered outside the page) */
+.bq-chips2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bq-dl{margin:0 0 8px;border-radius:16px;background:#F9F4F0;padding:2px 12px}
+.bq-dl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #EFE6DF;font-size:14px}
+.bq-dl>div:first-child{border-top:0}
+.bq-dl dt{color:#5A6785;white-space:nowrap;flex:none}.bq-dl dd{margin:0;font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere;color:#172343}
+.bq-ng{font-size:12.5px;font-weight:700;color:#5A6785;margin:12px 2px 4px}
+.bq-pay{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 2px;border-top:1px solid #EFE6DF}
+.bq-note{font-size:13px;color:#5A6785;line-height:1.55;margin:8px 2px}
+.bq-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.bq-stats>div{background:#F9F4F0;border-radius:14px;padding:8px 10px}
+.bq-stats small{display:block;font-size:12px;color:#5A6785;font-weight:600}.bq-stats b{font-size:15px;white-space:nowrap}
+.bq-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.bq-acts button{min-height:46px;border-radius:14px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14px;font-weight:600;background:#F6EEE8;color:#172343;padding:0 8px}
+.bq-acts .pri{background:#A8442A;color:#fff}.bq-acts .wide{grid-column:1/-1}.bq-acts .del{background:#FBE6EC;color:#B4234F}.bq-acts .ok{background:#E3F3EA;color:#1A7F52}
+@media (max-width:360px){.app-shell .bq-page .si-nav button{font-size:12.5px}.bq-tm{width:52px;font-size:17px}.bq-page .bz-eq b{font-size:14.5px}.bq-acts button{font-size:13px}}
+.bq-kinds .en-seg{flex-wrap:wrap}.bq-kinds .en-seg button{flex:1 0 auto;white-space:nowrap;padding:4px 12px}
 </style>
 <script>
-window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase1";
+window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
 window.__TASKROUTINE_BOOT_PHASE__="init";
 window.__TASKROUTINE_LAST_ERROR__="";
 function setBootStatus(t){var e=document.getElementById("boot-status");if(e)e.textContent=t;}
@@ -1697,6 +1892,7 @@ try {
     const LayersIcon = makeIcon("Layers");
     const ChevronDown = makeIcon("ChevronDown");
     const Wallet = makeIcon("Wallet");
+    const BqReceipt = makeIcon("Receipt"), BqLandmark = makeIcon("Landmark"), BqArchive = makeIcon("Archive");
     const Star = makeIcon("Star");
     const TrendingDown = makeIcon("TrendingDown");
     const Search = makeIcon("Search");
@@ -7457,6 +7653,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const [incomeSources, setIncomeSources] = useState([]);
         const [payments, setPayments] = useState([]);
         const [budgetIncomeSourceRequest, setBudgetIncomeSourceRequest] = useState(null);
+        const [budgetAccountRequest, setBudgetAccountRequest] = useState(null);
         const [studioBookingRequest, setStudioBookingRequest] = useState(null);
         const [customerProfiles, setCustomerProfiles] = useState({});
         const [loyaltyBase, setLoyaltyBase] = useState({});
@@ -8090,32 +8287,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         }
         catch { } }, [tab]);
         useEffect(() => { setFabOpen(false); }, [tab]);
-        /* Home-screen badge. iOS only honours this for an installed PWA with
-           notification permission, and only while JS is running — so it holds the
-           last known count once the app is backgrounded. */
-        useEffect(() => {
-            if (!navigator.setAppBadge)
-                return;
-            const sync = () => {
-                if (localStorage.getItem("tr_app_badge") === "off") { try {
-                    navigator.clearAppBadge();
-                }
-                catch { } return; }
-                const count = buildAlerts({ events, workouts, incomeSources, payments, transactions, cloudState }).length;
-                try {
-                    if (count > 0)
-                        navigator.setAppBadge(count);
-                    else
-                        navigator.clearAppBadge();
-                }
-                catch { }
-            };
-            sync();
-            const onHide = () => { if (document.visibilityState === "hidden") sync(); };
-            document.addEventListener("visibilitychange", onHide);
-            const id = setInterval(sync, 60000);
-            return () => { document.removeEventListener("visibilitychange", onHide); clearInterval(id); };
-        }, [events, workouts, incomeSources, payments, cloudState]);
+        /* Phase 2: no notifications, so no number on the app icon. Clear one left from an older version. */
+        useEffect(() => { try { if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch { } }, []);
         /* Fires event reminders while the app is open. iOS suspends JS once the app is
            backgrounded and has no Notification Triggers API, so anything missed while
            away is simply skipped — Phase 3 push will cover that case server-side. */
@@ -9291,7 +9464,7 @@ const done = current.status !== "done";
         const allBusinesses = useMemo(() => { const saved = businesses.find(b => b.id === "studio"); return [...(hasStudio || saved ? [{ id: "studio", name: "Blurryroom Studio", kind: "ร้านค้า", icon: "mic", ...saved }] : []), ...businesses.filter(b => b.id !== "studio")]; }, [businesses, hasStudio]);
         businessRegistry = allBusinesses;
         const saveBusiness = patch => setBusinesses(list => list.some(b => b.id === patch.id) ? list.map(b => b.id === patch.id ? { ...b, ...patch } : b) : [...list, patch]);
-        const shared = { T, businesses: allBusinesses, saveBusiness, sel, setSel, events: allEvents, todayEvents, bookings, incomeSources, payments, addIncomeSourcePayment, updateIncomeSourcePayment, deleteIncomeSourcePayment, addPaidStudioBookingIncome, addManualIncomeWithAllocations, deleteIncomeSourceOnly, budgetIncomeSourceRequest, clearBudgetIncomeSourceRequest, openIncomeSourceBudget,
+        const shared = { budgetAccountRequest, clearBudgetAccountRequest: () => setBudgetAccountRequest(null), openBusinessAccount: id => { if (!id) return; setBudgetAccountRequest({ rootId: id, token: Date.now() }); setTab("budget"); }, T, businesses: allBusinesses, saveBusiness, sel, setSel, events: allEvents, todayEvents, bookings, incomeSources, payments, addIncomeSourcePayment, updateIncomeSourcePayment, deleteIncomeSourcePayment, addPaidStudioBookingIncome, addManualIncomeWithAllocations, deleteIncomeSourceOnly, budgetIncomeSourceRequest, clearBudgetIncomeSourceRequest, openIncomeSourceBudget,
             loyaltyBase, resetLoyalty, setLoyaltyRemaining, toggleBookingDone, cancelBooking, archiveBooking, delBooking, delBand, customerProfiles, updateCustomerProfile, deleteCustomerProfile, studioBookingRequest, clearStudioBookingRequest, openStudioBooking,
             transactions, addTxn, updateTxn, delTxn, commitLinkedGold, commitDimeImport, capital, updateCapital,
             exportEventICS, exportDayICS, exportWeekICS, authUser, cloudState, cloudMsg, cloudConflict, localSaveError, hasPendingSync, resolveCloudConflict, syncCloudNow, signInWithGoogle, signOutSupabase,
@@ -9571,6 +9744,34 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 })),sel!==TK&&h("button",{type:"button",className:"ios-link",onClick:()=>setSel(TK)},"กลับวันนี้"));
     }
 
+    /* ── Phase 2: Today page (clean list, tap for details) ── */
+    const TD_PEEK = "<svg aria-hidden=\"true\" focusable=\"false\" width=\"150\" height=\"150\" viewBox=\"0 0 120 120\" style=\"display: block; flex: none; overflow: visible\"><g transform=\"rotate(0 60 62)\"><ellipse cx=\"69\" cy=\"31.0\" rx=\"11\" ry=\"8\" transform=\"rotate(-18 69 31.0)\" fill=\"#2678E8\" stroke=\"#1F5FC4\" stroke-width=\"1.2\"></ellipse><ellipse cx=\"65\" cy=\"28.0\" rx=\"4\" ry=\"2.2\" transform=\"rotate(-18 65 28.0)\" fill=\"rgba(255,255,255,.35)\"></ellipse><rect x=\"19.0\" y=\"51\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"88.0\" y=\"51\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"26.0\" y=\"33.0\" width=\"68\" height=\"58\" rx=\"27\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><path d=\"M32.0 74 Q60 95.0 88.0 74 Q60 89.0 32.0 74 Z\" fill=\"#E4EAF5\"></path><ellipse cx=\"42.0\" cy=\"43.0\" rx=\"7\" ry=\"3.5\" fill=\"#FFFFFF\" opacity=\".9\"></ellipse><rect x=\"35.0\" y=\"49.0\" width=\"50\" height=\"30\" rx=\"15\" fill=\"#172343\"></rect><path d=\"M43.0 54.0 Q51.0 51.0 59.0 52.0\" fill=\"none\" stroke=\"rgba(255,255,255,.18)\" stroke-width=\"2.4\" stroke-linecap=\"round\"></path><path d=\"M44 67 Q49 60 54 67\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path><path d=\"M66 67 Q71 60 76 67\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path></g><ellipse cx=\"38\" cy=\"90\" rx=\"9\" ry=\"6\" transform=\"rotate(0 38 90)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><ellipse cx=\"82\" cy=\"90\" rx=\"9\" ry=\"6\" transform=\"rotate(0 82 90)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><g transform=\"rotate(-20 26 26)\"><path d=\"M26 19 L26 24\" stroke=\"#F5A524\" stroke-width=\"2.6\" stroke-linecap=\"round\"></path><path d=\"M20 22 L23 26\" stroke=\"#F5A524\" stroke-width=\"2.6\" stroke-linecap=\"round\"></path><path d=\"M32 22 L29 26\" stroke=\"#F5A524\" stroke-width=\"2.6\" stroke-linecap=\"round\"></path></g></svg>";
+    const TD_ICON = { work: "work", studio: "mic", practice: "drum", content: "headphone", social: "party", admin: "bill", personal: "heart", fitness: "gym", recovery: "heart", other: "other" };
+    const TD_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], TD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const tdDate = k => { const d = parseK(k); return `${TD_WD[d.getDay()]}, ${d.getDate()} ${TD_MON[d.getMonth()]} ${d.getFullYear()}`; };
+    const tdSpan = e => { if (!e.startTime) return 0; const s = toMin(e.startTime), en = toMin(e.endTime || addHour(e.startTime)); return en < s ? en + 1440 - s : en - s; };
+    /* 90 min -> 1.5 ชม.; a time that is not a whole or half hour keeps its minutes */
+    const tdDur = (m, short) => { m = Math.max(0, Math.round(m)); if (m >= 60 && m % 30 === 0) return `${(m / 60).toFixed(m % 60 ? 1 : 0)} ชม.`; if (m >= 60) return `${Math.floor(m / 60)} ชม. ${m % 60} ${short ? "น." : "นาที"}`; return `${m} นาที`; };
+    function TodayBg() {
+        const h = React.createElement;
+        return h("div", { className: "td-bg", "aria-hidden": true, dangerouslySetInnerHTML: { __html: '<svg viewBox="0 0 390 640" preserveAspectRatio="xMaxYMin slice"><defs><radialGradient id="tdb1" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#F2A184"/><stop offset=".7" stop-color="#F5B096"/><stop offset="1" stop-color="#F7BCA4" stop-opacity="0"/></radialGradient><linearGradient id="tdb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F29A77"/><stop offset="1" stop-color="#E5734F"/></linearGradient><linearGradient id="tdb3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5B59B" stop-opacity=".35"/><stop offset=".6" stop-color="#F4AF94"/><stop offset="1" stop-color="#F1A285"/></linearGradient><linearGradient id="tdb4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4B39A"/><stop offset="1" stop-color="#F4B39A" stop-opacity="0"/></linearGradient></defs><path d="M0,0 H230 C190,40 150,70 90,96 C55,111 25,118 0,120 Z" fill="url(#tdb4)" opacity=".7"/><path d="M190,0 C200,60 250,120 330,150 C360,160 380,158 390,152 L390,0 Z" fill="url(#tdb1)"/><ellipse cx="320" cy="40" rx="150" ry="120" fill="#F4AE93" opacity=".5"/><path d="M0,170 C90,135 170,150 250,128 C310,112 360,100 390,92 L390,215 C330,215 250,232 170,240 C100,247 40,250 0,262 Z" fill="url(#tdb3)" opacity=".7"/><path d="M390,96 C345,118 300,150 262,196 C310,198 352,208 390,226 Z" fill="url(#tdb2)" opacity=".92"/><ellipse cx="-20" cy="330" rx="170" ry="110" fill="#FAD6C6" opacity=".7"/><ellipse cx="420" cy="430" rx="150" ry="120" fill="#FBDCCE" opacity=".6"/></svg>' } });
+    }
+    /* the summary card's wavy-topped frame, drawn at the card's real size */
+    function TodayFrame() {
+        const ref = React.useRef(null);
+        React.useLayoutEffect(() => {
+            const host = ref.current; if (!host) return;
+            const draw = () => {
+                const w = host.clientWidth, hh = host.clientHeight, r = 26, f = v => v.toFixed(1); if (!w || !hh) return;
+                const d = `M0,${r + 38} Q0,38 ${r},36 C${f(w * .18)},32 ${f(w * .26)},8 ${f(w * .42)},10 C${f(w * .56)},12 ${f(w * .62)},34 ${f(w * .74)},38 L${f(w - r)},42 Q${w},43 ${w},${42 + r} L${w},${hh - r} Q${w},${hh} ${w - r},${hh} L${r},${hh} Q0,${hh} 0,${hh - r} Z`;
+                host.innerHTML = `<svg viewBox="0 0 ${w} ${hh}" preserveAspectRatio="none"><defs><linearGradient id="tdfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7F2" stop-opacity=".82"/><stop offset=".55" stop-color="#FDEFE7" stop-opacity=".78"/><stop offset="1" stop-color="#FCEBE1" stop-opacity=".82"/></linearGradient><clipPath id="tdfc"><path d="${d}"/></clipPath></defs><path d="${d}" fill="url(#tdfg)"/><g clip-path="url(#tdfc)"><ellipse cx="${f(w * 1.02)}" cy="${f(hh * .38)}" rx="${f(w * .55)}" ry="${f(hh * .3)}" fill="#FCE1D5" opacity=".55"/><ellipse cx="${f(w * .95)}" cy="${f(hh * .62)}" rx="${f(w * .42)}" ry="${f(hh * .22)}" fill="#FFFFFF" opacity=".35"/><ellipse cx="${f(-w * .1)}" cy="${f(hh * .78)}" rx="${f(w * .4)}" ry="${f(hh * .2)}" fill="#FFFFFF" opacity=".3"/></g><path d="${d}" fill="none" stroke="#FFFFFF" stroke-opacity=".95" stroke-width="1.5"/></svg>`;
+            };
+            draw();
+            if (typeof ResizeObserver === "undefined") { addEventListener("resize", draw); return () => removeEventListener("resize", draw); }
+            const ro = new ResizeObserver(draw); ro.observe(host); return () => ro.disconnect();
+        }, []);
+        return React.createElement("div", { ref, className: "td-frame", "aria-hidden": true });
+    }
     function Today(props) {
         const { sel, setSel, events, todayEvents, addEvent, editEvent, shiftEventSeries, exportEventICS } = props;
         const d = parseK(sel);
@@ -9633,62 +9834,84 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const quickMove = (event, targetDate) => { if (event.bookingId)
             props.openStudioBooking(event.bookingId); else if (event.seriesId)
             setRescheduleEv({ event, targetDate }); else editEvent(event.id, { date: targetDate }); };
-        const notifications = buildAlerts({ events, workouts: props.workouts, incomeSources: props.incomeSources, payments: props.payments, transactions: props.transactions, cloudState: props.cloudState, now: nowTick })
-            .map(alert => ({ ...alert, icon: ALERT_ICONS[alert.kind], act: () => {
-                setNotifOpen(false);
-                if (alert.eventId) { const target = events.find(e => e.id === alert.eventId); if (target) setEditEv(target); return; }
-                if (alert.kind === "due") return props.goTab("budget");
-                props.goTab("settings");
-            } }));
-        const NOTIF_TONE = { soon: T.orange, run: T.violet, todo: T.blue, due: T.green, sync: T.red };
-        const NOTIF_GROUP = { soon: "ใกล้ถึงเวลา", run: "กำลังทำอยู่", todo: "ยังไม่เสร็จ", due: "เงินค้างรับ", sync: "ระบบ" };
-        return (React.createElement("div", { className: "px-4 pb-8", style: { paddingTop: "calc(10px + env(safe-area-inset-top))", display: "flex", flexDirection: "column", gap: "14px" } },
-            React.createElement(PageHead,{title:"วันนี้",subtitle:d.toLocaleDateString(DATE_LOCALE,{weekday:"long",day:"numeric",month:"long",year:"numeric"}),onAdd:props.openActions},
-                React.createElement("button", { onClick: () => setNotifOpen(true), "aria-label": `การแจ้งเตือน ${notifications.length} รายการ`, className: "flex items-center justify-center active:scale-90", style: { position: "relative", width: 38, height: 38, borderRadius: 999, background: T.surf, border: `1px solid ${T.border}` } },
-                    React.createElement(Bell, { size: 18, style: { color: notifications.length ? T.purple : T.muted } }),
-                    notifications.length > 0 && React.createElement("span", { className: "font-extrabold flex items-center justify-center", style: { position: "absolute", top: -4, right: -4, minWidth: 18, height: 18, padding: "0 5px", borderRadius: 999, fontSize: 10, background: T.red, color: "#fff" } }, notifications.length > 99 ? "99+" : notifications.length))),
-            notifOpen && React.createElement(Sheet, { title: "การแจ้งเตือน", onClose: () => setNotifOpen(false) }, notifications.length === 0
-                ? React.createElement("div", { className: "text-center text-sm", style: { padding: "24px 0", color: T.muted } }, "ไม่มีอะไรค้าง 🎉")
-                : React.createElement("div", null, notifications.map((item, idx) => React.createElement(React.Fragment, { key: item.id },
-                    (idx === 0 || notifications[idx - 1].kind !== item.kind) && React.createElement("div", { className: "text-[10px] font-extrabold", style: { color: T.muted, padding: idx === 0 ? "0 2px 4px" : "14px 2px 4px" } }, `${NOTIF_GROUP[item.kind] || ""} · ${notifications.filter(n => n.kind === item.kind).length}`),
-                    React.createElement("button", { onClick: item.act, className: "w-full flex items-center gap-3 text-left active:scale-[.99]", style: { padding: "11px 2px", background: "transparent" } },
-                    React.createElement("span", { className: "shrink-0 flex items-center justify-center", style: { width: 32, height: 32, borderRadius: 10, background: hex(NOTIF_TONE[item.kind] || T.sub, .14), color: NOTIF_TONE[item.kind] || T.sub } }, React.createElement(item.icon, { size: 16 })),
-                    React.createElement("span", { className: "flex-1 min-w-0" },
-                        React.createElement("span", { className: "text-sm font-extrabold truncate", style: { display: "block" } }, item.title),
-                        React.createElement("span", { className: "text-[11px] truncate", style: { display: "block", color: T.muted } }, item.detail)),
-                    React.createElement(ChevronRight, { size: 15, style: { color: T.muted, flexShrink: 0 } })))))),
-            React.createElement(DayPicker,{sel,setSel,events}),
-            React.createElement(Section, { title: sel===TK?"ตารางวันนี้":d.toLocaleDateString(DATE_LOCALE,{weekday:"long",day:"numeric",month:"long"}), icon: Clock }, agenda.length === 0 ? React.createElement(Glass, { className: "text-center", style: { border: `1px dashed ${hex(T.purple, .42)}`, background: `linear-gradient(145deg, ${T.surf}, ${hex(T.purple, .06)})`, padding: "28px 20px" } },
-                React.createElement("div", { className: "mx-auto flex items-center justify-center", style: { width: 48, height: 48, borderRadius: 16, background: hex(T.purple, .13), color: T.purple, border: `1px solid ${hex(T.purple, .3)}` } }, React.createElement(CalendarDays, { size: 23 })),
-                React.createElement("div", { className: "font-extrabold", style: { fontSize: 17, marginTop: 14 } }, "ยังไม่มีงานในวันที่เลือก"),
-                React.createElement("div", { style: { fontSize: 12, marginTop: 6, lineHeight: 1.6, color: T.muted } }, "แตะ + ด้านบนเพื่อเพิ่มงาน")) :
-                React.createElement("div", {className:"ios-agenda"}, agenda.map(e => {
-                    const ET = EVENT_TYPES[e.type];
-                    const done = e.status === "done";
-                    const status=statusFor(e);
-                    return (React.createElement("div", { key: e.id, className: "flex gap-2.5" },
-                        React.createElement(ScheduleTime, {start:e.startTime, end:e.endTime}),
-                        React.createElement("div", { className: "agenda-content", style: { opacity: done || e.cancelled ? 0.6 : 1 } },
-                            React.createElement("div", { className: "flex items-center gap-2" },
-                                React.createElement("div", { className: "flex-1 min-w-0" },
-                                    React.createElement("div", { className: "agenda-title", style: { textDecoration: done || e.cancelled ? "line-through" : "none" } }, e.title, e.cancelled && React.createElement("span", { className: "ev-off" }, "ยกเลิก")),
-                                    React.createElement("div", { className: "flex items-center gap-1.5 mt-1 flex-wrap" },
-                                        React.createElement("span", { className: "inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full", style: { background: hex(ET.color, .16), color: ET.color } },
-                                            React.createElement(ET.Icon, { size: 10 }),
-                                            ET.label),
-                                        e.income > 0 && React.createElement("span", { className: "text-[10px] font-bold", style: { color: T.gold } },
-                                            "\u0E3F",
-                                            bahtNumber(e.income)),
-                                        e.location && React.createElement("button", { onClick: () => openMaps(e.location), className: "inline-flex items-center gap-0.5 text-[10px] font-semibold", style: { color: T.blue } },
-                                            React.createElement(MapPin, { size: 11 }),
-                                            e.location))),
-                                React.createElement("div", { className: "flex items-center gap-1.5 shrink-0" },
-                                    React.createElement("button", { onClick: () => props.toggleEvent(e.id), "aria-label": "\u0E17\u0E33\u0E40\u0E2A\u0E23\u0E47\u0E08", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: done ? ET.color : "transparent", border: `2px solid ${done ? ET.color : T.border}` } }, done && React.createElement(Check, { size: 15, color: "#fff" })),
-                                    e.startTime && React.createElement("button", { onClick: () => exportEventICS(e), "aria-label": e.icsAdded ? "ส่งออกปฏิทินแล้ว" : "ส่งออกไปยังปฏิทิน", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: e.icsAdded ? hex(T.green, .22) : T.surf2, color: T.green, border: `1px solid ${e.icsAdded ? T.green : T.border}` } }, e.icsAdded ? React.createElement(Check, { size: 14 }) : React.createElement(CalendarPlus, { size: 14 })),
-                                    React.createElement("button", { onClick: () => e.bookingId ? props.openStudioBooking(e.bookingId) : setEditEv(e), "aria-label": e.bookingId ? "แก้ไขที่ Studio" : "แก้ไข event", className: "w-8 h-8 rounded-lg flex items-center justify-center active:scale-90", style: { background: T.surf2, color: e.bookingId ? T.purple : T.sub, border: `1px solid ${T.border}` } },
-                                        React.createElement(Pencil, { size: 13 })))),
-                            status && React.createElement("div",{className:"agenda-status"},status))));
-                }))),
+        const [detailId, setDetailId] = useState(null);
+        useEffect(() => { const m = document.querySelector('meta[name="theme-color"]'); if (!m) return; const old = m.getAttribute("content"); m.setAttribute("content", "#F6BFA6"); return () => m.setAttribute("content", old); }, []);
+        const tdToday = events.filter(e => e.date === TK && !e.isGoal);
+        const tdActive = tdToday.filter(e => !e.cancelled);
+        const tdDone = tdActive.filter(e => e.status === "done").length;
+        const tdLiveOf = e => { if (e.status === "done" || e.cancelled || !e.startTime) return false; if (e.date === yesterday) return carried(e); const s = toMin(e.startTime); return e.date === TK && nowMin >= s && nowMin < s + tdSpan(e); };
+        const tdLive = [...events.filter(carried), ...tdActive].find(tdLiveOf);
+        const tdNext = tdActive.find(e => e.status !== "done" && e.startTime && toMin(e.startTime) > nowMin);
+        const tdFocus = tdLive || tdNext;
+        const tdPct = tdLive ? Math.min(1, Math.max(0, (nowMin - (toMin(tdLive.startTime) - (tdLive.date === yesterday ? 1440 : 0))) / (tdSpan(tdLive) || 1))) : 0;
+        const tdLinked = (props.incomeSources || []).filter(source => source.sourceType === "event" && tdToday.some(e => e.id === source.sourceId));
+        const tdUnpaid = tdLinked.reduce((sum, source) => sum + incomeSourceRemainingAmount(source, props.payments || []), 0);
+        const tdCashIn = (props.transactions || []).filter(t => t.date === TK && t.kind === "in" && t.moneyType === "work_income").reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+        const tdRing = tdActive.length ? tdDone / tdActive.length : 0, tdC = 2 * Math.PI * 16;
+        const tdDetail = detailId ? [...events].find(e => e.id === detailId) : null;
+        const tdEdit = e => { setDetailId(null); if (e.bookingId) props.openStudioBooking(e.bookingId); else setEditEv(e); };
+        const tdJumpTodo = () => { const el = document.querySelector(".td-page .ios-task-label"); if (el) el.scrollIntoView({ behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+        const ce = React.createElement;
+        return (ce("div", { className: "td-page px-4 pb-8", style: { paddingTop: "calc(10px + env(safe-area-inset-top))", display: "flex", flexDirection: "column", gap: "14px" } },
+            ce(TodayBg),
+            ce("h1", { className: "td-sr" }, "วันนี้"),
+            ce("div", { className: "td-datetag" }, ce(CalendarDays, { size: 16 }), tdDate(TK)),
+            ce("section", { className: "td-banner", "aria-label": "ภาพรวมวันนี้" },
+                ce(TodayFrame),
+                ce("div", { className: "td-peek", "aria-hidden": true, dangerouslySetInnerHTML: { __html: TD_PEEK } }),
+                ce("div", { className: "td-btop" },
+                    ce("div", { className: "td-btxt" },
+                        ce("div", { className: "td-bcount" }, "วันนี้มี ", ce("em", null, `${tdActive.length} งาน`)),
+                        ce("div", { className: "td-bsub" }, !tdActive.length ? "ยังไม่มีงานตามเวลา" : tdDone === tdActive.length ? "ทำครบแล้ว เก่งมาก" : `เสร็จแล้ว ${tdDone} · เหลืออีก ${tdActive.length - tdDone}`)),
+                    ce("div", { className: "td-ring", role: "img", "aria-label": `ทำงานตามเวลาไปแล้ว ${Math.round(tdRing * 100)}%` },
+                        ce("svg", { width: 52, height: 52, viewBox: "0 0 40 40", "aria-hidden": true },
+                            ce("circle", { cx: 20, cy: 20, r: 16, fill: "none", stroke: "rgba(255,255,255,.9)", strokeWidth: 5 }),
+                            ce("circle", { cx: 20, cy: 20, r: 16, fill: "none", stroke: "#1D4ED8", strokeWidth: 5, strokeLinecap: "round", strokeDasharray: `${(tdC * tdRing).toFixed(1)} ${tdC.toFixed(1)}`, transform: "rotate(-90 20 20)" })),
+                        ce("b", { "aria-hidden": true }, `${Math.round(tdRing * 100)}%`))),
+                tdFocus && ce("div", { className: "td-now" },
+                    ce("div", { className: "td-nowtop" },
+                        ce(Icon3D, { name: TD_ICON[tdFocus.type] || "other", size: 44 }),
+                        ce("div", { className: "td-nowx" },
+                            ce("div", { className: "td-live" + (tdLive ? "" : " next") }, ce("i"), tdLive ? "กำลังทำอยู่" : "ถัดไป"),
+                            ce("div", { className: "td-nowtitle" }, tdFocus.title || "(ไม่มีชื่อ)"),
+                            ce("div", { className: "td-nowtime" }, ce("b", null, `${tdFocus.startTime} – ${tdFocus.endTime || addHour(tdFocus.startTime)}`), " · ", ce("span", null, tdDur(tdSpan(tdFocus))))),
+                        ce("button", { type: "button", className: "td-donebtn", "aria-pressed": false, "aria-label": "ทำเสร็จแล้ว: " + (tdFocus.title || ""), onClick: () => props.toggleEvent(tdFocus.id) }, ce(Check, { size: 20 }))),
+                    tdLive && ce("div", { className: "td-bar", role: "progressbar", "aria-label": "เวลาที่ผ่านไปของ " + (tdLive.title || ""), "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(tdPct * 100) }, ce("i", { style: { width: `${(tdPct * 100).toFixed(1)}%` } }))),
+                ce("div", { className: "td-chips" },
+                    ce("button", { type: "button", className: "td-chip in", onClick: () => { setSel(TK); setWrapOpen(true); } }, ce("small", null, "รับวันนี้"), ce("b", null, fmtBaht(tdCashIn))),
+                    ce("button", { type: "button", className: "td-chip due", onClick: () => props.goTab("budget") }, ce("small", null, "ค้างรับ"), ce("b", null, fmtBaht(tdUnpaid))),
+                    ce("button", { type: "button", className: "td-chip", onClick: tdJumpTodo }, ce("small", null, "To-do"), ce("b", null, openTodos.length + overdueEvents.length)))),
+            ce(DayPicker,{sel,setSel,events}),
+            ce("div", { className: "td-sh" }, ce("h2", null, sel===TK?"ตารางวันนี้":d.toLocaleDateString(DATE_LOCALE,{weekday:"long",day:"numeric",month:"long"})),
+                agenda.length > 0 && ce("span", { className: "td-n" }, `${agenda.filter(e => e.status === "done").length}/${agenda.filter(e => !e.cancelled).length} เสร็จ`)),
+            agenda.length === 0 ? ce("div", { className: "td-card td-empty" }, ce(CalendarDays, { size: 26 }), ce("b", null, "ยังไม่มีงานในวันที่เลือก"), "แตะ + ด้านล่างเพื่อเพิ่มงาน") :
+            ce("div", { className: "td-card td-ag" }, agenda.map(e => {
+                const ET = EVENT_TYPES[e.type] || EVENT_TYPES.other, done = e.status === "done", st = statusFor(e), live = st.startsWith("กำลังทำอยู่"), span = tdSpan(e), paid = Number(e.income) > 0;
+                return ce("div", { key: e.id, className: "td-row" + (live ? " isnow" : "") + (done ? " done" : "") + (e.cancelled ? " off" : "") },
+                    ce("button", { type: "button", className: "td-open", onClick: () => setDetailId(e.id), "aria-label": `${e.title || "(ไม่มีชื่อ)"}, ${e.startTime ? "เริ่ม " + e.startTime : "ไม่ระบุเวลา"}, ${ET.label}${span ? ", " + tdDur(span) : ""}${paid ? ", รายได้ " + fmtBaht(e.income) : ""}${done ? ", เสร็จแล้ว" : ""}${e.cancelled ? ", ยกเลิกแล้ว" : ""}${live ? ", กำลังทำอยู่" : ""}. แตะเพื่อดูรายละเอียด` },
+                        ce("span", { className: "td-tm" }, e.startTime || "—"),
+                        ce("span", { className: "td-x" },
+                            ce("span", { className: "td-nm" }, ce("i", { style: { background: hex(ET.color, .1), color: ET.color } }, ce(ET.Icon, { size: 13 })), ce("span", null, e.title || "(ไม่มีชื่อ)")),
+                            ce("span", { className: "td-sub" }, e.cancelled && ce("span", { className: "td-off" }, "ยกเลิก"), ce("span", { className: "td-cat", style: { color: ET.color } }, ET.label), span > 0 && ce("span", null, tdDur(span, true)), paid && ce("span", { className: "td-money" }, fmtBaht(e.income))))),
+                    ce("button", { type: "button", className: "td-cb", "aria-pressed": done, "aria-label": (done ? "ยกเลิกว่าทำแล้ว" : "ทำเสร็จแล้ว") + ": " + (e.title || ""), onClick: () => props.toggleEvent(e.id) }, ce(Check, { size: 14, strokeWidth: 3 })));
+            })),
+            tdDetail && (() => {
+                const e = tdDetail, ET = EVENT_TYPES[e.type] || EVENT_TYPES.other, done = e.status === "done", st = statusFor(e), span = tdSpan(e);
+                const sx = e.cancelled ? ["off", "ยกเลิกแล้ว"] : done ? ["ok", "เสร็จแล้ว"] : st ? [st.startsWith("กำลังทำอยู่") ? "" : "next", st] : null;
+                return ce(Sheet, { title: e.title || "(ไม่มีชื่อ)", onClose: () => setDetailId(null) },
+                    ce("div", { className: "td-dhead" }, ce("i", { style: { background: hex(ET.color, .1), color: ET.color } }, ce(ET.Icon, { size: 20 })), ce("div", null, ce("small", { style: { color: ET.color } }, ET.label), ce("span", null, tdDate(e.date)))),
+                    sx && ce("div", { className: "td-dst " + sx[0] }, sx[1]),
+                    ce("dl", { className: "td-dl" },
+                        ce("div", null, ce("dt", null, "เวลา"), ce("dd", null, e.startTime ? `${e.startTime} – ${e.endTime || addHour(e.startTime)}` : "ไม่ระบุเวลา", overnight(e) && ce("abbr", { title: "สิ้นสุดวันถัดไป" }, "+1 วัน"))),
+                        span > 0 && ce("div", null, ce("dt", null, "ระยะเวลา"), ce("dd", null, tdDur(span))),
+                        Number(e.income) > 0 && ce("div", null, ce("dt", null, "รายได้"), ce("dd", { className: "td-money" }, fmtBaht(e.income))),
+                        e.location && ce("div", null, ce("dt", null, "สถานที่"), ce("dd", null, ce("button", { type: "button", className: "td-loc", onClick: () => openMaps(e.location) }, ce(MapPin, { size: 14 }), e.location))),
+                        e.note && ce("div", null, ce("dt", null, "โน้ต"), ce("dd", null, e.note))),
+                    ce("div", { className: "td-dact", "data-sheet-actions": true },
+                        ce("button", { type: "button", onClick: () => { props.toggleEvent(e.id); setDetailId(null); } }, ce(Check, { size: 16 }), done ? "ยกเลิกว่าทำแล้ว" : "ทำเสร็จแล้ว"),
+                        e.startTime && ce("button", { type: "button", "data-added": !!e.icsAdded, onClick: () => exportEventICS(e) }, ce(e.icsAdded ? Check : CalendarPlus, { size: 16 }), e.icsAdded ? "ส่งออกปฏิทินแล้ว" : "เพิ่มลงปฏิทิน"),
+                        ce("button", { type: "button", className: "pri" + (e.startTime ? " wide" : ""), onClick: () => tdEdit(e) }, ce(Pencil, { size: 16 }), e.bookingId ? "แก้ที่ Studio" : "แก้ไข")));
+            })(),
             React.createElement("div",{className:"ios-task-label"},React.createElement("h2",null,"สิ่งที่ต้องทำ"),React.createElement("button",{className:"ios-link",onClick:()=>setAllTodos(true)},"ดูทั้งหมด")),
             React.createElement("div",{className:"today-task-group"},
                 React.createElement("button", { "aria-expanded":showOverdue, onClick: () => setShowOverdue(value => !value), className: "w-full flex items-center gap-2.5 p-3.5 active:scale-[.99]", style: { borderBottom: showOverdue ? `1px solid ${T.border}` : "none" } },
@@ -10686,17 +10909,6 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     }
                     catch (error) { } setEventNotifyOn(!eventNotifyOn); }, className: "w-11 h-6 rounded-full shrink-0 relative", style: { background: eventNotifyOn ? T.green : T.surf2, border: `1px solid ${eventNotifyOn ? T.green : T.border}` } },
                         React.createElement("span", { style: { position: "absolute", top: 2, left: eventNotifyOn ? 22 : 2, width: 18, height: 18, borderRadius: 9, background: "#fff", transition: "left .16s ease" } }))),
-                React.createElement("div", { className: "flex items-center gap-3 mb-2" },
-                    React.createElement("div", { className: "flex-1 min-w-0" },
-                        React.createElement("div", { className: "font-extrabold text-sm" }, "ตัวเลขบนไอคอนแอป"),
-                        React.createElement("div", { className: "text-[10px]", style: { color: T.muted } }, "จำนวนเดียวกับกระดิ่ง · อัปเดตตอนเปิดแอป")),
-                    React.createElement("button", { type: "button", onClick: () => { try {
-                        localStorage.setItem("tr_app_badge", appBadgeOn ? "off" : "on");
-                        if (appBadgeOn && navigator.clearAppBadge)
-                            navigator.clearAppBadge();
-                    }
-                    catch (error) { } setAppBadgeOn(!appBadgeOn); }, className: "w-11 h-6 rounded-full shrink-0 relative", style: { background: appBadgeOn ? T.green : T.surf2, border: `1px solid ${appBadgeOn ? T.green : T.border}` } },
-                        React.createElement("span", { style: { position: "absolute", top: 2, left: appBadgeOn ? 22 : 2, width: 18, height: 18, borderRadius: 9, background: "#fff", transition: "left .16s ease" } }))),
                 notifyPerm !== "granted" && React.createElement("button", { type: "button", onClick: async () => { try {
                         const result = await Notification.requestPermission();
                         setNotifyPerm(result);
@@ -10999,40 +11211,50 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const nextInQueue=queue.find(booking=>!booking.done && booking.bookingStatus!=="Completed" &&
             (queueDate>todayKey || (queueDate===todayKey && toMin(booking.startTime)>=now.getHours()*60+now.getMinutes())));
 
-        return (React.createElement("div", { className: "page-wrap px-4 pb-8 flex flex-col", style: { gap: 18 } },
+        const [bkOpen, setBkOpen] = useState(null), [custOpen, setCustOpen] = useState(null), [pickDay, setPickDay] = useState(false);
+        const bqRow = (label, value, cls) => h("div", { key: label }, h("dt", null, label), h("dd", { className: cls }, value));
+        const bqChip = b => {
+            if (b.cancelled) return ["off", "ยกเลิก"];
+            if (b.loyaltyFree || b.freeBooking) return ["free", "ฟรี"];
+            const src = sourceForBooking(b);
+            if (!src) return ["wait", "รอตรวจยอด"];
+            const rem = sourceRemaining(src);
+            if (rem <= 0) return ["ok", "รับครบ"];
+            if (sourceReceived(src) <= 0 && b.date > TK) return ["wait", "ยังไม่รับ"];
+            return ["due", "ค้าง " + fmtBaht(rem)];
+        };
+        const bqHours = b => { const n = hoursBetween(b.startTime, b.endTime); return n > 0 ? tdDur(n * 60) : ""; };
+        const bqSvc = b => h("i", { key: "svc", style: { color: b.studioService === "teaching" ? T.blue : T.purple } }, studioServiceLabel(b.studioService));
+        const bqBooking = (b, withDate) => {
+            const [c, label] = bqChip(b), dt = parseK(b.date), src = sourceForBooking(b);
+            return h("button", { key: b.id, type: "button", className: "bq-row" + (b.cancelled ? " off" : "") + (b.archived ? " arc" : ""), onClick: () => { setDelBookC(null); setBkOpen(b.id); } },
+                withDate ? h("span", { className: "bq-dt" }, h("small", null, WEEKDAYS[dt.getDay()]), h("b", { className: b.date === TK ? "today" : undefined }, dt.getDate())) : h("span", { className: "bq-tm" }, b.startTime || "—"),
+                h("span", { className: "bq-tx" }, h("b", null, b.bandName || "ไม่ระบุชื่อ"),
+                    h("small", null, bqSvc(b), withDate && h("span", { key: "t" }, `${b.startTime || "-"}–${b.endTime || "-"}`), h("span", { key: "h" }, bqHours(b)), !withDate && h("span", { key: "p" }, b.loyaltyFree ? "ใช้สิทธิ์ฟรี" : fmtBaht(src?.expectedAmount ?? b.totalPrice)), withDate && b.archived && h("span", { key: "a" }, "เก็บถาวร"))),
+                h("span", { className: "bq-st " + c }, label));
+        };
+        const copySlip = b => { const hrs = hoursBetween(b.startTime, b.endTime) || (Number(b.allHours) || 0); const dObj = parseK(b.date); const lines = ["🎸 ยืนยันการจอง", `วง: ${b.bandName || "-"}`, `${WEEKDAYS[dObj.getDay()]} ${dObj.getDate()} ${MONTHS_SHORT[dObj.getMonth()]} · ${b.startTime || "-"}–${b.endTime || "-"}${hrs ? ` (${hrs} ชม.)` : ""}`, b.loyaltyFree ? `${studioServiceLabel(b.studioService)} · ใช้สิทธิ์ฟรี (${b.loyaltyRedeemHours || 5} ชม.)` : `${studioServiceLabel(b.studioService)} · ${Number(b.ratePerHour) || 0}฿/ชม. = ${Number(b.totalPrice) || 0}฿`]; copyText(lines.join("\n"), () => setSlipCopied(b.id)); };
+        const bqWeek = () => {
+            const d = parseK(queueDate), off = (d.getDay() + 6) % 7, start = addDays(d, -off), marks = new Set(bookings.filter(b => !b.cancelled && !b.archived).map(b => b.date));
+            return h("section", { className: "bq-strip", "aria-label": "เลือกวันที่ดูคิว" },
+                h("div", { className: "bq-stripbar" },
+                    h("button", { type: "button", "aria-label": "สัปดาห์ก่อน", onClick: () => setQueueDate(dkey(addDays(d, -7))) }, "‹"),
+                    h("button", { type: "button", className: "m", "aria-expanded": pickDay, onClick: () => setPickDay(v => !v) }, d.toLocaleDateString(DATE_LOCALE, { month: "long", year: "numeric" }) + (pickDay ? " ▴" : " ▾")),
+                    h("button", { type: "button", "aria-label": "สัปดาห์ถัดไป", onClick: () => setQueueDate(dkey(addDays(d, 7))) }, "›")),
+                pickDay && h("div", { className: "bq-pick" }, h(DateInput, { label: "ไปที่วันที่", value: queueDate, onChange: v => { if (v) { setQueueDate(v); setPickDay(false); } }, required: true })),
+                h("div", { className: "bq-days" }, [...WEEKDAYS.slice(1), WEEKDAYS[0]].map(n => h("small", { key: n }, n)),
+                    Array.from({ length: 7 }, (_, i) => { const x = addDays(start, i), k = dkey(x); return h("button", { key: k, type: "button", "aria-pressed": k === queueDate, "data-today": k === TK, "aria-label": x.toLocaleDateString(DATE_LOCALE, { dateStyle: "full" }) + (marks.has(k) ? " มีการจอง" : ""), onClick: () => setQueueDate(k) }, h("span", null, x.getDate()), marks.has(k) && h("i", { "aria-hidden": true })); })),
+                queueDate !== TK && h("button", { type: "button", className: "bq-back", onClick: () => setQueueDate(TK) }, "กลับวันนี้"));
+        };
+        return (React.createElement("div", { className: props.embeddedSub ? "bq-studio flex flex-col" : "page-wrap px-4 pb-8 flex flex-col", style: { gap: props.embeddedSub ? 14 : 18 } },
             !props.embeddedSub && h(PageHead,{title:"Studio",onAdd:()=>setOpen(true)}),
             !props.embeddedSub && h(SegmentTabs,{label:"เมนู Studio",value:sub,onChange:setSub,items:[["overview","ตารางจอง"],["booking","การจอง"],["bands","วง/ลูกค้า"],["finance","การเงิน"]]}),
-            sub === "overview" && h(Glass,{className:"studio-queue-panel"},
-                h("header",{className:"sage-banner studio-queue-banner calendar-banner"},
-                    h(DateInput,{label:"วันที่ดูคิว",value:queueDate,onChange:setQueueDate,required:true}),
-                    h("div",{className:"banner-caption"},
-                        h("span",null,queue.length ? queue.length+" คิว" : "ยังไม่มีการจอง")),
-                    nextInQueue && h("div",{className:"studio-next"},
-                        h("div",null,h("small",null,"คิวถัดไป"),h("strong",null,nextInQueue.bandName)),
-                        h("span",null,nextInQueue.startTime+"–"+nextInQueue.endTime))),
-                h("div",{className:"studio-queue-body"},
-                queue.map(booking=>{
-                    const source=sourceForBooking(booking);
-                    const due=sourceRemaining(source);
-                    const free=booking.loyaltyFree || booking.freeBooking;
-                    const history=source ? payments.filter(p=>p.incomeSourceId===source.id).sort((a,b)=>String(b.date).localeCompare(String(a.date))) : [];
-                    const status=free ? "ฟรี" : !source ? "รอตรวจยอด" : due>0 ? "ค้าง "+fmtBaht(due) : "รับครบ";
-                    return h("details",{key:booking.id,style:{borderTop:"1px solid "+T.border}},
-                        h("summary",{className:"studio-queue-line"},
-                            h(ScheduleTime,{start:booking.startTime,end:booking.endTime}),
-                            h("span",{className:"queue-booking-copy"},h("strong",null,booking.bandName),h("small",null,
-                                studioServiceLabel(booking.studioService)+" · "+hoursBetween(booking.startTime,booking.endTime)+" ชม. · "+fmtBaht(source?.expectedAmount ?? booking.totalPrice))),
-                            h("span",{className:"queue-payment"},h("span",{style:{color:due>0?T.gold:T.sub}},status),h(ChevronDown,{size:14,"aria-hidden":true}))),
-                        h("div",{className:"pb-3"},
-                            h("div",{className:"pf-pair"},h("span",null,"รับแล้ว (ตัดยอดงาน)"),h("strong",null,fmtBaht(sourceReceived(source)))),
-                            history.map(payment=>h("div",{className:"pf-pair",key:payment.id},
-                                h("span",null,shortDate(payment.date || source.dueDate || booking.date)+" · "+incomeSourcePaymentTypeLabel(payment.paymentType)),
-                                h("strong",null,fmtBaht(payment.amount)))),
-                            h("div",{className:"si-tools mt-2"},
-                                source && !free && due>0 && h("button",{type:"button",onClick:()=>openIncomeSourceBudget?.(source.id)},(history.length?"รับเพิ่ม ":"รับเงิน ")+fmtBaht(due)),
-                                h("button",{type:"button",onClick:()=>setEditBk(booking)},"แก้ไขการจอง"))));
-                }),
-                h("button",{type:"button",className:"studio-book-button",onClick:()=>setOpen(true)},"+ จอง Studio"))),
+            sub === "overview" && h(React.Fragment, null,
+                bqWeek(),
+                nextInQueue && h("div", { className: "bq-next" }, h("span", null, h("small", null, "คิวถัดไป"), h("b", null, nextInQueue.bandName)), h("b", { className: "t" }, nextInQueue.startTime + "–" + nextInQueue.endTime)),
+                h("div", { className: "bq-sh" }, h("h2", null, queueDate === TK ? "คิววันนี้" : shortDate(queueDate)), h("span", null, queue.length + " คิว")),
+                h("section", { className: "bq-card" }, queue.length ? queue.map(b => bqBooking(b, false)) : h("div", { className: "bq-empty" }, h(CalendarDays, { size: 24 }), h("b", null, queueDate === TK ? "วันนี้ยังไม่มีการจอง" : "วันที่เลือกยังไม่มีการจอง"), "แตะปุ่มด้านล่างเพื่อจองห้อง")),
+                h("button", { type: "button", className: "bq-big", onClick: () => setOpen(true) }, h(Plus, { size: 18 }), "จอง Studio")),
             sub === "finance" && (React.createElement(React.Fragment, null,
                 React.createElement(Glass, { className: "p-4" },
                     React.createElement("div", { className: "flex items-center gap-1.5 p-1.5 rounded-2xl mb-4", style: { background: T.surf2, border: `1px solid ${T.border}` } }, [["total", "รวมทั้งหมด"], ["month", "รายเดือน"]].map(([k, l]) => {
@@ -11081,126 +11303,21 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 sub === "finance" && React.createElement("button", { onClick: () => setTxnOpen(true), className: "flex-1 rounded-2xl font-bold flex items-center justify-center gap-2 active:scale-[.98]", style: { minHeight: 50, padding: "12px 16px", background: T.surf, color: T.red, border: `1px solid ${hex(T.red, .38)}`, boxShadow: "0 8px 20px rgba(182,73,73,.10)" } },
                     React.createElement(TrendingDown, { size: 17 }),
                     " \u0E23\u0E32\u0E22\u0E08\u0E48\u0E32\u0E22\u0E2B\u0E49\u0E2D\u0E07\u0E0B\u0E49\u0E2D\u0E21")),
-            sub === "bands" && (React.createElement(Collapse, { title: "\u0E27\u0E07 & \u0E0A\u0E31\u0E48\u0E27\u0E42\u0E21\u0E07\u0E2A\u0E30\u0E2A\u0E21", icon: Gift, count: groups.length, color: T.gold, defaultOpen: true },
-                groups.length === 0 ? React.createElement(Empty, { text: "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E27\u0E07 \u2014 \u0E40\u0E23\u0E34\u0E48\u0E21\u0E08\u0E32\u0E01\u0E08\u0E2D\u0E07\u0E2B\u0E49\u0E2D\u0E07" }) : bandSlice.map(g => (React.createElement(Glass, { key: g.customerId, className: "p-3", glowColor: g.free > 0 ? T.gold : undefined },
-                    React.createElement("div", { className: "flex items-center gap-2" },
-                        React.createElement("button", { onClick: () => setHistBand(g.customerId), className: "flex items-center gap-2 min-w-0 flex-1" },
-                            React.createElement(Speaker, { size: 15, style: { color: T.purple } }),
-                            React.createElement("span", { className: "font-bold truncate" }, g.band),
-                            React.createElement(ChevronRight, { size: 13, style: { color: T.muted } })),
-                        g.free > 0 && React.createElement(Pill, { color: T.gold, solid: true },
-                            React.createElement(Gift, { size: 11 }),
-                            " \u0E1F\u0E23\u0E35 ",
-                            g.free),
-                        g.free > 0 && React.createElement("button", { onClick: () => setRedeemCustomer(g), className: "px-2 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 shrink-0 active:scale-95", style: { background: hex(T.gold, .16), color: T.gold, border: `1px solid ${hex(T.gold, .45)}` } }, React.createElement(Gift, { size: 11 }), "ใช้สิทธิ์"),
-                        React.createElement("button", { onClick: () => setEditCustomer({ customerId: g.customerId, band: g.band, ...(g.profile || {}) }), "aria-label": "แก้ไขข้อมูลลูกค้า", className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0", style: { color: T.blue, background: T.surf2 } },
-                            React.createElement(Pencil, { size: 13 })),
-                        React.createElement("button", { onClick: () => setLoyaltyResetConfirm(g), "aria-label": "\u0E23\u0E35\u0E40\u0E0B\u0E47\u0E15\u0E2A\u0E30\u0E2A\u0E21", className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0", style: { color: T.cyan } },
-                            React.createElement(RotateCcw, { size: 13 })),
-                        delBandC === g.customerId ? (g.list.some(booking => payments.some(payment => payment.incomeSourceId === sourceForBooking(booking)?.id)) ? React.createElement("button", { onClick: () => setDelBandC(null), className: "text-[9px] font-bold px-2 py-1 rounded-lg shrink-0", style: { background: hex(T.orange, .14), color: T.orange, border: `1px solid ${hex(T.orange, .4)}` } }, "มีประวัติเงิน") : React.createElement("button", { onClick: () => { delBand(g.customerId); setDelBandC(null); setBandPage(0); }, className: "text-[10px] font-bold px-2 py-1 rounded-lg shrink-0", style: { background: T.red, color: "#fff" } }, "ลบวง?")) : (React.createElement("button", { onClick: () => setDelBandC(g.customerId), "aria-label": "ลบวง", className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0", style: { color: T.muted } },
-                            React.createElement(Trash2, { size: 13 })))),
-                    (g.profile.contactName || g.profile.phone || g.profile.lineId) && React.createElement("div", { className: "flex items-center gap-2 mt-2 text-[10px]", style: { color: T.sub } },
-                        React.createElement(User, { size: 11, style: { color: T.blue } }),
-                        React.createElement("span", { className: "truncate" }, [g.profile.contactName, g.profile.phone && `โทร ${g.profile.phone}`, g.profile.lineId && `LINE ${g.profile.lineId}`].filter(Boolean).join(" · "))),
-                    React.createElement("div", { className: "grid grid-cols-3 gap-1.5 mt-2.5" },
-                        React.createElement("div", { className: "p-2 rounded-lg", style: { background: T.surf2 } }, React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, "มูลค่ารวม"), React.createElement("div", { className: "text-xs font-bold" }, fmtBaht(g.totalValue))),
-                        React.createElement("div", { className: "p-2 rounded-lg", style: { background: T.surf2 } }, React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, "รับแล้ว"), React.createElement("div", { className: "text-xs font-bold", style: { color: T.green } }, fmtBaht(g.received))),
-                        React.createElement("div", { className: "p-2 rounded-lg", style: { background: T.surf2 } }, React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, "ค้างรับ"), React.createElement("div", { className: "text-xs font-bold", style: { color: g.due > 0 ? T.orange : T.muted } }, fmtBaht(g.due)))),
-                    React.createElement("div", { className: "mt-2.5" },
-                        React.createElement("div", { className: "flex justify-between text-[10px] mb-1" },
-                            React.createElement("span", { style: { color: T.sub } },
-                                "\u0E2A\u0E30\u0E2A\u0E21 ",
-                                g.tally,
-                                " \u0E0A\u0E21."),
-                            React.createElement("span", { style: { color: g.free > 0 ? T.gold : T.muted } }, g.free > 0 ? `พร้อมใช้ฟรี ${g.free} ชม.` : `${g.prog}/5 → อีก ${5 - g.prog} ชม.`)),
-                        React.createElement("div", { className: "flex gap-1" }, Array.from({ length: 5 }).map((_, i) => React.createElement("div", { key: i, className: "flex-1 h-2 rounded-full", style: { background: i < g.prog ? T.gold : T.surf2, boxShadow: i < g.prog ? `0 0 6px ${hex(T.gold, .5)}` : "none" } }))),
-                        React.createElement("button", { onClick: () => setLoyaltyEdit(g), className: "w-full mt-2 py-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1.5 active:scale-[.98]", style: { background: hex(T.gold, .12), color: T.gold, border: `1px solid ${hex(T.gold, .35)}` } },
-                            React.createElement(Pencil, { size: 11 }),
-                            "ปรับชั่วโมงสะสม")),
-                    React.createElement("div", { className: "flex items-center justify-between mt-2 text-[10px]", style: { color: T.muted } },
-                        React.createElement("span", null,
-                            g.sessions,
-                            " \u0E04\u0E23\u0E31\u0E49\u0E07 \u00B7 \u0E08\u0E48\u0E32\u0E22\u0E04\u0E23\u0E1A ",
-                            g.paidHours,
-                            "/",
-                            g.allHours,
-                            " \u0E0A\u0E21."),
-                        g.lastDate && React.createElement("span", null,
-                            "\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14 ",
-                            shortDate(g.lastDate)))))),
-                React.createElement(Pager, { page: bandPage, setPage: setBandPage, total: groups.length }))),
-            sub === "booking" && (React.createElement(React.Fragment, null,
-                React.createElement(Collapse, { title: "\u0E01\u0E32\u0E23\u0E08\u0E2D\u0E07", icon: History, count: bookings.length, color: T.blue, defaultOpen: true },
-                    bookings.length === 0 ? React.createElement(Empty, { text: "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E32\u0E23\u0E08\u0E2D\u0E07" }) : (() => {
-                        let lastMonth = null;
-                        const out = [];
-                        bookSlice.forEach(b => {
-                            const dt = parseK(b.date);
-                            const mk = dt.getFullYear() + "-" + dt.getMonth();
-                            if (mk !== lastMonth) {
-                                lastMonth = mk;
-                                out.push(React.createElement("div", { key: "mh-" + mk, className: "text-[11px] font-bold px-1 pt-1 pb-0.5", style: { color: T.muted } },
-                                    MONTHS_SHORT[dt.getMonth()],
-                                    " ",
-                                    dt.getFullYear()));
-                            }
-                            const future = b.date > TK;
-                            const isToday = b.date === TK;
-                            const pi = payInfo(b);
-                            const bookingSource = sourceForBooking(b);
-                            const bookingSourcePayments = payments.filter(payment => payment.incomeSourceId === bookingSource?.id);
-                            const bookingLastPayment = [...bookingSourcePayments].sort((a, b) => String(a.date || "").localeCompare(String(b.date || ""))).at(-1);
-                            const bkDone = b.done ?? (b.bookingStatus === "Completed");
-                            const paidNow = sourcePaid(sourceForBooking(b));
-                            const isInactive = !!(b.cancelled || b.archived);
-                            const protectedBooking = payments.some(payment => payment.incomeSourceId === sourceForBooking(b)?.id);
-                            const archived = b.archived || (bkDone && paidNow);
-                            out.push(React.createElement(Glass, { key: b.id, className: "p-3", style: { opacity: archived || b.cancelled ? 0.55 : 1 }, glowColor: !paidNow && !future && !isInactive ? T.orange : undefined },
-                                React.createElement("div", { className: "flex items-center gap-2.5" },
-                                    React.createElement("div", { className: "w-11 text-center shrink-0" },
-                                        React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, WEEKDAYS[dt.getDay()]),
-                                        React.createElement("div", { className: "text-base font-bold leading-none", style: { color: isToday ? T.green : T.text } }, dt.getDate()),
-                                        React.createElement("div", { className: "text-[9px]", style: { color: T.muted } }, MONTHS_SHORT[dt.getMonth()])),
-                                    React.createElement("div", { className: "flex-1 min-w-0" },
-                                        React.createElement("div", { className: "flex items-center gap-1.5" },
-                                            React.createElement("span", { className: "font-bold text-sm truncate" }, b.bandName),
-                                            React.createElement(Pill, { color: b.studioService === "teaching" ? T.blue : T.purple }, studioServiceLabel(b.studioService)),
-                                            b.loyaltyFree && React.createElement(Pill, { color: T.gold }, "สิทธิ์ฟรี"),
-                                            b.cancelled ? React.createElement(Pill, { color: T.red }, "ยกเลิก") : b.archived ? React.createElement(Pill, { color: T.muted }, "เก็บถาวร") : future && React.createElement(Pill, { color: T.blue }, "\u0E08\u0E30\u0E16\u0E36\u0E07")),
-                                        React.createElement("div", { className: "text-[10px] mt-0.5", style: { color: T.muted } },
-                                            b.startTime,
-                                            "\u2013",
-                                            b.endTime,
-                                            " \u00B7 ",
-                                            hoursBetween(b.startTime, b.endTime),
-                                            "h \u00B7 ",
-                                            React.createElement("span", { style: { color: pi.color } }, pi.label)),
-                                        paidNow && !b.loyaltyFree && (React.createElement("div", { className: "flex items-center gap-1 mt-1" },
-                                            React.createElement("span", { className: "text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5", style: { background: hex(T.purple, .14), color: T.purple } },
-                                                React.createElement(Wallet, { size: 8 }),
-                                                bookingSourcePayments.length > 1 ? `รับ ${bookingSourcePayments.length} ครั้ง` : (accounts.find(a => a.id === bookingLastPayment?.accountId)?.name || "ยังไม่ระบุบัญชี")),
-                                            React.createElement("button", { onClick: () => openIncomeSourceBudget?.(bookingSource?.id), "aria-label": "เปิดประวัติรับเงิน", className: "w-5 h-5 rounded-md flex items-center justify-center shrink-0", style: { color: T.blue } },
-                                                React.createElement(Pencil, { size: 10 }))))),
-                                    React.createElement("span", { className: "text-base font-extrabold shrink-0", style: { color: T.gold } }, b.loyaltyFree ? "ฟรี" : fmtBaht(b.totalPrice))),
-                                React.createElement("div", { className: "flex items-center gap-1.5 mt-2.5 pt-2.5", style: { borderTop: `1px solid ${T.border}` } },
-                                    React.createElement("button", { disabled: isInactive, onClick: () => toggleBookingDone(b.id), className: "flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg text-[11px] font-semibold disabled:opacity-40", style: { background: bkDone ? hex(T.green, .16) : T.surf2, color: bkDone ? T.green : T.sub } },
-                                        React.createElement("span", { className: "w-4 h-4 rounded flex items-center justify-center", style: { background: bkDone ? T.green : "transparent", border: `1.5px solid ${bkDone ? T.green : T.border}` } }, bkDone && React.createElement(Check, { size: 11, color: "#fff" })),
-                                        "\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08"),
-                                    React.createElement("button", { disabled: isInactive || b.loyaltyFree, onClick: () => !b.loyaltyFree && openIncomeSourceBudget?.(sourceForBooking(b)?.id), className: "flex items-center gap-1.5 flex-1 justify-center py-1.5 rounded-lg text-[11px] font-semibold", style: { opacity: (isInactive || b.loyaltyFree) ? .6 : 1, background: b.loyaltyFree ? hex(T.gold, .14) : (paidNow ? hex(T.green, .16) : T.surf2), color: b.loyaltyFree ? T.gold : (paidNow ? T.green : T.sub) } },
-                                        React.createElement("span", { className: "w-4 h-4 rounded flex items-center justify-center", style: { background: b.loyaltyFree ? T.gold : (paidNow ? T.green : "transparent"), border: `1.5px solid ${b.loyaltyFree ? T.gold : (paidNow ? T.green : T.border)}` } }, (paidNow || b.loyaltyFree) && React.createElement(Check, { size: 11, color: "#fff" })),
-                                        b.loyaltyFree ? "สิทธิ์ฟรี" : (paidNow ? "ดูการรับเงิน" : (sourceReceived(bookingSource) > 0 ? "รับเพิ่ม" : "รับเงิน"))),
-                                    React.createElement("button", { disabled: isInactive, onClick: () => setEditBk(b), "aria-label": "แก้ไขการจอง", className: "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 disabled:opacity-40", style: { color: T.blue, background: T.surf2 } },
-                                        React.createElement(Pencil, { size: 13 })),
-                                    React.createElement("button", { onClick: () => { const hrs = hoursBetween(b.startTime, b.endTime) || (Number(b.allHours) || 0); const dObj = parseK(b.date); const lines = ["🎸 ยืนยันการจอง", `วง: ${b.bandName || "-"}`, `${WEEKDAYS[dObj.getDay()]} ${dObj.getDate()} ${MONTHS_SHORT[dObj.getMonth()]} · ${b.startTime || "-"}–${b.endTime || "-"}${hrs ? ` (${hrs} ชม.)` : ""}`, b.loyaltyFree ? `${studioServiceLabel(b.studioService)} · ใช้สิทธิ์ฟรี (${b.loyaltyRedeemHours || 5} ชม.)` : `${studioServiceLabel(b.studioService)} · ${Number(b.ratePerHour) || 0}฿/ชม. = ${Number(b.totalPrice) || 0}฿`]; copyText(lines.join("\n"), () => setSlipCopied(b.id)); }, "aria-label": "คัดลอกสลิปยืนยันจอง", title: "คัดลอกสลิปยืนยันจอง", className: "w-8 h-8 rounded-lg flex items-center justify-center shrink-0", style: { color: slipCopied === b.id ? T.green : T.gold, background: T.surf2 } },
-                                        slipCopied === b.id ? React.createElement(Check, { size: 13 }) : React.createElement(Copy, { size: 13 })),
-                                    delBookC === b.id ? (protectedBooking ? React.createElement("div", { className: "flex items-center gap-1" },
-                                        !b.cancelled && !(b.loyaltyFree && bkDone) && React.createElement("button", { onClick: () => { cancelBooking(b.id); setDelBookC(null); }, className: "text-[9px] font-bold px-2 py-1.5 rounded-lg", style: { background: hex(T.red, .16), color: T.red, border: `1px solid ${hex(T.red, .4)}` } }, "ยกเลิก"),
-                                        (!b.loyaltyFree || bkDone || b.cancelled) && React.createElement("button", { onClick: () => { archiveBooking(b.id); setDelBookC(null); }, className: "text-[9px] font-bold px-2 py-1.5 rounded-lg", style: { background: T.surf2, color: T.sub, border: `1px solid ${T.border}` } }, "เก็บ")) : React.createElement("button", { onClick: () => { delBooking(b.id); setDelBookC(null); }, className: "text-[10px] font-bold px-2.5 py-1.5 rounded-lg", style: { background: T.red, color: "#fff" } }, "ลบ?")) : (React.createElement("button", { onClick: () => setDelBookC(b.id), "aria-label": protectedBooking ? "จัดการการจอง" : "ลบการจอง", className: "w-8 h-8 rounded-lg flex items-center justify-center shrink-0", style: { color: T.muted } },
-                                        React.createElement(protectedBooking ? History : Trash2, { size: 14 }))))));
-                        });
-                        return out;
-                    })(),
-                    React.createElement(Pager, { page: bookPage, setPage: setBookPage, total: bookings.length })))),
+            sub === "bands" && h(React.Fragment, null,
+                h("div", { className: "bq-sh" }, h("h2", null, "วงและลูกค้า"), h("span", null, groups.length + " ราย")),
+                h("section", { className: "bq-card" }, groups.length === 0 ? h("div", { className: "bq-empty" }, h(Speaker, { size: 24 }), h("b", null, "ยังไม่มีวง"), "เริ่มจากจองห้อง") : bandSlice.map(g => h("button", { key: g.customerId, type: "button", className: "bq-li", onClick: () => { setDelBandC(null); setCustOpen(g.customerId); } },
+                    h("i", { className: "bq-av", "aria-hidden": true }, String(g.band).replace(/^วง\s*/, "").slice(0, 2)),
+                    h("span", { className: "bq-tx" }, h("b", null, g.band), h("small", null, `${g.sessions} ครั้ง · สะสม ${g.prog}/5 ชม.`), h("span", { className: "bq-loy", "aria-hidden": true }, [0, 1, 2, 3, 4].map(i => h("i", { key: i, className: i < g.prog ? "on" : undefined })))),
+                    h("em", null, g.free > 0 ? h("span", { className: "bq-st free" }, `ฟรี ${g.free} ชม.`) : g.due > 0 ? h("span", { className: "mi" }, "ค้าง " + fmtBaht(g.due)) : h("small", null, "รับครบ")))),
+                    h(Pager, { page: bandPage, setPage: setBandPage, total: groups.length }))),
+            sub === "booking" && h(React.Fragment, null,
+                h("div", { className: "bq-sh" }, h("h2", null, "การจองทั้งหมด"), h("span", null, bookings.length + " รายการ")),
+                h("section", { className: "bq-card" }, bookings.length === 0 ? h("div", { className: "bq-empty" }, h(CalendarDays, { size: 24 }), h("b", null, "ยังไม่มีการจอง")) : (() => {
+                    let lastMonth = null; const out = [];
+                    bookSlice.forEach(b => { const dt = parseK(b.date), mk = dt.getFullYear() + "-" + dt.getMonth(); if (mk !== lastMonth) { lastMonth = mk; out.push(h("div", { key: "mh-" + mk, className: "bq-mh" }, MONTHS_SHORT[dt.getMonth()] + " " + dt.getFullYear())); } out.push(bqBooking(b, true)); });
+                    return out; })(),
+                    h(Pager, { page: bookPage, setPage: setBookPage, total: bookings.length })),
+                h("button", { type: "button", className: "bq-big", onClick: () => setOpen(true) }, h(Plus, { size: 18 }), "จอง Studio")),
             sub === "finance" && (React.createElement(React.Fragment, null,
                 React.createElement(Collapse, { title: "รายการเงิน Studio", icon: Wallet, count: studioTxns.length, color: T.cyan, defaultOpen: true },
                     studioTxns.length === 0 ? React.createElement(Empty, { text: "ยังไม่มีรายรับหรือรายจ่าย Studio" }) : txnSlice.map(t => {
@@ -11227,6 +11344,48 @@ if (["pending", "error", "conflict"].includes(cloudState))
                                 delTxnConfirm === raw.id ? React.createElement("button", { onClick: () => { delTxn(raw.id); setDelTxnConfirm(null); }, className: "text-[9px] font-bold px-1.5 py-1 rounded-lg shrink-0", style: { background: T.red, color: "#fff" } }, "ยืนยัน") : React.createElement("button", { onClick: () => setDelTxnConfirm(raw.id), "aria-label": "ลบธุรกรรม", className: "w-7 h-7 rounded-lg flex items-center justify-center shrink-0", style: { color: T.muted } }, React.createElement(Trash2, { size: 13 })))));
                     }),
                     React.createElement(Pager, { page: txnPage, setPage: setTxnPage, total: studioTxns.length })))),
+            bkOpen && (() => {
+                const b = bookings.find(x => x.id === bkOpen); if (!b) return null;
+                const close = () => { setBkOpen(null); setDelBookC(null); };
+                const src = sourceForBooking(b), rec = sourceReceived(src), paidNow = sourcePaid(src), bkDone = b.done ?? (b.bookingStatus === "Completed"), isInactive = !!(b.cancelled || b.archived);
+                const protectedBooking = payments.some(payment => payment.incomeSourceId === src?.id);
+                const hist = src ? payments.filter(payment => payment.incomeSourceId === src.id).sort((a, c) => String(c.date || "").localeCompare(String(a.date || ""))) : [];
+                const [c, label] = bqChip(b), pi = payInfo(b), dur = bqHours(b);
+                return h(Sheet, { title: b.bandName || "การจอง", onClose: close },
+                    h("div", { className: "bq-chips2" }, h("span", { className: "bq-st " + c }, label), bkDone && h("span", { className: "bq-st ok" }, "เสร็จแล้ว"), b.archived && h("span", { className: "bq-st wait" }, "เก็บถาวร"), b.loyaltyFree && h("span", { className: "bq-st free" }, "สิทธิ์ฟรี")),
+                    h("dl", { className: "bq-dl" }, bqRow("วันที่", tdDate(b.date)), bqRow("เวลา", `${b.startTime || "-"} – ${b.endTime || "-"}`), dur && bqRow("ระยะเวลา", dur), bqRow("บริการ", studioServiceLabel(b.studioService)), bqRow("ราคา", b.loyaltyFree ? "ใช้สิทธิ์ฟรี" : fmtBaht(src?.expectedAmount ?? b.totalPrice)), !b.loyaltyFree && bqRow("รับแล้ว", fmtBaht(rec), "pl")),
+                    hist.length > 0 && h("div", { className: "bq-ng" }, "ประวัติรับเงิน"),
+                    hist.map(payment => { const acc = accounts.find(a => a.id === payment.accountId); return h("div", { key: payment.id, className: "bq-pay" }, h("span", null, `${shortDate(payment.date || src.dueDate || b.date)} · ${incomeSourcePaymentTypeLabel(payment.paymentType)}${acc ? " · " + acc.name : ""}`), h("b", null, fmtBaht(payment.amount))); }),
+                    delBookC === b.id && protectedBooking && h("p", { className: "bq-note" }, "มีการรับเงินแล้ว จึงลบไม่ได้ เลือกยกเลิกหรือเก็บถาวรแทน"),
+                    h("div", { className: "bq-acts", "data-sheet-actions": true },
+                        !isInactive && h("button", { type: "button", className: bkDone ? undefined : "ok", onClick: () => toggleBookingDone(b.id) }, h(Check, { size: 16 }), bkDone ? "ยกเลิกว่าเสร็จ" : "เสร็จแล้ว"),
+                        !isInactive && !b.loyaltyFree && src && h("button", { type: "button", className: paidNow ? undefined : "ok", onClick: () => { close(); openIncomeSourceBudget?.(src.id); } }, h(Wallet, { size: 16 }), paidNow ? "ดูการรับเงิน" : rec > 0 ? "รับเพิ่ม" : "รับเงิน"),
+                        h("button", { type: "button", onClick: () => copySlip(b) }, h(slipCopied === b.id ? Check : Copy, { size: 16 }), slipCopied === b.id ? "คัดลอกแล้ว" : "คัดลอกข้อความ"),
+                        !isInactive && h("button", { type: "button", className: "pri", onClick: () => { close(); setEditBk(b); } }, h(Pencil, { size: 16 }), "แก้ไขการจอง"),
+                        delBookC === b.id ? (protectedBooking ? [
+                            !b.cancelled && !(b.loyaltyFree && bkDone) && h("button", { key: "c", type: "button", className: "del", onClick: () => { cancelBooking(b.id); setDelBookC(null); } }, "ยืนยันยกเลิก"),
+                            (!b.loyaltyFree || bkDone || b.cancelled) && h("button", { key: "a", type: "button", onClick: () => { archiveBooking(b.id); close(); } }, h(BqArchive, { size: 16 }), "เก็บถาวร")
+                        ] : h("button", { type: "button", className: "del wide", onClick: () => { delBooking(b.id); close(); } }, h(Trash2, { size: 16 }), "ยืนยันลบการจอง"))
+                        : h("button", { type: "button", className: "del wide", onClick: () => setDelBookC(b.id) }, h(protectedBooking ? History : Trash2, { size: 16 }), protectedBooking ? "ยกเลิก / เก็บถาวร" : "ลบการจอง")));
+            })(),
+            custOpen && (() => {
+                const g = groups.find(x => x.customerId === custOpen); if (!g) return null;
+                const p = g.profile || {}, close = () => { setCustOpen(null); setDelBandC(null); };
+                const hasMoney = g.list.some(booking => payments.some(payment => payment.incomeSourceId === sourceForBooking(booking)?.id));
+                return h(Sheet, { title: g.band, onClose: close },
+                    (p.contactName || p.phone || p.lineId) && h("dl", { className: "bq-dl" }, p.contactName && bqRow("ผู้ติดต่อ", p.contactName), p.phone && bqRow("โทร", p.phone), p.lineId && bqRow("LINE", p.lineId)),
+                    h("div", { className: "bq-stats" }, h("div", null, h("small", null, "มูลค่ารวม"), h("b", null, fmtBaht(g.totalValue))), h("div", null, h("small", null, "รับแล้ว"), h("b", { className: "pl" }, fmtBaht(g.received))), h("div", null, h("small", null, "ค้างรับ"), h("b", { className: g.due > 0 ? "mi" : undefined }, fmtBaht(g.due)))),
+                    h("dl", { className: "bq-dl" }, bqRow("ชั่วโมงสะสม", `${g.tally} ชม. · ${g.free > 0 ? `พร้อมใช้ฟรี ${g.free} ชม.` : `${g.prog}/5 → อีก ${5 - g.prog} ชม.`}`), bqRow("มาแล้ว", `${g.sessions} ครั้ง · จ่ายครบ ${g.paidHours}/${g.allHours} ชม.`), g.lastDate && bqRow("ล่าสุด", shortDate(g.lastDate))),
+                    p.note && h("p", { className: "bq-note" }, p.note),
+                    h("div", { className: "bq-acts", "data-sheet-actions": true },
+                        g.free > 0 && h("button", { type: "button", className: "ok wide", onClick: () => { close(); setRedeemCustomer(g); } }, h(Gift, { size: 16 }), `ใช้สิทธิ์ฟรี ${g.free} ชม.`),
+                        h("button", { type: "button", onClick: () => { close(); setHistBand(g.customerId); } }, h(History, { size: 16 }), "ประวัติการจอง"),
+                        h("button", { type: "button", onClick: () => { close(); setLoyaltyEdit(g); } }, h(Clock, { size: 16 }), "ปรับชั่วโมงสะสม"),
+                        h("button", { type: "button", className: "pri", onClick: () => { close(); setEditCustomer({ customerId: g.customerId, band: g.band, ...(g.profile || {}) }); } }, h(Pencil, { size: 16 }), "แก้ข้อมูลลูกค้า"),
+                        h("button", { type: "button", onClick: () => { close(); setLoyaltyResetConfirm(g); } }, h(RotateCcw, { size: 16 }), "รีเซ็ตสะสม"),
+                        delBandC === g.customerId ? (hasMoney ? h("button", { type: "button", className: "wide", onClick: () => setDelBandC(null) }, "มีประวัติเงิน ลบไม่ได้") : h("button", { type: "button", className: "del wide", onClick: () => { delBand(g.customerId); close(); setBandPage(0); } }, h(Trash2, { size: 16 }), "ยืนยันลบวงนี้"))
+                        : h("button", { type: "button", className: "del wide", onClick: () => setDelBandC(g.customerId) }, h(Trash2, { size: 16 }), "ลบวง")));
+            })(),
             open && React.createElement(BookingModal, { defaultDate: sub==="overview"?queueDate:TK, bookings: bookings, events: events, onClose: () => setOpen(false), onSave: (b) => { if (addBooking(b) !== false) setOpen(false); } }),
             editBk && React.createElement(BookingModal, { bookings: bookings, events: events, initial: editBk, onClose: () => setEditBk(null), onSave: (b) => { if (editBooking(editBk.id, b) !== false) setEditBk(null); } }),
             redeemCustomer && React.createElement(BookingModal, { bookings: bookings, events: events, loyaltyCustomer: redeemCustomer, onClose: () => setRedeemCustomer(null), onSave: (booking) => { if (addBooking(booking) !== false) setRedeemCustomer(null); } }),
@@ -12208,14 +12367,14 @@ function EntryRows({ rows, kind, current, onCurrent, onPatch, onAdd, onRemove, s
             sure && h("p", { className: "en-note", style: { marginTop: 8 } }, "รายการและเงินใน Cloud ยังอยู่ครบ กู้คืนได้ที่ “+ เพิ่มธุรกิจ”"),
             error && h("p", { role: "alert", className: "en-err" }, error), h(SaveBtn, { onClick: save }, "บันทึก"));
     }
-    const BUSINESS_KINDS = ["ร้านค้า", "บริษัท", "ธุรกิจอื่น"];
-    const BUSINESS_ICONS = ["box", "coffee", "shop", "food", "mic", "drum", "guitar", "headphone", "car", "wrench", "home", "shirt", "work", "book", "gym", "game", "pet", "trip"];
+    const BUSINESS_KINDS = ["ร้านค้า", "บริการ", "ห้องซ้อมดนตรี", "บริษัท", "อื่นๆ"];
+    const BUSINESS_ICONS = ["mic", "coffee", "drum", "shirt", "shop", "food", "box", "book", "plant", "beauty", "car", "other"];
     function BusinessFields({ f, setF, onEdit }) {
         const h = React.createElement;
         return h("section", { className: "en-card en-stack", style: { marginBottom: 12 } },
             h(Input, { label: "ชื่อธุรกิจ", value: f.name, placeholder: "เช่น ร้านกาแฟ", onChange: name => { onEdit(); setF(c => ({ ...c, name })); } }),
-            h("div", null, h("span", { className: "en-lab" }, "ประเภท"), h(EntryChoice, { label: "ประเภทธุรกิจ", value: f.kind, options: BUSINESS_KINDS.map(kind => [kind, kind]), onChange: kind => setF(c => ({ ...c, kind })) })),
-            h("div", null, h("span", { className: "en-lab" }, "ไอคอน"), h("div", { className: "en-icons" }, BUSINESS_ICONS.map(name => h("button", { key: name, type: "button", "aria-label": "ไอคอน " + name, "aria-pressed": f.icon === name, onClick: () => setF(c => ({ ...c, icon: name })) }, h(Icon3D, { name }))))));
+            h("div", { className: "bq-kinds" }, h("span", { className: "en-lab" }, "ประเภท"), h(EntryChoice, { label: "ประเภทธุรกิจ", value: f.kind, options: [...BUSINESS_KINDS, ...(f.kind && !BUSINESS_KINDS.includes(f.kind) ? [f.kind] : [])].map(kind => [kind, kind]), onChange: kind => setF(c => ({ ...c, kind })) })),
+            h("div", null, h("span", { className: "en-lab" }, "ไอคอน"), h("div", { className: "en-icons" }, [...BUSINESS_ICONS, ...(f.icon && !BUSINESS_ICONS.includes(f.icon) ? [f.icon] : [])].map(name => h("button", { key: name, type: "button", "aria-label": "ไอคอน " + name, "aria-pressed": f.icon === name, onClick: () => setF(c => ({ ...c, icon: name })) }, h(Icon3D, { name }))))));
     }
     /* ใช้ทั้งตอนสร้างธุรกิจและตอนเพิ่มเงินทุน: แบ่งเงินที่มีอยู่แล้วเข้า Cloud ยอดธนาคารไม่เปลี่ยน */
     function BusinessMoneyForm({ business, accounts, transactions, payments, archived = [], onRestore, businesses, onSubmit, onClose }) {
@@ -12241,6 +12400,7 @@ function EntryRows({ rows, kind, current, onCurrent, onPatch, onAdd, onRemove, s
         };
         return h(Sheet, { title: business ? "เพิ่มเงินทุน / บัญชี" : "เพิ่มธุรกิจ", full: true, onClose },
             !business && h(BusinessFields, { f, setF, onEdit: () => setError("") }),
+            !business && h("p", { className: "en-note", style: { margin: "-4px 2px 12px" } }, "ห้องซ้อม ตารางจอง และลูกค้า ตอนนี้มีเฉพาะ Studio ธุรกิจอื่นจะมีหน้ากำไร เงินอยู่ที่ไหน และรายการ"),
             h("section", { className: "en-card en-stack", style: { marginBottom: 12 } },
                 h("div", null, h("h4", { className: "bz-h" }, business ? "ใส่เงินเพิ่มเข้าที่ไหน" : "เงินทุนอยู่บัญชีไหนบ้าง"), h("p", { className: "en-note" }, "แบ่งจากเงินที่มีในบัญชีอยู่แล้วเข้า Cloud ของธุรกิจ ยอดธนาคารไม่เปลี่ยน ใส่ 0 เพื่อสร้าง Cloud เปล่าได้")),
                 targets.length === 0 && h("p", { className: "en-note" }, "ยังไม่มีบัญชีธนาคาร เพิ่มบัญชีในหน้า “บัญชี” ก่อน แล้วค่อยกลับมาใส่เงินทุนได้"),
@@ -12302,36 +12462,43 @@ function EntryRows({ rows, kind, current, onCurrent, onPatch, onAdd, onRemove, s
         const cloudIds = places.filter(p => p.parent).map(p => p.account.id);
         const modal = { draftOwnerId: props.authUser?.id || "local", accounts, transactions, payments, incomeSources, bookings: props.bookings, customerProfiles: props.customerProfiles, txnCategories: props.txnCategories, setTxnCategories: props.setTxnCategories, onRenameCategory: props.renameTxnCategory, onDeleteCategory: props.deleteTxnCategory, expensePresets: props.expensePresets, setExpensePresets: props.setExpensePresets, incomePresets: props.incomePresets, setIncomePresets: props.setIncomePresets, payerNames: props.payerNames, setPayerNames: props.setPayerNames, txnTemplateDefaults: props.txnTemplateDefaults, setTxnTemplateDefaults: props.setTxnTemplateDefaults, onSaveIncomeSourcePayment: props.addIncomeSourcePayment, onUpdateIncomeSourcePayment: props.updateIncomeSourcePayment, onDeleteIncomeSourcePayment: props.deleteIncomeSourcePayment, onSavePaidStudioBookingIncome: props.addPaidStudioBookingIncome, onSaveManualIncome: props.addManualIncomeWithAllocations };
         const booking = business?.id === "studio";
-        return h("div", { className: "page-wrap px-4 pb-8 flex flex-col", style: { gap: 14 } },
+        const [oldOpen, setOldOpen] = useState(false), [placeOpen, setPlaceOpen] = useState(null);
+        const chipsRef = React.useRef(null);
+        useEffect(() => { const bz = chipsRef.current, on = bz && bz.querySelector('[aria-pressed="true"]'); if (!on) return; const l = on.offsetLeft - 16, r = on.offsetLeft + on.offsetWidth - bz.clientWidth + 16; if (bz.scrollLeft > l) bz.scrollLeft = l; else if (bz.scrollLeft < r) bz.scrollLeft = r; }, [business?.id]);
+        const place = placeOpen ? places.find(p => p.account.id === placeOpen) : null;
+        return h("div", { className: "page-wrap bq-page px-4 pb-8 flex flex-col", style: { gap: 14 } },
             h(PageHead, { title: "ธุรกิจ" }),
-            h("div", { className: "bz-chips", role: "group", "aria-label": "เลือกธุรกิจ" }, active.map(b => h("button", { key: b.id, type: "button", "aria-pressed": b.id === business?.id, onClick: () => choose(b.id) }, h(Icon3D, { name: b.icon }), b.name)), h("button", { type: "button", className: "add", onClick: () => setForm("new") }, "+ เพิ่มธุรกิจ")),
+            h("div", { ref: chipsRef, className: "bz-chips", role: "group", "aria-label": "เลือกธุรกิจ" }, active.map(b => h("button", { key: b.id, type: "button", title: b.name, "aria-pressed": b.id === business?.id, onClick: () => choose(b.id) }, h(Icon3D, { name: b.icon }), h("span", null, b.name))), h("button", { type: "button", className: "add", onClick: () => setForm("new") }, "+ เพิ่มธุรกิจ")),
             !business && h("section", { className: "en-card en-stack" }, h("h4", { className: "bz-h" }, "ยังไม่มีบัญชีธุรกิจ"), h("p", { className: "en-note" }, "เพิ่มร้านค้าหรือบริษัท แล้วบอกว่าเงินอยู่บัญชีไหน ระบบจะแยกรายรับ รายจ่าย และกำไรให้"), h("button", { type: "button", className: "en-big", onClick: () => setForm("new") }, "เพิ่มธุรกิจแรก")),
             booking && h(SegmentTabs, { label: "เมนูธุรกิจ", value: view === "finance" ? "money" : view, onChange: setView, items: [["money", "กำไร"], ["overview", "ตารางจอง"], ["booking", "การจอง"], ["bands", "ลูกค้า"]] }),
             booking && view !== "money" && h(React.Fragment, null, view === "finance" && h("button", { type: "button", className: "bz-back", onClick: () => setView("money") }, "‹ กลับหน้ากำไร"), h(Studio, { ...props, embeddedSub: view })),
             business && view === "money" && h(React.Fragment, null,
-                h("section", { className: "bz-hero" },
-                    h("div", { className: "bz-month" }, h("button", { type: "button", "aria-label": "เดือนก่อน", onClick: () => step(-1) }, "‹"), h("button", { type: "button", className: "m", "aria-pressed": all, onClick: () => { setAll(on => !on); setLimit(15); } }, all ? "ทุกเดือน" : calendarDateText(month, "month")), h("button", { type: "button", "aria-label": "เดือนถัดไป", onClick: () => step(1) }, "›")),
-                    h("p", null, profit < 0 ? "ขาดทุน" : "กำไร"), h("strong", null, signed(profit)),
-                    h("small", null, `สะสมทั้งหมด ${signed(allProfit)}`),
-                    h("button", { type: "button", className: "edit", "aria-label": "แก้ไขธุรกิจ", onClick: () => setForm("edit") }, h(Pencil, { size: 17 }))),
+                h("section", { className: "bq-hero", "aria-label": "กำไรของ " + business.name },
+                    h("div", { className: "bq-mbar" }, h("button", { type: "button", "aria-label": "เดือนก่อน", onClick: () => step(-1) }, h(ChevronLeft, { size: 20 })), h("button", { type: "button", className: "m", "aria-pressed": all, onClick: () => { setAll(on => !on); setLimit(15); } }, (all ? "ทุกเดือน" : calendarDateText(month, "month")) + " ▾"), h("button", { type: "button", "aria-label": "เดือนถัดไป", onClick: () => step(1) }, h(ChevronRight, { size: 20 }))),
+                    h("div", { className: "bq-lab" }, h("span", null, profit < 0 ? "ขาดทุน" : "กำไร"), h("button", { type: "button", onClick: () => setForm("edit") }, h(Pencil, { size: 14 }), "แก้ไขธุรกิจ")),
+                    h("strong", null, signed(profit)), h("small", null, `สะสมทั้งหมด ${signed(allProfit)}`)),
                 h("div", { className: "bz-eq" }, h("div", null, h("small", null, "เงินทุน"), h("b", null, fmtBaht(fund))), h("div", null, h("small", null, "รายรับ"), h("b", { className: "pl" }, fmtBaht(income))), h("div", null, h("small", null, "รายจ่าย"), h("b", { className: "mi" }, fmtBaht(expense)))),
-                old.length > 0 && h("section", { className: "en-card" },
-                    h("button", { type: "button", className: "bz-old", "aria-expanded": showOld, onClick: () => setShowOld(on => !on) }, h("span", null, h("b", null, `มีบิลเก่า ${old.length} รายการให้เลือก`), h("small", null, "ยอด Cloud กับรายจ่ายธุรกิจยังไม่ตรงกัน")), h("i", { className: "en-chev" + (showOld ? " up" : ""), "aria-hidden": true })),
-                    showOld && h("p", { className: "en-note", style: { margin: "10px 0" } }, "ถ้าตอนสร้าง Cloud ใส่ยอดที่หักบิลนี้ไปแล้ว ให้เลือก “คงไว้” ไม่งั้นเงินจะถูกหักซ้ำ"),
-                    showOld && old.slice(0, 20).map(item => h("div", { key: item.t.id, className: "bz-fix" },
+                old.length > 0 && h("button", { type: "button", className: "bq-notice", onClick: () => setOldOpen(true) }, h(BqReceipt, { size: 20 }), h("span", null, h("b", null, `มีบิลเก่า ${old.length} รายการให้เลือก`), h("small", null, "ยอด Cloud กับรายจ่ายธุรกิจยังไม่ตรงกัน")), h(ChevronRight, { size: 18 })),
+                h("div", { className: "bq-sh" }, h("h2", null, "เงินอยู่ที่ไหน"), places.length > 0 && h("span", null, "รวม " + signed(held))),
+                h("section", { className: "bq-card" },
+                    places.length === 0 && h("div", { className: "bq-empty" }, h(BqLandmark, { size: 24 }), h("b", null, "ยังไม่ได้บอกว่าเงินอยู่ที่ไหน"), "แบ่งเงินจากบัญชีธนาคารมาเป็น Cloud ของธุรกิจนี้"),
+                    places.map(p => h("button", { key: p.account.id, type: "button", className: "bq-li", onClick: () => setPlaceOpen(p.account.id) }, h("i", { className: "en-av", style: p.account.avatar || p.parent?.avatar ? undefined : { background: T.purple } }, p.account.avatar || p.parent?.avatar ? h("img", { src: p.account.avatar || p.parent.avatar, alt: "" }) : String((p.parent || p.account).name).slice(0, 2)), h("span", { className: "bq-tx" }, h("b", null, p.account.name), h("small", null, p.parent ? "Cloud ใน " + p.parent.name : "ส่วนของธุรกิจในบัญชีนี้")), h("em", { className: p.amount < 0 ? "mi" : undefined }, signed(p.amount)))),
+                    h("button", { type: "button", className: "en-link", onClick: () => setForm("money") }, "+ เพิ่มเงินทุน / บัญชี")),
+                h("div", { className: "bq-sh" }, h("h2", null, "รายการ"), h("span", null, `${shown.length} รายการ`)),
+                h("section", { className: "bq-card bq-entries" },
+                    shown.length === 0 && h("div", { className: "bq-empty" }, h(BqReceipt, { size: 24 }), h("b", null, all ? "ยังไม่มีรายการ" : "เดือนนี้ยังไม่มีรายการ"), "พอรับหรือจ่ายจาก Cloud ของธุรกิจ จะขึ้นที่นี่เอง"),
+                    shown.slice(0, limit).map(row => h(row.raw ? "button" : "div", { key: row.key, ...(row.raw ? { type: "button", onClick: () => setTxn({ edit: row.raw }) } : {}), className: "bz-li" }, h(Icon3D, { name: row.icon }), h("span", null, h("b", null, row.title), h("small", null, `${shortDate(row.date)} · ${row.hint}`)), h("em", { className: row.amount > 0 ? "pl" : "mi" }, (row.amount > 0 ? "+" : "−") + fmtBaht(Math.abs(row.amount))))),
+                    shown.length > limit && h("button", { type: "button", className: "bq-more", onClick: () => setLimit(n => n + 30) }, `ดูเพิ่มอีก ${shown.length - limit} รายการ`)),
+                h("div", { className: "bq-two" }, h("button", { type: "button", className: "in", onClick: () => setTxn({ kind: "in" }) }, h(Plus, { size: 18 }), "รายรับ"), h("button", { type: "button", className: "out", onClick: () => setTxn({ kind: "out" }) }, h(Plus, { size: 18 }), "รายจ่าย")),
+                booking && h("button", { type: "button", className: "en-link", onClick: () => setView("finance") }, "ดูการเงิน Studio แบบเดิม")),
+            oldOpen && old.length > 0 && h(Sheet, { title: `บิลเก่า ${old.length} รายการ`, onClose: () => setOldOpen(false) },
+                h("p", { className: "bq-note", style: { marginTop: 0 } }, "ถ้าตอนสร้าง Cloud ใส่ยอดที่หักบิลนี้ไปแล้ว ให้เลือก “คงไว้” ไม่งั้นเงินจะถูกหักซ้ำ"),
+                    old.slice(0, 20).map(item => h("div", { key: item.t.id, className: "bz-fix" },
                         h("div", { className: "bz-li" }, h(Icon3D, { name: transactionIcon({ dir: "out", raw: item.t }) }), h("span", null, h("b", null, item.t.title), h("small", null, `${shortDate(item.t.date)} · ${item.type === "link" ? `ส่วนของธุรกิจ ยังไม่หักจาก Cloud` : `จ่ายจาก Cloud แล้ว ยังไม่นับเป็นรายจ่ายธุรกิจ`}`)), h("em", null, fmtBaht(item.amount))),
                         h("div", { className: "bz-acts" }, item.type === "link" ? item.clouds.map(c => h("button", { key: c.id, type: "button", className: "bz-act", onClick: () => fixOld(item, c) }, "หักจาก " + c.name)) : h("button", { type: "button", className: "bz-act", onClick: () => fixOld(item, true) }, "นับเป็นรายจ่ายธุรกิจ"), h("button", { type: "button", className: "bz-act ghost", onClick: () => fixOld(item, null) }, "คงไว้"))))),
-                h("section", { className: "en-card" }, h("h4", { className: "bz-h" }, "เงินของธุรกิจอยู่ที่ไหน"),
-                    places.length === 0 && h("p", { className: "en-note" }, "ยังไม่ได้เชื่อมบัญชี กดปุ่มด้านล่างเพื่อบอกว่าเงินอยู่ที่ไหน"),
-                    places.map(p => h("div", { key: p.account.id, className: "bz-li" }, h("i", { className: "en-av", style: p.account.avatar || p.parent?.avatar ? undefined : { background: T.purple } }, p.account.avatar || p.parent?.avatar ? h("img", { src: p.account.avatar || p.parent.avatar, alt: "" }) : String((p.parent || p.account).name).slice(0, 2)), h("span", null, h("b", null, p.parent ? p.parent.name : p.account.name), h("small", null, p.parent ? "Cloud " + p.account.name : "ส่วนของธุรกิจในบัญชีนี้")), h("em", { className: p.amount < 0 ? "mi" : undefined }, signed(p.amount)))),
-                    places.length > 0 && h("div", { className: "bz-li" }, h("span", null, h("b", null, "รวม")), h("em", null, signed(held))),
-                    h("button", { type: "button", className: "en-link", onClick: () => setForm("money") }, "+ เพิ่มเงินทุน / บัญชี")),
-                h("section", { className: "en-card" }, h("h4", { className: "bz-h" }, "รายการของธุรกิจ"),
-                    shown.length === 0 && h("p", { className: "en-note" }, all ? "ยังไม่มีรายการ พอรับหรือจ่ายจาก Cloud ของธุรกิจ จะขึ้นที่นี่เอง" : "เดือนนี้ยังไม่มีรายการ"),
-                    shown.slice(0, limit).map(row => h(row.raw ? "button" : "div", { key: row.key, ...(row.raw ? { type: "button", onClick: () => setTxn({ edit: row.raw }) } : {}), className: "bz-li" }, h(Icon3D, { name: row.icon }), h("span", null, h("b", null, row.title), h("small", null, `${shortDate(row.date)} · ${row.hint}`)), h("em", { className: row.amount > 0 ? "pl" : "mi" }, (row.amount > 0 ? "+" : "−") + fmtBaht(Math.abs(row.amount))))),
-                    shown.length > limit && h("button", { type: "button", className: "en-link", onClick: () => setLimit(n => n + 30) }, `ดูเพิ่ม (เหลือ ${shown.length - limit})`)),
-                h("div", { className: "bz-two" }, h("button", { type: "button", className: "en-big", onClick: () => setTxn({ kind: "in" }) }, "+ รายรับ"), h("button", { type: "button", className: "en-big alt", onClick: () => setTxn({ kind: "out" }) }, "+ รายจ่าย")),
-                booking && h("button", { type: "button", className: "en-link", onClick: () => setView("finance") }, "ดูการเงิน Studio แบบเดิม")),
+            place && h(Sheet, { title: place.account.name, onClose: () => setPlaceOpen(null) },
+                h("dl", { className: "bq-dl" }, h("div", null, h("dt", null, "อยู่ใน"), h("dd", null, place.parent ? place.parent.name : place.account.name)), h("div", null, h("dt", null, "ส่วนของธุรกิจนี้"), h("dd", null, signed(place.amount)))),
+                h("div", { className: "bq-acts", "data-sheet-actions": true }, h("button", { type: "button", className: "pri wide", onClick: () => { setPlaceOpen(null); props.openBusinessAccount?.((place.parent || place.account).id); } }, "เปิดในหน้าบัญชี"))),
             form === "edit" && business && h(BusinessForm, { initial: business, businesses, capital: opening, onClose: () => setForm(""), onSave: (details, amount) => { if (business.id === "studio") { updateCapital(amount); saveBusiness({ id: business.id, ...details }); } else saveBusiness({ id: business.id, ...details, openingCapital: amount }); setForm(""); }, onArchive: () => { saveBusiness({ id: business.id, archived: true }); setForm(""); } }),
             (form === "new" || (form === "money" && business)) && h(BusinessMoneyForm, { key: form, business: form === "money" ? business : null, businesses, accounts, transactions, payments, archived: businesses.filter(b => b.archived), onRestore: id => { saveBusiness({ id, archived: false }); choose(id); setForm(""); }, onSubmit: submitMoney, onClose: () => setForm("") }),
             txn?.kind && h(TxnModal, { ...modal, initialKind: txn.kind, initialAccountId: cloudIds[0] || "", initialBusinessId: business?.id || "", onForwardTransaction: updateTxn, onClose: () => setTxn(null), onSave: list => { list.forEach(addTxn); setTxn(null); } }),
@@ -15622,7 +15789,8 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             setBudgetView("investment");
         };
         const isHome=rootMode==="accounts" && sub==="summary" && budgetView==="overview";
-        const [homeDetail,setHomeDetail]=useState(null);
+        const [homeDetail,setHomeDetail]=useState(()=>props.budgetAccountRequest?.rootId||null);
+        useEffect(()=>{const r=props.budgetAccountRequest;if(!r?.rootId)return;setSub("summary");setBudgetView("overview");setHomeDetail(r.rootId);props.clearBudgetAccountRequest?.();},[props.budgetAccountRequest?.token]);
         const [hideMoney,setHideMoney]=useState(()=>{try{return localStorage.getItem("taskroutine_hide_money")==="1";}catch{return false;}});
         const toggleHideMoney=()=>setHideMoney(on=>{try{localStorage.setItem("taskroutine_hide_money",on?"0":"1");}catch{}return !on;});
         const homeAccount=isHome&&homeDetail?accounts.find(a=>a.id===homeDetail&&!a.archived)||null:null;
