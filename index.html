@@ -2130,6 +2130,47 @@ html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.she
 .jd-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jd-act button{min-height:48px;border-radius:16px;background:var(--sage-soft);color:var(--sage-brand);font-size:15px;font-weight:650}.jd-act .pri{background:var(--sage-brand);color:#fff}.jd-act button:last-child:nth-child(odd){grid-column:1/-1}
 .en-pop~[data-sheet-backdrop]{z-index:75}.en-pop~[data-sheet-backdrop]~.en-pop{z-index:80}
 @media(max-width:360px){.dy-tr{grid-template-columns:44px 26px minmax(0,1fr) auto;gap:8px}.dy-grid .n{width:31px;height:31px}.dy-page .td-open{grid-template-columns:48px minmax(0,1fr) auto}}
+/* ── Round 39: เมนูจัดการเงิน + อนิเมชั่นบันทึกสำเร็จ ── */
+.account-menu{order:3;display:grid;gap:12px;margin-top:6px}.account-shortcuts{gap:14px 4px;padding:0}.account-shortcuts button{line-height:1.3}.account-shortcuts strong{font-size:13.5px;font-weight:600;white-space:pre-line}.account-shortcuts small{font-size:11.5px}
+.account-shortcuts .shortcut-icon{width:60px;height:60px;border-radius:20px;margin-bottom:7px;box-shadow:0 1px 2px rgba(70,45,20,.07),0 4px 10px rgba(70,45,20,.1)}.account-shortcuts .shortcut-icon svg{width:33px;height:33px}.account-shortcuts button:active .shortcut-icon{transform:scale(.95)}.shortcut-badge{box-shadow:0 0 0 2px #FAF7F2}
+@media(max-width:360px){.account-shortcuts strong{font-size:12.5px}.account-shortcuts small{font-size:10.5px}}
+.sv-show{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;font-family:inherit}
+.sv-art{position:relative;flex:none;width:240px;height:196px;margin-top:-100px}.sv-art svg{position:relative;display:block;width:240px;height:196px;max-width:none;overflow:visible}
+.sv-art .fx{position:absolute;left:120px;top:148px;width:0;height:0}.sv-art .fx i{position:absolute;top:-3px;height:5px;border-radius:3px;opacity:0;background:var(--k)}
+.sv-pill{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;max-width:calc(100vw - 40px);margin-top:14px;padding:11px 20px;border-radius:24px;background:#fff;border:1px solid #E6DDD0;box-shadow:0 2px 5px rgba(70,45,20,.08),0 10px 26px rgba(70,45,20,.16);font-size:16px;line-height:1.4;text-align:center}
+.sv-pill b{font-weight:700;color:var(--c)}.sv-pill span{font-size:14px;color:#5A6785}
+.sv-show .ob{transform-origin:60px 110px}.sv-show .hit{transform-origin:60px 127px}.sv-show .kick{transform-origin:60px 127px}.sv-show .pg{transform-origin:60px 102px}.sv-show .num{transform-origin:60px 116px}.sv-show .bdg{transform-origin:80px 126px}.sv-show .s1{transform-origin:86px 84px}.sv-show .s2{transform-origin:34px 84px}.sv-show .drm{transform-origin:60px 126px}.sv-show .k1{transform-origin:50px 99.5px}.sv-show .k2{transform-origin:50px 110px}.sv-show .k3{transform-origin:50px 120.5px}.sv-show .lid{transform-origin:78px 97px}.sv-show .pap{transform-origin:59.5px 112.5px}.sv-show .bin{transform-origin:60px 128px}
+.sv-show .cn,.sv-show .tmp{opacity:0}
+.sv-show.run *{animation-duration:1.7s!important;animation-fill-mode:both!important}
+.sv-show.run .sv-pill{animation-name:sv-q}.sv-show.run .ob{animation-name:sv-ob}
+@keyframes sv-ob{0%,4%{opacity:0;transform:scale(.2)}13%{opacity:1;transform:scale(1.12)}18%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.3)}}
+@keyframes sv-q{0%,5%{opacity:0;transform:translateY(14px) scale(.7)}15%{opacity:1;transform:translateY(-2px) scale(1.03)}20%,89%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(8px) scale(.9)}}
+
+.sv-show.run .i1,.sv-show.run .i2,.sv-show.run .i3{animation-name:sv-in}.sv-show.run .i2{animation-delay:.12s}.sv-show.run .i3{animation-delay:.24s}
+@keyframes sv-in{0%,14%{opacity:0;transform:translateY(-58px)}19%{opacity:1;transform:translateY(-54px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}35%{opacity:1;transform:none}36%,100%{opacity:0;transform:none}}
+.sv-show.run .hit{animation-name:sv-hit}@keyframes sv-hit{0%,34%{transform:none}37%{transform:translateY(2px) scale(1.07,.9)}40%{transform:none}43%{transform:translateY(2px) scale(1.07,.9)}46%{transform:none}50%{transform:translateY(3px) scale(1.12,.84)}56%{transform:translateY(-2px) scale(.96,1.06)}62%,100%{transform:none}}
+.sv-show.run .o1,.sv-show.run .o2,.sv-show.run .o3{animation-name:sv-ot}.sv-show.run .o2{animation-delay:.12s}.sv-show.run .o3{animation-delay:.24s}
+@keyframes sv-ot{0%,19%{opacity:0;transform:none}20%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.15,.5,.5,1)}36%{opacity:1;transform:translateY(-52px)}44%,100%{opacity:0;transform:translateY(-60px)}}
+.sv-show.run .kick{animation-name:sv-kick}@keyframes sv-kick{0%,18%{transform:none}21%{transform:scale(1.1,.86)}25%{transform:scale(.96,1.06)}28%{transform:scale(1.1,.86)}32%{transform:scale(.96,1.06)}35%{transform:scale(1.1,.86)}41%{transform:scale(.97,1.04)}47%,100%{transform:none}}
+.sv-show.run .g1,.sv-show.run .g2{animation-name:sv-pg}.sv-show.run .g2{animation-delay:.18s}
+@keyframes sv-pg{0%{opacity:1;transform:none}18%{opacity:1;transform:none;animation-timing-function:ease-in}30%{opacity:1;transform:scaleY(0)}31%,100%{opacity:0;transform:scaleY(0)}}
+.sv-show.run .num{animation-name:sv-num}@keyframes sv-num{0%,40%{transform:none}46%{transform:scale(1.3)}53%,100%{transform:none}}
+.sv-show.run .bdg{animation-name:sv-bdg}@keyframes sv-bdg{0%,46%{opacity:0;transform:scale(0)}54%{opacity:1;transform:scale(1.3)}60%,100%{opacity:1;transform:none}}
+.sv-show.run .s1{animation-name:sv-s1}.sv-show.run .s2{animation-name:sv-s2}
+@keyframes sv-s1{0%,18%{transform:rotate(26deg)}24%{transform:none}31%{transform:rotate(26deg)}38%{transform:none}45%{transform:rotate(26deg)}52%,100%{transform:none}}
+@keyframes sv-s2{0%,24%{transform:rotate(-26deg)}31%{transform:none}38%{transform:rotate(-26deg)}45%{transform:none}48%{transform:rotate(-14deg)}52%,100%{transform:none}}
+.sv-show.run .drm{animation-name:sv-drm}@keyframes sv-drm{0%,23%,29%,36%,43%,50%{transform:none}26%,33%,40%,47%{transform:scale(1.05,.92)}54%{transform:scale(1.1,.86)}60%,100%{transform:none}}
+.sv-show.run .k1,.sv-show.run .k2,.sv-show.run .k3{animation-name:sv-tk}.sv-show.run .k2{animation-delay:.16s}.sv-show.run .k3{animation-delay:.32s}
+@keyframes sv-tk{0%,18%{opacity:0;transform:scale(0)}26%{opacity:1;transform:scale(1.45)}32%,100%{opacity:1;transform:none}}
+.sv-show.run .lid{animation-name:sv-lid}@keyframes sv-lid{0%,15%{transform:none}22%,40%{transform:rotate(38deg)}46%{transform:rotate(-7deg)}51%,100%{transform:none}}
+.sv-show.run .pap{animation-name:sv-pap}@keyframes sv-pap{0%,14%{opacity:0;transform:translateY(-58px) rotate(-30deg)}19%{opacity:1;transform:translateY(-58px) rotate(-30deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}40%{opacity:1;transform:rotate(140deg)}41%,100%{opacity:0;transform:none}}
+.sv-show.run .bin{animation-name:sv-bin}@keyframes sv-bin{0%,40%{transform:none}43%{transform:scale(1.08,.9)}48%{transform:rotate(-5deg)}53%{transform:rotate(5deg)}58%,100%{transform:none}}
+.sv-show.run .hop{animation-name:sv-hop}@keyframes sv-hop{0%,20%{opacity:1;transform:translate(-26px,0);animation-timing-function:cubic-bezier(.2,.6,.6,1)}34%{transform:translate(-13px,-26px);animation-timing-function:cubic-bezier(.5,0,.8,.5)}48%{transform:none}52%{transform:translateY(-5px)}57%,100%{opacity:1;transform:none}}
+.sv-show.run .fx i{animation-duration:.95s!important;animation-delay:var(--w)}
+.sv-show.run .fx i{animation-name:sv-sp}@keyframes sv-sp{0%{opacity:0;transform:translate(var(--a),var(--b)) rotate(var(--r)) scale(.2)}8%{opacity:1}45%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);animation-timing-function:ease-in}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 22px)) rotate(var(--r)) scale(.3)}}
+.sv-show.run .ck{stroke-dasharray:1;animation-name:sv-ck}@keyframes sv-ck{0%,8%{stroke-dashoffset:1;opacity:0}9%{opacity:1}30%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+
+
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -2589,7 +2630,7 @@ try {
             "plant": "<clipPath id=\"c1\"><path d=\"M38 46C8 48 2 24 6 8C28 6 42 22 38 46Z\"/></clipPath><path d=\"M38 46C8 48 2 24 6 8C28 6 42 22 38 46Z\" fill=\"#45C4A0\"/><path d=\"M28 46C24 24 38 12 60 14C62 34 50 48 28 46Z\" fill=\"#7CC96B\"/><path d=\"M28 46C24 24 38 12 60 14C62 34 50 48 28 46Z\" fill=\"#1E8F6E\" clip-path=\"url(#c1)\"/><path d=\"M18 46H46L43 58A5 5 0 0 1 38 62H26A5 5 0 0 1 21 58Z\" fill=\"#FF7A59\" />",
             "pet": "<clipPath id=\"c1\"><path d=\"M30 28h4a16 16 0 0 1 16 16v0a16 16 0 0 1 -16 16h-4a16 16 0 0 1 -16 -16v0a16 16 0 0 1 16 -16Z\"/></clipPath><path d=\"M30 28h4a16 16 0 0 1 16 16v0a16 16 0 0 1 -16 16h-4a16 16 0 0 1 -16 -16v0a16 16 0 0 1 16 -16Z\" fill=\"#FF7A59\"/><path d=\"M2 30a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM14 16a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM31 16a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM44 30a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\" fill=\"#FFC43D\"/><path d=\"M2 30a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM14 16a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM31 16a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM44 30a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\" fill=\"#E0651A\" clip-path=\"url(#c1)\"/>",
             "shield": "<clipPath id=\"c1\"><path d=\"M30 3L54 12V30C54 46 42 55 30 61C18 55 6 46 6 30V12Z\"/></clipPath><path d=\"M30 3L54 12V30C54 46 42 55 30 61C18 55 6 46 6 30V12Z\" fill=\"#4C9DF5\"/><path d=\"M29 43a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z\" fill=\"#45C4A0\"/><path d=\"M29 43a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z\" fill=\"#1F6FC4\" clip-path=\"url(#c1)\"/><path d=\"M38 43L43 48L52 38\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
-            "save": "<clipPath id=\"c1\"><path d=\"M13 22a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z\"/></clipPath><path d=\"M13 22a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z\" fill=\"#FFC43D\"/><path d=\"M14 26h36a9 9 0 0 1 9 9v16a9 9 0 0 1 -9 9h-36a9 9 0 0 1 -9 -9v-16a9 9 0 0 1 9 -9Z\" fill=\"#45C4A0\"/><path d=\"M14 26h36a9 9 0 0 1 9 9v16a9 9 0 0 1 -9 9h-36a9 9 0 0 1 -9 -9v-16a9 9 0 0 1 9 -9Z\" fill=\"#1E8F6E\" clip-path=\"url(#c1)\"/><path d=\"M20.5 30h23.0a2.5 2.5 0 0 1 2.5 2.5v0.0a2.5 2.5 0 0 1 -2.5 2.5h-23.0a2.5 2.5 0 0 1 -2.5 -2.5v-0.0a2.5 2.5 0 0 1 2.5 -2.5Z\" fill=\"#1E2340\" />",
+            "save": "<circle cx=\"29\" cy=\"10\" r=\"7\" fill=\"#FFC43D\"/><path d=\"M18 49V56M38 49V56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"8\"/><path d=\"M8 38C8 27 17 20 29 20C34 20 38 21 41.5 23L49 19V28.5C50.5 30.5 51.5 32.5 52 35H57V44H51C47 51 39 54 29 54C17 54 8 48 8 38Z\" fill=\"#FF8FA6\" stroke=\"#FF8FA6\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M23 28H34\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"4.5\"/><circle cx=\"43\" cy=\"34\" r=\"2.8\" fill=\"#5A2333\"/><path d=\"M7 36C3.5 35 3 31 5 29\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF8FA6\" stroke-width=\"3.5\"/>",
             "money": "<clipPath id=\"c1\"><path d=\"M11 16h42a8 8 0 0 1 8 8v16a8 8 0 0 1 -8 8h-42a8 8 0 0 1 -8 -8v-16a8 8 0 0 1 8 -8Z\"/></clipPath><path d=\"M11 16h42a8 8 0 0 1 8 8v16a8 8 0 0 1 -8 8h-42a8 8 0 0 1 -8 -8v-16a8 8 0 0 1 8 -8Z\" fill=\"#45C4A0\"/><path d=\"M10 32a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z\" fill=\"#FFC43D\"/><path d=\"M10 32a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z\" fill=\"#1E8F6E\" clip-path=\"url(#c1)\"/><path d=\"M32 24V40\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
             "stock": "<clipPath id=\"c1\"><path d=\"M10 36h5a5 5 0 0 1 5 5v14a5 5 0 0 1 -5 5h-5a5 5 0 0 1 -5 -5v-14a5 5 0 0 1 5 -5ZM29.5 24h5a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-5a5 5 0 0 1 -5 -5v-26a5 5 0 0 1 5 -5ZM49 8h5a5 5 0 0 1 5 5v42a5 5 0 0 1 -5 5h-5a5 5 0 0 1 -5 -5v-42a5 5 0 0 1 5 -5Z\"/></clipPath><path d=\"M10 36h5a5 5 0 0 1 5 5v14a5 5 0 0 1 -5 5h-5a5 5 0 0 1 -5 -5v-14a5 5 0 0 1 5 -5ZM29.5 24h5a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-5a5 5 0 0 1 -5 -5v-26a5 5 0 0 1 5 -5ZM49 8h5a5 5 0 0 1 5 5v42a5 5 0 0 1 -5 5h-5a5 5 0 0 1 -5 -5v-42a5 5 0 0 1 5 -5Z\" fill=\"#4C9DF5\"/><path d=\"M3 48L24 28L38 34L61 10V40L38 52L24 46L3 60Z\" fill=\"#45C4A0\"/><path d=\"M3 48L24 28L38 34L61 10V40L38 52L24 46L3 60Z\" fill=\"#1F6FC4\" clip-path=\"url(#c1)\"/>",
             "tips": "<clipPath id=\"c1\"><path d=\"M3 40a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z\"/></clipPath><path d=\"M3 40a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z\" fill=\"#FFC43D\"/><path d=\"M23 24a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z\" fill=\"#FF7A59\"/><path d=\"M23 24a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z\" fill=\"#E0651A\" clip-path=\"url(#c1)\"/><path d=\"M22 36V46\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
@@ -2665,7 +2706,7 @@ try {
             "plant": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#D6F2CF\"/><path d=\"M34 74C28 38 42 10 74 4C78 40 62 60 34 74Z\" fill=\"#2FA36B\" /><path d=\"M34 74C36 46 20 26 -8 22C-8 50 8 68 34 74Z\" fill=\"#7CC96B\" /><path d=\"M34 70Q40 36 60 18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></g>",
             "pet": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#FBE3CC\"/><path d=\"M12 58Q12 34 32 34Q52 34 52 58Q42 70 32 64Q22 70 12 58Z\" fill=\"#C24A2C\" /><path d=\"M-3 30a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM12 15a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM33 15a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM49 30a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\" fill=\"#C24A2C\" /></g>",
             "shield": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#4C9DF5\"/><path d=\"M32 6L60 15V34C60 54 46 64 32 72C18 64 4 54 4 34V15Z\" fill=\"#fff\" /><path d=\"M20 36L29 45L45 26\" fill=\"none\" stroke=\"#45C4A0\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></g>",
-            "save": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#FFE2A8\"/><path d=\"M13 24a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z\" fill=\"#FF7A59\" /><path d=\"M20 24a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z\" fill=\"#FFB591\" /><path d=\"M-4 34H68V70H-4Z\" fill=\"#45C4A0\" /><path d=\"M11.5 34h41.0a3.5 3.5 0 0 1 3.5 3.5v0.0a3.5 3.5 0 0 1 -3.5 3.5h-41.0a3.5 3.5 0 0 1 -3.5 -3.5v-0.0a3.5 3.5 0 0 1 3.5 -3.5Z\" fill=\"#1E2340\" /></g>",
+            "save": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#FFD9A0\"/><g transform=\"translate(-4 -3) scale(1.12)\"><circle cx=\"29\" cy=\"10\" r=\"7\" fill=\"#FFC43D\"/><path d=\"M18 49V56M38 49V56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"8\"/><path d=\"M8 38C8 27 17 20 29 20C34 20 38 21 41.5 23L49 19V28.5C50.5 30.5 51.5 32.5 52 35H57V44H51C47 51 39 54 29 54C17 54 8 48 8 38Z\" fill=\"#FF8FA6\" stroke=\"#FF8FA6\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M23 28H34\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"4.5\"/><circle cx=\"43\" cy=\"34\" r=\"2.8\" fill=\"#5A2333\"/><path d=\"M7 36C3.5 35 3 31 5 29\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF8FA6\" stroke-width=\"3.5\"/></g></g>",
             "money": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#BDEBDC\"/><g transform=\"rotate(-10 32 32)\"><path d=\"M-4 14h72a6 6 0 0 1 6 6v30a6 6 0 0 1 -6 6h-72a6 6 0 0 1 -6 -6v-30a6 6 0 0 1 6 -6Z\" fill=\"#45C4A0\" /><path d=\"M-1 19h66a4 4 0 0 1 4 4v24a4 4 0 0 1 -4 4h-66a4 4 0 0 1 -4 -4v-24a4 4 0 0 1 4 -4Z\" fill=\"#2FA885\" /><path d=\"M21 35a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z\" fill=\"#EAFBF5\" /><path d=\"M27.5 35a4.5 4.5 0 1 0 9.0 0a4.5 4.5 0 1 0 -9.0 0Z\" fill=\"#45C4A0\" /></g></g>",
             "stock": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#2B2F63\"/><path d=\"M8 42h5a4 4 0 0 1 4 4v32a4 4 0 0 1 -4 4h-5a4 4 0 0 1 -4 -4v-32a4 4 0 0 1 4 -4Z\" fill=\"#8E7BF0\" /><path d=\"M27 32h5a4 4 0 0 1 4 4v32a4 4 0 0 1 -4 4h-5a4 4 0 0 1 -4 -4v-32a4 4 0 0 1 4 -4Z\" fill=\"#4C9DF5\" /><path d=\"M46 20h5a4 4 0 0 1 4 4v42a4 4 0 0 1 -4 4h-5a4 4 0 0 1 -4 -4v-42a4 4 0 0 1 4 -4Z\" fill=\"#45C4A0\" /><path d=\"M2 34L20 22L33 26L58 6\" fill=\"none\" stroke=\"#FFC43D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></g>",
             "tips": "<clipPath id=\"c1\"><path d=\"M18 0h28a18 18 0 0 1 18 18v28a18 18 0 0 1 -18 18h-28a18 18 0 0 1 -18 -18v-28a18 18 0 0 1 18 -18Z\" fill=\"#000\" /></clipPath><g clip-path=\"url(#c1)\"><rect width=\"64\" height=\"64\" fill=\"#FFD0C2\"/><path d=\"M10 52h28a6 6 0 0 1 6 6v0a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v0a6 6 0 0 1 6 -6Z\" fill=\"#F0A020\" /><path d=\"M14 41h28a6 6 0 0 1 6 6v0a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v0a6 6 0 0 1 6 -6Z\" fill=\"#FFC43D\" /><path d=\"M8 30h28a6 6 0 0 1 6 6v0a6 6 0 0 1 -6 6h-28a6 6 0 0 1 -6 -6v0a6 6 0 0 1 6 -6Z\" fill=\"#F0A020\" /><path d=\"M33 16a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#FFC43D\" /><path d=\"M39 16a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\" fill=\"#F0A020\" /></g>",
@@ -2741,7 +2782,7 @@ try {
             "plant": "<path d=\"M32 57V36\" fill=\"none\" stroke=\"#C24A2C\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M32 32Q30 11 55 9Q56 32 32 32Z\" fill=\"none\" stroke=\"#45C4A0\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M32 46Q32 28 9 26Q9 46 32 46Z\" fill=\"none\" stroke=\"#7CC96B\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
             "pet": "<path d=\"M20 50Q18 35 32 35T44 50Q32 58 20 50Z\" fill=\"none\" stroke=\"#FF7A59\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M11 30H11.1M24 15H24.1M40 15H40.1M53 30H53.1\" fill=\"none\" stroke=\"#FFC43D\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
             "shield": "<path d=\"M32 7L54 15V32Q54 48 32 57Q10 48 10 32V15Z\" fill=\"none\" stroke=\"#4C9DF5\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M23 32L30 39L41 27\" fill=\"none\" stroke=\"#45C4A0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
-            "save": "<path d=\"M20 26A12.5 12.5 0 1 1 44 26\" fill=\"none\" stroke=\"#FFC43D\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M9 29H55V55H9Z\" fill=\"none\" stroke=\"#45C4A0\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M27 42H37\" fill=\"none\" stroke=\"#FF7A59\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
+            "save": "<circle cx=\"29\" cy=\"10\" r=\"7\" fill=\"#FFC43D\"/><path d=\"M18 49V56M38 49V56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"8\"/><path d=\"M8 38C8 27 17 20 29 20C34 20 38 21 41.5 23L49 19V28.5C50.5 30.5 51.5 32.5 52 35H57V44H51C47 51 39 54 29 54C17 54 8 48 8 38Z\" fill=\"#FF8FA6\" stroke=\"#FF8FA6\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M23 28H34\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"4.5\"/><circle cx=\"43\" cy=\"34\" r=\"2.8\" fill=\"#5A2333\"/><path d=\"M7 36C3.5 35 3 31 5 29\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF8FA6\" stroke-width=\"3.5\"/>",
             "money": "<path d=\"M13 15h38a6 6 0 0 1 6 6v22a6 6 0 0 1 -6 6h-38a6 6 0 0 1 -6 -6v-22a6 6 0 0 1 6 -6Z\" fill=\"none\" stroke=\"#45C4A0\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M32 32H32.1\" fill=\"none\" stroke=\"#FFC43D\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
             "stock": "<path d=\"M8 52L23 35L35 43L54 18\" fill=\"none\" stroke=\"#45C4A0\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M40 13H57V30\" fill=\"none\" stroke=\"#FF7A59\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
             "tips": "<path d=\"M31 17A15 15 0 1 1 47 37\" fill=\"none\" stroke=\"#FF7A59\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M8 41a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z\" fill=\"none\" stroke=\"#FFC43D\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />",
@@ -4658,6 +4699,7 @@ const neutralSplitAmount = transaction => (transaction?.splits || []).reduce((su
             return false;
         if (typeof addTransaction === "function")
             list.slice(1).forEach(addTransaction);
+        if (list[0].kind && transactionId !== "txn-edit") notifySaved("ok", { text: "แก้แล้ว", money: list[0] });
         return true;
     };
     const isReceivableReady = (date, endTime, now = new Date()) => {
@@ -6207,6 +6249,8 @@ const neutralSplitAmount = transaction => (transaction?.splits || []).reduce((su
             const linkedIds=new Set(linked.map(r=>r.allocationOrderId));
             if(linked.length!==linkedIds.size || accounts.some(a=>a.id!==account.id && (a.portfolioEntries||[]).some(r=>linkedIds.has(r.allocationOrderId))))
                 throw new Error("แผนนี้บันทึกซื้อจริงไปแล้ว");
+            const fewer=next.length<(account.portfolioEntries||[]).length;
+            notifySaved(fewer?"del":"ok",{text:fewer?"ลบแล้ว":"บันทึกแล้ว"});
             if (nextTransactions!==transactions) {
                 commitLinkedGold(account,next,nextTransactions,transactions);
                 return;
@@ -8365,6 +8409,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             if (!clean)
                 return false;
             setTodos(list => [...list, { id: uid(), title: clean, note: String(note || "").trim(), done: false, createdAt: new Date().toISOString() }]);
+            saved("todo", { text: "เพิ่ม To-do แล้ว" });
             return true;
         };
         const toggleTodo = (id) => {
@@ -8384,12 +8429,21 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             offerUndo(`ลบ "${current.title}" แล้ว`, () => setTodos(list => [...list.filter(todo => todo.id !== id), current]));
         };
         const [toast, setToast] = useState(null);
-        const fireToast = (text, kind = "ok") => { setToast({ text, kind }); setTimeout(() => setToast(null), 3200); };
+        /* kind "save"/"del" = บันทึกสำเร็จ ขึ้นรูปขยับกลางจอ, "ok"/"err" = แถบข้อความเดิม */
+        const fireToast = (text, kind = "ok", info) => { if (kind === "save" || kind === "del") return saved(kind === "del" ? "del" : "ok", { text, ...info }); setToast({ text, kind }); setTimeout(() => setToast(null), 3200); };
+        const [saveShow, setSaveShow] = useState(null);
+        const savedRows = React.useRef(null);
+        const saved = (kind, info = {}) => {
+            if (!savedRows.current) { savedRows.current = []; setTimeout(() => { const rows = savedRows.current; savedRows.current = null; setToast(null); setSaveShow({ ...saveShowOf(rows, accounts), id: uid() }); }, 0); }
+            savedRows.current.push({ ...info, kind });
+        };
+        notifySaved = saved;
         const [undoInfo, setUndoInfo] = useState(null);
         const undoRef = React.useRef(null);
         const undoTimer = React.useRef(null);
         const offerUndo = (label, restore) => {
             undoRef.current = restore;
+            if (!label.startsWith("ทำเสร็จ")) saved("del", { text: label.startsWith("ยกเลิกจอง") ? "ยกเลิกจองแล้ว" : "ลบแล้ว" });
             setUndoInfo({ label });
             clearTimeout(undoTimer.current);
             undoTimer.current = setTimeout(() => { setUndoInfo(null); undoRef.current = null; }, 5000);
@@ -8401,7 +8455,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             undoRef.current = null;
             if (restore) {
                 restore();
-                fireToast("กู้คืนแล้ว ✓");
+                fireToast("กู้คืนแล้ว", "save");
             }
         };
         const clearStatementMatches = (...matchKeys) => {
@@ -8469,7 +8523,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 return false;
             }
             setHistoryEntries(historyStore.load());
-            fireToast("ล้างประวัติแล้ว");
+            fireToast("ล้างประวัติแล้ว", "del");
             return true;
         };
         const requestPwaInstall = async () => {
@@ -8720,7 +8774,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             cloudApplying.current = false;
             applySnapshot(snapshot);
             setDataMsg(`กู้คืนข้อมูลจาก ${new Date(entry.at).toLocaleString(DATE_LOCALE)} แล้ว ✓`);
-            fireToast("กู้คืนข้อมูลแล้ว");
+            fireToast("กู้คืนข้อมูลแล้ว", "save");
             return true;
         };
         const resolveCloudConflict = async (choice) => {
@@ -9229,7 +9283,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             setForeignTax(normalizeForeignTax());
             setTxnTemplateDefaults({});
             setDataMsg("ล้างข้อมูลแล้ว — เริ่มจากศูนย์ ✓");
-            fireToast("ล้างข้อมูลทั้งหมดแล้ว");
+            fireToast("ล้างข้อมูลทั้งหมดแล้ว", "del");
         };
         const openGoogleLogin = async () => {
             if (!sb) {
@@ -9330,7 +9384,7 @@ const done = current.status !== "done";
             setEvents(es => es.map(x => ids.has(x.id) ? { ...x, icsAdded: true } : x));
             fireToast(`ส่ง ${list.length} event เข้าปฏิทินเครื่อง`);
         };
-        const addEvent = (e) => { const next = stripLegacyEventFinance({ id: uid(), status: "scheduled", date: sel, ...e }); setEvents(es => [...es, next]); if (next.incomeEnabled && Number(next.income) > 0) setIncomeSources(list => [...list, buildIncomeSource({ sourceType: "event", sourceId: next.id, title: next.title, expectedAmount: next.income, dueDate: next.date, category: next.category, customerName: next.customerName, subtype: next.incomeSubtype })]); };
+        const addEvent = (e) => { const next = stripLegacyEventFinance({ id: uid(), status: "scheduled", date: sel, ...e }); setEvents(es => [...es, next]); if (next.incomeEnabled && Number(next.income) > 0) setIncomeSources(list => [...list, buildIncomeSource({ sourceType: "event", sourceId: next.id, title: next.title, expectedAmount: next.income, dueDate: next.date, category: next.category, customerName: next.customerName, subtype: next.incomeSubtype })]); saved("job", { text: "เพิ่มงานแล้ว", date: next.date, time: next.startTime }); };
         const syncEventIncomeSources = (list, targetEvents) => {
             let nextList = [...list];
             targetEvents.forEach(event => {
@@ -9360,6 +9414,7 @@ const done = current.status !== "done";
             const next = stripLegacyEventFinance({ ...current, ...patch });
             setEvents(list => list.map(event => event.id === id ? next : event));
             setIncomeSources(list => syncEventIncomeSources(list, [next]));
+            saved("job", { text: Object.keys(patch).length === 1 && patch.date ? "ย้ายวันแล้ว" : "แก้งานแล้ว", date: next.date, time: next.startTime });
             return true;
         };
         const editEventSeries = (original, patch) => {
@@ -9373,6 +9428,7 @@ const done = current.status !== "done";
             const byId = new globalThis.Map(targets.map(event => [event.id, event]));
             setEvents(list => list.map(event => byId.get(event.id) || event));
             setIncomeSources(list => syncEventIncomeSources(list, targets));
+            if (targets[0]) saved("job", { text: "แก้งานทั้งชุดแล้ว", date: targets[0].date, time: targets[0].startTime });
             return true;
         };
         const shiftEventSeries = (original, targetDate) => {
@@ -9387,6 +9443,7 @@ const done = current.status !== "done";
             const byId = new globalThis.Map(targets.map(event => [event.id, event]));
             setEvents(list => list.map(event => byId.get(event.id) || event));
             setIncomeSources(list => syncEventIncomeSources(list, targets));
+            if (targets[0]) saved("job", { text: "ย้ายงานทั้งชุดแล้ว", date: targets[0].date, time: targets[0].startTime });
             return true;
         };
         const delEvent = (id) => {
@@ -9479,6 +9536,7 @@ const done = current.status !== "done";
             setBookings(bs => [...bs, cleanBooking]);
             setEvents(es => [...es, linkedStudioEvent(cleanBooking)]);
             if (!cleanBooking.loyaltyFree && Number(cleanBooking.totalPrice) > 0) setIncomeSources(list => [...list, buildIncomeSource({ sourceType: "studio", sourceId: bookingId, title: `${studioServiceLabel(cleanBooking.studioService)}: ${cleanBooking.bandName}`, expectedAmount: cleanBooking.totalPrice, dueDate: cleanBooking.date, category: "Studio", customerId: cleanBooking.customerId, customerName: cleanBooking.bandName, subtype: cleanBooking.studioService })]);
+            saved("std", { text: "จองแล้ว", date: cleanBooking.date, time: cleanBooking.startTime && `${cleanBooking.startTime}–${cleanBooking.endTime}` });
             return true;
         };
         const editBooking = (id, patch) => {
@@ -9525,6 +9583,7 @@ const done = current.status !== "done";
                 const data = { title: `${studioServiceLabel(merged.studioService)}: ${merged.bandName}`, expectedAmount: merged.totalPrice, dueDate: merged.date, category: "Studio", customerId: merged.customerId, customerName: merged.bandName, subtype: merged.studioService, status: merged.archived ? "archived" : "open" };
                 return existing ? list.map(source => source.id === existing.id ? syncIncomeSourceRecord(source, data) : source) : [...list, buildIncomeSource({ sourceType: "studio", sourceId: id, ...data })];
             });
+            if (!merged.cancelled && !merged.archived) saved("std", { text: "แก้การจองแล้ว", date: merged.date, time: merged.startTime && `${merged.startTime}–${merged.endTime}` });
             return true;
         };
         const setLoyaltyRemaining = (customerId, remainingHours) => {
@@ -9759,6 +9818,7 @@ const done = current.status !== "done";
             }
             if (principalAmount + (Number(payment.withholding?.cut) || 0) >= remaining - .009 && remaining > 0)
                 setIncomeSources(list => list.map(item => item.id === incomeSourceId ? { ...item, status: "paid", updatedAt: new Date().toISOString() } : item));
+            saved("in", { amount, accountId: nextPayment.accountId });
             return true;
         };
         const updateIncomeSourcePayment = (paymentId, payment) => {
@@ -9881,6 +9941,7 @@ const done = current.status !== "done";
             setEvents(list => [...list, linkedStudioEvent(booking)]);
             setIncomeSources(list => [...list, source]);
             setPayments(list => [...list, payment]);
+            saved("in", { amount: receivedAmount, accountId });
             return true;
         };
         const addManualIncomeWithAllocations = data => {
@@ -9928,6 +9989,7 @@ const done = current.status !== "done";
             rememberPayer(payer);
             setIncomeSources(list => [...list, source]);
             setPayments(list => [...list, payment]);
+            saved("in", { amount: receivedAmount, accountId });
             return true;
         };
         const deleteIncomeSourceOnly = sourceId => {
@@ -9955,6 +10017,7 @@ const done = current.status !== "done";
                 const remaining = incomeSourceRemainingAmount(source, nextPayments);
                 return { ...source, status: remaining <= 0 ? "paid" : "open", updatedAt: new Date().toISOString() };
             }));
+            saved("del", { text: "ลบแล้ว" });
             return true;
         };
         const rememberPayer = (name) => { const n = (name || "").trim(); if (n) setPayerNames(list => list.includes(n) ? list : [...list, n].sort((a, b) => a.localeCompare(b, "th"))); };
@@ -9976,6 +10039,7 @@ const done = current.status !== "done";
                 fireToast("เงินจากการขายยังรอชำระ ตรวจยอดพร้อมใช้ในบัญชี","err");
                 return false;
             }
+            saved(row.kind === "transfer" ? "mv" : row.kind, row);
             return setTransactions(ts => withTransferFee(ts, row));
         };
         const updateTxn = (id, patch) => {
@@ -10143,6 +10207,7 @@ const done = current.status !== "done";
                     React.createElement("div", { className: "mx-4 px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-xs font-semibold shadow-lg max-w-md", style: { background: "#2E2A22", color: "#F3EEE4", border: "1px solid #4A443A" } },
                         React.createElement("span", { className: "min-w-0 truncate" }, undoInfo.label),
                         React.createElement("button", { onClick: performUndo, className: "shrink-0 px-3 py-1.5 rounded-lg font-extrabold active:scale-95", style: { background: T.gold, color: "#241d0e" } }, "เลิกทำ")))),
+                saveShow && React.createElement(SaveShow, { key: saveShow.id, show: saveShow, onDone: () => setSaveShow(null) }),
                 toast && (React.createElement("div", { className: "fixed left-0 right-0 flex justify-center z-50 pointer-events-none", style: { bottom: 150 } },
                     React.createElement("div", { className: "mx-4 px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-lg max-w-md", style: { background: toast.kind === "err" ? hex(T.red, .95) : hex(T.green, .95), color: "#fff", border: `1px solid ${toast.kind === "err" ? T.red : T.green}` } },
                         toast.kind === "err" ? React.createElement(AlertCircle, { size: 15 }) : React.createElement(Check, { size: 15 }),
@@ -10152,7 +10217,7 @@ const done = current.status !== "done";
                         React.createElement("button",{key:kind,type:"button",onClick:()=>openAdd(kind)},React.createElement(Icon,{size:19}),label)))) ,
                 addSheet === "booking" && React.createElement(BookingModal, { bookings: bookings, events: events, defaultDate: sel, onClose: () => setAddSheet(null), onSave: booking => { if (addBooking(booking) !== false)
                         setAddSheet(null); } }),
-                addSheet === "todo" && React.createElement(TodoAddSheet, { onClose: clearAdd, onAdd: (title, note) => { if (addTodo(title, note)) { clearAdd(); fireToast("เพิ่ม To-do แล้ว"); } } }),
+                addSheet === "todo" && React.createElement(TodoAddSheet, { onClose: clearAdd, onAdd: (title, note) => { if (addTodo(title, note)) clearAdd(); } }),
                 addSheet === "task-library" && React.createElement(TaskLibrarySheet, { edits: taskLibraryEdits, onClose: () => setAddSheet(null), onEdits: setTaskLibraryEdits, onPick: task => { setAddSheet(null); setLibraryPick(task); } }),
                 libraryPick && React.createElement(EventModal, { events: events, transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, mode: "add", defaultDate: sel, initial: taskToEventDraft(libraryPick, sel), onClose: () => setLibraryPick(null), onSave: evs => { evs.forEach(addEvent); setLibraryPick(null); }, onSaveSeries: evs => { evs.forEach(addEvent); setLibraryPick(null); } }),
                 ["income", "no-income"].includes(addSheet) && React.createElement(EventModal, { events: events, transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, mode: "add", eventKind: addSheet, defaultDate: sel, onClose: () => setAddSheet(null), onSave: evs => { evs.forEach(addEvent); setAddSheet(null); } }),
@@ -10599,7 +10664,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             typePop && ce(TypePopup, { key: typePop.label + typePop.from, type: typePop, events, incomeSources: props.incomeSources, payments: props.payments, onOpen: setDetailId, onClose: () => setTypePop(null) }),
             tdDetail && ce(JobDetail, { key: tdDetail.id, e: tdDetail, status: tdDetail.date === TK && tdDetail.startTime ? tdLiveOf(tdDetail) ? "กำลังทำอยู่" : toMin(tdDetail.startTime) > nowMin ? "อีก " + tdDur(toMin(tdDetail.startTime) - nowMin) : "" : "", bookings: props.bookings, incomeSources: props.incomeSources, payments: props.payments, customerProfiles: props.customerProfiles, loyaltyBase: props.loyaltyBase,
                 onClose: () => setDetailId(null), onReceive: setReceiveId, accounts: props.accounts, onToggle: () => props.toggleEvent(tdDetail.id), onEdit: () => { setDayPop(""); setTypePop(null); tdEdit(tdDetail); }, onExport: () => exportEventICS(tdDetail) }),
-            receiveItem && ce(OwedReceive, { key: receiveItem.key, items: [receiveItem], accounts: props.accounts, transactions: props.transactions || [], payments: props.payments || [], onClose: () => setReceiveId(""), onSubmit: (rows, meta) => { if (rows.some(() => !props.accounts.some(a => a.id === meta.accountId && !a.archived && accountCurrency(a) === "THB"))) return false; if (!saveOwedRows(rows, meta, props)) return false; setReceiveId(""); props.fireToast?.("บันทึกแล้ว"); return true; } }),
+            receiveItem && ce(OwedReceive, { key: receiveItem.key, items: [receiveItem], accounts: props.accounts, transactions: props.transactions || [], payments: props.payments || [], onClose: () => setReceiveId(""), onSubmit: (rows, meta) => { if (rows.some(() => !props.accounts.some(a => a.id === meta.accountId && !a.archived && accountCurrency(a) === "THB"))) return false; if (!saveOwedRows(rows, meta, props)) return false; setReceiveId(""); props.fireToast?.("บันทึกแล้ว", "save", owedMoney(rows, meta)); return true; } }),
             allTodos && React.createElement(Sheet,{title:"สิ่งที่ต้องทำทั้งหมด",onClose:()=>setAllTodos(false)},
                 overdueEvents.length>0 && React.createElement("div",{className:"ios-menu"},React.createElement("strong",null,"เลยกำหนด"),overdueEvents.map(event=>React.createElement("button",{key:event.id,onClick:()=>{setAllTodos(false);if(event.bookingId)props.openStudioBooking(event.bookingId);else setEditEv(event);}},event.title," · ",shortDate(event.date)))),
                 React.createElement("strong",null,"ยังไม่กำหนดวัน"),
@@ -12727,6 +12792,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             !single && h("button", { type: "button", className: "en-big", disabled: !chosen.length, onClick: () => onPick(picked) }, chosen.length ? `รับ ${chosen.length} งาน · ${fmtBaht(chosen.reduce((sum, job) => sum + job.left, 0))}` : "แตะเลือกงาน"));
     }
     /* บันทึกการรับ/จ่ายของยอดค้าง ใช้ทั้งหน้าค้างรับและหน้าบันทึก */
+    const owedMoney = (rows, meta) => ({ money: { kind: rows[0].item.side === "in" ? "in" : "out", accountId: meta.accountId, amount: rows.reduce((sum, row) => sum + (Number(row.net) || 0), 0) } });
     const saveOwedRows = (rows, meta, { addTxn, updateTxn, addIncomeSourcePayment, updateIncomeSourcePayment }) => {
         const batchId = rows.length > 1 ? "b" + uid() : undefined, note = [meta.note, rows.length > 1 && `รับรวม ${rows.length} รายการ`].filter(Boolean).join(" · ");
         let ok = 0, others = meta.others || [];
@@ -12926,11 +12992,11 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
             if (rows.some(row => !accounts.some(a => a.id === meta.accountId && !a.archived && accountCurrency(a) === "THB"))) return false;
             const ok = saveOwedRows(rows, meta, { addTxn, updateTxn, addIncomeSourcePayment, updateIncomeSourcePayment });
             if (!ok) return false;
-            setReceive(null); stopPicking(); setOpen(""); fireToast(rows.length > 1 ? `รับรวม ${ok} รายการแล้ว` : "บันทึกแล้ว"); return true;
+            setReceive(null); stopPicking(); setOpen(""); fireToast(rows.length > 1 ? `รวม ${ok} รายการ` : "บันทึกแล้ว", "save", owedMoney(rows, meta)); return true;
         };
         /* รายการที่หารหลายคน เก็บสถานะแยกของแต่ละคน */
         const patchOwed = (item, patch) => updateTxn(item.id, item.shareId ? { owedShares: item.raw.owedShares.map(share => share.id === item.shareId ? { ...share, ...patch } : item.raw.settlement && "settlement" in patch ? { ...share, settlement: item.raw.settlement } : share), ...("settlement" in patch ? { settlement: null } : {}) } : patch);
-        const settle = (item, count) => { const at = new Date().toISOString(); if (item.type === "job") closeIncomeSource(item.id, true); else patchOwed(item, { settlement: { at, ...(item.type === "lend" ? { count } : {}) } }); fireToast("ปิดยอดแล้ว"); };
+        const settle = (item, count) => { const at = new Date().toISOString(); if (item.type === "job") closeIncomeSource(item.id, true); else patchOwed(item, { settlement: { at, ...(item.type === "lend" ? { count } : {}) } }); fireToast("ปิดยอดแล้ว", "save"); };
         /* ปิดทีเดียวหลายยอด: บิลที่หารหลายคนอยู่ในรายการเดียวกัน ต้องรวมเป็นการแก้ครั้งเดียว ไม่งั้นคนหลังทับคนแรก */
         const settleMany = rows => {
             const at = new Date().toISOString(), bills = new globalThis.Map(); let ok = 0;
@@ -12940,10 +13006,10 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
                 else bills.set(item.id, [...(bills.get(item.id) || []), item]);
             });
             bills.forEach((list, id) => { const raw = list[0].raw, ids = list.map(item => item.shareId); ok += updateTxn(id, { owedShares: raw.owedShares.map(share => ids.includes(share.id) ? { ...share, settlement: { at } } : raw.settlement ? { ...share, settlement: raw.settlement } : share), settlement: null }) === false ? 0 : list.length; });
-            setClosing(false); if (ok) fireToast(`ปิดยอดแล้ว ${ok} รายการ`);
+            setClosing(false); if (ok) fireToast(`ปิดยอดแล้ว ${ok} รายการ`, "save");
         };
-        const reopen = item => { if (item.type !== "job") patchOwed(item, { settlement: null }); else if ((item.cancelled ? cancelIncomeSource(item.id, null) : closeIncomeSource(item.id, false)) === false) return fireToast("คืนมัดจำไปแล้ว ลบรายการคืนเงินก่อนถึงจะเปิดใหม่ได้", "err"); fireToast("เปิดยอดใหม่แล้ว"); };
-        const cancel = (item, giveBack) => { if (cancelIncomeSource(item.id, giveBack) !== false) fireToast("ยกเลิกงานแล้ว"); };
+        const reopen = item => { if (item.type !== "job") patchOwed(item, { settlement: null }); else if ((item.cancelled ? cancelIncomeSource(item.id, null) : closeIncomeSource(item.id, false)) === false) return fireToast("คืนมัดจำไปแล้ว ลบรายการคืนเงินก่อนถึงจะเปิดใหม่ได้", "err"); fireToast("เปิดยอดใหม่แล้ว", "save"); };
+        const cancel = (item, giveBack) => { if (cancelIncomeSource(item.id, giveBack) !== false) fireToast("ยกเลิกงานแล้ว", "del"); };
         /* value = null ถามก่อนว่าแก้ตรงนี้ได้ไหม ถ้าบิลผูกกับ Cloud หรือรายรับ ให้ไปแก้ที่รายการต้นทาง */
         const amend = (item, value) => {
             const t = item.raw;
@@ -12954,7 +13020,7 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
             }
             const saved = item.type === "job" ? updateIncomeSourceExpected(item.id, value) : updateTxn(item.id, item.type === "advance" ? owedPatch(t, item.shareId, value) : { amount: value, accountAmount: value, amountTHB: value, ...(item.type === "lend" ? { reimbursableAmount: value, personalAmount: 0, ...(t.pocketSplit ? { pocketSplit: { studio: 0, personal: value } } : {}) } : {}) });
             if (saved === false) return false;
-            fireToast("แก้ยอดแล้ว"); return true;
+            fireToast("แก้ยอดแล้ว", "save"); return true;
         };
         useBackLayer(picking, "ยอดค้าง", () => stopPicking());
         const lateOf = kind => items.filter(item => item.side === kind && owedLate(item) && item.due < TK).length;
@@ -13113,12 +13179,12 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
             const { cost } = paying, { row } = pay, scale = Number(cost.amount) > 0 ? amount / Number(cost.amount) : 1; let given = 0;
             const splits = (cost.splits || []).map((split, i) => { const part = i === cost.splits.length - 1 ? round2(amount - given) : round2((Number(split.amount) || 0) * scale); given = round2(given + part); return { ...split, id: uid(), amount: part }; });
             if (addTxn({ title: cost.name, amount, kind: "out", date, accountId, category: cost.category || "อื่นๆ", splits, note: row.no ? `งวด ${row.no}/${paying.plan.total}` : row.period !== monthKey(date) ? `ของเดือน ${monthLabel(row.period)}` : "", fixedCostId: cost.id, ...(row.no ? { fixedNo: row.no } : { fixedPeriod: row.period }) }) === false) return;
-            change(cost.id, () => ({ lastAccountId: accountId })); setPay(null); fireToast(row.no && row.no === paying.plan.total ? "ผ่อนครบแล้ว" : "จ่ายแล้ว");
+            change(cost.id, () => ({ lastAccountId: accountId })); setPay(null); fireToast(row.no && row.no === paying.plan.total ? "ผ่อนครบแล้ว" : "จ่ายแล้ว", "save");
         };
         const dot = (cost, row, ok = true) => h(FixedDot, { label: `จ่าย ${cost.name}${row.no ? ` งวดที่ ${row.no}` : ""}`, onClick: () => ok ? startPay(cost, row) : fireToast("จ่ายงวดก่อนหน้าก่อน", "err") }), icon = cost => fixedIcon(cost, txnCategories);
         const lists = {
             due: ["ต้องจ่าย", fmtBaht(left), due.map(row => { const [note, noteTone] = fixedNote(row.date); return { key: row.key, date: row.date, icon: icon(row.cost), late: row.date < TK, title: row.cost.name, sub: row.no ? `งวด ${row.no}/${row.plan.total}` : row.cost.varies ? "ทุกเดือน · ยอดไม่คงที่" : "ทุกเดือน", value: about(row.cost, row.amount), note, noteTone, onClick: () => openCost(row.cost), trail: dot(row.cost, row, !row.no || row.first) }; })],
-            paid: ["จ่ายแล้ว", fmtBaht(paidSum), [...spent.map(({ t, cost, no, plan }) => ({ key: t.id, date: t.date, icon: icon(cost), title: t.title || cost.name, sub: [no && `งวด ${no}/${plan.total}`, accounts.find(a => a.id === t.accountId)?.name].filter(Boolean).join(" · "), value: "−" + fmtBaht(t.amount), tone: "out", onClick: () => onEditTxn(t) })), ...skipped.map(({ cost }) => ({ key: "s" + cost.id, date: fixedDate(now, cost.dueDay), icon: icon(cost), title: cost.name, sub: "ข้ามเดือนนี้", value: "", trail: h("button", { type: "button", className: "ah-link", onClick: () => { change(cost.id, item => { const skips = { ...item.skips }; delete skips[now]; return { skips }; }); fireToast("เอากลับมาแล้ว"); } }, "เอากลับ") }))]],
+            paid: ["จ่ายแล้ว", fmtBaht(paidSum), [...spent.map(({ t, cost, no, plan }) => ({ key: t.id, date: t.date, icon: icon(cost), title: t.title || cost.name, sub: [no && `งวด ${no}/${plan.total}`, accounts.find(a => a.id === t.accountId)?.name].filter(Boolean).join(" · "), value: "−" + fmtBaht(t.amount), tone: "out", onClick: () => onEditTxn(t) })), ...skipped.map(({ cost }) => ({ key: "s" + cost.id, date: fixedDate(now, cost.dueDay), icon: icon(cost), title: cost.name, sub: "ข้ามเดือนนี้", value: "", trail: h("button", { type: "button", className: "ah-link", onClick: () => { change(cost.id, item => { const skips = { ...item.skips }; delete skips[now]; return { skips }; }); fireToast("เอากลับมาแล้ว", "save"); } }, "เอากลับ") }))]],
             every: ["ประจำทุกเดือน", fmtBaht(sum(every.map(item => Number(item.cost.amount) || 0))), every.map(({ cost, plan }) => { const [note, noteTone] = fixedNote(plan.next.date); return { key: cost.id, date: plan.next.date, late: plan.next.date < TK, icon: icon(cost), title: cost.name, sub: "ทุก" + fixedDayText(cost.dueDay), value: about(cost, cost.amount), note, noteTone, onClick: () => setForm(cost.id), trail: dot(cost, plan.next) }; })],
             inst: ["เหลือผ่อน", fmtBaht(sum(inst.map(item => item.plan.left))), inst.map(({ cost, plan }) => ({ key: cost.id, date: plan.next.date, late: plan.next.date < TK, icon: icon(cost), title: cost.name, sub: `งวดละ ${fmtBaht(cost.amount)}`, extra: h("span", { className: "ow-bar", "aria-hidden": true }, h("i", { style: { width: plan.count / plan.total * 100 + "%" } })), value: fmtBaht(plan.left), note: `จ่ายแล้ว ${plan.count}/${plan.total}`, onClick: () => setOpen(cost.id) }))]
         };
@@ -13132,12 +13198,12 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
             rows.length ? h("section", { className: "ow-gp" }, h("div", { className: "ow-hd" }, h("h2", null, title), h("b", null, total)), h(DayList, { rows })) : h("p", { className: "ow-none" }, none),
             current?.plan.rows && h(FixedDetail, { key: current.cost.id, cost: current.cost, plan: current.plan, txnCategories, onClose: () => setOpen(""), onPay: row => startPay(current.cost, row), onAmount: row => setPay({ id: current.cost.id, row, only: true }), onEdit: () => setForm(current.cost.id), onEditTxn: t => { setOpen(""); onEditTxn(t); } }),
             paying && h(FixedPay, { key: pay.id + (pay.row.no || pay.row.period), cost: paying.cost, row: pay.row, plan: paying.plan, accounts, transactions, payments, onClose: () => setPay(null), onPay: pay.only ? undefined : submitPay,
-                onSkip: pay.row.period ? () => { const period = pay.row.period; change(pay.id, cost => ({ skips: { ...cost.skips, [period]: true } })); setPay(null); fireToast("ข้ามให้แล้ว"); } : undefined,
-                onAmount: value => { const no = pay.row.no; change(pay.id, cost => ({ amounts: { ...cost.amounts, [no]: value } })); setPay(null); fireToast(`แก้ยอดงวดที่ ${no} แล้ว`); } }),
+                onSkip: pay.row.period ? () => { const period = pay.row.period; change(pay.id, cost => ({ skips: { ...cost.skips, [period]: true } })); setPay(null); fireToast("ข้ามให้แล้ว", "save"); } : undefined,
+                onAmount: value => { const no = pay.row.no; change(pay.id, cost => ({ amounts: { ...cost.amounts, [no]: value } })); setPay(null); fireToast(`แก้ยอดงวดที่ ${no} แล้ว`, "save"); } }),
             (form === "new" || editing) && h(FixedForm, { key: form, initial: editing?.cost, plan: editing?.plan, accounts, transactions, payments, txnCategories, setTxnCategories, onRenameCategory, onDeleteCategory, onClose: () => setForm(null),
-                onSave: cost => { setFixedCosts(list => list.some(item => item.id === cost.id) ? list.map(item => item.id === cost.id ? { ...item, ...cost } : item) : [...list, cost]); setForm(null); if (!editing) { setEnded(false); setTab(fixedPlan(cost, transactions).due.length ? "due" : cost.kind === "installment" ? "inst" : "every"); } fireToast("บันทึกแล้ว"); },
-                onStop: stop => { change(form, cost => stop ? { stoppedAt: TK } : { stoppedAt: undefined, ...(cost.kind === "installment" ? {} : { startMonth: now }) }); setForm(null); setOpen(""); setEnded(false); fireToast(stop ? "หยุดแล้ว ดูได้ใน “จบแล้ว”" : "เปิดใช้อีกครั้งแล้ว"); },
-                onDelete: () => { const id = form; setForm(null); setOpen(""); setFixedCosts(list => list.filter(cost => cost.id !== id)); fireToast("ลบแล้ว"); } }));
+                onSave: cost => { setFixedCosts(list => list.some(item => item.id === cost.id) ? list.map(item => item.id === cost.id ? { ...item, ...cost } : item) : [...list, cost]); setForm(null); if (!editing) { setEnded(false); setTab(fixedPlan(cost, transactions).due.length ? "due" : cost.kind === "installment" ? "inst" : "every"); } fireToast("บันทึกแล้ว", "save"); },
+                onStop: stop => { change(form, cost => stop ? { stoppedAt: TK } : { stoppedAt: undefined, ...(cost.kind === "installment" ? {} : { startMonth: now }) }); setForm(null); setOpen(""); setEnded(false); fireToast(stop ? "หยุดแล้ว ดูได้ใน “จบแล้ว”" : "เปิดใช้อีกครั้งแล้ว", "save"); },
+                onDelete: () => { const id = form; setForm(null); setOpen(""); setFixedCosts(list => list.filter(cost => cost.id !== id)); fireToast("ลบแล้ว", "del"); } }));
     }
     function businessEntries(id, { transactions, payments, incomeSources, accounts }) {
         const rows = [], sources = new globalThis.Map(incomeSources.map(source => [source.id, source]));
@@ -13279,8 +13345,8 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
             }
             setAccounts(list => [...list.map(a => links.some(l => l.account.id === a.id) ? { ...a, businessId: id, businessSince: now, pocketEnabled: id === "studio" } : a), ...created]);
             const extra = round2(links.reduce((n, l) => n + Math.max(0, l.amount), 0));
-            if (form === "new") { saveBusiness({ id, ...details, openingCapital: extra, createdAt: now }); choose(id); fireToast("สร้างธุรกิจแล้ว"); }
-            else { if (extra > 0) id === "studio" ? updateCapital(opening + extra) : saveBusiness({ id, openingCapital: round2(opening + extra) }); fireToast("เพิ่มเงินทุนแล้ว"); }
+            if (form === "new") { saveBusiness({ id, ...details, openingCapital: extra, createdAt: now }); choose(id); fireToast("สร้างธุรกิจแล้ว", "save"); }
+            else { if (extra > 0) id === "studio" ? updateCapital(opening + extra) : saveBusiness({ id, openingCapital: round2(opening + extra) }); fireToast("เพิ่มเงินทุนแล้ว", "save"); }
             setForm("");
         };
         const fixOld = (item, cloud) => {
@@ -13291,7 +13357,7 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
                 const studio = round2((direct ? 0 : studioBillPart(t)) + item.amount);
                 patch = { ...patch, studioExpense: true, pocketSplit: { studio, personal: round2(Number(t.amount) - studio) }, ...(direct ? { businessId: business.id, businessAmount: item.amount } : { funding: billFundingRows(t).map(r => !r.businessId && accountBusinessId(accounts.find(a => a.id === r.accountId)) === business.id ? { ...r, businessId: business.id } : r) }) };
             }
-            if (updateTxn(t.id, patch) !== false) fireToast(cloud ? "ปรับรายการแล้ว" : "คงไว้ตามเดิม");
+            if (updateTxn(t.id, patch) !== false) fireToast(cloud ? "ปรับรายการแล้ว" : "คงไว้ตามเดิม", "save");
         };
         const step = n => { setAll(false); setMonth(m => addMonthKey(m, n)); setLimit(15); };
         const cloudIds = places.filter(p => p.parent).map(p => p.account.id);
@@ -15185,15 +15251,72 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         const pockets=accounts.filter(child=>child.parentAccountId===account.id && accountCurrency(child)===accountCurrency(account) && !isInvestmentAccount(child));
         return Math.round((own+pockets.reduce((sum,child)=>sum+nativeAccountBalance(child,transactions,payments),0))*100)/100;
     }
+    /* ── บันทึกสำเร็จ: รูปขยับกลางจอ + พลุเงินทอง + แบนเนอร์ขาว ใช้บล็อกเดียวทั้งแอพ ── */
+    const SV = (() => {
+        const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const coin = (c, x, y, r = 9) => `<g class="${c}"><circle cx="${x}" cy="${y}" r="${r}" fill="#FFC43D"/><circle cx="${x}" cy="${y}" r="${r - 2.6}" fill="none" stroke="#D98E00" stroke-width="1.4"/><text x="${x}" y="${y + r * .42}" text-anchor="middle" font-size="${r * 1.2}" font-weight="700" fill="#A86400">฿</text></g>`;
+        const wallet = (coins, cls, body, back) => `<g class="ob"><rect x="44" y="94" width="28" height="14" rx="5" fill="${back}"/>${coins}<g class="${cls}"><rect x="41" y="99" width="38" height="28" rx="7" fill="${body}"/><path d="M79 108H70a5 5 0 0 0 0 10H79Z" fill="${back}"/><circle cx="71.5" cy="113" r="2" fill="#FFC43D"/></g></g>`;
+        const num = (n, c = "") => `<text x="60" y="122.5" text-anchor="middle" font-size="18" font-weight="700" fill="#143A78" class="${c}">${n}</text>`;
+        const page = (n, c) => `<g class="pg tmp ${c}"><path d="M42 102H78V120a7 7 0 0 1-7 7H49a7 7 0 0 1-7-7Z" fill="#BBD7FF"/>${num(n)}</g>`;
+        const row = (y, c) => `<rect x="46" y="${y - 4}" width="8" height="8" rx="2.5" fill="#FFE6A8"/>${line(`M59 ${y}H73`, "#B87900", 3)}<g class="${c}"><rect x="46" y="${y - 4}" width="8" height="8" rx="2.5" fill="#12895B"/>${line(`M48 ${y}l1.7 1.8 3-3.6`, "#EAFBF3", 1.6)}</g>`;
+        const back = (date, n) => { const d = parseK(date || TK); d.setDate(d.getDate() - n); return d.getDate(); };
+        return {
+            in: ["#0B7A4B", () => wallet(coin("cn i1", 52, 111) + coin("cn i2", 66, 111) + coin("cn i3", 58, 111), "hit", "#35B585", "#177A56")],
+            out: ["#C63A1C", () => wallet(coin("cn o1", 52, 111) + coin("cn o2", 64, 111) + coin("cn o3", 58, 111), "kick", "#FF7A59", "#C2421F")],
+            job: ["#1668DC", date => `<g class="ob"><rect x="42" y="92" width="36" height="35" rx="7" fill="#BBD7FF"/><path d="M42 103V99a7 7 0 0 1 7-7H71a7 7 0 0 1 7 7v4Z" fill="#2F7FE6"/>${num(back(date, 0), "num")}${page(back(date, 1), "g2")}${page(back(date, 2), "g1")}${line("M52 88.5V95M68 88.5V95", "#FFC43D", 3.6)}</g><g class="ob"><g class="bdg"><circle cx="80" cy="126" r="9" fill="#17A673"/>${line("M76 126.5l3 3 5.5-6", "#EAFBF3", 2.4)}</g></g>`],
+            std: ["#6F35D0", () => `<g class="ob"><g class="drm"><path d="M41 105V119a19 8 0 0 0 38 0V105Z" fill="#8E7BF0"/>${line("M44 111l6 12 6-9 5 11 6-11 5 9 5-12", "#FFC43D", 2.2)}<ellipse cx="60" cy="105" rx="19" ry="7.5" fill="#FFD6DF"/><ellipse cx="60" cy="105" rx="19" ry="7.5" fill="none" stroke="#5B3FC4" stroke-width="3"/></g><g class="s1">${line("M86 84L66 103", "#B0651E", 3.6)}</g><g class="s2">${line("M34 84L54 103", "#B0651E", 3.6)}</g></g>`],
+            todo: ["#A86400", () => `<g class="ob"><rect x="41" y="91" width="38" height="38" rx="8" fill="#FFC43D"/>${row(99.5, "k1")}${row(110, "k2")}${row(120.5, "k3")}</g>`],
+            mv: ["#0F6C78", () => `<g class="ob">${coin("hop", 73, 99, 7)}<rect x="37" y="103" width="20" height="20" rx="5" fill="#4C9DF5"/><rect x="63" y="103" width="20" height="20" rx="5" fill="#35B585"/>${line("M42 113H52", "#1D5FAE", 3)}${line("M68 113H78M74.5 109l4 4-4 4", "#0C5A3E", 3)}</g>`],
+            del: ["#5A6785", () => `<g class="ob"><g class="tmp pap"><rect x="53" y="106" width="13" height="13" rx="3" fill="#FF7A59"/></g><g class="bin"><path d="M45 101H75L72.5 123a6 6 0 0 1-6 5.5H53.5a6 6 0 0 1-6-5.5Z" fill="#8D99B8"/>${line("M55 108V121M65 108V121", "#5A6785", 2.6)}<g class="lid">${line("M55 95V92.5a2 2 0 0 1 2-2H63a2 2 0 0 1 2 2V95", "#5A6785", 2.6)}<rect x="42" y="94.5" width="36" height="5" rx="2.5" fill="#5A6785"/></g></g></g>`],
+            ok: ["#0B7A4B", () => `<path class="ck" pathLength="1" d="M43 110l13 13 23-26" fill="none" stroke="#17A673" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`]
+        };
+    })();
+    /* พลุ 3 ลูก สีเงินผสมทอง */
+    const SV_SPARKS = [[-84, -44, .14, 38], [84, -58, .3, 42], [0, -104, .46, 46]].map(([a, b, wait, size], q) => Array.from({ length: 14 }, (_, i) => {
+        const turn = i / 14 * Math.PI * 2, far = size * (i % 2 ? 1 : .62), long = i % 2 ? 12 : 5, color = ["#D9A02B", "#B3BAC5", "#EFC75E", "#949CA9"][(i + q) % 4];
+        return `<i style="--k:${color};--a:${a}px;--b:${b}px;--x:${(a + Math.cos(turn) * far).toFixed(1)}px;--y:${(b + Math.sin(turn) * far).toFixed(1)}px;--r:${Math.round(turn * 180 / Math.PI)}deg;--w:${wait}s;width:${long}px;margin-left:-${long / 2}px"></i>`;
+    }).join("")).join("");
+    const SV_PLAIN = ["บันทึกแล้ว", "จ่ายแล้ว"];
+    /* การกดครั้งเดียวอาจบันทึกหลายอย่างพร้อมกัน (จองพร้อมรับเงิน, รับหลายงาน) รวมให้ขึ้นครั้งเดียว */
+    const saveShowOf = (rows, accounts) => {
+        const nameOf = id => accounts.find(a => a.id === id)?.name || "", edited = rows.find(row => row.money), of = kind => rows.filter(row => row.kind === kind);
+        const cash = edited ? [{ ...edited.money, kind: edited.money.kind === "transfer" ? "mv" : edited.money.kind }] : rows.filter(row => ["in", "out", "mv"].includes(row.kind));
+        const word = [edited, ...of("ok")].map(row => row?.text).find(text => text && !SV_PLAIN.includes(text)) || "";
+        if (cash.length && ["in", "out", "mv"].includes(cash[0].kind)) {
+            const { kind } = cash[0], idOf = row => kind === "mv" ? row.fromAccountId : row.accountId, unit = row => accountCurrency(accounts.find(a => a.id === idOf(row)));
+            const same = cash.filter(row => row.kind === kind && unit(row) === unit(cash[0])), amount = round2(same.reduce((sum, row) => sum + (Number(row.amount) || 0), 0)), money = unit(cash[0]) === "THB" ? fmtBaht(amount) : moneyIn(amount, unit(cash[0]));
+            const from = nameOf(cash[0].fromAccountId), to = nameOf(cash[0].toAccountId), one = new Set(same.map(idOf)).size === 1 ? nameOf(idOf(cash[0])) : "";
+            return { kind, text: kind === "mv" ? `โอนแล้ว ${money}` : (kind === "in" ? "+" : "−") + money, sub: word || (kind === "mv" ? from && to ? `${from} ไป ${to}` : "" : one ? (kind === "in" ? "เข้า " : "จาก ") + one : `${same.length} รายการ`) };
+        }
+        for (const kind of ["std", "job", "todo", "del"]) {
+            const list = of(kind); if (!list.length) continue;
+            const first = [...list].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")))[0];
+            return { kind, date: first.date, text: list.length > 1 && kind === "job" ? `${first.text === "เพิ่มงานแล้ว" ? "เพิ่ม" : "แก้"} ${list.length} งานแล้ว` : first.text, sub: first.date ? [calDay(first.date), first.time].filter(Boolean).join(" · ") : "" };
+        }
+        return { kind: "ok", text: word || rows[0]?.text || "บันทึกแล้ว", sub: "" };
+    };
+    /* App ตั้งค่าให้ตอนเปิด ส่วนอื่นเรียก notifySaved(ชนิด, ข้อมูล) ได้จากทุกหน้า */
+    let notifySaved = () => {};
+    function SaveShow({ show, onDone }) {
+        const h = React.createElement, still = React.useMemo(() => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } }, []);
+        useEffect(() => { const timer = setTimeout(onDone, 1750); return () => clearTimeout(timer); }, [show.id]);
+        const [color, draw] = SV[show.kind];
+        const art = React.useMemo(() => ({ __html: `${show.kind === "del" || still ? "" : `<div class="fx">${SV_SPARKS}</div>`}<svg width="240" height="196" viewBox="0 0 120 98" aria-hidden="true"><g transform="translate(0 -34)">${draw(show.date)}</g></svg>` }), [show.id]);
+        return ReactDOM.createPortal(h("div", { key: show.id, className: "sv-show" + (still ? "" : " run"), style: { "--c": color } },
+            h("div", { className: "sv-art", dangerouslySetInnerHTML: art }),
+            h("div", { className: "sv-pill", role: "status" }, h("b", null, show.text), show.sub && h("span", null, show.sub))), document.body);
+    }
+    /* เมนูบัญชี: ไอคอนหลายสีบนกล่องสีอ่อน */
     const ACCOUNT_SHORTCUTS=[
-        {id:"transactions",title:"Statement",icon:"statement",color:"#8038ab"},
-        {id:"due",title:"ค้างรับ ค้างจ่าย",label:"ค้างรับ\nค้างจ่าย",icon:"clock",color:"#ac6915"},
-        {id:"fixed",title:"จ่ายประจำ",icon:"loop",color:"#A8442A"},
-        {id:"portfolio",title:"Portfolio",icon:"chart",color:"#7247af"},
-        {id:"income",title:"รายรับ (ตามหมวดหมู่)",short:"รายรับ",icon:"in",color:"#25744e"},
-        {id:"expense",title:"รายจ่าย (ตามหมวดหมู่)",short:"รายจ่าย",icon:"out",color:"#bc513e"},
-        {id:"reports",title:"รายงานบัญชี",icon:"report",color:"#51458d"},
-        {id:"split",title:"แบ่งเงิน",icon:"calc",color:"#1f6f78"}
+        {id:"transactions",title:"Statement"},
+        {id:"due",title:"ค้างรับ ค้างจ่าย",label:"ค้างรับ\nค้างจ่าย",sub:"",color:"#FFE9DF",art:"<path d=\"M20 53V15M8 27L20 13L32 27\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF7A59\" stroke-width=\"9\"/><path d=\"M44 11V49M32 37L44 51L56 37\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#45C4A0\" stroke-width=\"9\"/>"},
+        {id:"fixed",title:"จ่ายประจำ",label:"จ่ายประจำ",sub:"ผ่อนชำระ",color:"#ECE8FF",art:"<path d=\"M11 29A21.5 21.5 0 0 1 49 19M51 7V20H38\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#8E7BF0\" stroke-width=\"9\"/><path d=\"M53 35A21.5 21.5 0 0 1 15 45M13 57V44H26\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"9\"/><path d=\"M32 32H32.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"13\"/>"},
+        {id:"portfolio",title:"Portfolio",label:"Portfolio",sub:"",color:"#DFF5EC",art:"<path d=\"M10 9V54H56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#8E7BF0\" stroke-width=\"9\"/><path d=\"M22 40L32 28L40 34L54 15\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#45C4A0\" stroke-width=\"9\"/>"},
+        {id:"income",title:"รายรับ (ตามหมวดหมู่)",label:"รายรับ",sub:"ตามหมวดหมู่",color:"#E1EFFF",art:"<path d=\"M32 8V33M20 22L32 35L44 22\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"9\"/><path d=\"M9 38V55H55V38\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#45C4A0\" stroke-width=\"9\"/>"},
+        {id:"expense",title:"รายจ่าย (ตามหมวดหมู่)",label:"รายจ่าย",sub:"ตามหมวดหมู่",color:"#FFF1CF",art:"<path d=\"M32 35V9M20 21L32 8L44 21\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF7A59\" stroke-width=\"9\"/><path d=\"M9 38V55H55V38\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"9\"/>"},
+        {id:"reports",title:"รายงานบัญชี",label:"รายงานบัญชี",sub:"",color:"#FFE7DE",art:"<path d=\"M13 52V36\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"12\"/><path d=\"M32 52V13\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF7A59\" stroke-width=\"12\"/><path d=\"M51 52V26\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"12\"/>"},
+        {id:"split",title:"แบ่งเงิน",label:"แบ่งเงิน",sub:"",color:"#E3F0FF",art:"<path d=\"M27 15A21 21 0 1 0 49 37H27Z\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"9\"/><path d=\"M38 8A19 19 0 0 1 56 26H38Z\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"9\"/>"},
+        {id:"save",title:"ออมเงิน",label:"ออมเงิน",sub:"เร็ว ๆ นี้",color:"#FFE6EB",art:"<circle cx=\"29\" cy=\"10\" r=\"7\" fill=\"#FFC43D\"/><path d=\"M18 49V56M38 49V56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"8\"/><path d=\"M8 38C8 27 17 20 29 20C34 20 38 21 41.5 23L49 19V28.5C50.5 30.5 51.5 32.5 52 35H57V44H51C47 51 39 54 29 54C17 54 8 48 8 38Z\" fill=\"#FF8FA6\" stroke=\"#FF8FA6\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M23 28H34\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#D9506E\" stroke-width=\"4.5\"/><circle cx=\"43\" cy=\"34\" r=\"2.8\" fill=\"#5A2333\"/><path d=\"M7 36C3.5 35 3 31 5 29\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF8FA6\" stroke-width=\"3.5\"/>"}
     ];
     const accountIconPaths={
         loop:"M4 11a8 8 0 0 1 14-4l2 2 M20 4v5h-5 M20 13a8 8 0 0 1-14 4l-2-2 M4 20v-5h5",
@@ -15216,12 +15339,14 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     }
     function AccountShortcuts({onSelect,badges={}}){
         const h=React.createElement;
-        const [splitOpen,setSplitOpen]=useState(false);
-        return h(React.Fragment,null,h("nav",{className:"account-shortcuts","aria-label":"เมนูบัญชี"},ACCOUNT_SHORTCUTS.filter(item=>item.id!=="transactions").map(item=>
-            h("button",{key:item.id,type:"button","aria-label":item.title,onClick:()=>item.id==="split"?setSplitOpen(true):onSelect(item.id)},
-                h("span",{className:"shortcut-icon",style:{backgroundColor:item.color}},h(AccountGlyph,{name:item.icon}),badges[item.id]>0&&h("i",{className:"shortcut-badge",style:{fontStyle:"normal"},"aria-label":"ถึงกำหนด "+badges[item.id]+" รายการ"},badges[item.id])),
-                h("strong",null,item.short||item.label||item.title),item.short&&h("small",null,"(ตามหมวดหมู่)")))),
-            h(SplitCalculator,{open:splitOpen,onClose:()=>setSplitOpen(false)}));
+        const [splitOpen,setSplitOpen]=useState(false),[saveOpen,setSaveOpen]=useState(false);
+        return h("section",{className:"account-menu"},h("div",{className:"ah-spend-head"},h("h2",null,"จัดการเงิน")),
+            h("nav",{className:"account-shortcuts","aria-label":"จัดการเงิน"},ACCOUNT_SHORTCUTS.filter(item=>item.id!=="transactions").map(item=>
+            h("button",{key:item.id,type:"button","aria-label":item.title,onClick:()=>item.id==="split"?setSplitOpen(true):item.id==="save"?setSaveOpen(true):onSelect(item.id)},
+                h("span",{className:"shortcut-icon",style:{backgroundColor:item.color}},h("svg",{viewBox:"0 0 64 64","aria-hidden":true,dangerouslySetInnerHTML:{__html:item.art}}),badges[item.id]>0&&h("i",{className:"shortcut-badge",style:{fontStyle:"normal"},"aria-label":"ถึงกำหนด "+badges[item.id]+" รายการ"},badges[item.id])),
+                h("strong",null,item.label),item.sub&&h("small",null,item.sub)))),
+            h(SplitCalculator,{open:splitOpen,onClose:()=>setSplitOpen(false)}),
+            saveOpen&&h(Sheet,{title:"ออมเงิน",near:true,width:280,onClose:()=>setSaveOpen(false)},h("p",{className:"en-note"},"ส่วนนี้กำลังทำอยู่ครับ เร็ว ๆ นี้จะเปิดให้ใช้")));
     }
     /* วาดรูปลงกรอบจัตุรัส: zoom 1 = เต็มกรอบพอดี, x/y เป็นสัดส่วนของกรอบ */
     function drawAvatar(canvas,img,view) {
@@ -17162,7 +17287,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                                 accountHeader && accountHeader.tabs.length > 0 && React.createElement(AccountTabs, { tabs: accountHeader.tabs, currency: accountCurrency(accountHeader.main) }),
                                 React.createElement("div", { className: accountHeader ? "acs-sheet" + (accountHeader.tabs.length ? "" : " top") : "acs-card" },
                                     accountHeader && accountHeader.bar,
-                                    slice.length === 0 ? React.createElement(Empty, { text: activeFilterCount ? "ไม่พบรายการที่ตรงกับตัวกรอง" : "ยังไม่มีรายการบัญชี" }) : React.createElement(TransactionRows, { rows: slice, accounts, viewId: accountHeader ? txFilter : "", showMonth: txPeriod === "all", onOpen: row => { setTxnActionItem(row); setTxnActionDeleteArmed(false); }, onReorder: (date, ids) => { setStatementOrder(current => ({ ...(current || {}), [date]: ids })); fireToast("บันทึกลำดับ Statement แล้ว ✓"); } }),
+                                    slice.length === 0 ? React.createElement(Empty, { text: activeFilterCount ? "ไม่พบรายการที่ตรงกับตัวกรอง" : "ยังไม่มีรายการบัญชี" }) : React.createElement(TransactionRows, { rows: slice, accounts, viewId: accountHeader ? txFilter : "", showMonth: txPeriod === "all", onOpen: row => { setTxnActionItem(row); setTxnActionDeleteArmed(false); }, onReorder: (date, ids) => { setStatementOrder(current => ({ ...(current || {}), [date]: ids })); fireToast("บันทึกลำดับ Statement แล้ว", "save"); } }),
                                     sorted.length > 0 && React.createElement(Pager, { page: currentLedgerPage, setPage: setLedgerPage, total: sorted.length }))));
                         })()));
                 })(),
@@ -17178,7 +17303,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                     React.createElement("div", { className: "text-[10px] mt-2 mb-4", style: { color: tooLow ? T.red : T.muted } }, tooLow ? `ต่ำกว่ายอดที่รับมาแล้ว (${fmtBaht(editExpected.received)})` : next <= editExpected.received ? "ตั้งเท่ายอดที่รับแล้ว · งานนี้จะถือว่าปิดยอด" : `จะเหลือค้างรับ ${fmtBaht(next - editExpected.received)}`),
                     React.createElement("div", { className: "flex gap-2" },
                         React.createElement("button", { onClick: () => setEditExpected(current => ({ ...current, value: String(current.received) })), className: "flex-1 py-3 rounded-xl text-sm font-bold", style: { background: T.surf2, color: T.sub, border: `1px solid ${T.border}` } }, "เท่าที่รับมาแล้ว"),
-                        React.createElement("button", { onClick: () => { if (props.updateIncomeSourceExpected(editExpected.id, next)) { fireToast("แก้ยอดที่ตกลงไว้แล้ว"); setEditExpected(null); } else fireToast("แก้ไม่สำเร็จ", "err"); }, disabled: tooLow, className: "flex-1 py-3 rounded-xl text-sm font-bold", style: { background: T.green, color: "#fff", opacity: tooLow ? .4 : 1 } }, "บันทึก")));
+                        React.createElement("button", { onClick: () => { if (props.updateIncomeSourceExpected(editExpected.id, next)) { fireToast("แก้ยอดที่ตกลงไว้แล้ว", "save"); setEditExpected(null); } else fireToast("แก้ไม่สำเร็จ", "err"); }, disabled: tooLow, className: "flex-1 py-3 rounded-xl text-sm font-bold", style: { background: T.green, color: "#fff", opacity: tooLow ? .4 : 1 } }, "บันทึก")));
             })(),
             
             sub === "monthclose" && closeStep === "close" && (React.createElement(React.Fragment, null,
@@ -17272,6 +17397,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                         if (parentError) { fireToast(parentError); return; }
                         if (editAcc.id && accountUsageCount(editAcc.id) > 0 && accountCurrency(accounts.find(a => a.id === editAcc.id)) !== val.currency) { fireToast("บัญชีมีรายการแล้ว กรุณาสร้างบัญชีใหม่เมื่อเปลี่ยนสกุลเงิน"); return; }
                         setAccounts(as => as.some(a => a.id === val.id) ? as.map(a => a.id === val.id ? val : a) : [...as, val]);
+                        notifySaved("ok", { text: editAcc.id ? "แก้บัญชีแล้ว" : "เพิ่มบัญชีแล้ว" });
                         setEditAcc(null);
                     };
                     return h(Sheet,{onClose:()=>setEditAcc(null),title:!editAcc.id?"เพิ่มบัญชี":isCloud?"แก้ไข Cloud":"แก้ไขบัญชี"},
@@ -17308,7 +17434,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                             h(AccountColorPicker,{account:editAcc,onChange:backgroundColor=>set({backgroundColor})}),
                             h(Input,{sg:"platform",label:"กลุ่มแพลตฟอร์ม",value:editAcc.platform||"",onChange:v=>set({platform:v}),placeholder:"เช่น Dime, Binance TH"}),
                             editAcc.id && h("button",{type:"button",className:"acc-add",onClick:()=>{setAccounts(list=>list.map(a=>a.id===editAcc.id?{...a,archived:!a.archived}:a));setEditAcc(null);}},editAcc.archived?"เปิดใช้งานบัญชีอีกครั้ง":"เก็บถาวร"),
-                            editAcc.id && h("button",{type:"button",className:"acc-add",style:{color:T.red,opacity:usage>0?.4:1},disabled:usage>0,onClick:()=>{setAccounts(as=>as.filter(a=>a.id!==editAcc.id));setEditAcc(null);}},usage>0?"ลบไม่ได้ · มีรายการอ้างอิง":"ลบบัญชี")),
+                            editAcc.id && h("button",{type:"button",className:"acc-add",style:{color:T.red,opacity:usage>0?.4:1},disabled:usage>0,onClick:()=>{setAccounts(as=>as.filter(a=>a.id!==editAcc.id));setEditAcc(null);notifySaved("del",{text:"ลบบัญชีแล้ว"});}},usage>0?"ลบไม่ได้ · มีรายการอ้างอิง":"ลบบัญชี")),
                         h(SaveBtn,{disabled:!editAcc.name.trim()||!Number.isFinite(Number(editAcc.startBalance)),onClick:save},editAcc.id?"บันทึก":"เพิ่มบัญชี"));
                 })(),
                 txFilterOpen && React.createElement(Sheet, { onClose: () => setTxFilterOpen(false), title: "ตัวกรองธุรกรรม" },
@@ -17431,7 +17557,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             editPassThrough && React.createElement(PassThroughEditModal, { initial: editPassThrough.initial, accounts, onClose: () => setEditPassThrough(null), onSave: data => { if (savePassThroughData(editPassThrough.item, data) !== false) setEditPassThrough(null); } }),
             editIncomePayment && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourcePayment: editIncomePayment, onUpdateIncomeSourcePayment: (id, data) => {
                 const saved = updateIncomeSourcePayment(id, data);
-                if (saved) fireToast("บันทึกการแก้ไขแล้ว");
+                if (saved) fireToast("แก้แล้ว", "save", { money: { kind: "in", accountId: data.accountId, amount: Number(data.amount) || (data.allocations || []).reduce((sum, row) => sum + (Number(row.amount) || 0), 0) } });
                 return saved;
             }, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, onClose: () => setEditIncomePayment(null), onSave: () => {} }),
             txnOpen && React.createElement(EntrySession, { addTxn, updateTxn, delTxn, draftOwnerId: props.authUser?.id || "local", key: txnIncomeSourceId || txnKind, onForwardTransaction:updateTxn, initialKind: txnKind, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourceId: txnIncomeSourceId, onSaveIncomeSourcePayment: addIncomeSourcePayment, onUpdateIncomeSourcePayment: updateIncomeSourcePayment, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, bookings, onSavePaidStudioBookingIncome: addPaidStudioBookingIncome, onSaveManualIncome: addManualIncomeWithAllocations, onClose: () => { setTxnOpen(false); setTxnIncomeSourceId(""); } }),
@@ -17440,12 +17566,12 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 const receipts = duplicateTxn._receiveMore ? list.map(row => row.kind === "in" ? { ...row, receiptParentId: duplicateTxn.receiptParentId } : row) : list;
                 if (receipts.every(row => addTxn(row) !== false)) {
                     setDuplicateTxn(null);
-                    if (duplicateTxn._receiveMore) fireToast("บันทึกรับเงินเพิ่มแล้ว");
+                    if (duplicateTxn._receiveMore) fireToast("บันทึกรับเงินเพิ่มแล้ว", "save");
                 }
             } }),
             editTxn && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", incomeSources, bookings, onSaveIncomeSourcePayment: (sourceId, data) => {
                 const saved = addIncomeSourcePayment(sourceId, { ...data, replacesTransactionId: editTxn.id });
-                if (saved) fireToast("เชื่อมกับงานเดิมและปรับยอดค้างรับแล้ว");
+                if (saved) fireToast("เชื่อมกับงานเดิมและปรับยอดค้างรับแล้ว", "save");
                 return saved;
             }, payments, initial: editTxn, studioMode: false, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setEditTxn(null), onSave: (list) => { const saved = applyEditedTransactionList(editTxn.id, list, updateTxn, addTxn); if (saved) setEditTxn(null); return saved; } }),
             ));
