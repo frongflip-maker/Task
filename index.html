@@ -2024,6 +2024,48 @@ body,button,input,select,textarea{letter-spacing:.01em}
 .tracking-tight{letter-spacing:.005em}
 .td-live i{flex:none}
 @media(max-width:360px){body,button,input,select,textarea{letter-spacing:0}}
+/* ── Round 32: หัวบัญชีรวมแบบกรอบเดียว + วงแหวนใช้ไปกี่ % ── */
+.ah-page>.ah-hero{align-items:flex-start;gap:8px;margin-top:-14px}.ah-page>.ah-hero::before{bottom:-102px}
+.ah-tline{display:flex;align-items:center;gap:9px}.ah-tline .ah-eye{position:relative;flex:none;width:28px;height:28px;background:rgba(255,255,255,.62)}.ah-tline .ah-eye::after{content:"";position:absolute;inset:-8px}
+.ah-page .ah-total{font-size:min(38px,calc((100vw - 153px)/(var(--n,10)*.6)))}
+.ah-ring{position:relative;flex:none;width:76px;height:76px;margin-top:-38px}.ah-ring svg{display:block;width:100%;height:100%}.ah-ring circle{fill:none;stroke:rgba(255,255,255,.75);stroke-width:4.4}.ah-ring .v{stroke:var(--sage-brand);stroke-linecap:round;transition:stroke-dasharray .4s}
+.ah-ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}.ah-ring b{font-size:18px;font-weight:750;font-variant-numeric:tabular-nums}.ah-ring small{font-size:11.5px;color:#3E4A66}.ah-ring.over .v{stroke:#C02B45}.ah-ring.over b{color:#A5183A;font-size:15px}
+.ah-panel2{position:relative;z-index:1;background:#fff;border-radius:24px;padding:7px 7px 13px;box-shadow:0 8px 20px -12px rgba(120,50,25,.45)}
+.ah-panel2 .ah-period{max-width:none;margin:0;background:#F6EAE3}.ah-panel2 .ah-period button{min-height:38px}
+.ah-panel2 .ah-flow{gap:0;margin:0;padding:12px 9px 0}.ah-panel2 .ah-flow>div{justify-content:flex-start;gap:10px;padding:0;border-radius:0;background:none;box-shadow:none}.ah-panel2 .ah-flow .out{padding-left:14px;border-left:1px solid #EBDDD4}
+.ah-panel2 .ah-flow i{width:32px;height:32px}.ah-panel2 .ah-flow small{line-height:1.3}.ah-panel2 .ah-flow b{font-size:20px}.ah-panel2 .ah-flow.long b{font-size:16.5px}.ah-panel2 .ah-flow.long i{width:28px;height:28px}.ah-panel2 .ah-flow.long>div{gap:7px}
+/* ลำดับขนาด: ยอดรวมหน้า 38 > หัวข้อ/ผลรวมกลุ่ม 20 > ผลรวมท้ายหัวข้อ 17 > ยอดในการ์ดและแถว 16 > ชื่อ 15 > รายละเอียด 13 */
+.bq-page .bq-hero>strong{font-size:38px}
+.ah-h2 h2,.ah-top h2,.bq-sh h2,.td-sh h2,.ios-task-label h2{font-size:20px!important}
+.ah-panel-head>b,.ah-panel-head h2,.ah-panel-head h3{font-size:18px}
+.bq-sh>.sum,.ow-gp h2,.ow-gp h2 span{font-size:17px!important;font-weight:750!important;color:var(--sage-ink)!important}
+.bz-eq b,.td-chip b{font-size:18px!important}
+.ow-two b{font-size:30px!important}
+.portfolio-value strong{font-size:clamp(22px,7vw,30px)!important}.pf-h,.pf-holdings-title h3{font-size:18px!important;font-weight:750}
+.ah-card-bal,.bq-li em,.bz-li .pl,.bz-li .mi,.ow-am,.ow-am b{font-size:16px!important;font-weight:600!important}.ah-tiles b{font-size:15px!important;font-weight:600!important}
+.bq-tx b,.bz-li b,.ow-nm b,.td-nm{font-size:15px!important;font-weight:600!important}
+.ow-da,.sd-date b{font-size:17px!important}.td-tm{font-size:16px!important}
+@media(max-width:360px){.ah-ring{width:64px;height:64px}.ah-ring b{font-size:15.5px}.ah-panel2 .ah-flow{padding-inline:5px}.ah-panel2 .ah-flow b{font-size:17px}.ah-panel2 .ah-flow i{width:27px;height:27px}.ah-panel2 .ah-flow>div{gap:7px}.ah-panel2 .ah-flow .out{padding-left:9px}}
+/* ── Round 33: Popup ใกล้ปุ่ม/กลางจอ ช่องว่างกระชับ ── */
+.pop-bk{display:block!important;background:rgba(40,26,20,.46)!important;padding:calc(env(safe-area-inset-top) + 14px) 12px max(14px,env(safe-area-inset-bottom))!important;animation:pop-dim .16s ease-out}
+.pop-bk>.pop-box,.en-pop.pop-bk>.pop-box{position:absolute;left:12px;top:14px;margin:0!important;max-width:none!important;border:0!important;border-radius:26px!important;box-shadow:0 24px 60px -12px rgba(60,25,12,.5)!important;animation:pop-in .17s cubic-bezier(.2,.8,.3,1)}
+.pop-tip{display:none;position:absolute;z-index:1;width:20px;height:9px;background:#fff;clip-path:path("M0 9C4 9 7 1.2 10 1.2S16 9 20 9Z");animation:pop-dim .17s ease-out}
+.pop-tip.up{transform:scaleY(-1)}
+@keyframes pop-in{from{opacity:0;transform:scale(.94)}}@keyframes pop-dim{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop-bk,.pop-bk>.pop-box,.pop-tip{animation:none!important}}
+.pop-box>[data-sheet-header]{border:0;padding:12px 10px 4px 18px;gap:8px;align-items:center}.pop-box>[data-sheet-header]>button{width:38px;height:38px;min-height:38px;flex:0 0 38px;position:relative}.pop-box>[data-sheet-header]>button::after{content:"";position:absolute;inset:-4px}
+.pop-box>[data-sheet-body]{padding:4px 18px 18px!important}.pop-box>[data-sheet-body]>:first-child{margin-top:0!important}.pop-box>[data-sheet-body]>:last-child{margin-bottom:0!important}
+.pop-box>[data-sheet-body]:has(>.ios-menu:last-child){padding-bottom:6px!important}
+.pop-box .ios-menu{margin:0;padding:0;border:0;border-radius:0}.pop-box .ios-menu button{min-height:50px;padding:0 4px}
+.pop-box>.sheet-footer{padding:10px 18px 18px;border-top:0}
+.en-pop>.pop-box{padding:8px 18px 14px!important}.en-pop>.pop-box{max-height:82%}.en-pop>.pop-box>.en-hd{padding-left:0;position:sticky;top:0;z-index:3;background:#fff}.en-pop>.pop-box .en-hd button:last-child{margin-right:-8px}
+.en-pop>.pop-box:has(>.en-stack>:is(.en-tl,.en-ml2):last-child){padding-bottom:6px!important}
+.pop-box>[data-sheet-body]>.page-wrap{padding:0!important}
+/* แถบใต้เวลาเครื่องมืดตาม Popup */
+html.tb-on:has(.pop-bk) .top-edge{z-index:130;animation:pop-dim .16s ease-out}
+html.tb-on:has(.pop-bk) .top-edge.pg{background:#99918C}html.tb-on:has(.pop-bk) .top-edge.td{background:#966D5C}html.tb-on:has(.pop-bk) .top-edge.ah{background:#967769}html.tb-on:has(.pop-bk) .top-edge.ac{background:color-mix(in srgb,var(--acs-top,#FAF7F2) 54%,#281A14)}
+html.tb-on:has(.pop-bk):has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.pop-bk):has(.sheet-full) .top-edge.pg{display:block!important}
+@media(min-width:561px){html.tb-on:has(.pop-bk) .top-edge{display:none!important}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -10035,7 +10077,7 @@ const done = current.status !== "done";
                     React.createElement("div", { className: "mx-4 px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs font-semibold shadow-lg max-w-md", style: { background: toast.kind === "err" ? hex(T.red, .95) : hex(T.green, .95), color: "#fff", border: `1px solid ${toast.kind === "err" ? T.red : T.green}` } },
                         toast.kind === "err" ? React.createElement(AlertCircle, { size: 15 }) : React.createElement(Check, { size: 15 }),
                         React.createElement("span", null, toast.text)))),
-                fabOpen && addMenuFor(tab).length > 0 && React.createElement(Sheet, {title:"เพิ่มรายการ",onClose:()=>setFabOpen(false)},
+                fabOpen && addMenuFor(tab).length > 0 && React.createElement(Sheet, {title:"เพิ่มรายการ",near:true,width:300,onClose:()=>setFabOpen(false)},
                     React.createElement("div",{className:"ios-menu"},addMenuFor(tab).map(([kind,label,Icon])=>
                         React.createElement("button",{key:kind,type:"button",onClick:()=>openAdd(kind)},React.createElement(Icon,{size:19}),label)))) ,
                 addSheet === "booking" && React.createElement(BookingModal, { bookings: bookings, events: events, defaultDate: sel, onClose: () => setAddSheet(null), onSave: booking => { if (addBooking(booking) !== false)
@@ -12062,11 +12104,12 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const trigger = React.useRef(null), search = React.useRef(null);
         const list = orderedAccounts(accounts).filter(a => a.id !== exclude && (!a.archived || (allowArchived && a.id === value)) && (allowForeign || accountCurrency(a) === "THB"));
         const selected = list.find(a => a.id === value);
-        const close = () => { setOpen(false); trigger.current?.focus({preventScroll:true}); };
+        const close = () => { setOpen(false); trigger.current?.focus({preventScroll:true}); }, box = React.useRef(null);
         useModalScrollLock(open);
+        usePopupPlace(box, open, true, 366);
         useEffect(() => {
             if (!open) return;
-            search.current?.focus({preventScroll:true});
+            box.current?.focus({preventScroll:true});
             const keydown = e => { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); } };
             document.addEventListener("keydown", keydown, true);
             return () => document.removeEventListener("keydown", keydown, true);
@@ -12088,12 +12131,11 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 React.createElement(Wallet, { size: 18, style: { color: T.sub, flexShrink: 0 } }),
                 React.createElement("span", { className: "flex-1 min-w-0" }, selected ? React.createElement(AccountBadge, { account: selected, accounts }) : React.createElement("span", { className: "text-sm font-bold" }, list.length ? "เลือกบัญชี" : "ยังไม่มีบัญชีที่เลือกได้"), parent && React.createElement("span", { className: "text-[11px]", style: { display: "block", marginTop: 3, color: T.muted } }, parent.name)),
                 selected && badge(selected), React.createElement(ChevronDown, { size: 16, style: { color: T.muted, flexShrink: 0 } })),
-            open && ReactDOM.createPortal(React.createElement("div", { role: "presentation", onClick: e => { e.stopPropagation(); close(); }, style: { position: "fixed", inset: 0, zIndex: 120, background: "rgba(35,32,26,.48)", display: "flex", alignItems: "flex-end", justifyContent: "center", paddingTop: "max(24px, env(safe-area-inset-top))", overflow:"hidden", overscrollBehavior:"none" } },
-                React.createElement("section", { role: "dialog", "aria-modal": true, "aria-label": label, onClick: e => e.stopPropagation(), style: { width: "min(100%, 460px)", maxHeight: "85dvh", display: "flex", flexDirection: "column", background: T.surf, color: T.text, borderRadius: "26px 26px 0 0", boxShadow: "0 -12px 48px rgba(35,32,26,.2)", paddingBottom: "max(12px, env(safe-area-inset-bottom))" } },
-                    React.createElement("div", { style: { width: 38, height: 4, background: T.border, borderRadius: 5, margin: "10px auto 0", flexShrink: 0 } }),
-                    React.createElement("div", { className: "flex items-center justify-between", style: { padding: "16px 20px 12px" } }, React.createElement("h3", { className: "text-lg font-extrabold" }, label || "เลือกบัญชี"), React.createElement("button", { type: "button", "aria-label": "ปิดตัวเลือกบัญชี", onClick: close, className: "w-10 h-10 rounded-full flex items-center justify-center", style: { background: T.surf2 } }, React.createElement(X, { size: 18 }))),
-                    React.createElement("div", { style: { padding: "0 20px 12px" } }, React.createElement("input", { ref: search, type: "search", "aria-label": "ค้นหาบัญชี", placeholder: "ค้นหาชื่อบัญชี หรือสกุลเงิน", value: query, onChange: e => setQuery(e.target.value), className: "w-full px-4 py-3 rounded-xl outline-none", style: { fontSize: 16, background: T.surf2, color: T.text, border: `1px solid ${T.border}` } })),
-                    React.createElement("div", { "data-picker-scroll": true, tabIndex:0, style: { padding: "0 20px 16px" } },
+            open && ReactDOM.createPortal(React.createElement("div", { role: "presentation", className: "pop-bk", onClick: e => { e.stopPropagation(); close(); }, style: { position: "fixed", inset: 0, zIndex: 120, overflow:"hidden", overscrollBehavior:"none" } }, React.createElement(PopTip),
+                React.createElement("section", { ref: box, tabIndex: -1, className: "pop-box ap", role: "dialog", "aria-modal": true, "aria-label": label, onClick: e => e.stopPropagation(), style: { display: "flex", flexDirection: "column", overflow: "hidden", outline: 0, background: T.surf, color: T.text } },
+                    React.createElement("div", { className: "flex items-center justify-between", style: { padding: "12px 10px 4px 18px" } }, React.createElement("h3", { className: "text-lg font-extrabold" }, label || "เลือกบัญชี"), React.createElement("button", { type: "button", "aria-label": "ปิดตัวเลือกบัญชี", onClick: close, className: "w-10 h-10 rounded-full flex items-center justify-center", style: { background: T.surf2 } }, React.createElement(X, { size: 18 }))),
+                    React.createElement("div", { style: { padding: "0 18px 8px" } }, React.createElement("input", { ref: search, type: "search", "aria-label": "ค้นหาบัญชี", placeholder: "ค้นหาชื่อบัญชี หรือสกุลเงิน", value: query, onChange: e => setQuery(e.target.value), className: "w-full px-4 py-3 rounded-xl outline-none", style: { fontSize: 16, background: T.surf2, color: T.text, border: `1px solid ${T.border}` } })),
+                    React.createElement("div", { "data-picker-scroll": true, tabIndex:0, style: { padding: "0 18px 18px" } },
                         visible.length === 0 && React.createElement("p", { className: "text-sm py-5 text-center", style: { color: T.muted } }, "ไม่พบบัญชีที่ค้นหา"),
                         visible.map(group => React.createElement("div", { key: group.root.id, className: "mb-4" },
                             React.createElement("div", { className: "text-xs font-bold px-1 pt-2 pb-2", style: { color: T.sub } }, group.root.name),
@@ -12607,16 +12649,17 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     value.m === "cus" ? h("input", { type: "number", inputMode: "decimal", min: 0, className: "am", "aria-label": `ยอดของคนที่ ${i + 1}`, placeholder: "฿0", value: person.a, onChange: e => { const a = e.target.value; setPeople(value.p.map((row, k) => k === i ? { ...row, a } : row)); } }) : h("output", { className: "am" }, fmtBaht(parts.p[i])),
                     value.p.length > 1 && h("button", { type: "button", className: "rm", "aria-label": `ลบคนที่ ${i + 1}`, onClick: () => setPeople(value.p.filter((row, k) => k !== i)) }, h(X, { size: 17 })))))));
     }
-    function EntryPopup({ title, onClose, children, action }) {
+    function EntryPopup({ title, onClose, children, action, width = 366 }) {
         const h = React.createElement, box = React.useRef(null);
+        usePopupPlace(box, true, true, width);
         useEffect(() => {
             const before = document.activeElement; box.current?.focus();
             const key = e => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } };
             document.addEventListener("keydown", key, true);
             return () => { document.removeEventListener("keydown", key, true); before?.focus?.({ preventScroll: true }); };
         }, []);
-        return ReactDOM.createPortal(h("div", { className: "en-pop", onClick: e => { e.stopPropagation(); if (e.target === e.currentTarget) onClose(); } },
-            h("section", { ref: box, tabIndex: -1, role: "dialog", "aria-modal": true, "aria-label": title }, h("header", { className: "en-hd" }, h("b", null, title), action || h("button", { type: "button", onClick: onClose }, "ปิด")), h("div", { className: "en-stack" }, children))), document.body);
+        return ReactDOM.createPortal(h("div", { className: "en-pop pop-bk", onClick: e => { e.stopPropagation(); if (e.target === e.currentTarget) onClose(); } }, h(PopTip),
+            h("section", { ref: box, tabIndex: -1, className: "pop-box", role: "dialog", "aria-modal": true, "aria-label": title }, h("header", { className: "en-hd" }, h("b", null, title), action || h("button", { type: "button", onClick: onClose }, "ปิด")), h("div", { className: "en-stack" }, children))), document.body);
     }
 /* ---------- เงินของคนอื่นที่รวมมาในยอดรับ ---------- */
     const newOther = () => ({ id: uid(), name: "", amount: "", settled: false, settledDate: "", settledAccountId: null });
@@ -13078,7 +13121,7 @@ function EntryRows({ lock = 0, gap = 0, auto = [], typing, rows, kind, current, 
                     h("strong", null, signed(profit)), h("small", null, `สะสมทั้งหมด ${signed(allProfit)}`)),
                 h("div", { className: "bz-eq" }, h("div", null, h("small", null, "เงินทุน"), h("b", null, fmtBaht(fund))), h("div", null, h("small", null, "รายรับ"), h("b", { className: "pl" }, fmtBaht(income))), h("div", null, h("small", null, "รายจ่าย"), h("b", { className: "mi" }, fmtBaht(expense)))),
                 old.length > 0 && h("button", { type: "button", className: "bq-notice", onClick: () => setOldOpen(true) }, h(BqReceipt, { size: 20 }), h("span", null, h("b", null, `มีบิลเก่า ${old.length} รายการให้เลือก`), h("small", null, "ยอด Cloud กับรายจ่ายธุรกิจยังไม่ตรงกัน")), h(ChevronRight, { size: 18 })),
-                h("div", { className: "bq-sh" }, h("h2", null, "เงินอยู่ที่ไหน"), places.length > 0 && h("span", null, "รวม " + signed(held))),
+                h("div", { className: "bq-sh" }, h("h2", null, "เงินอยู่ที่ไหน"), places.length > 0 && h("span", { className: "sum" }, "รวม " + signed(held))),
                 h("section", { className: "bq-card" },
                     places.length === 0 && h("div", { className: "bq-empty" }, h(BqLandmark, { size: 24 }), h("b", null, "ยังไม่ได้บอกว่าเงินอยู่ที่ไหน"), "แบ่งเงินจากบัญชีธนาคารมาเป็น Cloud ของธุรกิจนี้"),
                     places.map(p => h("button", { key: p.account.id, type: "button", className: "bq-li", onClick: () => setPlaceOpen(p.account.id) }, h("i", { className: "en-av", style: p.account.avatar || p.parent?.avatar ? undefined : { background: T.purple } }, p.account.avatar || p.parent?.avatar ? h("img", { src: p.account.avatar || p.parent.avatar, alt: "" }) : String((p.parent || p.account).name).slice(0, 2)), h("span", { className: "bq-tx" }, h("b", null, p.account.name), h("small", null, p.parent ? "Cloud ใน " + p.parent.name : "ส่วนของธุรกิจในบัญชีนี้")), h("em", { className: p.amount < 0 ? "mi" : undefined }, signed(p.amount)))),
@@ -14132,7 +14175,7 @@ const pocketValid = !pocketError;
             allowForeign: f.kind === "in" && !studioMode && !linkedIncomeSource && !studioBookingLinkActive && !f.sharedIncome && !splitAccounts && linkedAllocations.length <= 1,
             onChange: v => { setF(current => ({ ...current, accountId: v })); if (accountCurrency(accounts.find(a => a.id === v)) !== "THB") setF(current => ({ ...current, sharedIncome: false })); setCloudOn(false); setFundingDraft([]); if (directBusiness && !studioMode) setExpensePocket("personal"); } }),
           h(EntryDate, { chip: true, value: f.date, label: linkedIncomeSource ? "วันที่รับเงิน" : "วันที่", onChange: date => setF(current => ({ ...current, date })) })),
-        typeOpen && h(EntryPopup, { title: { out: "เงินออกแบบไหน", in: "เงินเข้าแบบไหน", transfer: "โอนแบบไหน" }[f.kind], onClose: () => setTypeOpen(false) }, h("div", { className: "en-tl" },
+        typeOpen && h(EntryPopup, { width: 300, title: { out: "เงินออกแบบไหน", in: "เงินเข้าแบบไหน", transfer: "โอนแบบไหน" }[f.kind], onClose: () => setTypeOpen(false) }, h("div", { className: "en-tl" },
           ENTRY_TYPES[f.kind].map(([value, label, hint]) => h("button", { key: value, type: "button", "aria-pressed": typeInfo.value === value, onClick: () => { chooseType(f.kind, value); setTypeOpen(false); } }, h(AppIcon, { name: typeIcon(value) }), h("span", null, h("b", null, label), h("small", null, hint)), typeInfo.value === value && h(Check, { size: 20 }))),
           isTransfer && canForward && h("button", { type: "button", onClick: () => { setTypeOpen(false); setForwardOpen(true); } }, h(AppIcon, { name: "t_fwd" }), h("span", null, h("b", null, "ส่งต่อเงินที่รับไว้"), h("small", null, "เงินของคนอื่นที่รับแทนมา")), forwardRows.length > 0 && h("b", { className: "en-bdg" }, forwardRows.length)))),
         typeNote && h("p", { className: "en-note" }, typeNote),
@@ -15045,7 +15088,6 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     const ahDate = (k, weekday) => { const d = parseK(k); return (weekday ? AH_DOW[d.getDay()] + ", " : "") + d.getDate() + " " + AH_MON[d.getMonth()] + " " + d.getFullYear(); };
     const ahShort = k => { const d = parseK(k); return d.getDate() + " " + AH_MON[d.getMonth()]; };
     const AH_TINT_FALLBACK = "#E9B9A3";
-    const AH_ROBOTS = {"up": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"104\" height=\"104\" viewBox=\"0 0 120 120\" style=\"display: block; flex: none; overflow: visible\"><ellipse cx=\"60\" cy=\"113\" rx=\"28\" ry=\"4\" fill=\"rgba(23,35,67,.12)\"></ellipse><rect x=\"40.0\" y=\"74\" width=\"40.0\" height=\"30.0\" rx=\"14.0\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><path d=\"M44.0 94.0 Q60 106.0 76.0 94.0 Q60 100.0 44.0 94.0 Z\" fill=\"#E4EAF5\"></path><rect x=\"55.0\" y=\"83.0\" width=\"10.0\" height=\"10.0\" rx=\"3.0\" fill=\"#FF6678\"></rect><path d=\"M57.4 88.0 L59.4 90.0 L63.0 85.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><g transform=\"rotate(0 60 44)\"><ellipse cx=\"69\" cy=\"13.0\" rx=\"11\" ry=\"8\" transform=\"rotate(-18 69 13.0)\" fill=\"#2678E8\" stroke=\"#1F5FC4\" stroke-width=\"1.2\"></ellipse><ellipse cx=\"65\" cy=\"10.0\" rx=\"4\" ry=\"2.2\" transform=\"rotate(-18 65 10.0)\" fill=\"rgba(255,255,255,.35)\"></ellipse><rect x=\"19.0\" y=\"33\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"88.0\" y=\"33\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"26.0\" y=\"15.0\" width=\"68\" height=\"58\" rx=\"27\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><path d=\"M32.0 56 Q60 77.0 88.0 56 Q60 71.0 32.0 56 Z\" fill=\"#E4EAF5\"></path><ellipse cx=\"42.0\" cy=\"25.0\" rx=\"7\" ry=\"3.5\" fill=\"#FFFFFF\" opacity=\".9\"></ellipse><rect x=\"35.0\" y=\"31.0\" width=\"50\" height=\"30\" rx=\"15\" fill=\"#172343\"></rect><path d=\"M43.0 36.0 Q51.0 33.0 59.0 34.0\" fill=\"none\" stroke=\"rgba(255,255,255,.18)\" stroke-width=\"2.4\" stroke-linecap=\"round\"></path><path d=\"M44 49 Q49 42 54 49\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path><path d=\"M66 49 Q71 42 76 49\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path></g><circle cx=\"60\" cy=\"95\" r=\"15\" fill=\"#F5A524\" stroke=\"#C97D0E\" stroke-width=\"1.6\"></circle><circle cx=\"60\" cy=\"95\" r=\"11\" fill=\"none\" stroke=\"#FFD27A\" stroke-width=\"1.6\"></circle><text x=\"60\" y=\"100.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#FFFFFF\" font-family=\"Prompt, sans-serif\">฿</text><ellipse cx=\"44\" cy=\"94\" rx=\"6\" ry=\"8\" transform=\"rotate(30 44 94)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><ellipse cx=\"76\" cy=\"94\" rx=\"6\" ry=\"8\" transform=\"rotate(-30 76 94)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><g transform=\"rotate(-20 22 30)\"><path d=\"M22 23 L22 28\" stroke=\"#F5A524\" stroke-width=\"2.6\" stroke-linecap=\"round\"></path><path d=\"M16 26 L19 30\" stroke=\"#F5A524\" stroke-width=\"2.6\" stroke-linecap=\"round\"></path><path d=\"M28 26 L25 30\" stroke=\"#F5A524\" stroke-width=\"2.6\" stroke-linecap=\"round\"></path></g></svg>", "down": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"104\" height=\"104\" viewBox=\"0 0 120 120\" style=\"display: block; flex: none; overflow: visible\"><ellipse cx=\"60\" cy=\"113\" rx=\"28\" ry=\"4\" fill=\"rgba(23,35,67,.12)\"></ellipse><rect x=\"40.0\" y=\"74\" width=\"40.0\" height=\"30.0\" rx=\"14.0\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><path d=\"M44.0 94.0 Q60 106.0 76.0 94.0 Q60 100.0 44.0 94.0 Z\" fill=\"#E4EAF5\"></path><rect x=\"55.0\" y=\"83.0\" width=\"10.0\" height=\"10.0\" rx=\"3.0\" fill=\"#FF6678\"></rect><path d=\"M57.4 88.0 L59.4 90.0 L63.0 85.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><ellipse cx=\"34\" cy=\"86\" rx=\"7\" ry=\"9\" transform=\"rotate(20 34 86)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><ellipse cx=\"86\" cy=\"86\" rx=\"7\" ry=\"9\" transform=\"rotate(-20 86 86)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><g transform=\"rotate(0 60 44)\"><ellipse cx=\"69\" cy=\"13.0\" rx=\"11\" ry=\"8\" transform=\"rotate(-18 69 13.0)\" fill=\"#2678E8\" stroke=\"#1F5FC4\" stroke-width=\"1.2\"></ellipse><ellipse cx=\"65\" cy=\"10.0\" rx=\"4\" ry=\"2.2\" transform=\"rotate(-18 65 10.0)\" fill=\"rgba(255,255,255,.35)\"></ellipse><rect x=\"19.0\" y=\"33\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"88.0\" y=\"33\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"26.0\" y=\"15.0\" width=\"68\" height=\"58\" rx=\"27\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><path d=\"M32.0 56 Q60 77.0 88.0 56 Q60 71.0 32.0 56 Z\" fill=\"#E4EAF5\"></path><ellipse cx=\"42.0\" cy=\"25.0\" rx=\"7\" ry=\"3.5\" fill=\"#FFFFFF\" opacity=\".9\"></ellipse><rect x=\"35.0\" y=\"31.0\" width=\"50\" height=\"30\" rx=\"15\" fill=\"#172343\"></rect><path d=\"M43.0 36.0 Q51.0 33.0 59.0 34.0\" fill=\"none\" stroke=\"rgba(255,255,255,.18)\" stroke-width=\"2.4\" stroke-linecap=\"round\"></path><ellipse cx=\"49\" cy=\"48\" rx=\"3\" ry=\"3.8\" fill=\"#FFFFFF\"></ellipse><ellipse cx=\"71\" cy=\"48\" rx=\"3\" ry=\"3.8\" fill=\"#FFFFFF\"></ellipse><path d=\"M44 42 L52 39.5\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\"></path><path d=\"M76 42 L68 39.5\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\"></path></g><path d=\"M98 30 Q103 38 98 42 Q93 38 98 30 Z\" fill=\"#9FD0FF\" stroke=\"#5A9AD8\" stroke-width=\"1.2\"></path></svg>", "flat": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"104\" height=\"104\" viewBox=\"0 0 120 120\" style=\"display: block; flex: none; overflow: visible\"><ellipse cx=\"60\" cy=\"113\" rx=\"28\" ry=\"4\" fill=\"rgba(23,35,67,.12)\"></ellipse><rect x=\"46\" y=\"100\" width=\"10\" height=\"10\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><rect x=\"64\" y=\"98\" width=\"10\" height=\"12\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><rect x=\"40.0\" y=\"74\" width=\"40.0\" height=\"30.0\" rx=\"14.0\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><path d=\"M44.0 94.0 Q60 106.0 76.0 94.0 Q60 100.0 44.0 94.0 Z\" fill=\"#E4EAF5\"></path><rect x=\"55.0\" y=\"83.0\" width=\"10.0\" height=\"10.0\" rx=\"3.0\" fill=\"#FF6678\"></rect><path d=\"M57.4 88.0 L59.4 90.0 L63.0 85.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><ellipse cx=\"88\" cy=\"80\" rx=\"7\" ry=\"10\" transform=\"rotate(-30 88 80)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><g transform=\"rotate(-12 36 84)\"><rect x=\"20\" y=\"66\" width=\"30\" height=\"38\" rx=\"5\" fill=\"#172343\"></rect><rect x=\"23\" y=\"71\" width=\"24\" height=\"30\" rx=\"3\" fill=\"#FFFFFF\"></rect><rect x=\"29\" y=\"63\" width=\"12\" height=\"7\" rx=\"3\" fill=\"#8FA1C4\"></rect><path d=\"M26 78 l2.5 2.5 l4 -5\" fill=\"none\" stroke=\"#2678E8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M35 78 h9\" stroke=\"#AAB8D3\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M26 85 l2.5 2.5 l4 -5\" fill=\"none\" stroke=\"#2678E8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M35 85 h9\" stroke=\"#AAB8D3\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M26 92 l2.5 2.5 l4 -5\" fill=\"none\" stroke=\"#2678E8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M35 92 h9\" stroke=\"#AAB8D3\" stroke-width=\"2\" stroke-linecap=\"round\"></path></g><ellipse cx=\"46\" cy=\"86\" rx=\"7\" ry=\"9\" transform=\"rotate(20 46 86)\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></ellipse><g transform=\"rotate(0 60 44)\"><ellipse cx=\"69\" cy=\"13.0\" rx=\"11\" ry=\"8\" transform=\"rotate(-18 69 13.0)\" fill=\"#2678E8\" stroke=\"#1F5FC4\" stroke-width=\"1.2\"></ellipse><ellipse cx=\"65\" cy=\"10.0\" rx=\"4\" ry=\"2.2\" transform=\"rotate(-18 65 10.0)\" fill=\"rgba(255,255,255,.35)\"></ellipse><rect x=\"19.0\" y=\"33\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"88.0\" y=\"33\" width=\"13\" height=\"24\" rx=\"6.5\" fill=\"#1D4ED8\" stroke=\"#3A6CC9\" stroke-width=\"1.2\"></rect><rect x=\"26.0\" y=\"15.0\" width=\"68\" height=\"58\" rx=\"27\" fill=\"#FFFFFF\" stroke=\"#C3CDE0\" stroke-width=\"1.6\"></rect><path d=\"M32.0 56 Q60 77.0 88.0 56 Q60 71.0 32.0 56 Z\" fill=\"#E4EAF5\"></path><ellipse cx=\"42.0\" cy=\"25.0\" rx=\"7\" ry=\"3.5\" fill=\"#FFFFFF\" opacity=\".9\"></ellipse><rect x=\"35.0\" y=\"31.0\" width=\"50\" height=\"30\" rx=\"15\" fill=\"#172343\"></rect><path d=\"M43.0 36.0 Q51.0 33.0 59.0 34.0\" fill=\"none\" stroke=\"rgba(255,255,255,.18)\" stroke-width=\"2.4\" stroke-linecap=\"round\"></path><path d=\"M44 49 Q49 42 54 49\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path><path d=\"M66 49 Q71 42 76 49\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path></g></svg>"};
     const ahReduceMotion = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
     const ahMix = (hexColor, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(hexColor.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, "0")).join("");
     const ahValidHex = value => /^#[0-9a-f]{6}$/i.test(String(value || ""));
@@ -15176,7 +15218,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     function AhMonthSheet({ month, onPick, onClose }) {
         const h = React.createElement, now = dkey(new Date()).slice(0, 7);
         const [year, setYear] = useState(Number(month.slice(0, 4)));
-        return h(Sheet, { title: "เลือกเดือน", onClose },
+        return h(Sheet, { title: "เลือกเดือน", near: true, width: 340, onClose },
             h("div", { className: "ah-month ah-year" },
                 h("button", { type: "button", "aria-label": "ปีก่อน", onClick: () => setYear(y => y - 1) }, "‹"), h("span", null, year),
                 h("button", { type: "button", "aria-label": "ปีถัดไป", onClick: () => setYear(y => y + 1) }, "›")),
@@ -15191,11 +15233,19 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 h("button", { type: "button", "aria-pressed": all, onClick: () => onAllTime(true) }, "ทั้งหมด")),
             open && h(AhMonthSheet, { month, onClose: () => setOpen(false), onPick: key => { onMonth(key); setOpen(false); } }));
     }
-    function AhFlow({ income, expense, month, hidden, all }) {
+    /* ใช้ไปกี่ % ของรายรับ */
+    function AhSpentRing({ income, expense, all }) {
+        const h = React.createElement, size = 2 * Math.PI * 15.5, pct = income > 0 ? Math.round(expense / income * 100) : null, over = pct !== null && pct > 100;
+        return h("div", { className: "ah-ring" + (over ? " over" : ""), role: "img", "aria-label": pct === null ? "ยังไม่มีรายรับในช่วงนี้" : `ใช้ไป ${pct}% ของรายรับ${all ? "ทั้งหมด" : "เดือนที่เลือก"}` },
+            h("svg", { viewBox: "0 0 40 40", "aria-hidden": true }, h("circle", { cx: 20, cy: 20, r: 15.5 }), pct > 0 && h("circle", { className: "v", cx: 20, cy: 20, r: 15.5, strokeDasharray: `${(size * Math.min(1, pct / 100)).toFixed(1)} ${size.toFixed(1)}`, transform: "rotate(-90 20 20)" })),
+            h("div", { "aria-hidden": true }, h("b", null, pct === null ? "–" : pct > 999 ? "999+" : pct + "%"), h("small", null, over ? "ใช้เกิน" : "ใช้ไป")));
+    }
+    function AhFlow({ income, expense, month, hidden, all, children }) {
         const h = React.createElement, name = all ? "ทั้งหมด" : AH_MON[Number(month.split("-")[1]) - 1];
-        return h("div", { className: "ah-flow" }, [["รายรับ", income, "in", "M12 19V6M6 12l6-6 6 6"], ["รายจ่าย", expense, "out", "M12 5v13M6 12l6 6 6-6"]].map(([label, value, kind, d]) =>
-            h("div", { key: kind, className: kind }, h("span", null, h("small", null, label + (all ? "" : " ") + name), h("b", null, ahBaht(value, hidden))),
-                h("i", { "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" }, h("path", { d }))))));
+        const long = Math.max(ahBaht(income).length, ahBaht(expense).length) > 9;
+        return h("section", { className: "ah-panel2", "aria-label": "รายรับรายจ่าย" }, children, h("div", { className: "ah-flow" + (long ? " long" : "") }, [["รายรับ", income, "in", "M12 19V6M6 12l6-6 6 6"], ["รายจ่าย", expense, "out", "M12 5v13M6 12l6 6 6-6"]].map(([label, value, kind, d]) =>
+            h("div", { key: kind, className: kind }, h("i", { "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24", width: 17, height: 17, fill: "none", stroke: "currentColor", strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" }, h("path", { d }))),
+                h("span", null, h("small", null, label + (all ? "" : " ") + name), h("b", null, ahBaht(value, hidden)))))));
     }
     function AhSpending({ rows, income, expense, month, all, hidden, onAll }) {
         const h = React.createElement, [list, setList] = useState(false);
@@ -15288,7 +15338,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                         })))))
                         : h("p", { className: "ah-note" }, "ยังไม่มีรายการ"))));
     }
-    function BudgetHome({ accounts, transactions, payments, businesses = [], income, expense, month, onMonth, expenseRows = [], hidden = false, detailId = null, onDetail, onManageAccount, onAddAccount, onOpenStatement, onAvatar, onTransfer, onReorder, onAll, all = false, onAllTime }) {
+    function BudgetHome({ accounts, transactions, payments, businesses = [], income, expense, month, onMonth, expenseRows = [], hidden = false, onToggleHidden, detailId = null, onDetail, onManageAccount, onAddAccount, onOpenStatement, onAvatar, onTransfer, onReorder, onAll, all = false, onAllTime }) {
         const [ordering, setOrdering] = useState(false);
         const h = React.createElement;
         const availableAccounts = accounts.filter(a => !a.archived);
@@ -15311,28 +15361,23 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         const thb = Object.prototype.hasOwnProperty.call(usable, "THB") ? usable.THB : 0;
         const others = Object.entries(usable).filter(([c]) => c !== "THB");
         const points = history.points;
-        const startAt = history.first && history.first > points[0][0] ? points.findIndex(p => p[0] >= history.first) : 0;
-        const known = points.slice(Math.max(0, Math.min(startAt, points.length - 2)));
-        const rows = known.slice(-30);
         const prevPoint = points.find(p => p[0] === prevEnd);
         const hasPrev = !!prevPoint && (!history.first || history.first <= prevEnd);
         const monthChange = hasPrev ? Math.round((thb - prevPoint[1]) * 100) / 100 : 0;
-        const trend = rows[rows.length - 1][1] - rows[0][1];
-        const mood = Math.abs(trend) < Math.max(1, Math.abs(rows[0][1])) * .01 ? "flat" : trend > 0 ? "up" : "down";
         const detail = detailId ? families.find(f => f.account.id === detailId) : null;
         if (detail && !ordering) return h(AhDetail, { family: detail, accounts, transactions, payments, businesses, hidden, favorite: detail.account.id === favoriteId, onFavorite: () => chooseFavorite(detail.account.id === favoriteId ? "" : detail.account.id), onManage: onManageAccount, onStatement: onOpenStatement, onTransfer, onAvatar });
         return h(React.Fragment, null,
             h("section", { className: "ah-hero" },
                 h("div", { className: "ah-hero-txt" },
-                    h("div", { className: "ah-total" }, hidden ? "฿••••••" : moneyIn(thb, "THB")),
+                    h("div", { className: "ah-tline" }, h("div", { className: "ah-total", style: { "--n": Math.max(8, moneyIn(thb, "THB").length) } }, hidden ? "฿••••••" : moneyIn(thb, "THB")),
+                        onToggleHidden && h("button", { type: "button", className: "ah-eye", "aria-pressed": hidden, "aria-label": hidden ? "แสดงยอดเงิน" : "ซ่อนยอดเงิน", onClick: onToggleHidden }, h(hidden ? AhEyeOff : AhEye, { size: 16 }))),
                     others.map(([currency, value]) => h("div", { key: currency, className: "ah-total-other" }, "+ " + (hidden ? currency + " ••••" : moneyIn(value, currency)))),
                     hasPrev && (hidden ? h("div", { className: "ah-chg" }, h("span", null, "ซ่อนยอดอยู่ · กดรูปตาเพื่อแสดง"))
                         : h("div", { className: "ah-chg " + (monthChange >= 0 ? "up" : "down") },
                             h("b", null, (monthChange >= 0 ? "▲ +" : "▼ −") + "฿" + Math.abs(Math.round(monthChange)).toLocaleString("en-US") + (prevPoint[1] ? " (" + (Math.abs(monthChange) / Math.abs(prevPoint[1]) * 100).toFixed(1) + "%)" : "")),
-                            h("span", null, "เทียบกับเดือนก่อน"))),
-                    h(AhPeriod, { all, onAllTime, month, onMonth })),
-                h("div", { className: "ah-robot" + (mood === "flat" ? "" : " bob"), "aria-hidden": true, dangerouslySetInnerHTML: { __html: AH_ROBOTS[mood] } })),
-            h(AhFlow, { income, expense, month, hidden, all }),
+                            h("span", null, "เทียบกับเดือนก่อน")))),
+                h(AhSpentRing, { income, expense, all })),
+            h(AhFlow, { income, expense, month, hidden, all }, h(AhPeriod, { all, onAllTime, month, onMonth })),
             h("div", { className: "ah-h2" }, h("h2", null, "บัญชีของคุณ"),
                 h("div", { className: "ah-h2-acts" },
                     families.length > 1 && onReorder && h("button", { type: "button", className: "ah-link ah-order-btn", "aria-label": "จัดลำดับบัญชี", onClick: () => setOrdering(true) }, h(ArrowUpDownIcon, { size: 16 }), "จัดลำดับ"),
@@ -16384,7 +16429,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         return (React.createElement("div", { className: "page-wrap px-4 pb-8 flex flex-col"+(isHome?" ah-page":"")+(homeAccount?" is-acct-detail":""), style: { gap: 18 } },
             React.createElement(PageHead,{title:homeAccount?homeAccount.name:isHome?"บัญชีรวม":pageTitle,
                 back:(!isHome||homeAccount) && React.createElement(BackButton,{label:previousPage?previousPage.label:portfolioFeature?"Portfolio":"บัญชีรวม",onClick:previousPage?props.popTrail:backHome})},
-                isHome && React.createElement("button",{type:"button",className:"ah-eye","aria-pressed":hideMoney,"aria-label":hideMoney?"แสดงยอดเงิน":"ซ่อนยอดเงิน",onClick:toggleHideMoney},React.createElement(hideMoney?AhEyeOff:AhEye,{size:19})),
+                isHome && homeAccount && React.createElement("button",{type:"button",className:"ah-eye","aria-pressed":hideMoney,"aria-label":hideMoney?"แสดงยอดเงิน":"ซ่อนยอดเงิน",onClick:toggleHideMoney},React.createElement(hideMoney?AhEyeOff:AhEye,{size:19})),
                 sub==="transactions" && React.createElement("button",{type:"button",className:"ios-link","aria-haspopup":"dialog","aria-expanded":txFilterOpen,onClick:openTransactionFilters},React.createElement(SlidersHorizontal,{size:17}),"ตัวกรอง",activeFilterCount>0&&" ("+activeFilterCount+")")),
             sub==="summary" && budgetView==="reports" && React.createElement("button",{type:"button",className:"ios-link",onClick:()=>{leaveTrail();setSub("monthclose");}},"กระทบยอด / ปิดเดือน ›"),
             rootMode==="portfolio" && sub==="summary" && ["investment","allocation"].includes(budgetView) && React.createElement(React.Fragment,null,
@@ -16445,7 +16490,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                     React.createElement(PortfolioHoldingsTable,{portfolio:data,accounts,settings:allocationSettings,fx:data.fx,currency:holdingsCurrency,today,
                         onCurrency:currency=>{setHoldingsCurrency(currency);try{localStorage.setItem("taskroutine_holdings_currency",currency);}catch{}},onOpen:setPortfolioAsset}),
                     React.createElement("section",null,
-                        React.createElement("div",{className:"flex items-center justify-between gap-2 mb-2"},React.createElement("h3",{className:"text-sm font-extrabold"},"Accounts"),React.createElement("span",{className:"text-[10px]",style:{color:T.muted}},"Cash balances")),
+                        React.createElement("div",{className:"flex items-center justify-between gap-2 mb-2"},React.createElement("h3",{className:"pf-h font-bold"},"Accounts"),React.createElement("span",{className:"text-[10px]",style:{color:T.muted}},"Cash balances")),
                         portfolioAccounts.length?React.createElement("div",{className:"ui-portfolio-accounts"},
                             ...orderedAccounts(portfolioAccounts).map(a=>{
                                 const currency=accountCurrency(a),balance=accountDisplayBalance(a,accounts,transactions,payments);
@@ -16758,7 +16803,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                                 React.createElement("button", { onClick: () => setPayFc({ ...fc, remainingAmount: remaining }), className: "px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0", style: { background: hex(T.green, .16), color: T.green, border: `1px solid ${hex(T.green, .5)}` } }, "จ่าย")))))));
                 })())),
                 sub === "summary" && budgetView === "overview" && transactions.some(t => pendingIncomeValuation(t) && monthKey(t.date) === mk) && React.createElement("p", { style: { padding: 12, borderRadius: 12, fontSize: 12, lineHeight: 1.7, background: hex(T.blue,.08), color: T.sub } }, `มีรายรับต่างสกุล ${transactions.filter(t => pendingIncomeValuation(t) && monthKey(t.date) === mk).length} รายการที่ยังไม่ระบุเรท · ยอดเงินจริงเข้าบัญชีแล้ว แต่ยังไม่รวมในรายรับเงินบาท`),
-                rootMode === "accounts" && sub === "summary" && budgetView === "overview" && React.createElement(BudgetHome, { onAll: () => openAccountMenu("expense"), accounts, transactions, payments, businesses: props.businesses || [], income: homeTotals.income, expense: homeTotals.expense, all: homeAll, onAllTime: setHomeAll, month: mk, onMonth: m => { setMk(m); props.budgetHomeMonth.current = m; }, expenseRows: homeTotals.rows || expenseCategoryRows, hidden: hideMoney, detailId: homeDetail, onDetail: id => { if (id) leaveTrail(); setHomeDetail(id); }, onManageAccount: setEditAcc, onAddAccount:()=>setEditAcc({id:null,name:"",startBalance:0}), onTransfer: () => { setTxnKind("transfer"); setTxnOpen(true); }, onReorder: ids => setAccounts(list => { const rank = new globalThis.Map(ids.map((id, i) => [id, i])); const rootOf = a => { let cur = a, guard = 0; while (cur && cur.parentAccountId && !rank.has(cur.id) && guard++ < 5) cur = list.find(x => x.id === cur.parentAccountId) || null; return cur && rank.has(cur.id) ? cur.id : null; }; const keyed = list.map((a, i) => ({ a, i, r: rootOf(a) })); const ordered = [...keyed].sort((x, y) => { const rx = x.r == null ? Infinity : rank.get(x.r), ry = y.r == null ? Infinity : rank.get(y.r); return rx - ry || x.i - y.i; }); return ordered.map(x => x.a); }), onAvatar:(id,avatar)=>setAccounts(list=>list.map(a=>a.id===id?{...a,avatar}:a)), onOpenStatement:(account,includeChildren)=>{leaveTrail();setHomeDetail(null);setLedgerFilters({...defaultLedgerFilters,period:"month",month:mk,account,includeChildren});setLedgerPage(0);setSub("transactions");} }),
+                rootMode === "accounts" && sub === "summary" && budgetView === "overview" && React.createElement(BudgetHome, { onAll: () => openAccountMenu("expense"), accounts, transactions, payments, businesses: props.businesses || [], income: homeTotals.income, expense: homeTotals.expense, all: homeAll, onAllTime: setHomeAll, month: mk, onMonth: m => { setMk(m); props.budgetHomeMonth.current = m; }, expenseRows: homeTotals.rows || expenseCategoryRows, hidden: hideMoney, onToggleHidden: toggleHideMoney, detailId: homeDetail, onDetail: id => { if (id) leaveTrail(); setHomeDetail(id); }, onManageAccount: setEditAcc, onAddAccount:()=>setEditAcc({id:null,name:"",startBalance:0}), onTransfer: () => { setTxnKind("transfer"); setTxnOpen(true); }, onReorder: ids => setAccounts(list => { const rank = new globalThis.Map(ids.map((id, i) => [id, i])); const rootOf = a => { let cur = a, guard = 0; while (cur && cur.parentAccountId && !rank.has(cur.id) && guard++ < 5) cur = list.find(x => x.id === cur.parentAccountId) || null; return cur && rank.has(cur.id) ? cur.id : null; }; const keyed = list.map((a, i) => ({ a, i, r: rootOf(a) })); const ordered = [...keyed].sort((x, y) => { const rx = x.r == null ? Infinity : rank.get(x.r), ry = y.r == null ? Infinity : rank.get(y.r); return rx - ry || x.i - y.i; }); return ordered.map(x => x.a); }), onAvatar:(id,avatar)=>setAccounts(list=>list.map(a=>a.id===id?{...a,avatar}:a)), onOpenStatement:(account,includeChildren)=>{leaveTrail();setHomeDetail(null);setLedgerFilters({...defaultLedgerFilters,period:"month",month:mk,account,includeChildren});setLedgerPage(0);setSub("transactions");} }),
                 isHome && React.createElement(AccountShortcuts,{badges:{due:owed.filter(owedLate).length},onSelect:openAccountMenu}),
                 sub==="summary" && ["expense","income"].includes(budgetView) && React.createElement(BudgetCategories, { key: budgetView+mk, side:budgetView, incomeRows: incomeCategoryRows, expenseRows: expenseCategoryRows, setExpenseTargets, month: mk }),
                 sub === "summary" && budgetView === "reports" && (() => {
@@ -19519,6 +19564,61 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             durationMode && React.createElement("div", { className: "text-[10px] mt-1.5 px-1", style: { color: T.muted } }, compactLabels ? `จบเวลา ${addDurationToTime(startTime, duration)} น.` : `ระบบคำนวณเวลาจบให้อัตโนมัติ: ${addDurationToTime(startTime, duration)}`));
     }
     const SaveBtn = ({ disabled, onClick, children }) => React.createElement("button", { type:"button", disabled, onClick, className:"form-save w-full active:scale-[.98]" }, children);
+    /* ---------- ตำแหน่ง Popup ทั้งแอพ: ตัวเลือกสั้นขึ้นใกล้ปุ่มที่กด นอกนั้นขึ้นกลางจอ ---------- */
+    let popPress = null;
+    window.addEventListener("click", e => {
+        const el = e.target?.closest?.("button,a,label,summary,[role=button],input,select");
+        popPress = el ? { el, rect: el.getBoundingClientRect(), at: Date.now() } : null;
+    }, true);
+    const POP_GAP = 10, POP_EDGE = 12;
+    function placePopup(box, press, near, width, side) {
+        const back = box.parentElement;
+        if (!back) return side;
+        const frame = back.getBoundingClientRect(), pad = getComputedStyle(back), vv = window.visualViewport;
+        const keyboard = !!vv && (vv.scale || 1) < 1.05 && frame.height - vv.height > 120;
+        const top = Math.max(parseFloat(pad.paddingTop) || 0, keyboard ? vv.offsetTop + POP_EDGE : 0);
+        const bottom = keyboard ? Math.min(frame.height, vv.offsetTop + vv.height) - POP_EDGE : frame.height - (parseFloat(pad.paddingBottom) || 0);
+        const w = Math.min(width, frame.width - POP_EDGE * 2), room = Math.max(120, bottom - top), put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value, "important"); };
+        put("width", w + "px"); put("max-height", Math.round(near && !keyboard ? Math.min(room, frame.height * .82) : room) + "px");
+        const h = Math.min(box.offsetHeight, room), clamp = (value, low, high) => Math.max(low, Math.min(value, high));
+        let left = (frame.width - w) / 2, y = top + (room - h) / 2, arrow = null, next = null;
+        if (near && press && h <= room * .8) {
+            const r = press.rect, mid = r.left + r.width / 2, below = bottom - (r.bottom + POP_GAP), above = r.top - POP_GAP - top;
+            left = clamp(mid - w / 2, POP_EDGE, frame.width - w - POP_EDGE);
+            next = side === "up" && h <= above ? "up" : h <= below ? "down" : h <= above ? "up" : null;
+            y = next === "down" ? r.bottom + POP_GAP : next === "up" ? r.top - POP_GAP - h : clamp(r.bottom + POP_GAP, top, bottom - h);
+            const tip = clamp(mid, left + 32, left + w - 32);
+            if (next && Math.abs(tip - mid) <= Math.max(12, r.width / 2)) arrow = { x: tip - 10, y: next === "down" ? y - 8 : y + h - 1, up: next === "up" };
+            box.style.transformOrigin = (mid - left) + "px " + (next === "up" ? "100%" : "0");
+        }
+        put("left", Math.round(left) + "px"); put("top", Math.round(y) + "px");
+        const mark = back.querySelector(":scope>.pop-tip");
+        if (mark) { mark.style.display = arrow ? "block" : "none"; if (arrow) { mark.style.left = Math.round(arrow.x) + "px"; mark.style.top = Math.round(arrow.y) + "px"; mark.classList.toggle("up", arrow.up); } }
+        return next || side;
+    }
+    /* near: true = ใกล้ปุ่ม, false = กลางจอ, null = ไม่ยุ่ง (หน้าเต็มจอ) */
+    function usePopupPlace(box, open, near, width) {
+        React.useLayoutEffect(() => {
+            const el = box.current;
+            if (!open || near === null || !el) return;
+            const press = popPress && Date.now() - popPress.at < 1500 && popPress.el.isConnected ? popPress : null;
+            let side = null;
+            const place = () => { side = placePopup(el, press, near, width, side); };
+            const settle = () => {
+                place();
+                const active = document.activeElement, scroller = active && el.contains(active) && active.closest("[data-sheet-body],[data-picker-scroll],.en-pop>section");
+                if (!scroller || !active.matches("input,textarea,select")) return;
+                const a = active.getBoundingClientRect(), s = scroller.getBoundingClientRect();
+                if (a.bottom > s.bottom - 12) scroller.scrollTop += a.bottom - s.bottom + 12; else if (a.top < s.top + 12) scroller.scrollTop -= s.top + 12 - a.top;
+            };
+            place();
+            const watch = window.ResizeObserver ? new window.ResizeObserver(place) : null, vv = window.visualViewport;
+            watch?.observe(el);
+            window.addEventListener("resize", place); vv?.addEventListener("resize", settle); vv?.addEventListener("scroll", place);
+            return () => { watch?.disconnect(); window.removeEventListener("resize", place); vv?.removeEventListener("resize", settle); vv?.removeEventListener("scroll", place); };
+        }, [open]);
+    }
+    const PopTip = () => React.createElement("i", { className: "pop-tip", "aria-hidden": true });
     let modalScrollLocks = 0;
     let restorePageScroll;
     function useModalScrollLock(open) {
@@ -19550,15 +19650,18 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             };
         }, [open]);
     }
-    function Sheet({ title, onClose, children, footer, full = false, onBack = null, header = null }) {
+    function Sheet({ title, onClose, children, footer, full = false, onBack = null, header = null, near = false, width = 420 }) {
+        const box = React.useRef(null);
         useModalScrollLock(true);
+        usePopupPlace(box, true, full ? null : near, width);
         const body = [], actions = [];
         React.Children.toArray(children).forEach(child => {
             if (child.type === SaveBtn || child.props?.["data-sheet-actions"]) actions.push(child);
             else body.push(child);
         });
-        return ReactDOM.createPortal(React.createElement("div", { "data-sheet-backdrop": true, className: "fixed inset-0 z-40 flex items-end justify-center" + (full ? " sheet-full" : ""), style: { background: "rgba(0,0,0,.72)", padding: "calc(env(safe-area-inset-top) + 14px) 12px max(8px, env(safe-area-inset-bottom))" }, onClick: e => { e.stopPropagation(); if (!full) onClose(); } },
-            React.createElement("section", { "data-sheet-panel": true, role:"dialog", "aria-modal":true, "aria-label":title, className: "rounded-t-3xl", style: { width: "min(100%, 432px)", maxWidth: "100%", background: T.surf, border: `1px solid ${T.border}` }, onClick: e => e.stopPropagation() },
+        return ReactDOM.createPortal(React.createElement("div", { "data-sheet-backdrop": true, className: "fixed inset-0 z-40 flex items-end justify-center" + (full ? " sheet-full" : " pop-bk"), style: { background: "rgba(0,0,0,.72)", padding: "calc(env(safe-area-inset-top) + 14px) 12px max(8px, env(safe-area-inset-bottom))" }, onClick: e => { e.stopPropagation(); if (!full) onClose(); } },
+            !full && React.createElement(PopTip),
+            React.createElement("section", { ref: box, "data-sheet-panel": true, role:"dialog", "aria-modal":true, "aria-label":title, className: full ? "rounded-t-3xl" : "pop-box", style: { width: "min(100%, 432px)", maxWidth: "100%", background: T.surf, border: `1px solid ${T.border}` }, onClick: e => e.stopPropagation() },
                 header || React.createElement("div", { "data-sheet-header": true, className: "flex items-center justify-between", style:{background:T.surf} },
                     onBack && React.createElement("button", { type:"button", "aria-label":"กลับ", onClick: onBack, className: "rounded-full flex items-center justify-center", style: { background: T.surf2 } }, React.createElement(ChevronLeft, { size: 20 })),
                     React.createElement("h3", { className: "font-bold text-lg" }, title),
