@@ -1983,7 +1983,7 @@ html.tb-on .sa-table-head,html.tb-on #root [style*="position: sticky"][style*="t
 .en-sg button+button{box-shadow:inset 0 1px var(--sage-line)}.en-sg button[aria-selected=true]{background:var(--sage-soft)}
 .en-sg button svg{flex:none;color:var(--sage-secondary)}.en-sg button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .en-sg>i{position:absolute;top:6px;right:5px;width:4px;border-radius:9px;background:#CF9A85;pointer-events:none}
-.sg-pop{position:fixed;z-index:140}.sg-pop.up{transform:translateY(-100%)}.sg-pop .en-sg,.sg-abs .en-sg{margin:0}
+.sg-pop{position:absolute;z-index:140}.sg-pop.up{transform:translateY(-100%)}.sg-pop .en-sg,.sg-abs .en-sg{margin:0}
 .sg-abs{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30}
 /* ── Round 28: ไอคอนขนาดเดียวทั้งแอพ 28px + หน้าเพิ่มงานแบบหน้าบันทึก ── */
 .app-icon,.st-row>.app-icon,.en-types .app-icon,.en-cats .app-icon,.en-ret .app-icon,.bz-chips .app-icon,.bz-li .app-icon,.ow-it>.app-icon,.ow-multi .app-icon,.en-rc .app-icon,.ow-row>.app-icon,.en-job .app-icon,.td-nowtop .app-icon,.bq-page .bz-chips .app-icon,.bq-li .app-icon,.bq-page .bq-entries .bz-li .app-icon,.sd-day .st-row>.app-icon,.sd-day .ah-recent .app-icon,.ah-tiles .app-icon,.ah-all .app-icon,.en-tl .app-icon,.en-bn .app-icon,.td-nm .app-icon,.td-dhead .app-icon{width:28px;height:28px;flex:none}
@@ -2066,6 +2066,8 @@ html.tb-on:has(.pop-bk) .top-edge{z-index:130;animation:pop-dim .16s ease-out}
 html.tb-on:has(.pop-bk) .top-edge.pg{background:#99918C}html.tb-on:has(.pop-bk) .top-edge.td{background:#966D5C}html.tb-on:has(.pop-bk) .top-edge.ah{background:#967769}html.tb-on:has(.pop-bk) .top-edge.ac{background:color-mix(in srgb,var(--acs-top,#FAF7F2) 54%,#281A14)}
 html.tb-on:has(.pop-bk):has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.pop-bk):has(.sheet-full) .top-edge.pg{display:block!important}
 @media(min-width:561px){html.tb-on:has(.pop-bk) .top-edge{display:none!important}}
+/* ── Round 34: หน้าเต็มจอใช้แถบเวลาสีครีม ── */
+html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.sheet-full) .top-edge.pg{display:block!important}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -12279,12 +12281,17 @@ if (["pending", "error", "conflict"].includes(cloudState))
             }[key];
             return cache.current[key] = make ? uniqueNames(make()) : [];
         };
+        /* กล่องอยู่ในชั้นเดียวกับช่องที่พิมพ์ และวัดเทียบกับชั้นนั้น คีย์บอร์ด iPhone ดันหน้าจอเท่าไหร่ก็ขยับไปด้วยกัน */
         const place = input => {
-            const r = input.getBoundingClientRect(), vv = window.visualViewport, top = vv ? vv.offsetTop : 0, bottom = top + (vv ? vv.height : window.innerHeight);
-            if (!r.width || r.bottom < top || r.top > bottom) return null;
+            const sheet = input.closest("[data-sheet-backdrop],.pop-bk"), host = sheet || input.closest(".app-shell") || document.body;
+            const r = input.getBoundingClientRect(), base = host.getBoundingClientRect(), shift = sheet ? base.top : 0, vv = window.visualViewport;
+            const top = vv ? Math.max(vv.offsetTop, sheet ? vv.pageTop : 0) : 0, bottom = top + (vv ? vv.height : window.innerHeight), y = r.top - shift, end = r.bottom - shift;
+            const scroller = input.closest("[data-sheet-body],.en-pop>section")?.getBoundingClientRect();
+            if (!r.width || (scroller ? r.bottom < scroller.top || r.top > scroller.bottom : end < top || y > bottom)) return null;
             const width = Math.min(Math.max(r.width, 230), window.innerWidth - 16);
-            return { left: Math.max(8, Math.min(r.left, window.innerWidth - width - 8)), width, top: r.top, bottom: r.bottom, roomDown: bottom - r.bottom, roomUp: r.top - top };
+            return { host, left: Math.round(Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) - base.left), width: Math.round(width), top: Math.round(r.top - base.top), bottom: Math.round(r.bottom - base.top), roomDown: Math.round(bottom - end), roomUp: Math.round(y - top) };
         };
+        const samePlace = (a, b) => a.host === b.host && ["left", "width", "top", "bottom", "roomDown", "roomUp"].every(key => a[key] === b[key]);
         const close = () => { setOpen(null); setActive(-1); };
         const refresh = input => {
             const names = suggestNames(read(input.dataset.sg), input.value), at = names.length ? place(input) : null;
@@ -12294,7 +12301,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             const input = live.current.open?.input; if (!input) return;
             skip.current = true; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, name); input.dispatchEvent(new Event("input", { bubbles: true })); skip.current = false; close();
         };
-        live.current = { open, active, refresh, pick, close, place };
+        live.current = { ...live.current, open, active, refresh, pick, close, place };
         useEffect(() => {
             const mine = e => e.target instanceof HTMLInputElement && e.target.dataset.sg;
             const typed = e => { if (mine(e) && !skip.current && document.activeElement === e.target) live.current.refresh(e.target); };
@@ -12307,15 +12314,23 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 else if (e.key === "Escape") { e.stopPropagation(); live.current.close(); }
                 else if (e.key === "Enter") live.current.close();
             };
-            const move = e => { if (e?.target?.closest?.(".sg-pop")) return; const now = live.current.open; if (now) setOpen(current => { if (!current) return current; const at = current.input.isConnected && live.current.place(current.input); return at ? { ...current, at } : null; }); };
+            const move = e => { if (e?.target?.closest?.(".sg-pop")) return; const now = live.current.open; if (now) setOpen(current => { if (!current) return current; const at = current.input.isConnected && live.current.place(current.input); return !at ? null : samePlace(at, current.at) ? current : { ...current, at }; }); };
+            live.current.move = move;
             const list = [[document, "input", typed], [document, "focusout", out], [document, "pointerdown", down], [document, "keydown", key], [document, "scroll", move], [window, "resize", move]];
             list.forEach(([on, name, run]) => on.addEventListener(name, run, true));
             const vv = window.visualViewport; vv?.addEventListener("resize", move); vv?.addEventListener("scroll", move);
             return () => { list.forEach(([on, name, run]) => on.removeEventListener(name, run, true)); vv?.removeEventListener("resize", move); vv?.removeEventListener("scroll", move); };
         }, []);
+        /* ระหว่างที่กล่องเปิด ตามช่องทุกเฟรม เพราะ iPhone เลื่อนจอทีหลังโดยไม่แจ้งเสมอไป */
+        const showing = !!open;
+        useEffect(() => {
+            if (!showing) return;
+            let frame = requestAnimationFrame(function follow() { live.current.move?.(); frame = requestAnimationFrame(follow); });
+            return () => cancelAnimationFrame(frame);
+        }, [showing]);
         if (!open) return null;
         const need = Math.min(open.names.length, 4) * 44 + 14, up = open.at.roomDown < need && open.at.roomUp > open.at.roomDown;
-        return ReactDOM.createPortal(h("div", { className: "sg-pop" + (up ? " up" : ""), style: { left: open.at.left, width: open.at.width, top: up ? open.at.top - 6 : open.at.bottom + 6 } }, h(SuggestBox, { id, names: open.names, active, query: open.query, onPick: pick })), document.body);
+        return ReactDOM.createPortal(h("div", { className: "sg-pop" + (up ? " up" : ""), style: { left: open.at.left, width: open.at.width, top: up ? open.at.top - 6 : open.at.bottom + 6 } }, h(SuggestBox, { id, names: open.names, active, query: open.query, onPick: pick })), open.at.host);
     }
     function ExpensePresetPicker({ presets = [], value, onPick, onAddPreset, onUpdatePreset, onReorder, onRenamePreset, onDeletePreset, onUseRecent, hasRecent = false, smartSaved = false, rememberAmount = false, onRememberAmountChange, title = "รายการ", recentTitles = [], placeholder = "เช่น ค่าอาหาร / ดอกเบี้ย", part = "" }) {
         const [reorderOpen, setReorderOpen] = useState(false);
@@ -19654,6 +19669,11 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         const box = React.useRef(null);
         useModalScrollLock(true);
         usePopupPlace(box, true, full ? null : near, width);
+        React.useLayoutEffect(() => {
+            const meta = full && document.querySelector('meta[name="theme-color"]'); if (!meta) return;
+            const old = meta.getAttribute("content"); meta.setAttribute("content", "#FAF7F2");
+            return () => meta.setAttribute("content", old);
+        }, []);
         const body = [], actions = [];
         React.Children.toArray(children).forEach(child => {
             if (child.type === SaveBtn || child.props?.["data-sheet-actions"]) actions.push(child);
