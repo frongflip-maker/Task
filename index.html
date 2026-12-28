@@ -1927,6 +1927,45 @@ i.ap-of{background:#F3E2D8}
 .en-hero.zero strong{color:#B9AFA6!important}
 .en-chs{flex-wrap:nowrap}.en-ch{flex:0 0 auto}.en-ch.ac{flex:0 1 auto;min-width:0;max-width:200px}
 @media(max-width:360px){.en-ch{padding-inline:10px;font-size:13.5px;gap:5px}}
+
+/* ── Round 19: ให้เห็นว่ากำลังกรอกช่องไหน ── */
+@keyframes en-blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.en-caret{display:inline-block;flex:none;width:3px;height:.86em;border-radius:2px;background:var(--sage-brand);animation:en-blink 1.05s linear infinite}
+.en-hero .en-caret{align-self:center;margin-left:1px}
+.en-ra .en-caret{width:2px;height:1.05em;margin-left:2px;vertical-align:-.16em}
+input,textarea,select{caret-color:var(--sage-brand)}
+input:where(:not([type=checkbox],[type=radio],[type=range],[type=file])):focus,textarea:focus,select:focus{outline:2px solid var(--sage-brand)!important;outline-offset:-1px;box-shadow:none!important}
+.en-nl input:focus,.en-line input:focus,.en-line select:focus,.en-memo input:focus,.en-ot input:focus{outline:0!important}
+.en-card.en-nl:has(input:focus){box-shadow:inset 0 0 0 2px var(--sage-brand)!important}
+.en-line:focus-within,.en-ot:focus-within:has(input:focus),.en-memo>div:focus-within:has(input:focus){box-shadow:inset 0 -2px 0 var(--sage-brand)}
+.en-line:focus-within>span,.en-memo>div:focus-within>:first-child{color:var(--sage-brand)!important}
+
+/* ── Round 20: กรอบชื่อรายการ แยกรายการย่อย จดต่อ ── */
+.en-body>.en-nl{display:grid;gap:7px;padding:0;background:none}
+.en-nl>.en-fld{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:17px;background:#fff;border:2px solid #CF9A85}
+.en-nl>.en-fld>:first-child{flex:1;min-width:0}
+.en-nl>.en-fld:focus-within{border-color:var(--sage-brand);box-shadow:0 0 0 4px rgba(168,68,42,.15)}
+.en-pt.input [role=listbox]{left:-16px;right:-16px;top:calc(100% + 4px)}
+.en-nl .en-mi{padding:0 14px}
+.en-ln{display:flex!important;align-items:center;justify-content:space-between;gap:8px}.en-ln>:first-child{flex:none!important}
+.en-spl{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px 0 12px;border-radius:99px;background:var(--sage-soft);color:var(--sage-brand);font-size:14.5px;font-weight:650}
+.en-ln .en-mb{color:var(--sage-secondary);font-weight:500;padding-right:4px}
+.en-rn input{background:#fff!important;border:2px solid #CF9A85!important;border-radius:13px}.en-rn input:focus{border-color:var(--sage-brand)!important;outline:0!important;box-shadow:0 0 0 3px rgba(168,68,42,.15)!important}
+.en-lk{padding:10px 0 4px}.en-lk>div{height:8px;border-radius:9px;background:#EFE6DF;overflow:hidden}.en-lk>div i{display:block;height:100%;border-radius:9px;background:var(--sage-brand);transition:width .25s}
+.en-lk>span{display:block;padding-top:5px;text-align:center;font-size:14px;color:var(--sage-secondary)}.en-lk b{color:var(--sage-brand)}
+.en-lk.ok>div i{background:var(--c-in)}.en-lk.ok>span{color:var(--c-in);font-weight:600}.en-lk.over>div i{background:var(--c-out)}.en-lk.over>span,.en-lk.over b{color:var(--c-out);font-weight:600}
+.en-ra small{display:inline-block;width:100%;font-size:11.5px;font-weight:400;line-height:1.2;color:var(--sage-secondary)}
+.sheet-full .txn-footer-actions.two{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr)!important}.sheet-full .txn-footer-actions.one.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.sheet-full .txn-footer-actions .en-next{min-height:54px;border:2px solid var(--sage-brand)!important;border-radius:19px;background:#fff!important;color:var(--sage-brand)!important;font-size:16px;font-weight:650;line-height:1.2;padding:2px 4px}.sheet-full .txn-footer-actions .en-next:disabled{opacity:.4}
+.sheet-full .txn-footer-actions .form-save{padding:4px 8px}
+.en-bt{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-top:2px}
+.en-bn{display:flex;align-items:center;background:#fff;border-radius:19px;padding:0 4px 0 10px}.en-bn .go{flex:1;min-width:0;display:flex;align-items:center;gap:11px;min-height:62px;padding:7px 0;text-align:start;line-height:1.35;color:inherit;opacity:1}
+.en-bn .app-icon{width:36px;height:36px;flex:none}.en-bn span{flex:1;min-width:0}.en-bn span b,.en-bn small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.en-bn span b{font-size:15.5px;font-weight:600}.en-bn small{font-size:12.5px;color:var(--sage-secondary)}
+.en-bn strong{flex:none;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}.en-bn strong.in{color:var(--c-in)}.en-bn strong.out{color:var(--c-out)}
+.en-bn .rm{flex:none;width:42px;min-height:48px;display:grid;place-items:center;color:var(--sage-secondary);font-size:13px;font-weight:700;border-radius:12px}.en-bn .rm.sure{color:#fff;background:var(--c-out);min-height:40px;margin-left:6px}
+.en-bs{display:flex;justify-content:space-between;gap:12px;width:100%;padding:10px 16px;border-radius:19px;background:var(--banner);color:#fff;text-align:start;line-height:1.35}.en-bs span{min-width:0}.en-bs span+span{text-align:end}
+.en-bs small{display:flex;align-items:center;gap:7px;font-size:12.5px;opacity:.9;color:#fff!important}.en-bs span+span small{justify-content:flex-end}.en-bs b{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}.en-dn.up{transform:rotate(225deg);margin-top:3px}
+@media(max-width:360px){.sheet-full .txn-footer-actions .en-next{font-size:14.5px}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -12142,7 +12181,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const [reorderOpen, setReorderOpen] = useState(false);
         const [focused, setFocused] = useState(false);
         const [activeSuggestion, setActiveSuggestion] = useState(-1);
-        const picker = React.useRef(null);
+        const picker = React.useRef(null), downAt = React.useRef(0);
         const listId = React.useId();
         const inputRef=useNativeTextCommit(value,next=>{onPick(next,true);setFocused(true);setActiveSuggestion(-1);});
         useEffect(() => {
@@ -12155,14 +12194,14 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const matches = names.filter(name => query && (name.toLocaleLowerCase("th").includes(query) && name.toLocaleLowerCase("th") !== query));
         const suggestions = [...matches.filter(name => name.toLocaleLowerCase("th").startsWith(query)), ...matches.filter(name => !name.toLocaleLowerCase("th").startsWith(query))].slice(0,6);
         const choose = name => { if(inputRef.current)inputRef.current.value=name; onPick(name); setFocused(false); setActiveSuggestion(-1); };
-        return React.createElement("div", { ref: picker, onBlur: e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) { setFocused(false); setActiveSuggestion(-1); } }, className: part ? "en-pt " + part : undefined, style: part ? undefined : { marginBottom: 14 } },
+        return React.createElement("div", { ref: picker, onPointerDownCapture: () => { downAt.current = Date.now(); }, onBlur: e => { if (e.relatedTarget ? !e.currentTarget.contains(e.relatedTarget) : Date.now() - downAt.current > 500) { setFocused(false); setActiveSuggestion(-1); } }, className: part ? "en-pt " + part : undefined, style: part ? undefined : { marginBottom: 14 } },
             !part && React.createElement(Label, null, "ชื่อรายการ"),
             part !== "presets" && React.createElement("input", { ref:inputRef, "aria-label": "ชื่อรายการ", role: "combobox", "aria-autocomplete": "list", "aria-expanded": focused && suggestions.length > 0, "aria-controls": listId, "aria-activedescendant": focused && activeSuggestion >= 0 && suggestions[activeSuggestion] ? `${listId}-${activeSuggestion}` : undefined,
                 defaultValue:value, onFocus: () => setFocused(true),
                 onKeyDown: e => {
                     if (e.key === "Escape") { setFocused(false); setActiveSuggestion(-1); }
                     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && suggestions.length) { e.preventDefault(); setFocused(true); setActiveSuggestion(i => i < 0 ? (e.key === "ArrowDown" ? 0 : suggestions.length - 1) : (i + (e.key === "ArrowDown" ? 1 : -1) + suggestions.length) % suggestions.length); }
-                    if (e.key === "Enter" && focused && activeSuggestion >= 0 && suggestions[activeSuggestion]) { e.preventDefault(); choose(suggestions[activeSuggestion]); }
+                    if (e.key === "Enter" && !e.nativeEvent.isComposing) { if (focused && activeSuggestion >= 0 && suggestions[activeSuggestion]) { e.preventDefault(); choose(suggestions[activeSuggestion]); } else if (part) { setFocused(false); e.currentTarget.blur(); } }
                 }, placeholder, style: { width: "100%", padding: "11px 12px", borderRadius: 12, background: T.surf2, color: T.text, border: `1px solid ${T.border}`, fontSize: 16, outline: "none" } }),
             focused && suggestions.length > 0 && React.createElement("div", { id: listId, role: "listbox", "aria-label": "ชื่อรายการที่แนะนำ", style: { marginTop: 6, maxHeight: 228, overflowY: "auto", border: `1px solid ${T.border}`, borderRadius: 12, background: T.surf, boxShadow: "0 5px 14px rgba(60,50,35,.08)" } }, suggestions.map((name,index) => React.createElement("button", { key: name, id: `${listId}-${index}`, role: "option", "aria-selected": activeSuggestion === index, type: "button", onPointerDown: e => { e.preventDefault(); choose(name); }, onClick: e => { if(e.detail===0)choose(name); }, style: { display: "flex", alignItems: "center", gap: 9, width: "100%", padding: "11px 12px", textAlign: "left", border: "none", borderTop: index ? `1px solid ${T.border}` : "none", background: activeSuggestion === index ? hex(T.blue,.1) : T.surf, color: T.text, fontSize: 14, touchAction: "manipulation" } }, React.createElement(History, { size: 14, style: { flexShrink: 0, color: T.muted } }), React.createElement("span", { style: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, name)))),
             part !== "input" && (onAddPreset || onReorder) && React.createElement("details", { style: { marginTop: 7, fontSize: 11, color: T.muted } },
@@ -12522,7 +12561,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         return ok;
     };
     
-function EntryRows({ rows, kind, current, onCurrent, onPatch, onAdd, onRemove, sharing, sharingSwitch, others, owners, grossOf = Number, txnCategories, transactions, people, history }) {
+function EntryRows({ lock = 0, gap = 0, auto = [], typing, rows, kind, current, onCurrent, onPatch, onAdd, onRemove, sharing, sharingSwitch, others, owners, grossOf = Number, txnCategories, transactions, people, history }) {
         const h = React.createElement, [pick, setPick] = useState(""), [who, setWho] = useState(""), [mix, setMix] = useState(""), [issue, setIssue] = useState("");
         const names = useMemo(() => entryCategoryNames(kind, "", txnCategories, transactions), [kind, txnCategories, transactions]);
         const mixer = rows.find(row => row.id === mix), picking = rows.find(row => row.id === pick), sharer = rows.find(row => row.id === who), label = row => row.title?.trim() || row.category || `รายการที่ ${rows.indexOf(row) + 1}`;
@@ -12532,18 +12571,21 @@ function EntryRows({ rows, kind, current, onCurrent, onPatch, onAdd, onRemove, s
         const closeMix = () => { if (mixer && othersIssue(mixer.others, grossOf(mixer.amount))) onPatch(mixer.id, { others: undefined }); setMix(""); setIssue(""); };
         const typeTitle = (row, title) => onPatch(row.id, { title, ...(!row.category && history?.titles.includes(title.trim()) ? splitTitlePatch(title, false, history, null, txnCategories[kind]) : {}) });
         const closeWho = () => { if (sharer && shareIssue(sharer.share, sharer.amount)) onPatch(sharer.id, { share: null }); setWho(""); setIssue(""); };
+        const filled = auto.length && rows.find(row => row.id === [...auto].pop() && Number(row.amount) > 0), typed = lock > 0 ? round2(lock - gap - (filled ? Number(filled.amount) : 0)) : 0;
         return h("section", { className: "en-card en-ml" },
+            lock > 0 && h("div", { className: "en-lk" + (gap < 0 ? " over" : gap === 0 && !filled ? " ok" : ""), role: "status" }, h("div", null, h("i", { style: { width: Math.min(100, Math.max(0, typed / lock * 100)) + "%" } })),
+                h("span", null, gap < 0 ? h(React.Fragment, null, "เกินยอดหลัก ", h("b", null, fmtBaht(-gap))) : gap > 0 ? h(React.Fragment, null, "เหลืออีก ", h("b", null, fmtBaht(gap))) : filled ? h(React.Fragment, null, "เหลือ ", h("b", null, fmtBaht(Number(filled.amount))), " เติมให้แล้ว") : `ครบ ${fmtBaht(lock)} ตรงกับ Statement`)),
             history && h("datalist", { id: "en-row-titles" }, history.titles.slice(0, 80).map(title => h("option", { key: title, value: title }))),
             rows.map((row, i) => { const no = `รายการที่ ${i + 1}`; return h("div", { key: row.id, className: "en-rw" + (row.id === current ? " on" : ""), "data-row": row.id },
                 h("button", { type: "button", className: "en-rc" + (row.category ? "" : " no"), "aria-haspopup": "dialog", "aria-label": `หมวดของ${no}: ${row.category || "ยังไม่เลือก"}`, onClick: () => { onCurrent(row.id); setPick(row.id); } }, row.category ? h(AppIcon, { name: categoryIcon(kind, row.category, txnCategories) }) : h("i", { "aria-hidden": true }, "+"), h("small", null, row.category || "หมวด")),
                 h("div", { className: "en-rn" }, h(EntryText, { list: history ? "en-row-titles" : undefined, "aria-label": `ชื่อ${no}`, placeholder: "ชื่อรายการ", value: row.title || "", onFocus: () => onCurrent(row.id), onChange: title => typeTitle(row, title) }),
                     sharing && h("button", { type: "button", className: "en-chip" + (shareActive(row.share) ? " on" : ""), "aria-haspopup": "dialog", onClick: () => { onCurrent(row.id); if (!row.share) onPatch(row.id, { share: newShare("all") }); setWho(row.id); } }, shareText(row.share, row.amount) + " ›"),
                     others && h("button", { type: "button", className: "en-chip" + (row.others?.length ? " on" : ""), "aria-haspopup": "dialog", onClick: () => { onCurrent(row.id); if (!row.others?.length) onPatch(row.id, { others: [newOther()] }); setMix(row.id); } }, (row.others?.length ? "ของฉัน " + fmtBaht(round2(grossOf(row.amount) - othersTotal(row.others))) : "ของฉันทั้งหมด") + " ›")),
-                h("button", { type: "button", className: "en-ra", "aria-label": `ยอดของ${no} ${row.amount || 0} บาท`, onClick: () => onCurrent(row.id, true) }, "฿" + entryAmountText(row.amount)),
+                h("button", { type: "button", className: "en-ra", "aria-label": `ยอดของ${no} ${row.amount || 0} บาท`, onClick: () => onCurrent(row.id, true) }, "฿" + entryAmountText(row.amount), typing && row.id === current && h("i", { className: "en-caret", "aria-hidden": true }), auto.includes(row.id) && Number(row.amount) > 0 && h("small", null, "เติมให้")),
                 h("button", { type: "button", className: "en-rx", "aria-label": `ลบ${no}`, disabled: rows.length < 2, onClick: () => onRemove(row.id) }, h(Trash2, { size: 19 }))); }),
-            h("button", { type: "button", className: "en-add", onClick: onAdd }, "+ เพิ่มรายการ"),
+            h("button", { type: "button", className: "en-add", onClick: onAdd }, "+ เพิ่มรายการย่อย"),
             sharingSwitch,
-            h("div", { className: "en-sum" }, Object.entries(totals).map(([name, value]) => line(name, value)), bill && bill.people.map(person => line("รอคืนจาก " + (person.name || "คนอื่น"), person.amount, "o")), bill && line("ส่วนของฉัน", bill.me, "p"), others !== "tax" && Object.entries(owned).map(([name, value]) => line("ของ " + name, value, "o")), others && others !== "tax" && line("รายได้ของฉัน", round2(rows.reduce((sum, row) => sum + (Number(row.amount) || 0) - othersTotal(row.others), 0)), "g"), line(`รวม ${rows.length} รายการ`, round2(rows.reduce((sum, row) => sum + (Number(row.amount) || 0), 0)))),
+            (bill || others) && h("div", { className: "en-sum" }, Object.entries(totals).map(([name, value]) => line(name, value)), bill && bill.people.map(person => line("รอคืนจาก " + (person.name || "คนอื่น"), person.amount, "o")), bill && line("ส่วนของฉัน", bill.me, "p"), others !== "tax" && Object.entries(owned).map(([name, value]) => line("ของ " + name, value, "o")), others && others !== "tax" && line("รายได้ของฉัน", round2(rows.reduce((sum, row) => sum + (Number(row.amount) || 0) - othersTotal(row.others), 0)), "g"), line(`รวม ${rows.length} รายการ`, round2(rows.reduce((sum, row) => sum + (Number(row.amount) || 0), 0)))),
             picking && h(EntryPopup, { title: "เลือกหมวด", onClose: () => setPick("") }, h("div", { className: "en-cats" }, names.map(name => h("button", { key: name, type: "button", "aria-pressed": name === picking.category, onClick: () => { onPatch(pick, { category: name }); setPick(""); } }, h(AppIcon, { name: categoryIcon(kind, name, txnCategories) }), h("span", null, name), categoryMeta(kind, name, txnCategories).effect === "none" && h("small", null, "ไม่นับ"))))),
             mixer && h(EntryPopup, { title: `แบ่ง ${label(mixer)} ${fmtBaht(grossOf(mixer.amount) || 0)}`, onClose: closeMix, action: h("button", { type: "button", onClick: () => { onPatch(mixer.id, { others: undefined }); setMix(""); setIssue(""); } }, "ของฉันทั้งหมด") },
                 h("div", null, h("div", { className: "en-oh" }, h("span", null, "ของฉัน ", h("b", { className: grossOf(mixer.amount) - othersTotal(mixer.others) < 0 ? "bad" : "good" }, fmtBaht(round2(grossOf(mixer.amount) - othersTotal(mixer.others))))), h(AddPerson, { onClick: () => onPatch(mixer.id, { others: [...(mixer.others || []), newOther()] }) })),
@@ -12942,10 +12984,46 @@ function EntryRows({ rows, kind, current, onCurrent, onPatch, onAdd, onRemove, s
                 h("div", { className: "bq-acts", "data-sheet-actions": true }, h("button", { type: "button", className: "pri wide", onClick: () => { setPlaceOpen(null); props.openBusinessAccount?.((place.parent || place.account).id); } }, "เปิดในหน้าบัญชี"))),
             form === "edit" && business && h(BusinessForm, { initial: business, businesses, capital: opening, onClose: () => setForm(""), onSave: (details, amount) => { if (business.id === "studio") { updateCapital(amount); saveBusiness({ id: business.id, ...details }); } else saveBusiness({ id: business.id, ...details, openingCapital: amount }); setForm(""); }, onArchive: () => { saveBusiness({ id: business.id, archived: true }); setForm(""); } }),
             (form === "new" || (form === "money" && business)) && h(BusinessMoneyForm, { key: form, business: form === "money" ? business : null, businesses, accounts, transactions, payments, archived: businesses.filter(b => b.archived), onRestore: id => { saveBusiness({ id, archived: false }); choose(id); setForm(""); }, onSubmit: submitMoney, onClose: () => setForm("") }),
-            txn?.kind && h(TxnModal, { ...modal, initialKind: txn.kind, initialAccountId: cloudIds[0] || "", initialBusinessId: business?.id || "", onForwardTransaction: updateTxn, onClose: () => setTxn(null), onSave: list => { list.forEach(addTxn); setTxn(null); } }),
+            txn?.kind && h(EntrySession, { ...modal, addTxn, updateTxn, delTxn: props.delTxn, initialKind: txn.kind, initialAccountId: cloudIds[0] || "", initialBusinessId: business?.id || "", onForwardTransaction: updateTxn, onClose: () => setTxn(null) }),
             txn?.edit && h(TxnModal, { ...modal, initial: txn.edit, onClose: () => setTxn(null), onSave: list => { const saved = applyEditedTransactionList(txn.edit.id, list, updateTxn, addTxn); if (saved) setTxn(null); return saved; } }));
     }
     
+/* ปุ่มบันทึก และปุ่มบันทึกแล้วจดรายการถัดไป */
+    const EntrySaveBtns = ({ disabled, onClick, canNext, allDone, onDone, mark, children }) => React.createElement(React.Fragment, null,
+        canNext && React.createElement("button", { type: "button", className: "en-next", disabled, onClick: () => { mark(true); onClick(); } }, "บันทึก + จดต่อ"),
+        allDone ? React.createElement("button", { type: "button", className: "form-save", onClick: onDone }, "เสร็จ") : React.createElement("button", { type: "button", className: "form-save", disabled, onClick: () => { mark(false); onClick(); } }, children));
+    /* แบนเนอร์สรุปรายการที่เพิ่งจดในรอบนี้ */
+    function EntryBatch({ items, onEdit, onDelete, accounts, transactions, payments, incomeSources, txnCategories, accountId }) {
+        const h = React.createElement, [open, setOpen] = useState(false), [sure, setSure] = useState("");
+        const nameOf = id => accounts.find(a => a.id === id)?.name || "บัญชี", account = accounts.find(a => a.id === accountId);
+        const left = account ? `${account.name} เหลือ ${moneyIn(accountParent(account, accounts) ? nativeAccountBalance(account, transactions, payments) : accountDisplayBalance(account, accounts, transactions, payments), accountCurrency(account))}` : "";
+        const rows = items.map(({ type, raw }) => {
+            if (type === "payment") { const source = incomeSources.find(item => item.id === raw.incomeSourceId), many = (raw.allocations || []).filter(item => item.role !== "pass_through").length; return { id: raw.id, type, raw, sign: 1, amount: Number(raw.amount) || 0, icon: categoryIcon("income", source?.category || "Work", txnCategories), title: source?.title || "รับเงิน", sub: [many > 1 ? `แยก ${many} รายการย่อย` : source?.category, nameOf(raw.accountId)], date: raw.date }; }
+            const move = raw.kind === "transfer";
+            return { id: raw.id, type, raw, sign: move ? 0 : raw.kind === "in" ? 1 : -1, amount: Number(raw.accountAmount ?? raw.amount) || 0, icon: move ? "t_move" : transactionIcon({ dir: raw.kind, raw }), title: raw.title || raw.category || "รายการ", sub: move ? [`${nameOf(raw.fromAccountId)} → ${nameOf(raw.toAccountId)}`] : [raw.splits?.length > 1 ? `แยก ${raw.splits.length} รายการย่อย` : raw.category !== raw.title && raw.category, nameOf(raw.accountId)], date: raw.date };
+        });
+        const money = row => (row.sign > 0 ? "+" : row.sign < 0 ? "−" : "") + fmtBaht(row.amount), net = round2(rows.reduce((sum, row) => sum + row.sign * row.amount, 0));
+        const card = row => h("div", { key: row.id, className: "en-bn" },
+            h("button", { type: "button", className: "go", disabled: row.type === "payment", "aria-label": `${row.title} ${money(row)}${row.type === "payment" ? "" : " แตะเพื่อแก้"}`, onClick: () => onEdit(row.raw) }, h(AppIcon, { name: row.icon }), h("span", null, h("b", null, row.title), h("small", null, [...row.sub, row.date !== TK && shortDate(row.date)].filter(Boolean).join(" · ")), rows.length === 1 && left && h("small", null, left)), h("strong", { className: row.sign > 0 ? "in" : row.sign < 0 ? "out" : undefined }, money(row))),
+            row.type !== "payment" && h("button", { type: "button", className: "rm" + (sure === row.id ? " sure" : ""), "aria-label": sure === row.id ? "แตะอีกครั้งเพื่อลบ " + row.title : "ลบ " + row.title, onBlur: () => setSure(""), onClick: () => { if (sure !== row.id) return setSure(row.id); setSure(""); onDelete(row); } }, sure === row.id ? "ลบ?" : h(Trash2, { size: 18 })));
+        if (rows.length === 1) return h("div", { className: "en-bt", role: "status" }, card(rows[0]));
+        return h("div", { className: "en-bt" },
+            h("button", { type: "button", className: "en-bs", "aria-expanded": open, onClick: () => setOpen(on => !on) }, h("span", null, h("small", null, `จดแล้ว ${rows.length} รายการ`, h("i", { className: "en-dn" + (open ? " up" : ""), "aria-hidden": true })), h("b", null, (net > 0 ? "+" : net < 0 ? "−" : "") + fmtBaht(Math.abs(net)))), left && h("span", null, h("small", null, left.split(" เหลือ ")[0] + " เหลือ"), h("b", null, left.split(" เหลือ ").slice(1).join("")))),
+            open && rows.map(card));
+    }
+    /* จดหลายรายการต่อกัน แต่ละรายการลงบัญชีทันทีและเป็นคนละบรรทัดใน Statement */
+    function EntrySession({ addTxn, updateTxn, delTxn, ...modal }) {
+        const h = React.createElement, transactions = modal.transactions || [], payments = modal.payments || [];
+        const start = React.useRef(null); if (!start.current) start.current = { at: new Date(Date.now() - 2000).toISOString(), t: new Set(transactions.map(row => row.id)), p: new Set(payments.map(row => row.id)) };
+        const [round, setRound] = useState({ n: 0, carry: null }), [edit, setEdit] = useState(null);
+        const go = carry => setRound(current => ({ n: current.n + 1, carry }));
+        const items = round.n === 0 ? [] : [...transactions.filter(row => !start.current.t.has(row.id) && !row.investmentFeeFor && String(row.createdAt || "") >= start.current.at).map(raw => ({ type: "txn", raw })), ...payments.filter(row => !start.current.p.has(row.id)).map(raw => ({ type: "payment", raw }))].sort((a, b) => String(a.raw.createdAt || "").localeCompare(String(b.raw.createdAt || "")));
+        return h(React.Fragment, null,
+            h(TxnModal, { ...modal, key: "new" + round.n, carry: round.carry, initialKind: round.carry?.kind || modal.initialKind, initialIncomeSourceId: round.n ? "" : modal.initialIncomeSourceId, onNext: go,
+                batch: { items, onEdit: setEdit, onDelete: row => row.type === "payment" ? modal.onDeleteIncomeSourcePayment?.(row.id) : delTxn(row.id) },
+                onSave: (list, carry) => { if (!list.map(row => addTxn(row)).every(result => result !== false)) return false; if (carry) go(carry); else modal.onClose(); return true; } }),
+            edit && h(TxnModal, { ...modal, key: "edit" + edit.id, initial: edit, initialIncomeSourceId: "", onClose: () => setEdit(null), onSave: list => { const saved = applyEditedTransactionList(edit.id, list, updateTxn, addTxn); if (saved) setEdit(null); return saved; } }));
+    }
 function TxnModal({
       initialAccountId = "", initialBusinessId = "",
       onClose,
@@ -12982,6 +13060,7 @@ function TxnModal({
       onSavePaidStudioBookingIncome = null,
       onSaveManualIncome = null,
       initialKind = "out",
+      carry = null, batch = null, onNext = null,
     }) {
       const [expensePocket,setExpensePocket]=useState(initial?.businessId && initial.businessId!=="studio" ? Number(initial.businessAmount)<Number(initial.amount)-.009?"mixed":"studio" : initial?.pocketSplit ? Number(initial.pocketSplit.studio)===0?"personal":Number(initial.pocketSplit.personal)===0?"studio":"mixed" : initial?.studioExpense||studioMode?"studio":"personal");
 const [ownerBusiness,setOwnerBusiness]=useState(initial?.kind==="out"&&initial.businessId || (studioMode||initial?.studioExpense?"studio":initialBusinessId||businessRegistry.find(b=>!b.archived)?.id||"studio"));
@@ -13059,6 +13138,7 @@ const [cloudOn,setCloudOn]=useState(fundingDraft.length>0);
               share: entryShareOf(initial), mix: false, owedShareId: duplicateMode ? "" : initial.owedShareId || "",
               splitExpense: Array.isArray(initial.splits) && initial.splits.length > 0,
               splits: entrySplitsOf(initial),
+              lockTotal: Array.isArray(initial.splits) && initial.splits.length > 0 ? String(initial.amount || "") : "", autoRows: [],
               sharedIncome:
                 Array.isArray(initial.recipientSplits) &&
                 initial.recipientSplits.length > 0,
@@ -13083,16 +13163,16 @@ const [cloudOn,setCloudOn]=useState(fundingDraft.length>0);
               studioService: "room",
               amount: initialIncomeSourceId ? String(incomeSourceRemainingAmount(incomeSources.find(source => source.id === initialIncomeSourceId), payments) || "") : "",
               kind: initialIncomeSourceId ? "in" : initialKind,
-              date: TK,
-              accountId: accounts.find(a => a.id === initialAccountId)?.id || defaultEntryAccount(accounts, studioMode)?.id || null, payerType: "", wht: false, whtRate: 3, whtBase: "net", whtCert: false, whtShare: "me",
-              category: initialIncomeSourceId ? normalizeIncomeCategory(incomeSources.find(source => source.id === initialIncomeSourceId)?.category || "Work") : studioMode ? "Studio" : initialKind === "in" ? "Work" : "",
+              date: carry?.date || TK,
+              accountId: accounts.find(a => a.id === (carry?.accountId || initialAccountId))?.id || defaultEntryAccount(accounts, studioMode)?.id || null, payerType: "", wht: false, whtRate: 3, whtBase: "net", whtCert: false, whtShare: "me",
+              category: initialIncomeSourceId ? normalizeIncomeCategory(incomeSources.find(source => source.id === initialIncomeSourceId)?.category || "Work") : studioMode ? "Studio" : initialKind === "in" && !carry ? "Work" : "",
               taxable: true,
               payer: initialIncomeSourceId ? (incomeSources.find(source => source.id === initialIncomeSourceId)?.customerName || "") : "",
               moneyType: "work_income",
               reconcileStatus: "unchecked",
               note: "",
-              fromAccountId: defaultEntryAccount(accounts)?.id || null,
-              toAccountId: accounts.find(a => !a.archived && a.id !== defaultEntryAccount(accounts)?.id)?.id || accounts[0]?.id || null,
+              fromAccountId: carry?.fromAccountId || defaultEntryAccount(accounts)?.id || null,
+              toAccountId: carry?.toAccountId || accounts.find(a => !a.archived && a.id !== defaultEntryAccount(accounts)?.id)?.id || accounts[0]?.id || null,
               transferNote: "",
               transferPurpose: "general",
               sharedExpense: false,
@@ -13100,7 +13180,7 @@ const [cloudOn,setCloudOn]=useState(fundingDraft.length>0);
               reimbursableAmount: "",
               owedBy: "",
               linkedExpenseId: "",
-              share: newShare("all"), mix: false, owedShareId: "", splitExpense: false, splits: [], sharedIncome: false, recipientSplits: [],
+              share: newShare("all"), mix: false, owedShareId: "", splitExpense: false, splits: [], lockTotal: "", autoRows: [], sharedIncome: false, recipientSplits: [],
             },
       );
       const sourceByInitialId = incomeSources.find(source => source.id === effectiveInitialIncomeSourceId) || null;
@@ -13564,8 +13644,9 @@ const pocketValid = !pocketError;
         const missing = names.filter(name => name && !AUTO_CATEGORIES.includes(name) && !(txnCategories[key] || []).includes(name) && !CORE_INCOME_CATEGORIES.includes(name));
         if (missing.length) setTxnCategories(current => ({ ...current, [key]: [...new Set([...(current[key] || []), ...missing])] }));
       };
-      const onSave = rows => { const result = saveTransactions(rows); if (result !== false) { keepUsedCategories(); clearDraft(); } return result; };
-      const closeAfterSave = () => { keepUsedCategories(); clearDraft(); onClose(); };
+      const carryOn = () => ({ kind: f.kind, date: f.date, accountId: f.accountId, fromAccountId: f.fromAccountId, toAccountId: f.toAccountId });
+      const onSave = rows => { const result = saveTransactions(rows, nextRef.current ? carryOn() : null); if (result !== false) { keepUsedCategories(); clearDraft(); } return result; };
+      const closeAfterSave = () => { keepUsedCategories(); clearDraft(); if (nextRef.current && onNext) onNext(carryOn()); else onClose(); };
       const saveDraft = () => {
         const value = {version:1, savedAt:new Date().toISOString(), f, linkedIncomeSourceId, linkedPaymentType, linkedAllocations, splitAccounts,
           studioBookingForm, expensePocket, studioPart, ownerBusiness, incomeOwner, transferPocket, transferOnward, onwardAccountId, onwardNote, advancedOpen, fundingDraft, cloudOn, pocketTouched};
@@ -13633,7 +13714,8 @@ const pocketValid = !pocketError;
         );
       const [forwardOpen, setForwardOpen] = useState(false);
       const [padOpen, setPadOpen] = useState(() => !editMode && !paymentEditMode);
-      const [moreOpen, setMoreOpen] = useState(false), [typeOpen, setTypeOpen] = useState(false);
+      const [moreOpen, setMoreOpen] = useState(false), [typeOpen, setTypeOpen] = useState(false), [padTotal, setPadTotal] = useState(false);
+      const nextRef = React.useRef(false);
       const [calcText, setCalcText] = useState("");
       const [returnMore, setReturnMore] = useState(4);
       const [rowId, setRowId] = useState("");
@@ -13825,33 +13907,44 @@ const pocketValid = !pocketError;
       const multi = multiOut || multiIn;
       const entryRows = multiOut ? f.splits : multiIn ? linkedAllocations.map(allocation => ({ ...allocation, title: allocation.title || "" })) : [];
       const activeRow = entryRows.find(row => row.id === rowId) || entryRows[0];
-      const writeRows = make => {
-        const next = make(entryRows), amount = next.length ? String(round2(next.reduce((sum, row) => sum + (Number(row.amount) || 0), 0))) : "";
-        if (multiOut) setF(current => ({ ...current, splits: next, amount }));
-        else { setLinkedAllocations(next); setF(current => ({ ...current, amount, category: next[0]?.category || current.category })); }
+      /* ยอดหลัก = ยอดใน Statement ล็อกไว้ แถวใน autoRows เติมยอดที่เหลือให้เอง (งานค้างรับยังรวมยอดจากแถวตามเดิม) */
+      const lockable = multi && !linkedIncomeSource, lockValue = lockable ? Number(f.lockTotal) || 0 : 0;
+      const autoRows = (f.autoRows || []).filter(id => entryRows.some(row => row.id === id)), rowsTotal = round2(entryRows.reduce((sum, row) => sum + (Number(row.amount) || 0), 0)), rowsGap = lockValue > 0 ? round2(lockValue - rowsTotal) : 0;
+      const writeRows = (make, auto = autoRows, lock = linkedIncomeSource ? "" : f.lockTotal) => {
+        let next = make(entryRows); const total = Number(lock) || 0;
+        if (total > 0 && next.length === 1) { next = [{ ...next[0], amount: String(total) }]; auto = []; }
+        else if (total > 0) {
+          const fill = [...next].reverse().find(row => auto.includes(row.id));
+          if (fill) { const rest = round2(total - next.reduce((sum, row) => sum + (row.id === fill.id ? 0 : Number(row.amount) || 0), 0)); next = next.map(row => row.id === fill.id ? { ...row, amount: rest > 0 ? String(rest) : "" } : row); }
+        }
+        const amount = total > 0 ? String(lock) : next.length ? String(round2(next.reduce((sum, row) => sum + (Number(row.amount) || 0), 0))) : "";
+        if (multiOut) setF(current => ({ ...current, splits: next, amount, lockTotal: lock, autoRows: auto }));
+        else { setLinkedAllocations(next); setF(current => ({ ...current, amount, lockTotal: lock, autoRows: auto, category: next[0]?.category || current.category })); }
       };
       const showRow = id => setTimeout(() => document.querySelector(`[data-row="${id}"]`)?.scrollIntoView({ block: "center" }), 60);
       const setMulti = on => {
         setCalcText("");
         if (f.kind === "out") {
           if (on === multiOut) return;
-          const first = { id: uid(), title: f.title || "", category: f.category || "", amount: f.amount || "", share: f.sharedExpense ? f.share : null }, second = { id: uid(), title: "", category: "", amount: "", share: null };
-          setRowId(Number(f.amount) > 0 ? second.id : first.id);
-          setF(current => on ? { ...current, title: "", splitExpense: true, splits: [first, second] } : { ...current, splitExpense: false, mix: false, splits: [], title: current.title || current.splits[0]?.title || "", category: current.splits[0]?.category || current.category, share: current.splits.find(split => shareActive(split.share))?.share || newShare("all") });
+          const first = { id: uid(), title: f.title || "", category: f.category || "", amount: "", share: f.sharedExpense ? f.share : null }, lock = Number(f.amount) > 0 ? String(f.amount) : "", second = { id: uid(), title: "", category: "", amount: lock, share: null };
+          setRowId(first.id);
+          setF(current => on ? { ...current, title: "", splitExpense: true, splits: [first, second], lockTotal: lock, autoRows: lock ? [second.id] : [] } : { ...current, lockTotal: "", autoRows: [], splitExpense: false, mix: false, splits: [], title: current.title || current.splits[0]?.title || "", category: current.splits[0]?.category || current.category, share: current.splits.find(split => shareActive(split.share))?.share || newShare("all") });
         } else if (linkedIncomeSource) {
           if (on) { const row = makeLinkedAllocation("principal", "Tips", "", "full"); setRowId(row.id); setLinkedAllocations(list => [...list, row]); }
           else setLinkedAllocations(list => [{ ...list[0], amount: f.amount, others: list.flatMap(row => row.others || []) }]);
         } else if (on && !manualIncomeSplit) {
-          const make = (category, amount, title = "") => ({ id: uid(), role: "principal", category, stage: "full", amount, title, recipientName: "", settled: false, settledDate: f.date || TK, settledAccountId: null }), first = make(f.category || "", String(f.amount || ""), f.title || ""), second = make("", "");
-          setRowId(Number(f.amount) > 0 ? second.id : first.id); if (f.recipientSplits?.length && f.sharedIncome) first.others = f.recipientSplits; setLinkedAllocations([first, second]); setF(current => ({ ...current, title: "", recipientSplits: [] }));
+          const make = (category, amount, title = "") => ({ id: uid(), role: "principal", category, stage: "full", amount, title, recipientName: "", settled: false, settledDate: f.date || TK, settledAccountId: null }), lock = Number(f.amount) > 0 ? String(f.amount) : "", first = make(f.category || "", "", f.title || ""), second = make("", lock);
+          setRowId(first.id); if (f.recipientSplits?.length && f.sharedIncome) first.others = f.recipientSplits; setLinkedAllocations([first, second]); setF(current => ({ ...current, title: "", recipientSplits: [], lockTotal: lock, autoRows: lock ? [second.id] : [] }));
         } else if (!on && manualIncomeSplit) {
-          setF(current => ({ ...current, category: linkedAllocations[0]?.category || current.category, title: current.title || linkedAllocations[0]?.title || "", recipientSplits: linkedAllocations.flatMap(row => row.others || []) })); setLinkedAllocations([]); setSplitAccounts(false);
+          setF(current => ({ ...current, lockTotal: "", autoRows: [], category: linkedAllocations[0]?.category || current.category, title: current.title || linkedAllocations[0]?.title || "", recipientSplits: linkedAllocations.flatMap(row => row.others || []) })); setLinkedAllocations([]); setSplitAccounts(false);
         }
       };
       const togglePad = () => { setCalcText(""); if (!padOpen && multi && activeRow) showRow(activeRow.id); setPadOpen(open => !open); };
-      const padValue = multi ? activeRow?.amount : f.amount;
+      const onTotal = lockable && padTotal;
+      const tapTotal = () => { if (!lockable) return togglePad(); setCalcText(""); if (padOpen && padTotal) { setPadTotal(false); setPadOpen(false); } else { setPadTotal(true); setPadOpen(true); } };
+      const padValue = onTotal ? f.lockTotal : multi ? activeRow?.amount : f.amount;
       const pressKey = key => {
-        const now = calcText || String(padValue || "");
+        const now = calcText || (multi && !onTotal && activeRow && autoRows.includes(activeRow.id) && /[\d.]/.test(key) ? "" : String(padValue || ""));
         let next;
         if (key === "⌫") next = now.slice(0, -1);
         else if ("+-×÷".includes(key)) next = (now || "0").replace(/[+\-×÷]$/, "") + key;
@@ -13859,7 +13952,8 @@ const pocketValid = !pocketError;
         else next = now === "0" ? key : now + key;
         const working = /[+\-×÷]/.test(next), value = working ? String(calculateEntry(next)) : next;
         setCalcText(working ? next : "");
-        if (multi && activeRow) writeRows(rows => rows.map(row => row.id === activeRow.id ? { ...row, amount: value } : row));
+        if (onTotal) writeRows(rows => rows, autoRows, value);
+        else if (multi && activeRow) writeRows(rows => rows.map(row => row.id === activeRow.id ? { ...row, amount: value } : row), autoRows.filter(id => id !== activeRow.id));
         else setAmount(value);
       };
       const rowsReady = entryRows.every(row => row.category && Number(row.amount) > 0);
@@ -13867,7 +13961,7 @@ const pocketValid = !pocketError;
       const singleOthers = linkedIncomeSource ? linkedAllocations[0]?.others || [] : f.recipientSplits || [];
       const setSingleOthers = list => linkedIncomeSource ? setLinkedAllocations(rows => rows.map((row, k) => k === 0 ? { ...row, others: list } : row)) : setF(current => ({ ...current, recipientSplits: list }));
       const toggleOthers = on => { setF(current => ({ ...current, sharedIncome: on })); if (on && !multi && !singleOthers.length) setSingleOthers([newOther()]); };
-      const missing = multi && !rowsReady ? ["หมวดและยอดให้ครบทุกรายการ"] : shareError ? [] : isTransfer || linkedIncomeSource || valid ? [] : [!(Number(f.amount) > 0) && "จำนวนเงิน", studioMode && !f.title.trim() && "ชื่อรายการ", showCategory && !f.category && "หมวด", !f.accountId && "บัญชี"].filter(Boolean);
+      const missing = rowsGap !== 0 && entryRows.every(row => row.category) ? ["ยอดย่อยให้ตรงกับยอดหลัก"] : multi && !rowsReady ? ["หมวดและยอดให้ครบทุกรายการ"] : shareError ? [] : isTransfer || linkedIncomeSource || valid ? [] : [!(Number(f.amount) > 0) && "จำนวนเงิน", studioMode && !f.title.trim() && "ชื่อรายการ", showCategory && !f.category && "หมวด", !f.accountId && "บัญชี"].filter(Boolean);
       const saveCategory = (from, name, meta) => {
         if (from && from !== name) {
           setTxnCategories(current => (current[catKind] || []).includes(from) ? current : { ...current, [catKind]: [...(current[catKind] || []), from] });
@@ -13910,14 +14004,16 @@ const pocketValid = !pocketError;
       const fromCompany = whtEligible && f.payerType === "company", showPayer = !isTransfer && f.kind === "in" && !studioMode && !fromCompany && f.moneyType !== "borrow";
       const chosenType = showTypes && typeInfo.value !== ENTRY_TYPES[f.kind][0][0];
       const backTotal = f.kind === "out" && f.sharedExpense && !multi && shareActive(f.share || newShare("all")) && Number(f.amount) > 0 ? round2(Number(f.amount) - shareParts(f.share || newShare("all"), Number(f.amount)).me) : 0;
-      const heroText = entryAmountText(multi ? f.amount : padValue), heroSub = calcText || (multi ? `รวม ${entryRows.length} รายการ` : backTotal > 0 ? `รอรับคืน ${fmtBaht(backTotal)}` : isTransfer && crossCurrency ? "ยอดแลกออก" : "");
+      const heroText = entryAmountText(multi ? f.amount : padValue), heroSub = calcText || (lockValue > 0 ? "ยอดใน Statement" : multi ? `รวม ${entryRows.length} รายการย่อย` : backTotal > 0 ? `รอรับคืน ${fmtBaht(backTotal)}` : isTransfer && crossCurrency ? "ยอดแลกออก" : "");
       const moreInfo = [showPayer && f.payer && `จาก ${f.payer}`, isTransfer && Number(f.transferFee) > 0 && `ค่าธรรมเนียม ${f.transferFee}`, !isTransfer && String(f.note || "").trim()].filter(Boolean).join(" · ");
       const pickMore = act => { act(); setMoreOpen(false); };
       const typeIcon = value => f.kind === "transfer" ? "t_move" : TYPE_ICONS[value] || { "": "t_pay", advance: "t_adv", work_income: "t_inc", personal: "other" }[value];
+      const canNext = !!batch && !editMode && !duplicateMode && !paymentEditMode && !additionalReceiptMode && !linkedIncomeSource && !studioBookingLinkActive, allDone = !!batch && batch.items.length > 0 && !(Number(f.amount) > 0) && !linkedIncomeSource && !f.title.trim();
       return h(Sheet, { key: "form", full: true, onClose, title: heading || "บันทึก", header },
         h("div", { className: "en-body", onFocusCapture: e => { if (padOpen && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && !/checkbox|radio|file/.test(e.target.type)) { setPadOpen(false); setCalcText(""); } } },
-        h("button", { type: "button", className: "en-hero" + (heroText === "0" ? " zero" : ""), "data-k": f.kind, "aria-expanded": padOpen, "aria-label": `จำนวนเงิน ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onClick: togglePad },
-          h("span", { style: heroText.length > 9 ? { fontSize: heroText.length > 13 ? 30 : 38 } : undefined }, h("small", null, isTransfer ? currencyMark(fromCurrency) : foreignIncome ? currencyMark(incomeCurrency) : "฿"), h("strong", null, heroText)), heroSub && h("em", null, heroSub)),
+        batch && batch.items.length > 0 && h(EntryBatch, { ...batch, accounts, transactions, payments, incomeSources, txnCategories, accountId: isTransfer ? f.fromAccountId : f.accountId }),
+        h("button", { type: "button", className: "en-hero" + (heroText === "0" ? " zero" : ""), "data-k": f.kind, "aria-expanded": padOpen, "aria-label": `จำนวนเงิน ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onClick: tapTotal },
+          h("span", { style: heroText.length > 9 ? { fontSize: heroText.length > 13 ? 30 : 38 } : undefined }, h("small", null, isTransfer ? currencyMark(fromCurrency) : foreignIncome ? currencyMark(incomeCurrency) : "฿"), h("strong", null, heroText), padOpen && (!multi || onTotal) && h("i", { className: "en-caret", "aria-hidden": true })), heroSub && h("em", null, heroSub)),
         isTransfer && z_transfer,
         h("div", { className: "en-chs" },
           showTypes && (ENTRY_TYPES[f.kind].length > 1 || isTransfer && canForward) && h("button", { type: "button", className: "en-ch" + (chosenType ? " hl" : ""), "aria-haspopup": "dialog", "aria-expanded": typeOpen, "aria-label": `แบบ ${typeInfo.label} แตะเพื่อเปลี่ยน`, onClick: () => setTypeOpen(true) }, h("span", null, typeInfo.label), isTransfer && forwardRows.length > 0 && h("b", { className: "en-bdg" }, forwardRows.length), h("i", { className: "en-dn", "aria-hidden": true })),
@@ -13952,10 +14048,10 @@ const pocketValid = !pocketError;
             h("div", null, h("span", null, `${mainAccount.name} ส่วนหลัก จ่าย`), h("b", null, fmtBaht(mainPay))),
             cloudRows.map(r => h("div", { key: r.account.id }, h("span", null, `${r.account.name} เหลือ ${fmtBaht(leftOf(r.account) - r.amount)}`), h("b", null, fmtBaht(r.amount)))),
             h("div", null, h("span", null, "ออกจากธนาคารรวม"), h("b", null, fmtBaht(billTotal))))),
-        multi && h(EntryRows, { rows: entryRows, kind: catKind, current: activeRow?.id, sharing: multiOut && sharingOn, others: multiIn && othersOn ? whtOn ? "tax" : true : false, owners: knownOwners, grossOf, txnCategories, transactions, people: knownPeople, history: multiOut ? splitHistory : null,
-          onCurrent: (id, openPad) => { if (id !== activeRow?.id || !rowId) setRowId(id); setCalcText(""); if (openPad) { document.activeElement?.blur?.(); setPadOpen(true); showRow(id); } },
+        multi && h(EntryRows, { typing: padOpen && !onTotal, lock: lockValue, gap: rowsGap, auto: autoRows, rows: entryRows, kind: catKind, current: activeRow?.id, sharing: multiOut && sharingOn, others: multiIn && othersOn ? whtOn ? "tax" : true : false, owners: knownOwners, grossOf, txnCategories, transactions, people: knownPeople, history: multiOut ? splitHistory : null,
+          onCurrent: (id, openPad) => { setPadTotal(false); if (id !== activeRow?.id || !rowId) setRowId(id); setCalcText(""); if (openPad) { document.activeElement?.blur?.(); setPadOpen(true); showRow(id); } },
           onPatch: (id, patch) => writeRows(rows => rows.map(row => row.id === id ? { ...row, ...patch } : row)),
-          onAdd: () => { const row = multiOut ? { id: uid(), title: "", category: "", amount: "", share: null } : { id: uid(), role: "principal", category: "", stage: "full", amount: "", title: "", recipientName: "", settled: false, settledDate: f.date || TK, settledAccountId: null }; writeRows(rows => [...rows, row]); setRowId(row.id); setCalcText(""); showRow(row.id); },
+          onAdd: () => { const row = multiOut ? { id: uid(), title: "", category: "", amount: "", share: null } : { id: uid(), role: "principal", category: "", stage: "full", amount: "", title: "", recipientName: "", settled: false, settledDate: f.date || TK, settledAccountId: null }; writeRows(rows => [...rows, row], autoRows.length ? autoRows : [row.id]); setPadTotal(false); setRowId(row.id); setCalcText(""); showRow(row.id); },
           onRemove: id => { writeRows(rows => rows.filter(row => row.id !== id)); setCalcText(""); if (id === activeRow?.id) setRowId(""); },
           sharingSwitch: multiOut && !f.sharedExpense ? h(EntrySwitch, { on: !!f.mix, title: "มีรายการที่จ่ายแทน หรือหารกัน", hint: "เปิดแล้วเลือกได้ทีละรายการ", onChange: mix => setF(current => ({ ...current, mix })) }) : multiIn && othersAllowed ? h(EntrySwitch, { on: othersOn, title: "มีค่าตัวของคนอื่น", hint: othersOn ? "แตะเลือกใต้ชื่อแต่ละรายการ" : "นับเฉพาะส่วนของฉัน", onChange: toggleOthers }) : null }),
         showCategory && h(CategoryCard, { key: catKind, kind: catKind, value: f.kind === "in" && f.category ? normalizeIncomeCategory(f.category) : f.category, txnCategories, transactions, onPick: name => pickCategory(name), onSave: saveCategory, onDelete: removeCategory, onBusy: () => setPadOpen(false) }),
@@ -13978,14 +14074,15 @@ const pocketValid = !pocketError;
               othersOn && h("div", null, h("span", { className: "en-lab" }, "ภาษีที่ถูกหัก ใครรับ"), h(EntryChoice, { label: "ภาษีที่ถูกหัก ใครรับ", value: f.whtShare || "me", options: [["me", "ฉันรับไว้เอง"], ["avg", "เฉลี่ยทั้งวง"]], onChange: whtShare => setF(current => ({ ...current, whtShare })) }), h("p", { className: "en-note", style: { marginTop: 4 } }, `${f.whtShare === "avg" ? "หักจากส่วนของทุกคนตาม %" : "คนอื่นได้เต็มตามที่ตกลง"} · ใบ 50 ทวิ ออกเป็นชื่อเราทั้งก้อน`)),
               h("div", { className: "en-sum" }, [["ยอดเต็ม", whtGross], [`ถูกหักภาษี ${whtRate}%`, round2(whtGross - whtNet)], ["เข้าบัญชี", whtNet], ...(othersOn ? [["ต้องส่งให้คนอื่น", othersSend], ["เหลือในบัญชีเรา", round2(whtNet - othersSend)], ["รายได้ของฉัน (ก่อนหักภาษี)", ownIncome]] : [])].map(([text, value]) => h("div", { key: text }, h("span", null, text), h("b", null, fmtBaht(value))))),
               h(EntrySwitch, { on: f.whtCert, title: "ได้ใบ 50 ทวิ แล้ว", hint: "ใบรับรองหักภาษี ไว้ใช้ตอนยื่นภาษี", onChange: whtCert => setF(current => ({ ...current, whtCert })) })))),
-        h("section", { className: "en-card en-nl" },
-          h("div", null, isTransfer ? h(EntryText, { "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.transferNote || "", onChange: transferNote => setF(current => ({ ...current, transferNote })) }) : plain ? titlePicker("input") : h(EntryText, { "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.note || "", onChange: note => setF(current => ({ ...current, note })) }),
-            h("button", { type: "button", className: "en-mb", "aria-haspopup": "dialog", "aria-expanded": moreOpen, onClick: () => setMoreOpen(true) }, "ตัวเลือกเพิ่ม", h("i", { className: "en-dn", "aria-hidden": true }))),
-          moreInfo && h("button", { type: "button", className: "en-mi", onClick: () => setMoreOpen(true) }, moreInfo)),
+        h("section", { className: "en-nl" },
+          h("div", { className: "en-fld" }, isTransfer ? h(EntryText, { "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.transferNote || "", onChange: transferNote => setF(current => ({ ...current, transferNote })) }) : plain ? titlePicker("input") : h(EntryText, { "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.note || "", onChange: note => setF(current => ({ ...current, note })) })),
+          moreInfo && h("button", { type: "button", className: "en-mi", onClick: () => setMoreOpen(true) }, moreInfo),
+          h("div", { className: "en-ln" },
+            canMulti ? h("button", { type: "button", className: "en-spl", "aria-pressed": multi, onClick: () => { setMulti(!multi); setPadTotal(false); setPadOpen(true); } }, h("svg", { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 2.3, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, h("path", { d: multi ? "M5 12h14" : "M12 3v6M12 9L5 16v5M12 9l7 7v5" })), multi ? "ไม่แยกแล้ว" : "แยกรายการย่อย") : h("span", null),
+            h("button", { type: "button", className: "en-mb", "aria-haspopup": "dialog", "aria-expanded": moreOpen, onClick: () => setMoreOpen(true) }, "ตัวเลือกเพิ่ม", h("i", { className: "en-dn", "aria-hidden": true })))),
         plain && z_hint,
         z_draft,
         moreOpen && h(EntryPopup, { title: "ตัวเลือกเพิ่ม", onClose: () => setMoreOpen(false), action: h("button", { type: "button", onClick: () => setMoreOpen(false) }, "เสร็จ") }, h("div", { className: "en-ml2" },
-          canMulti && h(EntrySwitch, { on: multi, title: "หลายรายการ", hint: "แยกหลายหมวดในบิลเดียว", onChange: on => pickMore(() => { setMulti(on); setPadOpen(true); }) }),
           outChoices && h(EntrySwitch, { on: cloudOn, title: "แบ่งจ่ายกับ Cloud", hint: "เช่น ค่าไฟบิลเดียว แต่เป็นของร้านส่วนหนึ่ง", onChange: on => pickMore(() => { setCloudOn(on); setPocketTouched(true); }) }),
           othersAllowed && !multi && h(EntrySwitch, { on: othersOn, title: "มีค่าตัวของคนอื่น", hint: "นับเฉพาะส่วนของฉัน", onChange: on => pickMore(() => toggleOthers(on)) }),
           whtEligible && h(EntrySwitch, { on: fromCompany, title: "รับเงินจากบริษัท / นิติบุคคล", hint: "ใส่ภาษีหัก ณ ที่จ่ายได้", onChange: on => pickMore(() => setF(current => ({ ...current, payerType: on ? "company" : "" }))) }),
@@ -14008,16 +14105,17 @@ React.createElement(
             dupConfirm && duplicateExisting && React.createElement("div", { className: "mb-2 px-3 py-2 rounded-xl text-[11px] font-bold", style: { background: hex(T.orange, .14), border: `1px solid ${hex(T.orange, .5)}`, color: T.orange } }, "⚠ มีรายการชื่อ/ยอด/วันเดียวกันอยู่แล้ว — กดบันทึกอีกครั้งถ้าต้องการบันทึกซ้ำจริง"),
             (shareError || othersError) && React.createElement("p", { role: "status", className: "text-xs mb-2", style: { color: T.red } }, shareError || othersError),
             pocketError && React.createElement("p", { role: "status", className: "text-xs mb-2", style: { color: T.red } }, pocketError),
-            missing.length > 0 && React.createElement("p", { role: "status", className: "text-xs mb-2", style: { color: T.sub } }, "ยังขาด: " + missing.join(" · ")),
-            isTransfer && !valid && React.createElement("p", { role: "status", style: { fontSize: 12, lineHeight: 1.7, color: T.red, marginBottom: 8 } },
+            !allDone && missing.length > 0 && React.createElement("p", { role: "status", className: "text-xs mb-2", style: { color: T.sub } }, "ยังขาด: " + missing.join(" · ")),
+            isTransfer && !valid && !allDone && React.createElement("p", { role: "status", style: { fontSize: 12, lineHeight: 1.7, color: T.red, marginBottom: 8 } },
                 !fromAcc || !toAcc ? "เลือกบัญชีต้นทางและปลายทาง" : f.fromAccountId === f.toAccountId ? "เลือกบัญชีต้นทางและปลายทางคนละบัญชี" : !(Number(f.amount) > 0) ? "กรอกยอดโอนมากกว่า 0" : !(receivedAmount > 0) ? "กรอกยอดรับจริงปลายทางมากกว่า 0" : needsTHBRate && !(rates.sourceRate > 0) ? "กรอกเรทเงินบาทมากกว่า 0 เพื่อคิดค่าธรรมเนียมหรือยอดลงทุน" : !purposeValid ? "บัญชีสกุลเดียวกันให้เลือกโอนย้ายบัญชี" : "ตรวจค่าธรรมเนียมและบัญชีที่เลือกก่อนบันทึก"),
             draftMessage && React.createElement("p", {role:"status", className:"text-xs mt-1", style:{color:T.blue}}, draftMessage),
             padOpen && React.createElement(EntryKeypad, { onKey: pressKey }),
-            React.createElement("div", {className:"txn-footer-actions" + (padOpen ? " one" : "")},
+            React.createElement("div", {className:"txn-footer-actions" + (padOpen ? " one" : "") + (canNext ? " two" : "")},
             !padOpen && React.createElement("button", { type: "button", className: "en-tg", "aria-expanded": false, "aria-label": "เปิดแป้นตัวเลข", onClick: togglePad }, React.createElement("svg", { viewBox: "0 0 24 24", width: 24, height: 24, fill: "currentColor", "aria-hidden": true }, [5, 12, 19].flatMap(x => [5, 12, 19].map(y => React.createElement("circle", { key: x + "-" + y, cx: x, cy: y, r: 2.1 }))))),
             React.createElement(
-            SaveBtn,
+            EntrySaveBtns,
             {
+              canNext, allDone, onDone: onClose, mark: on => { nextRef.current = on; },
               disabled: !valid || !pocketValid || !!othersError,
               onClick: () => {
                 if (!valid || !pocketValid || othersError) return;
@@ -16987,7 +17085,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 if (saved) fireToast("บันทึกการแก้ไขแล้ว");
                 return saved;
             }, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, onClose: () => setEditIncomePayment(null), onSave: () => {} }),
-            txnOpen && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", key: txnIncomeSourceId || txnKind, onForwardTransaction:updateTxn, initialKind: txnKind, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourceId: txnIncomeSourceId, onSaveIncomeSourcePayment: addIncomeSourcePayment, onUpdateIncomeSourcePayment: updateIncomeSourcePayment, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, bookings, onSavePaidStudioBookingIncome: addPaidStudioBookingIncome, onSaveManualIncome: addManualIncomeWithAllocations, onClose: () => { setTxnOpen(false); setTxnIncomeSourceId(""); }, onSave: (list) => { list.forEach(addTxn); setTxnOpen(false); setTxnIncomeSourceId(""); } }),
+            txnOpen && React.createElement(EntrySession, { addTxn, updateTxn, delTxn, draftOwnerId: props.authUser?.id || "local", key: txnIncomeSourceId || txnKind, onForwardTransaction:updateTxn, initialKind: txnKind, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, incomeSources, payments, initialIncomeSourceId: txnIncomeSourceId, onSaveIncomeSourcePayment: addIncomeSourcePayment, onUpdateIncomeSourcePayment: updateIncomeSourcePayment, onDeleteIncomeSourcePayment: deleteIncomeSourcePayment, customerProfiles, bookings, onSavePaidStudioBookingIncome: addPaidStudioBookingIncome, onSaveManualIncome: addManualIncomeWithAllocations, onClose: () => { setTxnOpen(false); setTxnIncomeSourceId(""); } }),
             refundExpense && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: { title: refundExpense.title, amount: refundExpense.amount, kind: "in", date: TK, accountId: accounts.find(a => !a.archived && accountCurrency(a) === "THB")?.id || null, category: txnCategories.income?.[0] || "อื่นๆ", taxable: false, payer: refundExpense.payer || "", moneyType: "reimbursement", linkedExpenseId: refundExpense.id, note: `รับคืนจากรายการ ${refundExpense.raw?.title || "สำรองจ่าย"}` }, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setRefundExpense(null), onSave: (list) => { list.forEach(addTxn); setRefundExpense(null); } }),
             duplicateTxn && React.createElement(TxnModal, { draftOwnerId: props.authUser?.id || "local", payments, initial: duplicateTxn, duplicateMode: true, additionalReceiptMode: !!duplicateTxn._receiveMore, studioMode: false, accounts: accounts, transactions: transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, expensePresets: expensePresets, setExpensePresets: setExpensePresets, incomePresets: incomePresets, setIncomePresets: setIncomePresets, payerNames: payerNames, setPayerNames: setPayerNames, txnTemplateDefaults: txnTemplateDefaults, setTxnTemplateDefaults: setTxnTemplateDefaults, onClose: () => setDuplicateTxn(null), onSave: (list) => {
                 const receipts = duplicateTxn._receiveMore ? list.map(row => row.kind === "in" ? { ...row, receiptParentId: duplicateTxn.receiptParentId } : row) : list;
