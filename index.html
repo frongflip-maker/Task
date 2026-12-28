@@ -2012,6 +2012,14 @@ html.tb-on .sa-table-head,html.tb-on #root [style*="position: sticky"][style*="t
 .en-dels{margin-top:6px!important}
 .td-sub{padding-left:35px!important}
 @media(max-width:360px){.en-tms label{padding:8px 11px}.en-tms input{font-size:18px}}
+/* ── Round 30: หน้าจอง Studio + นับถอยหลัง + ไอคอนกลางแถว ── */
+.td-x{position:relative;padding-left:38px}.td-nm .app-icon{position:absolute;left:0;top:50%;margin:-14px 0 0}.td-sub{padding-left:0!important}
+.td-nowx>.td-live{display:flex;white-space:nowrap}.td-cd{margin-left:auto;font-size:16px;font-weight:700;line-height:1.3;color:#1D4ED8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.en-rate{padding:10px 14px 13px!important}.en-rate>div:first-child{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:6px;font-size:14px}.en-rate b{font-weight:600}.en-rate>div>span{color:var(--sage-secondary)}.en-rate>div:first-child>button{min-height:34px;color:var(--sage-brand);font-weight:650}
+.en-rate .en-pls{grid-template-columns:repeat(5,minmax(0,1fr))}.en-rate .en-caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.16em;background:currentColor}
+.en-bk .en-hero{cursor:default}.en-fix{font-size:16px;font-weight:600}
+.en-past button{min-height:56px}.en-tms input:disabled{opacity:.55;-webkit-text-fill-color:currentColor}
+@media(max-width:360px){.td-cd{font-size:14px}.en-rate .en-pls button{font-size:13px;padding:0 2px}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -10390,7 +10398,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     ce("div", { className: "td-nowtop" },
                         ce(AppIcon, { name: eventLook(tdFocus).icon }),
                         ce("div", { className: "td-nowx" },
-                            ce("div", { className: "td-live" + (tdLive ? "" : " next") }, ce("i"), tdLive ? "กำลังทำอยู่" : "ถัดไป"),
+                            ce("div", { className: "td-live" + (tdLive ? "" : " next") }, ce("i"), tdLive ? "กำลังทำอยู่" : "ถัดไป", !tdLive && ce("b", { className: "td-cd", role: "timer", "aria-label": "เวลาก่อนเริ่มงาน" }, "อีก " + tdDur(toMin(tdFocus.startTime) - nowMin))),
                             ce("div", { className: "td-nowtitle" }, tdFocus.title || "(ไม่มีชื่อ)"),
                             ce("div", { className: "td-nowtime" }, ce("b", null, `${tdFocus.startTime} – ${tdFocus.endTime || addHour(tdFocus.startTime)}`), " · ", ce("span", null, tdDur(tdSpan(tdFocus))))),
                         ce("button", { type: "button", className: "td-donebtn", "aria-pressed": false, "aria-label": "ทำเสร็จแล้ว: " + (tdFocus.title || ""), onClick: () => props.toggleEvent(tdFocus.id) }, ce(Check, { size: 20 }))),
@@ -10813,12 +10821,9 @@ if (["pending", "error", "conflict"].includes(cloudState))
                         }
         };
         const missing = [!f.title.trim() && "ชื่องาน", repeatBad && "วันที่จะทำซ้ำ", !!firstConflict && !allowConflict && "ยืนยันเวลาที่ชนกัน"].filter(Boolean);
-        const day = parseK(f.date), tomorrow = dkey(addDays(parseK(TK), 1)), span = Math.max(0, hoursBetween(f.startTime, f.endTime));
-        const dayText = (f.date === TK ? "วันนี้ · " : f.date === tomorrow ? "พรุ่งนี้ · " : "") + `${WEEKDAYS[day.getDay()]} ${day.getDate()} ${MONTHS_SHORT[day.getMonth()]}${day.getFullYear() === parseK(TK).getFullYear() ? "" : " " + day.getFullYear()}`;
-        const remindText = (f.remind || []).length ? REMIND_CHOICES.filter(([minutes]) => f.remind.includes(minutes)).map(([, label]) => label).join(", ") : "";
+                const remindText = (f.remind || []).length ? REMIND_CHOICES.filter(([minutes]) => f.remind.includes(minutes)).map(([, label]) => label).join(", ") : "";
         const moreInfo = [isGoal && "เป้าหมายของวัน", f.location.trim(), f.note.trim()].filter(Boolean).join(" · ");
         const FREQ = [["day", "ทุกวัน"], ["week", "ทุกสัปดาห์"], ["month", "ทุกเดือน"], ["days", "เลือกวัน"]], repeatTotal = repeatFreq === "days" ? repeatDays.length * (Number(repeatCount) || 0) : Number(repeatCount) || 0;
-        const chip = (icon, text, label, extra) => h("button", { type: "button", className: "en-ch" + (extra || ""), "aria-haspopup": "dialog", "aria-label": label, onClick: () => { setPadOpen(false); setWhenOpen(true); } }, h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "var(--sage-brand)", strokeWidth: 2, strokeLinecap: "round", "aria-hidden": true, style: { flex: "none" } }, icon), h("span", null, text), h("i", { className: "en-dn", "aria-hidden": true }));
         const nameField = h("div", { className: "en-fld" }, h(EntryText, { "data-sg": "event", autoComplete: "off", "aria-label": "ชื่องาน", placeholder: "ชื่องาน เช่น สอนกลอง", value: f.title, onChange: title => patch({ title }) }));
         const heroText = entryAmountText(f.income), closeButton = h("button", { type: "button", className: "en-x", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 20 }));
         const header = h("div", { className: "en-top", "data-sheet-header": true },
@@ -10829,12 +10834,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 income ? h("button", { type: "button", className: "en-hero" + (heroText === "0" ? " zero" : ""), "data-k": "in", "aria-expanded": padOpen, "aria-label": `รายได้ที่ตกลงไว้ ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onClick: togglePad },
                     h("span", { style: heroText.length > 9 ? { fontSize: heroText.length > 13 ? 30 : 38 } : undefined }, h("small", null, "฿"), h("strong", null, heroText), padOpen && h("i", { className: "en-caret", "aria-hidden": true })), h("em", null, calcText || "รายได้ที่ตกลงไว้"))
                     : h("section", { className: "en-nl top" }, nameField),
-                h("div", { className: "en-chs" },
-                    chip(h("path", { d: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" }), dayText, `วันที่ ${f.date} แตะเพื่อเปลี่ยน`),
-                    !isGoal && chip(h(React.Fragment, null, h("circle", { cx: 12, cy: 12, r: 9 }), h("path", { d: "M12 7v5l3 2" })), `${f.startTime}–${f.endTime}`, `เวลา ${f.startTime} ถึง ${f.endTime} แตะเพื่อเปลี่ยน`)),
-                firstConflict && h("section", { className: "en-card en-stack en-clash", role: "alert" },
-                    h("p", null, h("b", null, scheduleConflicts.length > 1 ? `เวลาชนกัน ${scheduleConflicts.length} รายการ` : "เวลาชนกับงานเดิม"), h("small", null, `${shortDate(firstConflict.candidate.date)} · “${firstConflict.hit.title}” ${firstConflict.hit.startTime}–${firstConflict.hit.endTime || addHour(firstConflict.hit.startTime)}`)),
-                    h("button", { type: "button", "aria-pressed": allowConflict, onClick: () => setAllowConflict(on => !on) }, allowConflict ? "✓ บันทึกซ้อนได้" : "บันทึกซ้อนกันเลย")),
+                h(WhenChips, { date: f.date, startTime: f.startTime, endTime: f.endTime, noTime: isGoal, onOpen: () => { setPadOpen(false); setWhenOpen(true); } }),
+                firstConflict && h(ClashCard, { title: scheduleConflicts.length > 1 ? `เวลาชนกัน ${scheduleConflicts.length} รายการ` : "เวลาชนกับงานเดิม", detail: `${shortDate(firstConflict.candidate.date)} · “${firstConflict.hit.title}” ${firstConflict.hit.startTime}–${firstConflict.hit.endTime || addHour(firstConflict.hit.startTime)}`, allow: allowConflict, onAllow: setAllowConflict }),
                 income ? h(CategoryCard, { key: "income", kind: "income", value: normalizeIncomeCategory(f.category), txnCategories, transactions, onPick: category => patch({ category }), onSave: saveCategory, onDelete: removeCategory, onBusy: () => setPadOpen(false) })
                     : h(CategoryCard, { key: "event", kind: "event", value: type.label, txnCategories, transactions, events, onPick: pickType, onSave: onSaveType, onDelete: onDeleteType, onBusy: () => setPadOpen(false) }),
                 !income && f.type === "studio" && h("p", { className: "en-note" }, "ถ้าเป็นการจองห้องซ้อมของลูกค้า ให้ใช้ “จอง Studio” จะได้นับชั่วโมงสะสมให้"),
@@ -10847,7 +10848,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     h("button", { type: "button", className: "en-del", onClick: () => delConfirm === "one" ? onDelete() : setDelConfirm("one") }, delConfirm === "one" ? "แตะอีกครั้งเพื่อลบงานนี้" : "ลบงานนี้"),
                     onDeleteSeries && h("button", { type: "button", className: "en-del", onClick: () => delConfirm === "series" ? onDeleteSeries() : setDelConfirm("series") }, delConfirm === "series" ? "แตะอีกครั้งเพื่อลบงานนี้และครั้งต่อ ๆ ไป" : "ลบงานนี้และครั้งต่อ ๆ ไป")),
                 isEdit && initial?.icsAdded && h("p", { className: "en-note" }, "งานนี้เคยเพิ่มลงปฏิทินเครื่องแล้ว ถ้าแก้เวลา ให้กด “เพิ่มลงปฏิทิน” อีกครั้ง"),
-                whenOpen && h(EventWhen, { f, isGoal, tomorrow, onPatch: patch, onClose: () => setWhenOpen(false) }),
+                whenOpen && h(EventWhen, { f, isGoal, onPatch: patch, onClose: () => setWhenOpen(false) }),
                 repeatOpen && h(EntryPopup, { title: "ทำซ้ำ", onClose: () => setRepeatOpen(false) },
                     h(EntryChoice, { label: "ทำซ้ำแบบไหน", value: repeatFreq, options: FREQ, onChange: setRepeatFreq }),
                     repeatFreq === "days" && h("div", { className: "en-pls w7", role: "group", "aria-label": "วันที่ทำซ้ำ" }, WEEKDAYS.map((label, index) => h("button", { key: label, type: "button", "aria-pressed": repeatDays.includes(index), onClick: () => setRepeatDays(current => current.includes(index) ? current.filter(d => d !== index) : [...current, index]) }, label))),
@@ -10870,9 +10871,20 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     isEdit && onSaveSeries && h("button", { type: "button", className: "en-next", disabled: blocked, onClick: () => onSaveSeries(buildBase()) }, "บันทึกทุกครั้งต่อไป"),
                     h("button", { type: "button", className: "form-save", disabled: blocked, onClick: () => isEdit ? onSave(buildBase()) : saveNew() }, !isEdit ? "เพิ่มงาน" : onSaveSeries ? "บันทึกเฉพาะวันนี้" : "บันทึก"))));
     }
-    /* วันและเวลาของงาน ในกล่องเดียว */
-    function EventWhen({ f, isGoal, tomorrow, onPatch, onClose }) {
-        const h = React.createElement, quick = [1, 2, 3, 4], span = hoursBetween(f.startTime, f.endTime) || Number(f.durationHours) || 1;
+    function WhenChips({ date, startTime, endTime, noTime, onOpen }) {
+        const h = React.createElement, day = parseK(date), tomorrow = dkey(addDays(parseK(TK), 1));
+        const text = (date === TK ? "วันนี้ · " : date === tomorrow ? "พรุ่งนี้ · " : "") + `${WEEKDAYS[day.getDay()]} ${day.getDate()} ${MONTHS_SHORT[day.getMonth()]}${day.getFullYear() === parseK(TK).getFullYear() ? "" : " " + day.getFullYear()}`;
+        const chip = (icon, label, hint) => h("button", { type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-label": hint, onClick: onOpen }, h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "var(--sage-brand)", strokeWidth: 2, strokeLinecap: "round", "aria-hidden": true, style: { flex: "none" } }, icon), h("span", null, label), h("i", { className: "en-dn", "aria-hidden": true }));
+        return h("div", { className: "en-chs" },
+            chip(h("path", { d: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" }), text, `วันที่ ${date} แตะเพื่อเปลี่ยน`),
+            !noTime && chip(h(React.Fragment, null, h("circle", { cx: 12, cy: 12, r: 9 }), h("path", { d: "M12 7v5l3 2" })), `${startTime}–${endTime}`, `เวลา ${startTime} ถึง ${endTime} แตะเพื่อเปลี่ยน`));
+    }
+    const ClashCard = ({ title, detail, allow, onAllow }) => React.createElement("section", { className: "en-card en-stack en-clash", role: "alert" },
+        React.createElement("p", null, React.createElement("b", null, title), React.createElement("small", null, detail)),
+        React.createElement("button", { type: "button", "aria-pressed": allow, onClick: () => onAllow(!allow) }, allow ? "✓ บันทึกซ้อนได้" : "บันทึกซ้อนกันเลย"));
+    /* วันและเวลาของงาน ในกล่องเดียว · fixed = ล็อกจำนวนชั่วโมง เลือกได้แค่เวลาเริ่ม */
+    function EventWhen({ f, isGoal, fixed, onPatch, onClose }) {
+        const h = React.createElement, tomorrow = dkey(addDays(parseK(TK), 1)), quick = [1, 2, 3, 4], span = hoursBetween(f.startTime, f.endTime) || Number(f.durationHours) || 1;
         const [calendar, setCalendar] = useState(f.date !== TK && f.date !== tomorrow), [other, setOther] = useState(false);
         const setStart = startTime => { if (startTime) onPatch({ startTime, endTime: addDurationToTime(startTime, span), durationHours: span }); };
         const setEnd = endTime => { if (endTime) onPatch({ endTime, timeMode: "end", durationHours: hoursBetween(f.startTime, endTime) || span }); };
@@ -10884,10 +10896,10 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 h("div", { className: "en-tms" },
                     h("label", null, h("small", null, "เริ่ม"), h("input", { type: "time", "aria-label": "เวลาเริ่ม", value: f.startTime, onChange: e => setStart(e.target.value) })),
                     h("i", { "aria-hidden": true }, "–"),
-                    h("label", null, h("small", null, "จบ", hoursBetween(f.startTime, f.endTime) > 0 && f.endTime <= f.startTime ? " (วันถัดไป)" : ""), h("input", { type: "time", "aria-label": "เวลาจบ", value: f.endTime, onChange: e => setEnd(e.target.value) }))),
-                h("div", { className: "en-pls", role: "group", "aria-label": "ระยะเวลา" }, quick.map(hours => h("button", { key: hours, type: "button", "aria-pressed": !other && span === hours, onClick: () => { setOther(false); setSpan(hours); } }, hours + " ชม.")),
+                    h("label", null, h("small", null, "จบ", hoursBetween(f.startTime, f.endTime) > 0 && f.endTime <= f.startTime ? " (วันถัดไป)" : ""), h("input", { type: "time", "aria-label": "เวลาจบ", value: f.endTime, disabled: !!fixed, onChange: e => setEnd(e.target.value) }))),
+                fixed ? h("p", { className: "en-note" }, fixed) : h("div", { className: "en-pls", role: "group", "aria-label": "ระยะเวลา" }, quick.map(hours => h("button", { key: hours, type: "button", "aria-pressed": !other && span === hours, onClick: () => { setOther(false); setSpan(hours); } }, hours + " ชม.")),
                     h("button", { type: "button", "aria-pressed": other || !quick.includes(span), "aria-expanded": other, onClick: () => setOther(on => !on) }, quick.includes(span) ? "อื่น ๆ" : span + " ชม.")),
-                other && h("div", { className: "en-pls all" }, DURATION_OPTIONS.filter(hours => !quick.includes(hours)).map(hours => h("button", { key: hours, type: "button", "aria-pressed": span === hours, onClick: () => { setSpan(hours); setOther(false); } }, hours + " ชม.")))),
+                !fixed && other && h("div", { className: "en-pls all" }, DURATION_OPTIONS.filter(hours => !quick.includes(hours)).map(hours => h("button", { key: hours, type: "button", "aria-pressed": span === hours, onClick: () => { setSpan(hours); setOther(false); } }, hours + " ชม.")))),
             h("button", { type: "button", className: "en-big", onClick: onClose }, "เสร็จ"));
     }
     const PER_PAGE = 10;
@@ -12214,7 +12226,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 txn: () => titles(), expense: () => titles("out"), income: () => titles("in"),
                 txnnote: () => newest(d.transactions).map(t => t.note),
                 people: () => [...rememberedPeople(d.transactions), ...rememberedOwners(d.transactions, d.payments), ...(d.payerNames || []), ...newest(d.transactions).flatMap(t => [t.payer, t.owedBy])],
-                event: () => newest(d.events).map(e => e.title), place: () => newest(d.events).map(e => e.location), eventnote: () => newest(d.events).map(e => e.note),
+                event: () => newest(d.events).map(e => e.title), band: () => [...newest(d.bookings).map(b => b.bandName), ...Object.values(d.customerProfiles || {}).map(c => c?.bandName)], place: () => newest(d.events).map(e => e.location), eventnote: () => newest(d.events).map(e => e.note),
                 todo: () => [...(d.todos || [])].reverse().map(t => t.title), todonote: () => [...(d.todos || [])].reverse().map(t => t.note),
                 fixed: () => [...(d.fixedCosts || []).map(f => f.name), ...titles("out")],
                 platform: () => (d.accounts || []).map(a => a.platform),
@@ -14477,10 +14489,8 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     }
     function BookingModal({ onClose, onSave, initial = null, bookings = [], events = [], loyaltyCustomer = null, defaultDate = null }) {
         const loyaltyMode = !!(loyaltyCustomer || initial?.loyaltyFree);
-        /* Everyone who has booked before, newest first so regulars surface early. */
-        const bandNameOptions = useMemo(() => [...bookings]
-            .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
-            .map(booking => booking.bandName), [bookings]);
+        /* ลูกค้าที่เคยจอง ล่าสุดขึ้นก่อน */
+        const regulars = useMemo(() => { const seen = new globalThis.Map(); [...bookings].sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).forEach(booking => { const name = String(booking.bandName || "").trim(); if (!name) return; const row = seen.get(name); if (row) row.count += 1; else seen.set(name, { name, date: booking.date, count: 1 }); }); return [...seen.values()]; }, [bookings]);
         const [f, setF] = useState(() => {
             if (initial) {
                 const free = !!initial.loyaltyFree;
@@ -14549,7 +14559,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 ? { title: eventConflict.title, date: eventConflict.date, startTime: eventConflict.startTime, endTime: eventConflict.endTime || addHour(eventConflict.startTime) }
                 : null;
         useEffect(() => { setAllowConflict(false); }, [f.date, f.startTime, effectiveEndTime]);
-        const RATE_PRESETS = [250, 200, 400, 500];
+        const RATE_PRESETS = [200, 250, 400, 500];
         const recommendedRate = f.studioService === "teaching" ? 500 : 250;
         const changeStudioService = value => setF(current => {
             const previousDefault = current.studioService === "teaching" ? 500 : 250;
@@ -14591,57 +14601,39 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         const title = loyaltyMode
             ? (initial ? "แก้ไขการจองสิทธิ์ฟรี" : "จองสิทธิ์ฟรี 1 ชั่วโมง")
             : (initial ? "แก้ไขรายการ Studio" : "เพิ่มรายการ Studio");
-        const children = [];
-        if (loyaltyMode) {
-            children.push(React.createElement("div", { key: "reward-info", className: "p-3 rounded-xl mb-3 flex items-center gap-3", style: { background: hex(T.gold, .12), border: `1px solid ${hex(T.gold, .4)}` } },
-                React.createElement("span", { className: "w-9 h-9 rounded-xl flex items-center justify-center shrink-0", style: { background: hex(T.gold, .18), color: T.gold } }, React.createElement(Gift, { size: 18 })),
-                React.createElement("div", { className: "min-w-0" },
-                    React.createElement("div", { className: "font-extrabold text-sm", style: { color: T.gold } }, "ใช้ 5 ชั่วโมงสะสม"),
-                    React.createElement("div", { className: "text-[10px] mt-0.5", style: { color: T.sub } }, "สร้าง Booking Studio ฟรี 1 ชั่วโมง · ไม่สร้างรายรับ"))));
-        }
-        if (loyaltyMode) {
-            children.push(React.createElement("div", { key: "customer", className: "p-3 rounded-xl mb-3", style: { background: T.surf2, border: `1px solid ${T.border}` } },
-                React.createElement("div", { className: "text-[10px]", style: { color: T.muted } }, "วง / ลูกค้า"),
-                React.createElement("div", { className: "font-bold text-sm mt-1" }, f.bandName)));
-        }
-        else {
-            children.push(React.createElement("div", { key: "service", className: "mb-3" },
-                React.createElement(Label, null, "ประเภท Studio"),
-                React.createElement("div", { className: "grid grid-cols-2 gap-2" }, [["room", "Studio"], ["teaching", "สอน"]].map(([value, label]) => React.createElement("button", { key: value, type: "button", onClick: () => changeStudioService(value), className: "py-2.5 rounded-xl text-sm font-bold", style: { background: f.studioService === value ? T.blue : T.surf2, color: f.studioService === value ? "#fff" : T.sub, border: `1px solid ${f.studioService === value ? T.blue : T.border}` } }, label))),
-                Number(f.ratePerHour) !== recommendedRate && React.createElement("button", { type: "button", onClick: () => setF(current => ({ ...current, ratePerHour: recommendedRate })), className: "w-full mt-2 py-2 rounded-lg text-[10px] font-bold", style: { background: hex(T.blue, .1), color: T.blue, border: `1px solid ${hex(T.blue, .35)}` } }, `ใช้เรทแนะนำ ${studioServiceLabel(f.studioService)} · ฿${recommendedRate}/ชม.`)));
-            children.push(React.createElement(SuggestInput, { key: "name", label: f.studioService === "teaching" ? "ชื่อนักเรียน / รายการสอน" : "ชื่อวง / ลูกค้า", value: f.bandName, onChange: value => setF(current => ({ ...current, bandName: value })), placeholder: f.studioService === "teaching" ? "เช่น สอนกลอง — น้องเอ" : "เช่น วง ABC", options: bandNameOptions, listLabel: "เคยมาแล้ว" }));
-        }
-        children.push(React.createElement(FormHeading, { icon: Clock }, "วันและเวลา"));
-        children.push(React.createElement("div", { key: "date", className: "mb-3" },
-            React.createElement(Label, null, "วันที่ ", future && React.createElement("span", { style: { color: T.blue } }, "· จองล่วงหน้า")),
-            React.createElement(DateInput, { value: f.date, onChange: value => setF(current => ({ ...current, date: value })) })));
-        children.push(React.createElement(TimeRangePicker, { key: "time", compactLabels:true, startTime: f.startTime, endTime: effectiveEndTime, timeMode: loyaltyMode ? "duration" : f.timeMode, durationHours: loyaltyMode ? 1 : f.durationHours, onChange: changeTime }));
-        if (!loyaltyMode) {
-            children.push(React.createElement(FormHeading, { icon: Wallet }, "ราคาต่อชั่วโมง (บาท)"));
-            children.push(React.createElement("div", { key: "rates", className: "flex gap-1.5 mb-2" }, RATE_PRESETS.map(rate => {
-                const active = Number(f.ratePerHour) === rate;
-                return React.createElement("button", { key: rate, onClick: () => setF(current => ({ ...current, ratePerHour: rate })), className: "flex-1 py-2 rounded-lg text-sm font-bold", style: { background: active ? T.purple : T.surf2, color: active ? "#fff" : T.sub, border: `1px solid ${active ? T.purple : T.border}` } }, rate);
-            })));
-            children.push(React.createElement("div", { key: "price-fields" }, React.createElement(Input, { label: "หรือพิมพ์เอง ฿/ชม.", value: f.ratePerHour, onChange: value => setF(current => ({ ...current, ratePerHour: Number(value) || 0 })), type: "number" })));
-        }
-        children.push(React.createElement(Glass, { key: "summary", className: "booking-total p-3 mb-3" },
-            React.createElement("div", { className: "flex items-center justify-between" },
-                React.createElement("span", { className: "text-sm", style: { color: T.sub } }, loyaltyMode ? "ฟรี 1 ชั่วโมง" : `ยอดจอง · ${hrs} ชม. × ฿${f.ratePerHour}`),
-                React.createElement("span", { className: "text-xl font-extrabold", style: { color: T.gold } }, loyaltyMode ? "ฟรี" : fmtBaht(total))),));
-        if (conflict) {
-            children.push(React.createElement("div", { key: "conflict", className: "p-3 rounded-xl mb-3", style: { background: hex(T.red, .14), color: T.red, border: `1px solid ${hex(T.red, .5)}` } },
-                React.createElement("div", { className: "text-xs font-semibold" }, `เวลาชนกับ “${conflict.title}” · ${shortDate(conflict.date)} ${conflict.startTime}–${conflict.endTime}`),
-                !allowConflict && React.createElement("button", { onClick: () => setAllowConflict(true), className: "w-full mt-2 py-2 rounded-lg text-[10px] font-bold", style: { background: hex(T.red, .18), color: T.red, border: `1px solid ${hex(T.red, .4)}` } }, "ยืนยันว่าต้องการบันทึกเวลาซ้อน"),
-                allowConflict && React.createElement("div", { className: "text-[10px] font-bold mt-2", style: { color: T.gold } }, "อนุญาตให้บันทึกเวลาซ้อนแล้ว")));
-        }
-        const disabled = !normalizeCustomerName(f.bandName)
-            || hrs <= 0
-            || (!loyaltyMode && Number(f.ratePerHour) <= 0)
-            || (!!conflict && !allowConflict)
-            ;
-        children.push(React.createElement(SaveBtn, { key: "save", disabled, onClick: save }, loyaltyMode ? (initial ? "บันทึกการแก้ไข" : "ใช้สิทธิ์และสร้างกิจกรรม") : (initial ? "บันทึกการแก้ไข" : "บันทึกการจอง")));
-        children.push(React.createElement("div", { key: "note", className: "text-[10px] text-center mt-2", style: { color: T.muted } }, loyaltyMode ? "ยกเลิกก่อนใช้งานแล้วชั่วโมงจะคืนอัตโนมัติ" : (f.studioService === "room" ? "สะสมเฉพาะ Studioที่เสร็จแล้วและชำระครบ" : "งานสอนไม่เข้าสะสมชั่วโมง")));
-        return React.createElement(Sheet, { onClose, title }, ...children);
+        const h = React.createElement, teaching = f.studioService === "teaching", rate = Number(f.ratePerHour) || 0;
+        const [whenOpen, setWhenOpen] = useState(false), [pastOpen, setPastOpen] = useState(false), [padOpen, setPadOpen] = useState(false), [rateText, setRateText] = useState(null);
+        const closePad = () => { setPadOpen(false); setRateText(null); };
+        const pressKey = key => { const next = entryKeyPress(rateText === null ? /[\d.]/.test(key) ? "" : String(rate || "") : rateText, key); setRateText(next.text); setF(current => ({ ...current, ratePerHour: Number(next.value) || 0 })); };
+        const patchWhen = patch => "date" in patch ? setF(current => ({ ...current, date: patch.date })) : changeTime(patch);
+        const missing = [!normalizeCustomerName(f.bandName) && (teaching ? "ชื่อนักเรียน" : "ชื่อวง / ลูกค้า"), hrs <= 0 && "เวลา", !loyaltyMode && rate <= 0 && "ราคาต่อชั่วโมง", !!conflict && !allowConflict && "ยืนยันเวลาที่ชนกัน"].filter(Boolean);
+        const totalText = loyaltyMode ? "ฟรี" : entryAmountText(String(total)), ownRate = !RATE_PRESETS.includes(rate) || padOpen;
+        const closeButton = h("button", { type: "button", className: "en-x", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 20 })), heading = loyaltyMode || !!initial;
+        const header = h("div", { className: "en-top", "data-sheet-header": true },
+            heading && h("div", { className: "en-title" }, h("h3", null, title), closeButton),
+            !loyaltyMode && h("div", { className: "en-tabs", role: "group", "aria-label": "ประเภท Studio" }, [["room", "Studio"], ["teaching", "สอน"]].map(([value, label]) => h("button", { key: value, type: "button", "aria-pressed": f.studioService === value, onClick: () => { if (f.studioService !== value) { closePad(); changeStudioService(value); } } }, label)), !heading && closeButton));
+        return h(Sheet, { full: true, onClose, title, header },
+            h("div", { className: "en-body en-bk", onFocusCapture: e => { if (padOpen && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) closePad(); } },
+                h("div", { className: "en-hero" + (total || loyaltyMode ? "" : " zero"), role: "status", "aria-label": loyaltyMode ? "จองฟรี 1 ชั่วโมง" : `ยอดจอง ${total} บาท` },
+                    h("span", { style: totalText.length > 9 ? { fontSize: 38 } : undefined }, !loyaltyMode && h("small", null, "฿"), h("strong", null, totalText)),
+                    h("em", null, loyaltyMode ? "1 ชม. จากชั่วโมงสะสม" : `${hrs} ชม. × ฿${entryAmountText(String(rate))}`)),
+                h(WhenChips, { date: f.date, startTime: f.startTime, endTime: effectiveEndTime, onOpen: () => { closePad(); setWhenOpen(true); } }),
+                conflict && h(ClashCard, { title: "เวลาชนกับรายการเดิม", detail: `${shortDate(conflict.date)} · “${conflict.title}” ${conflict.startTime}–${conflict.endTime}`, allow: allowConflict, onAllow: setAllowConflict }),
+                loyaltyMode ? h("section", { className: "en-card en-job" }, h(AppIcon, { name: "gift" }), h("span", null, h("b", null, "ใช้ 5 ชั่วโมงสะสม"), h("small", null, "จองฟรี 1 ชั่วโมง ไม่สร้างรายรับ")))
+                    : h("section", { className: "en-card en-rate" },
+                        h("div", null, h("b", null, "ราคาต่อชั่วโมง"), rate === recommendedRate ? h("span", null, `แนะนำ ฿${recommendedRate}`) : h("button", { type: "button", onClick: () => { closePad(); setF(current => ({ ...current, ratePerHour: recommendedRate })); } }, `ใช้เรทแนะนำ ฿${recommendedRate}`)),
+                        h("div", { className: "en-pls", role: "group", "aria-label": "ราคาต่อชั่วโมง" }, RATE_PRESETS.map(value => h("button", { key: value, type: "button", "aria-pressed": !padOpen && rate === value, onClick: () => { closePad(); setF(current => ({ ...current, ratePerHour: value })); } }, "฿" + value)),
+                            h("button", { type: "button", "aria-pressed": ownRate, "aria-expanded": padOpen, onClick: () => { if (padOpen) closePad(); else { setRateText(null); setPadOpen(true); } } }, ownRate ? "฿" + entryAmountText(String(rate)) : "พิมพ์เอง", padOpen && h("i", { className: "en-caret", "aria-hidden": true })))),
+                h("section", { className: "en-nl" },
+                    h("div", { className: "en-fld" }, loyaltyMode ? h("b", { className: "en-fix" }, f.bandName) : h(EntryText, { "data-sg": "band", autoComplete: "off", "aria-label": teaching ? "ชื่อนักเรียน / รายการสอน" : "ชื่อวง / ลูกค้า", placeholder: teaching ? "ชื่อนักเรียน เช่น สอนกลอง — น้องเอ" : "ชื่อวง / ลูกค้า", value: f.bandName, onChange: bandName => setF(current => ({ ...current, bandName })) })),
+                    !loyaltyMode && regulars.length > 0 && h("div", { className: "en-ln" }, h("button", { type: "button", className: "en-spl", "aria-haspopup": "dialog", onClick: () => { closePad(); setPastOpen(true); } }, h(History, { size: 17 }), `เคยมาแล้ว (${regulars.length})`))),
+                h("p", { className: "en-note" }, loyaltyMode ? "ถ้ายกเลิกก่อนใช้ ชั่วโมงจะคืนให้อัตโนมัติ" : teaching ? "งานสอนไม่เข้าสะสมชั่วโมง" : "สะสมชั่วโมงเมื่อใช้เสร็จและชำระครบ"),
+                whenOpen && h(EventWhen, { f: { ...f, endTime: effectiveEndTime }, fixed: loyaltyMode ? "สิทธิ์ฟรีใช้ได้ครั้งละ 1 ชั่วโมง" : "", onPatch: patchWhen, onClose: () => setWhenOpen(false) }),
+                pastOpen && h(EntryPopup, { title: "เคยมาแล้ว", onClose: () => setPastOpen(false) }, h("div", { className: "en-tl en-past" }, regulars.map(row => h("button", { key: row.name, type: "button", "aria-pressed": f.bandName === row.name, onClick: () => { setF(current => ({ ...current, bandName: row.name })); setPastOpen(false); } }, h("span", null, h("b", null, row.name), h("small", null, `ล่าสุด ${shortDate(row.date)} · ${row.count} ครั้ง`)), f.bandName === row.name && h(Check, { size: 20 })))))),
+            h("div", { "data-sheet-actions": true, className: "txn-footer" },
+                missing.length > 0 && h("p", { role: "status", className: "text-xs mb-2", style: { color: T.sub } }, "ยังขาด: " + missing.join(" · ")),
+                padOpen && h(EntryKeypad, { onKey: pressKey }),
+                h("div", { className: "txn-footer-actions one" }, h("button", { type: "button", className: "form-save", disabled: missing.length > 0, onClick: save }, initial ? "บันทึกการแก้ไข" : loyaltyMode ? "ใช้สิทธิ์และจอง" : "บันทึกการจอง"))));
     }
     function PassThroughEditModal({ initial, accounts, onClose, onSave }) {
         const [f, setF] = useState({
