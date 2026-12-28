@@ -2143,7 +2143,7 @@ html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.she
 .sv-pill b{font-weight:700;color:var(--c)}.sv-pill span{font-size:14px;color:#5A6785}
 .sv-show .ob{transform-origin:60px 110px}.sv-show .hit{transform-origin:60px 127px}.sv-show .kick{transform-origin:60px 127px}.sv-show .pg{transform-origin:60px 102px}.sv-show .num{transform-origin:60px 116px}.sv-show .bdg{transform-origin:80px 126px}.sv-show .s1{transform-origin:86px 84px}.sv-show .s2{transform-origin:34px 84px}.sv-show .drm{transform-origin:60px 126px}.sv-show .k1{transform-origin:50px 99.5px}.sv-show .k2{transform-origin:50px 110px}.sv-show .k3{transform-origin:50px 120.5px}.sv-show .lid{transform-origin:78px 97px}.sv-show .pap{transform-origin:59.5px 112.5px}.sv-show .bin{transform-origin:60px 128px}
 .sv-show .cn,.sv-show .tmp{opacity:0}
-.sv-show.run *{animation-duration:1.7s!important;animation-fill-mode:both!important}
+.sv-show.run *{animation-duration:2.4s!important;animation-fill-mode:both!important}
 .sv-show.run .sv-pill{animation-name:sv-q}.sv-show.run .ob{animation-name:sv-ob}
 @keyframes sv-ob{0%,4%{opacity:0;transform:scale(.2)}13%{opacity:1;transform:scale(1.12)}18%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.3)}}
 @keyframes sv-q{0%,5%{opacity:0;transform:translateY(14px) scale(.7)}15%{opacity:1;transform:translateY(-2px) scale(1.03)}20%,89%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(8px) scale(.9)}}
@@ -2168,7 +2168,7 @@ html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.she
 .sv-show.run .pap{animation-name:sv-pap}@keyframes sv-pap{0%,14%{opacity:0;transform:translateY(-58px) rotate(-30deg)}19%{opacity:1;transform:translateY(-58px) rotate(-30deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}40%{opacity:1;transform:rotate(140deg)}41%,100%{opacity:0;transform:none}}
 .sv-show.run .bin{animation-name:sv-bin}@keyframes sv-bin{0%,40%{transform:none}43%{transform:scale(1.08,.9)}48%{transform:rotate(-5deg)}53%{transform:rotate(5deg)}58%,100%{transform:none}}
 .sv-show.run .hop{animation-name:sv-hop}@keyframes sv-hop{0%,20%{opacity:1;transform:translate(-26px,0);animation-timing-function:cubic-bezier(.2,.6,.6,1)}34%{transform:translate(-13px,-26px);animation-timing-function:cubic-bezier(.5,0,.8,.5)}48%{transform:none}52%{transform:translateY(-5px)}57%,100%{opacity:1;transform:none}}
-.sv-show.run .fx i{animation-duration:.95s!important;animation-delay:var(--w)}
+.sv-show.run .fx i{animation-duration:1.35s!important;animation-delay:var(--w)}
 .sv-show.run .fx i{animation-name:sv-sp}@keyframes sv-sp{0%{opacity:0;transform:translate(var(--a),var(--b)) rotate(var(--r)) scale(.2)}8%{opacity:1}45%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);animation-timing-function:ease-in}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 22px)) rotate(var(--r)) scale(.3)}}
 .sv-show.run .ck{stroke-dasharray:1;animation-name:sv-ck}@keyframes sv-ck{0%,8%{stroke-dashoffset:1;opacity:0}9%{opacity:1}30%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 
@@ -2203,6 +2203,10 @@ html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.she
 .st-head .ct-set-go{min-height:36px;margin-right:auto;padding:0 14px;border-radius:99px;background:var(--sage-soft);color:var(--sage-brand);font-size:14px;font-weight:600;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.pd-skin,.pd-water,.pd-wave,.pd-drop{animation:none!important}}
 .pd-over.ok{color:#177A4F;box-shadow:0 2px 8px -2px #0f4a3055}
+/* ── Round 48: อนิเมชั่นบันทึกอยู่บนการ์ดขาว ── */
+.sv-box{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;min-width:216px;max-width:min(84vw,340px);padding:0 26px 22px;border-radius:32px;background:#fff;box-shadow:0 2px 6px rgba(70,45,20,.08),0 18px 44px rgba(70,45,20,.24)}.sv-box .sv-art{margin:-14px 0 0}.sv-box .sv-pill{flex-direction:column;flex-wrap:nowrap;max-width:100%;margin-top:10px;padding:0;border:0;background:none;box-shadow:none;font-size:18px;overflow-wrap:anywhere}
+.sv-show.run .sv-box{animation-name:sv-bx}@keyframes sv-bx{0%{opacity:0;transform:scale(.6)}9%{opacity:1;transform:scale(1.05)}14%,91%{opacity:1;transform:none}100%{opacity:0;transform:scale(.92)}}
+.pd-skin .pd-water{max-width:none}.pd-skin .pd-water>.pd-wave{width:200%!important;max-width:none!important}.pd-b:has(.pd-over){z-index:1}.fx-page .ow-gp{scroll-margin-top:calc(env(safe-area-inset-top) + 14px)}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -15028,20 +15032,23 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     function pondScene(box, rows, still, onTap) {
         const W = box.clientWidth, H = 232, sum = rows.reduce((total, row) => total + row.amount, 0), share = rows.map(row => row.amount / sum * 100);
         let k = Math.min(16, (H / 2 - 7) / Math.sqrt(share[0]));
-        const radius = p => Math.max(26, Math.sqrt(p) * k); while (k > 2 && share.reduce((total, p) => total + Math.PI * radius(p) ** 2, 0) > W * H * .62) k -= .2;
+        const radius = p => Math.max(26, Math.sqrt(p) * k); while (k > 2 && share.reduce((total, p) => total + Math.PI * radius(p) ** 2, 0) > W * H * .6) k -= .2;
         box.innerHTML = "";
         const wave = (color, opacity, time) => `<svg class="pd-wave" style="animation-duration:${time}s;opacity:${opacity}" viewBox="0 0 240 20" preserveAspectRatio="none"><path d="M0 9Q30 -2 60 9T120 9T180 9T240 9V20H0Z" fill="${color}"/></svg>`;
         const balls = rows.map((row, i) => {
-            const R = radius(share[i]), big = R >= 35, [pale, main, deep, ink] = POND[i % POND.length], level = row.target > 0 ? Math.min(100, row.amount / row.target * 100) : 100, height = level >= 100 ? 100 : Math.max(14, level * .9), reached = row.goal && row.target > 0 && row.amount >= row.target, over = !row.goal && row.target > 0 && row.amount - row.target > .004 ? row.amount - row.target : 0;
-            const el = document.createElement("button"), inner = document.createElement("div"), text = document.createElement("span"), disc = document.createElement("i"), pic = new Image(), money = document.createElement("b"), size = big ? Math.min(40, R * .5) : 15;
-            el.type = "button"; el.className = "pd-b" + (big ? "" : " sm"); el.setAttribute("aria-label", `${row.category} ${fmtBaht(row.amount)}${over ? ` เกินงบ ${fmtBaht(over)}` : reached ? " ถึงเป้าแล้ว" : ""}`); el.style.cssText = `width:${2 * R}px;height:${2 * R}px;color:${ink}`;
+            const R = radius(share[i]), big = R >= 35, [pale, main, deep, ink] = row.more ? ["#F3ECE4", "#EFE5DB", "#C9B9AA", "#6B5748"] : POND[row.tone % POND.length], level = row.target > 0 ? Math.min(100, row.amount / row.target * 100) : 100, height = level >= 100 ? 100 : Math.max(14, level * .9), reached = row.goal && row.target > 0 && row.amount >= row.target, over = !row.goal && row.target > 0 && row.amount - row.target > .004 ? row.amount - row.target : 0;
+            const el = document.createElement("button"), inner = document.createElement("div"), text = document.createElement("span"), disc = document.createElement("i"), pic = new Image(), money = document.createElement("b"), size = big ? Math.min(40, R * .46) : 15;
+            el.type = "button"; el.className = "pd-b" + (big ? "" : " sm"); el.setAttribute("aria-label", `${row.category}${row.more ? ` ${row.more} หมวด` : ""} ${fmtBaht(row.amount)}${over ? ` เกินงบ ${fmtBaht(over)}` : reached ? " ถึงเป้าแล้ว" : ""}`); el.style.cssText = `width:${2 * R}px;height:${2 * R}px;color:${ink}`;
             inner.className = "pd-in"; inner.innerHTML = `<i class="pd-skin" style="--a:${POND_SHAPES[i % 4]};--b:${POND_SHAPES[(i + 1) % 4]};--c:${POND_SHAPES[(i + 2) % 4]};animation-delay:-${i * 1.7}s;background:${pale}66;box-shadow:inset 0 0 0 2px ${main},0 7px 13px -9px ${deep}"><i class="pd-water" style="--h:${height}%;background:${main}">${height < 100 ? wave(main, .45, 5.5) + wave(main, 1, 3.6) : ""}</i></i>`;
-            pic.src = iconSrc(row.icon, categorySettings?.iconStyle); pic.alt = ""; pic.width = pic.height = size; disc.className = "pd-disc"; disc.style.cssText = `width:${size * 1.45}px;height:${size * 1.45}px`; disc.append(pic);
-            money.textContent = "฿" + Math.round(row.amount).toLocaleString("en-US"); money.style.fontSize = (big ? Math.min(24, R * .26 + 5.5) : money.textContent.length > 7 ? 10 : 11.5) + "px"; if (over) money.style.color = "#A81E2C"; text.append(disc, money);
-            if (big) { const name = document.createElement("small"); name.textContent = row.category.replace("/", "/\u200b"); name.style.fontSize = Math.max(11.5, Math.min(14.5, R * .21)) + "px"; text.append(name); }
+            const whole = Math.round(row.amount).toLocaleString("en-US"), tag = over ? `เกิน ฿${Math.ceil(over).toLocaleString("en-US")}` : reached ? "ถึงเป้า" : "";
+            {
+                pic.src = iconSrc(row.icon, categorySettings?.iconStyle); pic.alt = ""; pic.width = pic.height = size; disc.className = "pd-disc"; disc.style.cssText = `width:${size * 1.45}px;height:${size * 1.45}px`; disc.append(pic);
+                money.textContent = "฿" + whole; money.style.fontSize = (big ? Math.min(23, R * .28 + 5) : 11.5) + "px"; if (row.over) money.style.color = "#B4232F"; text.append(disc, money);
+                if (R >= (row.category.length > 13 ? 46 : 38)) { const name = document.createElement("small"); name.textContent = row.category.replace("/", "/\u200b"); name.style.fontSize = Math.max(11.5, Math.min(14.5, R * .21)) + "px"; text.append(name); if (tag) text.style.paddingBottom = R * .2 + "px"; }
+            }
             inner.append(text);
-            if (over) inner.insertAdjacentHTML("beforeend", [[-15, -15, 0], [4, -20, .35], [19, -12, .15]].map(([x, y, delay]) => `<i class="pd-drop" style="background:${deep};animation-delay:${delay + i * .4}s;--x:${big ? x : x * .7}px;--y:${big ? y : y * .7}px"></i>`).join("") + `<i class="pd-over${big ? "" : " s"}">เกิน ฿${Math.ceil(over).toLocaleString("en-US")}</i>`);
-            if (reached) inner.insertAdjacentHTML("beforeend", `<i class="pd-over ok${big ? "" : " s"}">ถึงเป้า</i>`);
+            if (over) inner.insertAdjacentHTML("beforeend", [[-15, -15, 0], [4, -20, .35], [19, -12, .15]].map(([x, y, delay]) => `<i class="pd-drop" style="background:${deep};animation-delay:${delay + i * .4}s;--x:${big ? x : x * .7}px;--y:${big ? y : y * .7}px"></i>`).join(""));
+            if (tag) inner.insertAdjacentHTML("beforeend", `<i class="pd-over${reached ? " ok" : ""}${big ? "" : " s"}">${tag}</i>`);
             el.append(inner); box.append(el);
             const ball = { R, el, inner, i, x: W / 2 + Math.cos(i * 2.4) * (i ? 70 + i * 14 : 0), y: H / 2 + Math.sin(i * 2.4) * (i ? 50 + i * 8 : 0), vx: 0, vy: 0, sx: 0, sy: 0 };
             el.onclick = () => { balls.forEach(other => { if (other === ball) return; const dx = other.x - ball.x, dy = other.y - ball.y, d = Math.hypot(dx, dy) || 1, push = Math.max(1.5, 6 - d / 45); other.vx += dx / d * push; other.vy += dy / d * push; }); inner.classList.remove("jig", "pop"); void inner.offsetWidth; if (!still) inner.classList.add("jig"); onTap(row, el); };
@@ -15068,8 +15075,9 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     }
     function CategoryPond({ side, rows, onOpen, onMore }) {
         const box = React.useRef(null), run = React.useRef({}); run.current = { onOpen, onMore };
-        const live = rows.filter(row => row.amount > 0), rest = live.slice(live.length > 10 ? 9 : 10);
-        const shown = [...live.slice(0, live.length - rest.length).map(row => ({ category: row.category, amount: row.amount, target: row.target, goal: side === "income", icon: categoryIcon(side, row.category) })), ...(rest.length ? [{ category: `อีก ${rest.length} หมวด`, amount: round2(rest.reduce((total, row) => total + row.amount, 0)), target: 0, icon: "other", more: true }] : [])];
+        /* ไม่เกิน 7 ก้อน: ถ้าหมวดเยอะกว่านั้น ก้อนที่ 7 รวมที่เหลือเป็น "อื่นๆ" */
+        const live = rows.filter(row => row.amount > 0), many = live.length > 7, top = many ? live.filter(row => row.category !== "อื่นๆ").slice(0, 6) : live, rest = live.filter(row => !top.includes(row));
+        const shown = [...top.map(row => ({ category: row.category, amount: row.amount, target: row.target, goal: side === "income", tone: rows.indexOf(row), icon: categoryIcon(side, row.category) })), ...(rest.length ? [{ category: "อื่นๆ", amount: round2(rest.reduce((total, row) => total + row.amount, 0)), target: 0, icon: "other", more: rest.length, over: side === "expense" && rest.some(row => row.target > 0 && row.amount > row.target) }] : [])].sort((a, b) => b.amount - a.amount);
         const key = side + JSON.stringify(shown);
         useEffect(() => {
             if (!shown.length) return; let width = 0, stop = () => {}, timer = 0; const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15403,12 +15411,12 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     let notifySaved = () => {};
     function SaveShow({ show, onDone }) {
         const h = React.createElement, still = React.useMemo(() => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } }, []);
-        useEffect(() => { const timer = setTimeout(onDone, 1750); return () => clearTimeout(timer); }, [show.id]);
+        useEffect(() => { const timer = setTimeout(onDone, 2450); return () => clearTimeout(timer); }, [show.id]);
         const [color, draw] = SV[show.kind];
         const art = React.useMemo(() => ({ __html: `${show.kind === "del" || still ? "" : `<div class="fx">${SV_SPARKS}</div>`}<svg width="240" height="196" viewBox="0 0 120 98" aria-hidden="true"><g transform="translate(0 -34)">${draw(show.date)}</g></svg>` }), [show.id]);
         return ReactDOM.createPortal(h("div", { key: show.id, className: "sv-show" + (still ? "" : " run"), style: { "--c": color } },
-            h("div", { className: "sv-art", dangerouslySetInnerHTML: art }),
-            h("div", { className: "sv-pill", role: "status" }, h("b", null, show.text), show.sub && h("span", null, show.sub))), document.body);
+            h("div", { className: "sv-box" }, h("div", { className: "sv-art", dangerouslySetInnerHTML: art }),
+                h("div", { className: "sv-pill", role: "status" }, h("b", null, show.text), show.sub && h("span", null, show.sub)))), document.body);
     }
     /* เมนูบัญชี: ไอคอนหลายสีบนกล่องสีอ่อน */
     const ACCOUNT_SHORTCUTS=[
