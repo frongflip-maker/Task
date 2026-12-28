@@ -2193,6 +2193,16 @@ html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.she
 .ct-main input{font-size:46px!important;height:56px}.fx-page .ct-main input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}.ct-main small{font-size:22px;font-weight:500}.ct-main p{margin:0}.ct-main input::placeholder{color:#B9AFA6}.fx-page .ct-split{display:block;padding:16px 16px 12px}.ct-stack{display:flex;gap:3px;height:12px;border-radius:9px;overflow:hidden}.ct-stack i{flex:0 1 0;min-width:3px;border-radius:3px;background:#EDE3DB}
 .ct-split p{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:14px;color:var(--sage-ink)}.ct-split p b{font-weight:650;font-variant-numeric:tabular-nums}.ct-split p span+span b{color:var(--sage-brand)}.ct-split .over span+span,.ct-split .over span+span b{color:#B4232F}
 .ct-pc{display:grid;place-items:center;width:52px;height:34px;border-radius:12px;font-style:normal;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.ct-row:has(.ct-pc){grid-template-columns:52px minmax(0,1fr) auto}.jd-act button:disabled{opacity:.45}
+/* ── Round 46: ก้อนกรวดหมวด ── */
+.pd-box{position:relative;width:100%;max-width:420px;height:232px;margin:0 auto}.pd-box .pd-b{position:absolute;left:0;top:0;min-width:0;min-height:0;padding:0;background:none;border-radius:50%;will-change:transform}.pd-in{position:absolute;inset:0;display:grid;place-items:center}.pd-in>span{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:84%;line-height:1.15;text-align:center}.sm .pd-in>span{width:100%}
+.pd-b b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.pd-b small{font-weight:600;line-height:1.2;overflow-wrap:anywhere}.pd-disc{display:grid;place-items:center;margin-bottom:3px;border-radius:50%;background:#ffffffd9}.sm .pd-disc{margin-bottom:1px}
+.pd-skin{position:absolute;inset:0;overflow:hidden;border-radius:var(--a);animation:pdMorph 7s ease-in-out infinite alternate}@keyframes pdMorph{0%{border-radius:var(--a)}50%{border-radius:var(--b)}100%{border-radius:var(--c)}}.pd-water{position:absolute;left:0;right:0;bottom:0;height:var(--h);animation:pdFill 1.3s cubic-bezier(.2,.9,.3,1) both}@keyframes pdFill{from{height:0}}.pd-wave{position:absolute;left:0;bottom:calc(100% - 2px);width:200%;max-width:none;height:9px;animation:pdWave linear infinite}@keyframes pdWave{to{transform:translateX(-50%)}}
+.pd-in.pop{animation:pdPop .75s cubic-bezier(.2,1.5,.4,1) both}@keyframes pdPop{0%{transform:scale(0)}55%{transform:scale(1.1,.92)}75%{transform:scale(.96,1.05)}100%{transform:none}}.pd-in.jig{animation:pdJig .7s ease-out}@keyframes pdJig{0%,100%{transform:none}18%{transform:scale(1.16,.86)}38%{transform:scale(.9,1.12)}58%{transform:scale(1.07,.95)}78%{transform:scale(.98,1.03)}}
+.pd-over{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:3px 9px 2px;border-radius:99px;background:#fff;color:#B4232F;font-style:normal;font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap;box-shadow:0 2px 8px -2px #7a141f55}.pd-over.s{bottom:-9px;padding:2px 7px 1px;font-size:11px}
+.pd-drop{position:absolute;left:46%;top:5%;width:8px;height:8px;border-radius:50%;animation:pdDrop 1.9s ease-out infinite both}.sm .pd-drop{width:6px;height:6px}@keyframes pdDrop{0%{opacity:0;transform:translate(0,4px) scale(.3)}12%{opacity:1}42%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}72%{opacity:0;transform:translate(calc(var(--x)*1.7),calc(var(--y)*.35)) scale(.7)}100%{opacity:0}}
+.st-head .ct-set-go{min-height:36px;margin-right:auto;padding:0 14px;border-radius:99px;background:var(--sage-soft);color:var(--sage-brand);font-size:14px;font-weight:600;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.pd-skin,.pd-water,.pd-wave,.pd-drop{animation:none!important}}
+.pd-over.ok{color:#177A4F;box-shadow:0 2px 8px -2px #0f4a3055}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -4319,6 +4329,7 @@ function allocationDateAfter(day, months) {
         s.statementImports ?? (s.statementImports = {});
         s.statementOrder ?? (s.statementOrder = {});
         s.expenseTargets ?? (s.expenseTargets = {});
+        s.incomeTargets ?? (s.incomeTargets = {});
         s.investmentPlans ?? (s.investmentPlans = []);
         s.allocationSettings = normalizeAllocation(s.allocationSettings);
         s.taxTypeMap ?? (s.taxTypeMap = {});
@@ -8358,7 +8369,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const [incomePresets, setIncomePresets] = useState([]);
         const [payerNames, setPayerNames] = useState([]);
         const [txnTemplateDefaults, setTxnTemplateDefaults] = useState({});
-        const [expenseTargets, setExpenseTargets] = useState({});
+        const [expenseTargets, setExpenseTargets] = useState({}), [incomeTargets, setIncomeTargets] = useState({});
         const [investmentPlans, setInvestmentPlans] = useState([]);
         const [allocationSettings, setAllocationSettings] = useState(normalizeAllocation);
         const [taxTypeMap, setTaxTypeMap] = useState({});
@@ -8500,7 +8511,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 return changed ? next : imports;
             });
         };
-        const buildSnapshot = (revision = cloudRevision.current) => ({ version: SCHEMA_VERSION, revision, savedAt: new Date().toISOString(), events, bookings, incomeSources, payments, customerProfiles, loyaltyBase, transactions, capital, workouts, taskLibraryEdits, todos, nutrition, nutriTargets, foodLibrary, exPresets, workoutPresets, accounts, txnCategories, fixedCosts, closedMonths, statementTotals, statementImports, statementOrder, expensePresets, incomePresets, payerNames, txnTemplateDefaults, expenseTargets, investmentPlans, allocationSettings, taxTypeMap, foreignTax, businesses, fitnessSplit, fitnessStartDay, fitnessConfirmed });
+        const buildSnapshot = (revision = cloudRevision.current) => ({ version: SCHEMA_VERSION, revision, savedAt: new Date().toISOString(), events, bookings, incomeSources, payments, customerProfiles, loyaltyBase, transactions, capital, workouts, taskLibraryEdits, todos, nutrition, nutriTargets, foodLibrary, exPresets, workoutPresets, accounts, txnCategories, fixedCosts, closedMonths, statementTotals, statementImports, statementOrder, expensePresets, incomePresets, payerNames, txnTemplateDefaults, expenseTargets, incomeTargets, investmentPlans, allocationSettings, taxTypeMap, foreignTax, businesses, fitnessSplit, fitnessStartDay, fitnessConfirmed });
         const reportLocalSaveError = (label, error) => {
             const message = `${label}: ${error?.message || "พื้นที่จัดเก็บอาจเต็มหรือ Safari ปฏิเสธการบันทึก"}`;
             setLocalSaveError(message);
@@ -8770,6 +8781,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             setAllocationSettings(normalizeAllocation(s.allocationSettings));
             if (s.expenseTargets)
                 setExpenseTargets(s.expenseTargets);
+            if (s.incomeTargets)
+                setIncomeTargets(s.incomeTargets);
             if (s.taxTypeMap)
                 setTaxTypeMap(s.taxTypeMap);
             setForeignTax(normalizeForeignTax(s.foreignTax));
@@ -9068,7 +9081,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 setLocalSaveError(current => current.startsWith("บันทึกข้อมูลในเครื่องไม่สำเร็จ") ? "" : current);
                 localErrorShown.current = false;
             }
-        }, [loaded, events, bookings, incomeSources, payments, customerProfiles, loyaltyBase, transactions, capital, workouts, taskLibraryEdits, todos, nutrition, nutriTargets, foodLibrary, exPresets, workoutPresets, accounts, txnCategories, fixedCosts, closedMonths, statementTotals, statementImports, statementOrder, expensePresets, incomePresets, payerNames, txnTemplateDefaults, expenseTargets, investmentPlans, allocationSettings, taxTypeMap, foreignTax, businesses, fitnessSplit, fitnessStartDay, fitnessConfirmed]);
+        }, [loaded, events, bookings, incomeSources, payments, customerProfiles, loyaltyBase, transactions, capital, workouts, taskLibraryEdits, todos, nutrition, nutriTargets, foodLibrary, exPresets, workoutPresets, accounts, txnCategories, fixedCosts, closedMonths, statementTotals, statementImports, statementOrder, expensePresets, incomePresets, payerNames, txnTemplateDefaults, expenseTargets, incomeTargets, investmentPlans, allocationSettings, taxTypeMap, foreignTax, businesses, fitnessSplit, fitnessStartDay, fitnessConfirmed]);
         useEffect(() => {
             if (!loaded || !authUser || !sb)
                 return;
@@ -9224,7 +9237,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             cloudTimer.current = setTimeout(() => cloudSyncFn.current?.(), 2500);
             return () => { if (cloudTimer.current)
                 clearTimeout(cloudTimer.current); };
-        }, [loaded, authUser?.id, cloudConflict, events, bookings, incomeSources, payments, customerProfiles, loyaltyBase, transactions, capital, workouts, taskLibraryEdits, todos, nutrition, nutriTargets, foodLibrary, exPresets, workoutPresets, accounts, txnCategories, fixedCosts, closedMonths, statementTotals, statementImports, statementOrder, expensePresets, incomePresets, payerNames, txnTemplateDefaults, expenseTargets, investmentPlans, allocationSettings, taxTypeMap, foreignTax, businesses, fitnessSplit, fitnessStartDay, fitnessConfirmed]);
+        }, [loaded, authUser?.id, cloudConflict, events, bookings, incomeSources, payments, customerProfiles, loyaltyBase, transactions, capital, workouts, taskLibraryEdits, todos, nutrition, nutriTargets, foodLibrary, exPresets, workoutPresets, accounts, txnCategories, fixedCosts, closedMonths, statementTotals, statementImports, statementOrder, expensePresets, incomePresets, payerNames, txnTemplateDefaults, expenseTargets, incomeTargets, investmentPlans, allocationSettings, taxTypeMap, foreignTax, businesses, fitnessSplit, fitnessStartDay, fitnessConfirmed]);
         useEffect(() => {
             const flush = () => { if (cloudDirty.current) cloudSyncFn.current?.(); };
             const pull = () => { cloudPullFn.current?.(); };
@@ -9300,7 +9313,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             setExpensePresets(["ค่าไฟ", "ค่าน้ำ", "ค่าเช่า", "ซ่อมอุปกรณ์", "ซื้อของ", "ค่าอินเทอร์เน็ต", "ค่าโทรศัพท์"]);
             setIncomePresets([]);
             setPayerNames([]);
-            setExpenseTargets({});
+            setExpenseTargets({}); setIncomeTargets({});
             setInvestmentPlans([]);
             setAllocationSettings(normalizeAllocation());
             setTaxTypeMap({});
@@ -10129,8 +10142,7 @@ const done = current.status !== "done";
                 return category !== cost.category || splits !== cost.splits ? { ...cost, category, splits } : cost;
             }));
             setTxnTemplateDefaults(defaults => Object.fromEntries(Object.entries(defaults || {}).map(([templateKey, value]) => [templateKey, value?.category === oldName ? { ...value, category: next } : value])));
-            if (key === "expense")
-                setExpenseTargets(targets => { const copy = { ...targets }; if (copy[oldName] !== undefined) { copy[next] = copy[oldName]; delete copy[oldName]; } return copy; });
+            (key === "expense" ? setExpenseTargets : setIncomeTargets)(targets => { const copy = { ...targets }; if (copy[oldName] !== undefined) { copy[next] = copy[oldName]; delete copy[oldName]; } return copy; });
         };
         const deleteTxnCategory = (kind, name) => {
             const key = kind === "income" ? "income" : "expense";
@@ -10158,8 +10170,7 @@ const done = current.status !== "done";
                 return category !== cost.category || splits !== cost.splits ? { ...cost, category, splits } : cost;
             }));
             setTxnTemplateDefaults(defaults => Object.fromEntries(Object.entries(defaults || {}).map(([templateKey, value]) => [templateKey, value?.category === name ? { ...value, category: fallback } : value])));
-            if (key === "expense")
-                setExpenseTargets(targets => { const copy = { ...targets }; delete copy[name]; return copy; });
+            (key === "expense" ? setExpenseTargets : setIncomeTargets)(targets => { const copy = { ...targets }; delete copy[name]; return copy; });
         };
         const updateCapital = (v) => setCapital(Number(v) || 0);
         /* Studio เดิมกลายเป็นธุรกิจแรก โดยไม่แก้รายการเก่า ผู้ใช้ใหม่ที่ไม่มีข้อมูล Studio จะไม่เห็น */
@@ -10173,7 +10184,7 @@ const done = current.status !== "done";
             exportEventICS, exportDayICS, exportWeekICS, authUser, cloudState, cloudMsg, cloudConflict, localSaveError, hasPendingSync, resolveCloudConflict, syncCloudNow, signInWithGoogle, signOutSupabase,
             fitnessSplit, saveFitnessSplit, fitnessStartDay, setFitnessStartDay, fitnessConfirmed, confirmFitnessWeek,
             workouts, updateWorkouts: setWorkouts,
-            nutrition, setNutrition, nutriTargets, setNutriTargets, foodLibrary, setFoodLibrary, exPresets, setExPresets, workoutPresets, setWorkoutPresets, accounts, setAccounts, txnCategories, setTxnCategories, renameTxnCategory, deleteTxnCategory, fixedCosts, setFixedCosts, closedMonths, setClosedMonths, statementTotals, setStatementTotals, statementImports, setStatementImports, statementOrder, setStatementOrder, expensePresets, setExpensePresets, incomePresets, setIncomePresets, payerNames, setPayerNames, txnTemplateDefaults, setTxnTemplateDefaults, expenseTargets, setExpenseTargets, investmentPlans, setInvestmentPlans, allocationSettings, setAllocationSettings, taxTypeMap, setTaxTypeMap, foreignTax, setForeignTax,
+            nutrition, setNutrition, nutriTargets, setNutriTargets, foodLibrary, setFoodLibrary, exPresets, setExPresets, workoutPresets, setWorkoutPresets, accounts, setAccounts, txnCategories, setTxnCategories, renameTxnCategory, deleteTxnCategory, fixedCosts, setFixedCosts, closedMonths, setClosedMonths, statementTotals, setStatementTotals, statementImports, setStatementImports, statementOrder, setStatementOrder, expensePresets, setExpensePresets, incomePresets, setIncomePresets, payerNames, setPayerNames, txnTemplateDefaults, setTxnTemplateDefaults, expenseTargets, setExpenseTargets, incomeTargets, setIncomeTargets, investmentPlans, setInvestmentPlans, allocationSettings, setAllocationSettings, taxTypeMap, setTaxTypeMap, foreignTax, setForeignTax,
             exportData, importData, clearAllData, dataMsg, historyEntries, restoreHistory, clearHistory, pwaInstalled, pwaCanPrompt: !!installPrompt, pwaIsIos, requestPwaInstall,
             toggleEvent, delEvent, delEventSeries, editEvent, editEventSeries, shiftEventSeries, addEvent, addBooking, editBooking, updateReconcileStatus, offerUndo, fireToast, openAdd, addSheet, clearAdd, setChromeless, goTab: setTab, todos, addTodo, toggleTodo, delTodo, updateIncomeSourceExpected, closeIncomeSource, cancelIncomeSource };
         const NAV = [["today",CalendarDays,"วันนี้"],["studio",Briefcase,"ธุรกิจ"],["budget",Wallet,"บัญชี"],["more",MoreIcon,"เพิ่มเติม"]];
@@ -15011,38 +15022,96 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     const partShare = (part, whole) => { const share = whole > 0 ? part / whole * 100 : 0; return share > 0 && share < 1 ? "<1%" : Math.round(share) + "%"; };
     /* ยอดใหญ่หัวหน้า (หน้าจ่ายประจำเป็นต้นแบบ) */
     const HeroSum = ({ amount, sub }) => { const h = React.createElement, big = fmtBaht(amount).replace("฿", ""); return h("div", { className: "en-hero ow-sum" + (amount > 0 ? "" : " zero"), style: { "--n": Math.max(6, big.length) } }, h("span", null, h("small", null, "฿"), h("strong", null, big)), h("em", null, sub)); };
-    function BudgetCategories({ side, onSide, incomeRows, expenseRows, parts, accounts, onOpen, setExpenseTargets, month, onMonth }) {
+    /* ── ก้อนกรวดหมวด: ขนาด = ยอดเงิน ระดับน้ำ = งบที่ใช้ไป เกินงบ = น้ำล้น + ป้ายบอกยอด ── */
+    const POND = [["#FFE4CF", "#FFCDA8", "#F0A877", "#6B3412"], ["#FFF3CC", "#FFE59B", "#EBC45A", "#5E4305"], ["#DCEBFC", "#BBD9F8", "#86B4E6", "#1C4678"], ["#D8F2E7", "#B0E3CF", "#76C5A7", "#135240"], ["#E7E1FB", "#D0C6F7", "#A797E4", "#3F3088"], ["#F6E0F1", "#EBC5E2", "#CC95BF", "#6A2B5C"], ["#F1E6DB", "#E3D0BE", "#C2A589", "#573C26"], ["#E7EDF3", "#CEDAE5", "#9FB1C3", "#33465A"]];
+    const POND_SHAPES = ["63% 37% 45% 55%/48% 62% 38% 52%", "41% 59% 62% 38%/60% 43% 57% 40%", "55% 45% 36% 64%/42% 56% 44% 58%", "64% 36% 56% 44%/44% 53% 47% 56%"];
+    function pondScene(box, rows, still, onTap) {
+        const W = box.clientWidth, H = 232, sum = rows.reduce((total, row) => total + row.amount, 0), share = rows.map(row => row.amount / sum * 100);
+        let k = Math.min(16, (H / 2 - 7) / Math.sqrt(share[0]));
+        const radius = p => Math.max(26, Math.sqrt(p) * k); while (k > 2 && share.reduce((total, p) => total + Math.PI * radius(p) ** 2, 0) > W * H * .62) k -= .2;
+        box.innerHTML = "";
+        const wave = (color, opacity, time) => `<svg class="pd-wave" style="animation-duration:${time}s;opacity:${opacity}" viewBox="0 0 240 20" preserveAspectRatio="none"><path d="M0 9Q30 -2 60 9T120 9T180 9T240 9V20H0Z" fill="${color}"/></svg>`;
+        const balls = rows.map((row, i) => {
+            const R = radius(share[i]), big = R >= 35, [pale, main, deep, ink] = POND[i % POND.length], level = row.target > 0 ? Math.min(100, row.amount / row.target * 100) : 100, height = level >= 100 ? 100 : Math.max(14, level * .9), reached = row.goal && row.target > 0 && row.amount >= row.target, over = !row.goal && row.target > 0 && row.amount - row.target > .004 ? row.amount - row.target : 0;
+            const el = document.createElement("button"), inner = document.createElement("div"), text = document.createElement("span"), disc = document.createElement("i"), pic = new Image(), money = document.createElement("b"), size = big ? Math.min(40, R * .5) : 15;
+            el.type = "button"; el.className = "pd-b" + (big ? "" : " sm"); el.setAttribute("aria-label", `${row.category} ${fmtBaht(row.amount)}${over ? ` เกินงบ ${fmtBaht(over)}` : reached ? " ถึงเป้าแล้ว" : ""}`); el.style.cssText = `width:${2 * R}px;height:${2 * R}px;color:${ink}`;
+            inner.className = "pd-in"; inner.innerHTML = `<i class="pd-skin" style="--a:${POND_SHAPES[i % 4]};--b:${POND_SHAPES[(i + 1) % 4]};--c:${POND_SHAPES[(i + 2) % 4]};animation-delay:-${i * 1.7}s;background:${pale}66;box-shadow:inset 0 0 0 2px ${main},0 7px 13px -9px ${deep}"><i class="pd-water" style="--h:${height}%;background:${main}">${height < 100 ? wave(main, .45, 5.5) + wave(main, 1, 3.6) : ""}</i></i>`;
+            pic.src = iconSrc(row.icon, categorySettings?.iconStyle); pic.alt = ""; pic.width = pic.height = size; disc.className = "pd-disc"; disc.style.cssText = `width:${size * 1.45}px;height:${size * 1.45}px`; disc.append(pic);
+            money.textContent = "฿" + Math.round(row.amount).toLocaleString("en-US"); money.style.fontSize = (big ? Math.min(24, R * .26 + 5.5) : money.textContent.length > 7 ? 10 : 11.5) + "px"; if (over) money.style.color = "#A81E2C"; text.append(disc, money);
+            if (big) { const name = document.createElement("small"); name.textContent = row.category.replace("/", "/\u200b"); name.style.fontSize = Math.max(11.5, Math.min(14.5, R * .21)) + "px"; text.append(name); }
+            inner.append(text);
+            if (over) inner.insertAdjacentHTML("beforeend", [[-15, -15, 0], [4, -20, .35], [19, -12, .15]].map(([x, y, delay]) => `<i class="pd-drop" style="background:${deep};animation-delay:${delay + i * .4}s;--x:${big ? x : x * .7}px;--y:${big ? y : y * .7}px"></i>`).join("") + `<i class="pd-over${big ? "" : " s"}">เกิน ฿${Math.ceil(over).toLocaleString("en-US")}</i>`);
+            if (reached) inner.insertAdjacentHTML("beforeend", `<i class="pd-over ok${big ? "" : " s"}">ถึงเป้า</i>`);
+            el.append(inner); box.append(el);
+            const ball = { R, el, inner, i, x: W / 2 + Math.cos(i * 2.4) * (i ? 70 + i * 14 : 0), y: H / 2 + Math.sin(i * 2.4) * (i ? 50 + i * 8 : 0), vx: 0, vy: 0, sx: 0, sy: 0 };
+            el.onclick = () => { balls.forEach(other => { if (other === ball) return; const dx = other.x - ball.x, dy = other.y - ball.y, d = Math.hypot(dx, dy) || 1, push = Math.max(1.5, 6 - d / 45); other.vx += dx / d * push; other.vy += dy / d * push; }); inner.classList.remove("jig", "pop"); void inner.offsetWidth; if (!still) inner.classList.add("jig"); onTap(row, el); };
+            return ball;
+        });
+        const step = t => {
+            balls.forEach(o => { o.vx += (W / 2 - o.x) * .0016 + Math.cos(t / 1500 + o.i * 2.1) * .045; o.vy += (H / 2 - o.y) * .0065 + Math.sin(t / 1250 + o.i * 1.3) * .055; o.vx *= .93; o.vy *= .93; o.x += o.vx; o.y += o.vy; });
+            for (let n = 0; n < 8; n++) {
+                for (let a = 0; a < balls.length; a++) for (let b = a + 1; b < balls.length; b++) {
+                    const p = balls[a], q = balls[b], dx = q.x - p.x || .01, dy = q.y - p.y || .01, d = Math.hypot(dx, dy), gap = p.R + q.R + 2 - d; if (gap <= 0) continue;
+                    const nx = dx / d, ny = dy / d, w = q.R * q.R / (p.R * p.R + q.R * q.R), hit = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+                    p.x -= nx * gap * w; p.y -= ny * gap * w; q.x += nx * gap * (1 - w); q.y += ny * gap * (1 - w);
+                    if (hit < 0) { p.vx += hit * nx * w; p.vy += hit * ny * w; q.vx -= hit * nx * (1 - w); q.vy -= hit * ny * (1 - w); }
+                }
+                balls.forEach(o => { const m = o.R + 4; if (o.x < m) { o.x = m; o.vx = Math.abs(o.vx) * .4; } if (o.x > W - m) { o.x = W - m; o.vx = -Math.abs(o.vx) * .4; } if (o.y < m) { o.y = m; o.vy = Math.abs(o.vy) * .4; } if (o.y > H - m) { o.y = H - m; o.vy = -Math.abs(o.vy) * .4; } });
+            }
+        };
+        const draw = () => balls.forEach(o => { o.sx += (o.vx - o.sx) * .25; o.sy += (o.vy - o.sy) * .25; const q = Math.max(-.09, Math.min(.09, (Math.abs(o.sx) - Math.abs(o.sy)) * .03)); o.el.style.transform = `translate(${o.x - o.R}px,${o.y - o.R}px) scale(${1 + q},${1 - q})`; });
+        for (let n = 0; n < 240; n++) step(0); draw(); if (still) return () => {};
+        balls.forEach(o => { o.inner.style.animationDelay = o.i * 70 + "ms"; o.inner.classList.add("pop"); });
+        /* เลื่อนพ้นจอแล้วหยุดคำนวณ ไม่กินแบต */
+        let frame = 0; const tick = t => { step(t); draw(); frame = requestAnimationFrame(tick); }, seen = new IntersectionObserver(([entry]) => { cancelAnimationFrame(frame); if (entry.isIntersecting) frame = requestAnimationFrame(tick); }); seen.observe(box);
+        return () => { seen.disconnect(); cancelAnimationFrame(frame); };
+    }
+    function CategoryPond({ side, rows, onOpen, onMore }) {
+        const box = React.useRef(null), run = React.useRef({}); run.current = { onOpen, onMore };
+        const live = rows.filter(row => row.amount > 0), rest = live.slice(live.length > 10 ? 9 : 10);
+        const shown = [...live.slice(0, live.length - rest.length).map(row => ({ category: row.category, amount: row.amount, target: row.target, goal: side === "income", icon: categoryIcon(side, row.category) })), ...(rest.length ? [{ category: `อีก ${rest.length} หมวด`, amount: round2(rest.reduce((total, row) => total + row.amount, 0)), target: 0, icon: "other", more: true }] : [])];
+        const key = side + JSON.stringify(shown);
+        useEffect(() => {
+            if (!shown.length) return; let width = 0, stop = () => {}, timer = 0; const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const build = () => { if (!box.current || box.current.clientWidth === width || !box.current.clientWidth) return; width = box.current.clientWidth; stop(); stop = pondScene(box.current, shown, still, row => { clearTimeout(timer); timer = setTimeout(() => row.more ? run.current.onMore() : run.current.onOpen(row.category), still ? 0 : 170); }); };
+            build(); window.addEventListener("resize", build);
+            return () => { window.removeEventListener("resize", build); clearTimeout(timer); stop(); };
+        }, [key]);
+        return shown.length ? React.createElement("div", { ref: box, className: "pd-box", role: "group", "aria-label": "ยอดแต่ละหมวด" }) : null;
+    }
+    function BudgetCategories({ side, onSide, incomeRows, expenseRows, parts, accounts, onOpen, setTargets, month, onMonth }) {
         const h = React.createElement, expense = side === "expense", [open, setOpen] = useState(""), [all, setAll] = useState(false), [draft, setDraft] = useState(null);
         const lists = { expense: expenseRows.map(row => ({ ...row, amount: row.spent })), income: incomeRows }, sum = list => round2(list.reduce((total, row) => total + row.amount, 0)), totals = { expense: sum(lists.expense), income: sum(lists.income) }, total = totals[side];
-        const rows = lists[side].filter(row => row.amount > 0 || expense && row.target > 0).sort((a, b) => b.amount - a.amount || a.category.localeCompare(b.category, "th"));
-        const name = MONTHS_SHORT[Number(month.slice(5)) - 1], of = expense ? "ของรายจ่าย" : "ของรายรับ", colorOf = category => PART_COLORS[rows.findIndex(row => row.category === category) % PART_COLORS.length];
-        const budget = row => !expense || !(row.target > 0) ? null : row.amount > row.target ? [`เกินงบ ${fmtBaht(row.amount - row.target)}`, "rd"] : [`งบเหลือ ${fmtBaht(row.target - row.amount)}`, row.amount >= row.target * .8 ? "due" : "gr"];
+        const rows = lists[side].filter(row => row.amount > 0 || row.target > 0).sort((a, b) => b.amount - a.amount || a.category.localeCompare(b.category, "th"));
+        const name = MONTHS_SHORT[Number(month.slice(5)) - 1], of = expense ? "ของรายจ่าย" : "ของรายรับ", colorOf = category => POND[rows.findIndex(row => row.category === category) % POND.length][2], show = category => { setAll(false); setOpen(category); }, list = React.useRef(null);
+        const word = expense ? "งบ" : "เป้า", every = expense ? expenseRows : [...incomeRows].sort((a, b) => b.amount - a.amount);
+        const budget = row => !(row.target > 0) ? null : !expense ? row.amount >= row.target ? ["ถึงเป้าแล้ว", "gr"] : [`ขาดอีก ${fmtBaht(row.target - row.amount)}`, ""] : row.amount > row.target ? [`เกินงบ ${fmtBaht(row.amount - row.target)}`, "rd"] : [`งบเหลือ ${fmtBaht(row.target - row.amount)}`, row.amount >= row.target * .8 ? "due" : "gr"];
         const current = open && (rows.find(row => row.category === open) || { category: open, amount: 0, target: 0 }), note = current && budget(current);
         const inside = current ? parts.filter(part => part.category === open && part.amount > .004).sort((a, b) => String(b.date).localeCompare(String(a.date)) || String((b.t || b.payment).createdAt || "").localeCompare(String((a.t || a.payment).createdAt || ""))) : [];
         const edit = list => setDraft(Object.fromEntries(list.map(row => [row.category, String(row.target || "")]))), bad = draft && Object.values(draft).some(value => !Number.isFinite(Number(value)) || Number(value) < 0);
-        const saveBudget = () => { setExpenseTargets(previous => ({ ...previous, ...Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, Number(value) || 0])) })); setDraft(null); };
+        const saveBudget = () => { setTargets(previous => ({ ...previous, ...Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, Number(value) || 0])) })); setDraft(null); };
         const icon = category => h(AppIcon, { name: categoryIcon(side, category) });
         return h("div", { className: "fx-page" },
             h(HeroSum, { amount: total, sub: expense ? `จ่ายไปเดือน ${name}${totals.income > 0 && total > 0 ? ` · ${partShare(total, totals.income)} ของรายรับ` : ""}` : `รับมาเดือน ${name} · เฉพาะรายได้จากงาน` }),
+            h(CategoryPond, { side, rows, onOpen: show, onMore: () => list.current?.scrollIntoView({ behavior: "smooth", block: "start" }) }),
             h("div", { className: "ow-tabs two", role: "group", "aria-label": "รายจ่ายหรือรายรับ" }, [["expense", "รายจ่าย", "t_pay"], ["income", "รายรับ", "t_inc"]].map(([key, label, pic]) => h("button", { key, type: "button", "aria-pressed": side === key, onClick: () => onSide(key) }, h("span", { className: "ic" }, h(AppIcon, { name: pic })), label, h("b", null, fmtBaht(totals[key]))))),
-            expense && h("div", { className: "ow-act" }, h("button", { type: "button", className: "go", onClick: () => edit(expenseRows) }, "ตั้งงบ")),
-            h("section", { className: "ow-gp" },
-                h("div", { className: "st-head" }, h("h2", null, "ตามหมวด"), h(DateInput, { type: "month", label: "เลือกเดือนบัญชี", value: month, onChange: onMonth, required: true, className: "acs-month" })),
-                rows.length ? h("div", { className: "ct-list" }, rows.map(row => { const tag = budget(row); return h("button", { key: row.category, type: "button", className: "ct-row", onClick: () => { setAll(false); setOpen(row.category); } }, icon(row.category),
+            h("section", { ref: list, className: "ow-gp" },
+                h("div", { className: "st-head" }, h("h2", null, "ตามหมวด"), h("button", { type: "button", className: "ct-set-go", onClick: () => edit(every) }, "ตั้ง" + word), h(DateInput, { type: "month", label: "เลือกเดือนบัญชี", value: month, onChange: onMonth, required: true, className: "acs-month" })),
+                rows.length ? h("div", { className: "ct-list" }, rows.map(row => { const tag = budget(row); return h("button", { key: row.category, type: "button", className: "ct-row", onClick: () => show(row.category) }, icon(row.category),
                     h("span", null, h("b", null, row.category), h("small", null, `${partShare(row.amount, total)} ${of}`)), h("em", null, fmtBaht(row.amount), tag && h("small", { className: tag[1] }, tag[0])),
                     h("span", { className: "ct-bar", "aria-hidden": true }, h("i", { style: { width: (total > 0 && row.amount > 0 ? Math.max(1.5, row.amount / total * 100) : 0) + "%", background: colorOf(row.category) } }))); }))
                     : h("p", { className: "ow-none" }, expense ? "เดือนนี้ยังไม่มีรายจ่าย" : "เดือนนี้ยังไม่มีรายได้จากงาน")),
             current && h(Sheet, { title: open, onClose: () => setOpen(""), header: h("div", { className: "jd-h", "data-sheet-header": true }, icon(open), h("div", null, h("h3", null, open), h("small", null, `${calendarDateText(month, "month")} · ${partShare(current.amount, total)} ${of}`)), h("button", { type: "button", "aria-label": "ปิด", onClick: () => setOpen("") }, h(X, { size: 18 }))) },
                 h("div", { className: "jd-amt" }, h("b", null, fmtBaht(current.amount)), note && h("span", { className: { gr: "ok" }[note[1]] || note[1] }, note[0])),
-                note && h("div", { className: "ct-goal" }, h("span", { className: "ct-bar", "aria-hidden": true }, h("i", { style: { width: Math.min(100, current.amount / current.target * 100) + "%", background: { gr: "#45C4A0", due: "#F0A32E", rd: "#D92D3A" }[note[1]] } })), h("small", null, `งบ ${fmtBaht(current.target)}`)),
+                note && h("div", { className: "ct-goal" }, h("span", { className: "ct-bar", "aria-hidden": true }, h("i", { style: { width: Math.min(100, current.amount / current.target * 100) + "%", background: { gr: "#45C4A0", due: "#F0A32E", rd: "#D92D3A" }[note[1]] || "#86B4E6" } })), h("small", null, `${word} ${fmtBaht(current.target)}`)),
                 inside.length ? h(DayList, { rows: (all ? inside : inside.slice(0, 6)).map((part, i) => ({ key: (part.t || part.payment).id + "-" + i, date: part.date, icon: categoryIcon(side, open), title: part.title || open, sub: [part.t && part.title !== part.t.title && part.t.title, accounts.find(a => a.id === part.accountId)?.name].filter(Boolean).join(" · "), value: fmtBaht(part.amount), onClick: () => onOpen(part) })) }) : h("p", { className: "ow-none" }, "ยังไม่มีรายการ"),
-                (expense || !all && inside.length > 6) && h("div", { className: "jd-act", "data-sheet-actions": true }, !all && inside.length > 6 && h("button", { type: "button", className: "pri", onClick: () => setAll(true) }, `ดูทั้งหมด ${inside.length} รายการ`), expense && h("button", { type: "button", onClick: () => edit([current]) }, current.target > 0 ? "แก้งบ" : "ตั้งงบหมวดนี้"))),
-            draft && h(Sheet, { title: Object.keys(draft).length === 1 && current ? "งบ " + open : "งบต่อเดือน", onClose: () => setDraft(null) },
-                h("p", { className: "en-note", style: { margin: "0 2px 6px" } }, "เว้นว่างไว้ถ้าไม่ตั้งงบ"),
-                !expenseRows.length && h("p", { className: "ow-none" }, "เพิ่มหมวดจากหน้าบันทึกรายจ่ายก่อน"),
-                h("div", { className: "ct-list ct-set" }, Object.keys(draft).map(category => { const spent = expenseRows.find(row => row.category === category)?.spent || 0; return h("label", { key: category, className: "ct-row" }, h(AppIcon, { name: categoryIcon("expense", category) }), h("span", null, h("b", null, category), spent > 0 && h("small", null, `ใช้ไป ${fmtBaht(spent)}`)),
-                    h("input", { type: "number", inputMode: "decimal", min: 0, placeholder: "ไม่ตั้ง", "aria-label": `งบ ${category} (บาท)`, value: draft[category], onChange: e => { const value = e.target.value; setDraft(now => ({ ...now, [category]: value })); } })); })),
-                h(SaveBtn, { disabled: bad, onClick: saveBudget }, "บันทึกงบ")));
+                h("div", { className: "jd-act", "data-sheet-actions": true }, !all && inside.length > 6 && h("button", { type: "button", className: "pri", onClick: () => setAll(true) }, `ดูทั้งหมด ${inside.length} รายการ`), h("button", { type: "button", onClick: () => edit([current]) }, current.target > 0 ? "แก้" + word : `ตั้ง${word}หมวดนี้`))),
+            draft && h(Sheet, { title: Object.keys(draft).length === 1 && current ? word + " " + open : word + "ต่อเดือน", onClose: () => setDraft(null) },
+                h("p", { className: "en-note", style: { margin: "0 2px 6px" } }, "เว้นว่างไว้ถ้าไม่ตั้ง" + word),
+                !every.length && h("p", { className: "ow-none" }, "เพิ่มหมวดจากหน้าบันทึกก่อน"),
+                h("div", { className: "ct-list ct-set" }, Object.keys(draft).map(category => { const row = every.find(item => item.category === category), spent = (expense ? row?.spent : row?.amount) || 0; return h("label", { key: category, className: "ct-row" }, h(AppIcon, { name: categoryIcon(side, category) }), h("span", null, h("b", null, category), spent > 0 && h("small", null, `${expense ? "ใช้ไป" : "ได้แล้ว"} ${fmtBaht(spent)}`)),
+                    h("input", { type: "number", inputMode: "decimal", min: 0, placeholder: "ไม่ตั้ง", "aria-label": `${word} ${category} (บาท)`, value: draft[category], onChange: e => { const value = e.target.value; setDraft(now => ({ ...now, [category]: value })); } })); })),
+                h(SaveBtn, { disabled: bad, onClick: saveBudget }, "บันทึก" + word)));
     }
     function portfolioTotal(data) {
         const incomplete=data.issues.some(issue=>issue.includes("Snapshot")||issue.includes("ขายเกิน"));
@@ -16274,7 +16343,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     function Budget(props) {
         const { foreignTax, setForeignTax } = props;
         const rootMode = props.rootMode === "portfolio" ? "portfolio" : "accounts";
-        const { businesses = [], commitLinkedGold, commitDimeImport, events, bookings, incomeSources = [], payments = [], addIncomeSourcePayment, updateIncomeSourcePayment, deleteIncomeSourcePayment, addPaidStudioBookingIncome, addManualIncomeWithAllocations, deleteIncomeSourceOnly, customerProfiles = {}, transactions, updateReconcileStatus, accounts, setAccounts, txnCategories, setTxnCategories, renameTxnCategory, deleteTxnCategory, addTxn, updateTxn, delTxn, fixedCosts, setFixedCosts, closedMonths, setClosedMonths, statementTotals, setStatementTotals, statementImports, setStatementImports, statementOrder = {}, setStatementOrder, expensePresets, setExpensePresets, incomePresets, setIncomePresets, payerNames, setPayerNames, txnTemplateDefaults, setTxnTemplateDefaults, expenseTargets, setExpenseTargets, investmentPlans, setInvestmentPlans, allocationSettings, setAllocationSettings, offerUndo, fireToast } = props;
+        const { businesses = [], commitLinkedGold, commitDimeImport, events, bookings, incomeSources = [], payments = [], addIncomeSourcePayment, updateIncomeSourcePayment, deleteIncomeSourcePayment, addPaidStudioBookingIncome, addManualIncomeWithAllocations, deleteIncomeSourceOnly, customerProfiles = {}, transactions, updateReconcileStatus, accounts, setAccounts, txnCategories, setTxnCategories, renameTxnCategory, deleteTxnCategory, addTxn, updateTxn, delTxn, fixedCosts, setFixedCosts, closedMonths, setClosedMonths, statementTotals, setStatementTotals, statementImports, setStatementImports, statementOrder = {}, setStatementOrder, expensePresets, setExpensePresets, incomePresets, setIncomePresets, payerNames, setPayerNames, txnTemplateDefaults, setTxnTemplateDefaults, expenseTargets, setExpenseTargets, incomeTargets, setIncomeTargets, investmentPlans, setInvestmentPlans, allocationSettings, setAllocationSettings, offerUndo, fireToast } = props;
         const [sub,setSub]=useState("summary");
         const [mode, setMode] = useState("total");
         const [budgetView, setBudgetView] = useState(rootMode === "portfolio" ? "investment" : "overview");
@@ -16621,7 +16690,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 return Object.entries(paymentCategoryTotals(payment, normalizeIncomeCategory(source.category || "Work"))).map(([category, amount]) => ({ category, amount, title: incomeSourcePaymentDisplayTitle(source, payment), payment, date, accountId: payment.accountId }));
             }), ...transactions.filter(t => t.kind === "in" && isWorkIncomeItem(t) && inScope(t.date)).map(t => ({ category: normalizeIncomeCategory(t.category || "Work"), amount: personalIncomeAmount(t), title: t.title, t, date: t.date, accountId: t.accountId }))];
         const incomeByCategory = sumParts(incomeParts);
-        const incomeCategoryRows = normalizeIncomeCategories([...(txnCategories.income || []), ...Object.keys(incomeByCategory)]).map(category => ({ category, amount: incomeByCategory[category] || 0 }));
+        const incomeCategoryRows = normalizeIncomeCategories([...(txnCategories.income || []), ...Object.keys(incomeTargets || {}), ...Object.keys(incomeByCategory)]).map(category => ({ category, amount: incomeByCategory[category] || 0, target: Number(incomeTargets?.[category]) || 0 }));
         const closeIncome = payments.filter(payment => monthKey(payment.date || TK) === mk).reduce((sum, payment) => sum + paymentPrincipalAmount(payment) + paymentTipAmount(payment), 0)
             + transactions.filter(t => t.kind === "in" && monthKey(t.date) === mk && (t.moneyType || "work_income") === "work_income").reduce((s, t) => s + personalIncomeAmount(t), 0);
         const closeExpense = transactions.filter(t => t.kind === "out" && monthKey(t.date) === mk).reduce((s, t) => s + actualPersonalExpenseAmount(t, transactions), 0);
@@ -17161,7 +17230,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 sub === "summary" && budgetView === "overview" && transactions.some(t => pendingIncomeValuation(t) && monthKey(t.date) === mk) && React.createElement("p", { style: { padding: 12, borderRadius: 12, fontSize: 12, lineHeight: 1.7, background: hex(T.blue,.08), color: T.sub } }, `มีรายรับต่างสกุล ${transactions.filter(t => pendingIncomeValuation(t) && monthKey(t.date) === mk).length} รายการที่ยังไม่ระบุเรท · ยอดเงินจริงเข้าบัญชีแล้ว แต่ยังไม่รวมในรายรับเงินบาท`),
                 rootMode === "accounts" && sub === "summary" && budgetView === "overview" && React.createElement(BudgetHome, { onAll: () => openAccountMenu("expense"), accounts, transactions, payments, businesses: props.businesses || [], income: homeTotals.income, expense: homeTotals.expense, all: homeAll, onAllTime: setHomeAll, month: mk, onMonth: m => { setMk(m); props.budgetHomeMonth.current = m; }, expenseRows: homeTotals.rows || expenseCategoryRows, hidden: hideMoney, onToggleHidden: toggleHideMoney, onDetail: id => { leaveTrail(); openAccount(id); }, onAddAccount:()=>setEditAcc({id:null,name:"",startBalance:0}), onReorder: ids => setAccounts(list => { const rank = new globalThis.Map(ids.map((id, i) => [id, i])); const rootOf = a => { let cur = a, guard = 0; while (cur && cur.parentAccountId && !rank.has(cur.id) && guard++ < 5) cur = list.find(x => x.id === cur.parentAccountId) || null; return cur && rank.has(cur.id) ? cur.id : null; }; const keyed = list.map((a, i) => ({ a, i, r: rootOf(a) })); const ordered = [...keyed].sort((x, y) => { const rx = x.r == null ? Infinity : rank.get(x.r), ry = y.r == null ? Infinity : rank.get(y.r); return rx - ry || x.i - y.i; }); return ordered.map(x => x.a); }) }),
                 isHome && React.createElement(AccountShortcuts,{badges:{due:owed.filter(owedLate).length,fixed:fixedDue(fixedCosts,transactions).filter(row=>row.date<=TK).length},onSelect:openAccountMenu}),
-                sub==="summary" && ["expense","income"].includes(budgetView) && React.createElement(BudgetCategories, { side: budgetView, onSide: setBudgetView, incomeRows: incomeCategoryRows, expenseRows: expenseCategoryRows, parts: budgetView === "expense" ? transactions.filter(t => monthKey(t.date) === mk).flatMap(spendParts) : incomeParts, accounts, onOpen: openCategoryItem, setExpenseTargets, month: mk, onMonth: setMk }),
+                sub==="summary" && ["expense","income"].includes(budgetView) && React.createElement(BudgetCategories, { side: budgetView, onSide: setBudgetView, incomeRows: incomeCategoryRows, expenseRows: expenseCategoryRows, parts: budgetView === "expense" ? transactions.filter(t => monthKey(t.date) === mk).flatMap(spendParts) : incomeParts, accounts, onOpen: openCategoryItem, setTargets: budgetView === "expense" ? setExpenseTargets : setIncomeTargets, month: mk, onMonth: setMk }),
                 sub === "split" && React.createElement(SplitPage),
                 sub === "summary" && budgetView === "reports" && (() => {
                     const cfMonths = Array.from({ length: 6 }, (_, i) => addMonthKey(monthKey(TK), i - 5));
