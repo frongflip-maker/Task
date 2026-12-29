@@ -2242,6 +2242,15 @@ html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.she
 @media(max-width:350px){.en-ml .en-rw{gap:7px}.en-ml .en-rc{width:50px;min-width:0}.en-ml .en-chip{padding:0 8px;font-size:12px}}
 /* Round 51 */
 .sh-grid.more{max-height:148px;-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.55) calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.55) calc(100% - 18px),transparent)}.sh-grid.more.end{-webkit-mask-image:none;mask-image:none}
+/* Round 53 */
+.fw{padding:12px 14px 4px!important}.fw-h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--sage-secondary)}.fw-h b{font-weight:600;color:var(--sage-ink)}.fw .st-frame{border:0}
+.fw-e{display:grid!important;justify-items:center;gap:4px;padding:26px 16px!important;text-align:center}.fw-e .app-icon{width:44px;height:44px;margin-bottom:4px}.fw-e b{font-size:16px;font-weight:600}.fw-e small{font-size:14px;color:var(--sage-secondary)}
+/* Round 54 */
+.rv{padding:2px 14px!important}.rv-r{display:flex;align-items:center;gap:12px;min-height:66px}.rv-r+.rv-r{border-top:1px solid #F0E5DD}.rv-r .app-icon{width:32px;height:32px;flex:none}.rv-r .g{flex:1;min-width:0}.rv-r .g b,.rv-r small{display:block}.rv-r .g b{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rv-r small{font-size:13.5px;color:var(--sage-secondary)}.rv-r .v{flex:none;text-align:end}.rv-r button.v{min-height:48px;padding:3px 10px;margin-right:-6px;border-radius:14px;background:#FAF4EE;box-shadow:inset 0 0 0 2px transparent}.rv-r button.v.on{background:#fff;box-shadow:inset 0 0 0 2px var(--sage-brand)}.rv-r .v b{font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums}.rv-r .v small{font-size:12.5px;font-weight:600}.rv-r .v .ok{color:#1A7F52}.rv-r .v .bad{color:#B3261E}.rv-r span.v small{font-size:14px}
+.rv.sw>.en-sw,.rv-o .en-sw,.rv-in .en-sw{flex-direction:row-reverse;justify-content:space-between;min-height:56px;width:100%}.rv.sw .en-sw>span{flex:1;min-width:0}.rv.sw .en-sw b{font-size:15.5px;font-weight:600}.rv.sw .en-sw i{width:44px;height:27px}.rv.sw .en-sw i::after{width:21px;height:21px}.rv.sw .en-sw[aria-checked=true] i::after{left:20px}.rv.sw .en-sw:not([aria-checked=true]) i{background:#D6CBC1}.rv-o{display:flex;align-items:center;gap:10px;border-top:1px solid #F0E5DD}.rv-o .en-sw{flex:1}.rv-in .en-addp{margin-top:6px}
+.rv-in{padding:2px 0 8px}.rv-s{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.rv-s>div{padding:8px 12px;border-radius:14px;background:#FAF4EE}.rv-s span,.rv-s b{display:block}.rv-s span{font-size:13px;color:var(--sage-secondary)}.rv-s b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.rv-f{color:var(--sage-brand)!important;font-weight:600!important}.rv-n{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Round 55 */
+.od-b{margin:-2px 4px 0}.od-b .ow-bar{margin-top:9px;height:6px}.od-d{display:inline-flex;align-items:center;gap:7px;min-height:32px;margin:-6px 0;font-weight:600;color:var(--sage-brand)}.od-s{padding:0 0 10px}.od-c{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--sage-secondary)}.od-c .en-ch{background:#FAF4EE}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -12597,41 +12606,32 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 add(txn, "recipientSplits", entry, index, txn.title || "รายรับ", entry.name));
         return rows.sort((a,b) => String(b.owner.date || "").localeCompare(String(a.owner.date || "")));
     }
-    function ForwardExpense({rows, accounts, date, onBack, onClose, onNext, updatePayment, updateTransaction}) {
-        const h = React.createElement;
-        const [selected, select] = useState("");
-        const [paidOn, setPaidOn] = useState(date || TK);
-        const [accountId, setAccount] = useState("");
-        const [error, setError] = useState("");
-        const row = rows.find(item => item.key === selected);
-        const eligible = accounts.filter(a => !a.archived && accountCurrency(a) === "THB");
-        const valid = row && paidOn && (!row.owner.date || paidOn >= row.owner.date) && eligible.some(a => a.id === accountId);
+    /* ส่งต่อเงินที่รับไว้: อยู่ในหน้าโอนเลย แตะเลือกได้หลายคน */
+    function ForwardExpense({ rows, accounts, transactions, payments, date, startAccountId, header, typeBar, onClose, onNext, updatePayment, updateTransaction }) {
+        const h = React.createElement, [picked, setPicked] = useState([]), [paidOn, setPaidOn] = useState(date || TK), [error, setError] = useState("");
+        const chosen = rows.filter(row => picked.includes(row.key)), sum = round2(chosen.reduce((total, row) => total + row.amount, 0));
+        const usable = id => accounts.some(a => a.id === id && !a.archived && accountCurrency(a) === "THB"), [accountId, setAccountId] = useState(() => [...rows.map(row => row.owner.accountId), startAccountId].find(usable) || "");
+        const tooEarly = chosen.find(row => row.owner.date && paidOn < row.owner.date), missing = [!chosen.length && rows.length > 0 && "เลือกคนที่จะส่งให้", !usable(accountId) && "บัญชี", tooEarly && "วันที่ต้องไม่ก่อนวันที่รับเงิน"].filter(Boolean), valid = chosen.length > 0 && !missing.length;
+        const toggle = row => { setError(""); if (!picked.length && usable(row.owner.accountId)) setAccountId(row.owner.accountId); setPicked(keys => keys.includes(row.key) ? keys.filter(key => key !== row.key) : [...keys, row.key]); };
         const save = next => {
             if (!valid) return;
-            const updated = row.owner[row.field].map((entry,index) => index === row.index
-                ? {...entry, settled:true, settledDate:paidOn, settledAccountId:accountId} : entry);
-            const ok = row.field === "allocations"
-                ? updatePayment(row.owner.id, {...row.owner, allocations:updated})
-                : updateTransaction(row.owner.id, {recipientSplits:updated});
-            if (ok) { notifySaved("out", { amount: row.amount, accountId }); if (next && onNext) onNext(paidOn); else onClose(); }
-            else setError("บันทึกไม่สำเร็จ กรุณาตรวจยอดต้นทางและบัญชีที่จ่าย");
+            const groups = new globalThis.Map();
+            chosen.forEach(row => { const key = row.field + row.owner.id; groups.set(key, [...(groups.get(key) || []), row]); });
+            const ok = [...groups.values()].map(list => { const { owner, field } = list[0], updated = owner[field].map((entry, i) => list.some(row => row.index === i) ? { ...entry, settled: true, settledDate: paidOn, settledAccountId: accountId } : entry); return field === "allocations" ? updatePayment(owner.id, { ...owner, allocations: updated }) : updateTransaction(owner.id, { recipientSplits: updated }); });
+            if (!ok.every(Boolean)) return setError("บันทึกไม่สำเร็จ กรุณาตรวจยอดต้นทางและบัญชีที่จ่าย");
+            notifySaved("out", { amount: sum, accountId }); if (next && onNext) onNext(paidOn); else onClose();
         };
-        return h(Sheet,{title:"ส่งต่อเงินที่รับไว้",full:true,onBack,onClose},
-            h(Label,null,"เลือกยอดรอส่งต่อ"),
-            rows.length ? h("div",{className:"forward-list"},rows.map(item=>{
-                const account = accounts.find(a=>a.id===item.owner.accountId);
-                return h("button",{type:"button",key:item.key,"aria-pressed":item.key===selected,onClick:()=>{
-                    select(item.key);setError("");
-                    setAccount(eligible.some(a=>a.id===item.owner.accountId)?item.owner.accountId:"");
-                }},h("strong",null,item.name),h("b",null,fmtBaht(item.amount)),
-                    h("small",null,[item.title,item.owner.date && calendarDateText(item.owner.date),account?.name].filter(Boolean).join(" · ")));
-            })) : h("p",null,"ไม่มียอดรอส่งต่อ"),
-            row && h("div",{className:"mt-3"},h(Label,null,"วันที่ส่งเงิน"),h(DateInput,{value:paidOn,min:row.owner.date,onChange:setPaidOn,required:true}),
-                h(Label,null,"บัญชีที่จ่ายออก"),h("select",{className:"w-full p-2 rounded-xl",value:accountId,onChange:e=>setAccount(e.target.value)},
-                h("option",{value:""},"เลือกบัญชี"),eligible.map(a=>h("option",{key:a.id,value:a.id},accountLabel(a,accounts))))),
-            error && h("p",{role:"alert"},error),
-            row && saveRow({next:!!onNext,disabled:!valid,onSave:save,label:"ส่งต่อ "+fmtBaht(row.amount)}),
-            h("button",{type:"button",className:"ios-link",onClick:onBack},"กลับ"));
+        const names = chosen.map(row => row.name);
+        return h(Sheet, { title: "ส่งต่อเงินที่รับไว้", full: true, onClose, header },
+            h("div", { className: "en-body" },
+                h("div", { className: "en-hero" + (sum ? "" : " zero") }, h("span", null, h("small", null, "฿"), h("strong", null, entryAmountText(String(sum)))), names.length > 0 && h("em", null, `ส่งให้ ${names.length > 2 ? `${names.slice(0, 2).join(", ")} และอีก ${names.length - 2} คน` : names.join(", ")}`)),
+                typeBar,
+                rows.length > 0 && h("div", { className: "en-chs" }, h(AccountDrop, { chip: true, label: "จ่ายจากบัญชี", accounts, transactions, payments, value: accountId, onChange: setAccountId }), h(EntryDate, { chip: true, value: paidOn, label: "วันที่ส่งเงิน", onChange: setPaidOn })),
+                rows.length ? h("section", { className: "en-card fw" }, h("div", { className: "fw-h" }, h("b", null, `รอส่งต่อ ${rows.length} รายการ`), h("span", null, fmtBaht(round2(rows.reduce((total, row) => total + row.amount, 0))))),
+                    h(DayList, { rows: rows.map(row => ({ key: row.key, date: row.owner.date || "", icon: row.owner.depositHeld ? "t_repay" : "t_fwd", lead: h(PickDot, { on: picked.includes(row.key) }), pressed: picked.includes(row.key), title: row.name, sub: `${row.owner.depositHeld ? "คืนมัดจำ" : "จาก"} ${row.title}`, value: fmtBaht(row.amount), onClick: () => toggle(row) })) }))
+                    : h("section", { className: "en-card fw-e" }, h(AppIcon, { name: "t_fwd" }), h("b", null, "ไม่มียอดรอส่งต่อ"), h("small", null, "เงินเข้าที่มีค่าตัวของคนอื่นรวมมา จะขึ้นที่นี่"))),
+            h("div", { "data-sheet-actions": true, "data-k": "transfer", className: "txn-footer" }, error ? h("p", { role: "alert", className: "text-xs mb-2 en-err" }, error) : missing.length > 0 && rows.length > 0 && h("p", { role: "status", className: "text-xs mb-2", style: { color: T.sub } }, "ยังขาด: " + missing.join(" · ")),
+                h("div", { className: "txn-footer-actions one" + (onNext ? " two" : "") }, onNext && h("button", { type: "button", className: "en-next", disabled: !valid, onClick: () => save(true) }, "บันทึก + จดต่อ"), h("button", { type: "button", className: "form-save", disabled: !valid, onClick: () => save(false) }, sum ? `ส่งต่อ ${fmtBaht(sum)}` : "ส่งต่อ"))));
     }
     const recentCategories = (kind, transactions) => {
         const counts = {};
@@ -13022,7 +13022,7 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
         if (left > .009 && items.length) { const target = [...items].reverse().find(item => item.type !== "job") || items[items.length - 1]; out[target.key] = round2(out[target.key] + left / keep(target)); }
         return out;
     }
-    function OwedReceive({ items, accounts, transactions, payments, startAccountId = "", startDate = "", canNext = false, onSubmit, onClose }) {
+    function OwedReceive({ items, accounts, transactions, payments, startAccountId = "", startDate = "", canNext = false, header, typeBar, onSubmit, onClose }) {
         const h = React.createElement, sorted = useMemo(() => [...items].sort((a, b) => String(a.due || a.date).localeCompare(String(b.due || b.date))), [items]);
         const first = sorted[0], single = sorted.length === 1, outgoing = first.side === "out", hasJob = sorted.some(item => item.type === "job"), fixed = first.type === "forward";
         const [amounts, setAmounts] = useState(() => Object.fromEntries(sorted.map(item => [item.key, String(Math.max(0, item.left))]))), [bank, setBank] = useState(null), [wht, setWht] = useState(false), [rate, setRate] = useState(3), [cert, setCert] = useState(false);
@@ -13038,29 +13038,38 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
             if (fixed && first.raw.owner.date && date < first.raw.owner.date) return setError("วันที่จ่ายต้องไม่ก่อนวันที่รับเงินมา");
             if (onSubmit(rows, { accountId, date, payer: payer.trim(), note: note.trim(), rate: wht ? rate : 0, certificate: cert, others: mixed ? others : [] }, next) === false) setError("บันทึกไม่สำเร็จ ตรวจบัญชีและยอดอีกครั้ง");
         };
-        return h(Sheet, { title: single ? owedVerb(first) : `รับรวม ${sorted.length} รายการ`, full: true, onBack: onClose, onClose },
-            h("div", { className: "en-body" },
-                h("section", { className: "en-card" },
-                    h("label", { className: "en-lab", htmlFor: "ow-bank" }, outgoing ? "จำนวนเงินที่จ่าย (บาท)" : single ? "เงินที่เข้าบัญชี (บาท)" : "ยอดที่โอนมาครั้งเดียว (บาท)"),
-                    h("input", { id: "ow-bank", type: "number", inputMode: "decimal", className: "ow-big", disabled: fixed, value: bank ?? String(total), onChange: e => typeBank(e.target.value), onBlur: () => setBank(null) }),
-                    !fixed && h("button", { type: "button", className: "en-link", onClick: () => { setBank(null); setAmounts(Object.fromEntries(sorted.map(item => [item.key, String(Math.max(0, item.left))]))); } }, `เต็มจำนวนที่ค้าง ${fmtBaht(sorted.reduce((sum, item) => sum + Math.max(0, item.left) * keep(item), 0))}`)),
-                hasJob && h("section", { className: "en-card en-stack" },
-                    h(EntrySwitch, { on: wht, title: "ถูกหักภาษี ณ ที่จ่าย", hint: single ? "ยอดข้างบนคือเงินที่เข้าบัญชีจริง ระบบคิดยอดเต็มให้" : "หักเฉพาะรายการที่เป็นงาน", onChange: on => { setBank(null); setWht(on); } }),
-                    wht && h("div", null, h("span", { className: "en-lab" }, "หักกี่ %"), h(EntryChoice, { label: "หักกี่เปอร์เซ็นต์", value: rate, options: [1, 2, 3, 5, 10].map(n => [n, n + "%"]), onChange: n => { setBank(null); setRate(n); } })),
-                    wht && h(EntrySwitch, { on: cert, title: "ได้ใบ 50 ทวิ แล้ว", hint: "ใบรับรองหักภาษี ไว้ใช้ตอนยื่นภาษี", onChange: setCert })),
-                hasJob && h(OthersCard, { on: mixed, list: others, own: ownPart, people: owners, ownLabel: "ค่าตัวของฉัน", offHint: "เงินคนอื่นที่โอนรวมมากับค่าตัวเรา", onToggle: on => { setError(""); setBank(null); setMixed(on); if (on && !others.length) setOthers([newOther()]); }, onChange: list => { setError(""); setBank(null); setOthers(list); } }),
-                !single && h("section", { className: "en-card en-stack" }, h("div", null, h("b", null, "แบ่งไปแต่ละรายการ"), h("p", { className: "en-note" }, "ระบบเติมใบที่ครบกำหนดก่อนให้ แก้ตัวเลขเองได้")),
-                    sorted.map(item => h("div", { key: item.key, className: "en-sp" }, h("span", { className: "ow-ic" }, h(AppIcon, { name: item.icon })), h("span", { className: "g" }, h("b", null, item.title), h("small", null, `ค้าง ${fmtBaht(item.left)}${gross(item) > item.left + .009 ? ` · เกิน ${fmtBaht(gross(item) - item.left)}${item.type === "job" ? " เป็น Tips" : ""}` : gross(item) < item.left - .009 ? ` · ยังขาด ${fmtBaht(item.left - gross(item))}` : " · ครบ"}`)),
-                        h("input", { type: "number", inputMode: "decimal", min: 0, "aria-label": "ยอดของ " + item.title, value: amounts[item.key], onChange: e => { const v = e.target.value; setBank(null); setError(""); setAmounts(c => ({ ...c, [item.key]: v })); } })))),
-                h("div", { className: "en-sum" }, wht && h("div", null, h("span", null, "ยอดเต็ม"), h("b", null, fmtBaht(grossTotal))), wht && h("div", null, h("span", null, `ถูกหักภาษี ${rate}%`), h("b", null, fmtBaht(grossTotal - ownPart))),
-                    othersPart > 0 && h("div", null, h("span", null, h("i", { className: "en-dot o" }), "เงินของคนอื่น"), h("b", null, fmtBaht(othersPart))),
-                    single && !fixed && h("div", null, h("span", null, gross(first) > first.left + .009 ? "เกินมา" + (first.type === "job" ? " (นับเป็น Tips)" : "") : "ยังขาดอีก"), h("b", null, fmtBaht(Math.abs(first.left - gross(first))))),
-                    h("div", null, h("span", null, outgoing ? "ออกจากบัญชี" : "เข้าบัญชี"), h("b", null, fmtBaht(total)))),
-                h(AccountDrop, { label: outgoing ? "จ่ายจากบัญชี" : "เข้าบัญชี", accounts, transactions, payments, value: accountId, onChange: setAccountId }),
-                h(EntryDate, { label: "วันที่", value: date, onChange: setDate }),
-                !fixed && h("section", { className: "en-card" }, !outgoing && h(Input, { sg: "people", label: "ใครโอนมา (ไม่บังคับ)", value: payer, onChange: setPayer, placeholder: "ชื่อคนโอน" }), h(Input, { sg: "txnnote", label: "บันทึกช่วยจำ", value: note, onChange: setNote, placeholder: "ไม่บังคับ" })),
-                error && h("p", { role: "alert", className: "en-err" }, error)),
-            saveRow({ next: canNext, onSave: submit, label: `บันทึก ${fmtBaht(total)}` }));
+        const [edit, setEdit] = useState(""), [text, setText] = useState(null), [more, setMore] = useState(false), kindOf = fixed ? "transfer" : outgoing ? "out" : "in";
+        const stop = () => { setEdit(""); setText(null); setBank(null); }, begin = key => { if (fixed) return; document.activeElement?.blur?.(); if (edit === key) return stop(); setBank(null); setText(null); setEdit(key); };
+        const press = key => {
+            const now = text === null ? /[\d.]/.test(key) ? "" : String(edit === "all" ? total : Number(amounts[edit]) || 0) : text, next = entryKeyPress(now, key);
+            setText(next.text); setError(""); if (edit === "all") typeBank(next.value); else setAmounts(current => ({ ...current, [edit]: next.value }));
+        };
+        const typed = value => text === null ? entryAmountText(String(value)) : /[+\-×÷]/.test(text) ? entryAmountText(String(value)) : entryAmountText(text || "0"), sums = text !== null && /[+\-×÷]/.test(text) ? text : "";
+        const full = () => { stop(); setAmounts(Object.fromEntries(sorted.map(item => [item.key, String(Math.max(0, item.left))]))); };
+        const stateOf = item => { const gap = round2(gross(item) - item.left); return gap > .009 ? ["", `เกิน ${fmtBaht(gap)}${item.type === "job" ? " เป็น Tips" : ""}`] : gap < -.009 ? ["bad", `ขาดอีก ${fmtBaht(-gap)}`] : ["ok", "ครบ"]; };
+        const heroText = edit === "all" ? typed(bank ?? total) : entryAmountText(String(total)), off = sorted.some(item => stateOf(item)[0] !== "ok"), names = [!outgoing && payer.trim() && `จาก ${payer.trim()}`, note.trim()].filter(Boolean).join(" · ");
+        const problem = !(total > 0) ? "จำนวนเงิน" : !accountId ? "บัญชี" : "", part = (label, amount) => h("div", null, h("span", null, label), h("b", null, fmtBaht(amount)));
+        return h(Sheet, { title: single ? owedVerb(first) : `รับรวม ${sorted.length} รายการ`, full: true, onClose, header: header || h("div", { className: "en-top", "data-sheet-header": true }, h("div", { className: "en-title" }, h("h3", null, single ? owedVerb(first) : `รับรวม ${sorted.length} รายการ`), h("button", { type: "button", className: "en-x", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 20 })))) },
+            h("div", { className: "en-body", onFocusCapture: e => { if (edit && !e.target.closest(".en-pop") && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) stop(); } },
+                h("button", { type: "button", className: "en-hero" + (heroText === "0" ? " zero" : ""), disabled: fixed, "aria-label": `${outgoing ? "จำนวนที่จ่าย" : "เงินที่เข้าบัญชี"} ${heroText} บาท แตะเพื่อแก้`, onClick: () => begin("all") },
+                    h("span", { style: heroText.length > 9 ? { fontSize: heroText.length > 13 ? 28 : 36 } : undefined }, !fixed && h("i", { className: "en-pm", "aria-hidden": true }, outgoing ? "−" : "+"), h("small", null, "฿"), h("strong", null, heroText), edit === "all" && h("i", { className: "en-caret", "aria-hidden": true })),
+                    h("em", null, edit === "all" && sums || (outgoing ? "ออกจากบัญชี" : single ? "เข้าบัญชีจริง" : `โอนมาครั้งเดียว ${sorted.length} รายการ`))),
+                typeBar,
+                h("div", { className: "en-chs" }, h(AccountDrop, { chip: true, label: outgoing ? "จ่ายจากบัญชี" : "เข้าบัญชี", accounts, transactions, payments, value: accountId, onChange: setAccountId }), h(EntryDate, { chip: true, value: date, label: outgoing ? "วันที่จ่าย" : "วันที่รับเงิน", onChange: setDate })),
+                !fixed && h("div", { className: "en-sln" }, off ? h("button", { type: "button", className: "en-mb rv-f", onClick: full }, `${outgoing ? "จ่าย" : "รับ"}เต็มจำนวน`) : h("span", null), h("button", { type: "button", className: "en-mb", "aria-haspopup": "dialog", "aria-expanded": more, onClick: () => { stop(); setMore(true); } }, names ? h("span", { className: "rv-n" }, names) : "ตัวเลือกเพิ่ม", h("i", { className: "en-dn", "aria-hidden": true }))),
+                h("section", { className: "en-card rv" }, sorted.map(item => { const [tone, label] = stateOf(item), on = edit === item.key; return h("div", { key: item.key, className: "rv-r" }, h(AppIcon, { name: item.icon }), h("span", { className: "g" }, h("b", null, item.title), h("small", null, [`ค้าง ${fmtBaht(item.left)}`, item.date && owedDate(item.date)].filter(Boolean).join(" · "))),
+                    h(single ? "span" : "button", single ? { className: "v" } : { type: "button", className: "v" + (on ? " on" : ""), "aria-label": `ยอดของ ${item.title} ${amounts[item.key]} บาท แตะเพื่อแก้`, onClick: () => begin(item.key) }, !single && h("b", null, "฿" + (on ? typed(amounts[item.key]) : entryAmountText(String(round2(gross(item))))), on && h("i", { className: "en-caret", "aria-hidden": true })), h("small", { className: tone }, label))); })),
+                hasJob && h("section", { className: "en-card rv sw" },
+                    h(EntrySwitch, { on: wht, title: "ถูกหักภาษี ณ ที่จ่าย", onChange: on => { stop(); setWht(on); } }),
+                    wht && h("div", { className: "rv-in" }, h(EntryChoice, { label: "หักกี่เปอร์เซ็นต์", value: rate, options: [1, 2, 3, 5, 10].map(n => [n, n + "%"]), onChange: n => { stop(); setRate(n); } }), h("div", { className: "rv-s" }, part("ยอดเต็ม", grossTotal), part(`ถูกหัก ${rate}%`, round2(grossTotal - ownPart))), h(EntrySwitch, { on: cert, title: "ได้ใบ 50 ทวิ แล้ว", onChange: setCert })),
+                    h("div", { className: "rv-o" }, h(EntrySwitch, { on: mixed, title: "มีค่าตัวของคนอื่น", onChange: on => { stop(); setError(""); setMixed(on); if (on && !others.length) setOthers([newOther()]); } })),
+                    mixed && h("div", { className: "rv-in" }, h(OtherPeople, { list: others, onChange: list => { setError(""); setBank(null); setOthers(list); }, people: owners }), h(AddPerson, { onClick: () => setOthers([...others, newOther()]) }), h("div", { className: "rv-s" }, part("ค่าตัวของฉัน", ownPart), part("ของคนอื่น", othersPart)))),
+                more && h(EntryPopup, { title: "ตัวเลือกเพิ่ม", onClose: () => setMore(false), action: h("button", { type: "button", onClick: () => setMore(false) }, "เสร็จ") }, h("div", { className: "en-ml2" }, h("div", { className: "en-memo" },
+                    !outgoing && h("label", { className: "en-line" }, h("span", null, "ใครโอนมา"), h(EntryText, { "data-sg": "people", autoComplete: "off", "aria-label": "ใครโอนมา", placeholder: "ไม่บังคับ", value: payer, onChange: setPayer })),
+                    h("label", { className: "en-line" }, h("span", null, "บันทึกช่วยจำ"), h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "ไม่บังคับ", value: note, onChange: setNote })))))),
+            h("div", { "data-sheet-actions": true, "data-k": kindOf, className: "txn-footer" }, error ? h("p", { role: "alert", className: "text-xs mb-2", style: { color: T.red } }, error) : problem && h("p", { role: "status", className: "text-xs mb-2", style: { color: T.sub } }, "ยังขาด: " + problem),
+                edit && h(EntryKeypad, { onKey: press }),
+                h("div", { className: "txn-footer-actions" + (edit || fixed ? " one" : "") + (canNext ? " two" : "") }, !edit && !fixed && h(EntryPadButton, { onClick: () => begin("all") }), canNext && h("button", { type: "button", className: "en-next", disabled: !!problem, onClick: () => submit(true) }, "บันทึก + จดต่อ"), h("button", { type: "button", className: "form-save", disabled: !!problem, onClick: () => submit(false) }, `${outgoing ? "จ่าย" : "รับ"} ${fmtBaht(total)}`))));
     }
     function OwedDetail({ item, transactions, onClose, onReceive, onSettle, onCancel, onReopen, onDue, onAmount, onEditTxn, onEditPayment, onDeleteSource }) {
         const h = React.createElement, [mode, setMode] = useState(""), [count, setCount] = useState(true), [why, setWhy] = useState("short"), [back, setBack] = useState(false), [value, setValue] = useState(""), [error, setError] = useState(""), [sure, setSure] = useState(false);
@@ -13076,12 +13085,19 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
         const amountName = { advance: "ยอดที่ต้องได้คืน", job: "ค่าจ้างที่ตกลงไว้", lend: "เงินต้นที่ให้ยืม", borrow: "เงินต้นที่ยืมมา", forward: item.deposit ? "มัดจำที่ต้องคืน" : "ยอดที่ต้องส่งต่อ" }[item.type], typed = Math.max(0, Number(value) || 0), next = round2(typed - item.got);
         const leave = () => { setMode(""); setError(""); };
         const saveAmount = () => { const text = !(typed > 0) ? "ใส่ยอดให้มากกว่า 0" : item.type === "advance" && typed > item.total + own + .009 ? `ต้องไม่เกิน ${fmtBaht(item.total + own)}` : item.type === "job" && typed < item.got - .009 ? `ต้องไม่น้อยกว่าที่รับมาแล้ว ${fmtBaht(item.got)}` : onAmount(round2(typed)) === false ? "บันทึกไม่สำเร็จ ลองอีกครั้ง" : ""; if (text) setError(text); else leave(); };
-        return h(Sheet, { title: item.title, full: true, onBack: onClose, onClose }, h("div", { className: "en-body" },
-            h("section", { className: "en-card" }, h("div", { className: "ow-it" }, h(AppIcon, { name: item.icon }), h("span", null, h("b", null, item.who || item.label || OWED_KIND[item.type]), h("small", null, [OWED_KIND[item.deposit ? "deposit" : item.type], item.type === "advance" && item.label].filter(Boolean).join(" · "))), h("em", null, fmtBaht(item.closed ? item.total : Math.max(0, item.left)), h("small", null, item.closed ? "ยอดทั้งหมด" : "ยังค้าง"))),
-                item.got > 0 && h(OwedBar, { item }),
-                item.date && h("p", { className: "ow-dts" }, h("span", null, { advance: "จ่ายเมื่อ ", job: "วันงาน ", lend: "ให้ยืมเมื่อ ", borrow: "ยืมเมื่อ ", forward: "รับมาเมื่อ " }[item.type], h("b", null, owedDate(item.date))), item.due && item.type !== "job" && h("span", null, "ครบกำหนด ", h("b", null, owedDate(item.due)))),
-                h(OwedTags, { item }),
-                !mode && h("div", { className: "ow-pr" }, h("span", null, amountName, h("b", null, fmtBaht(item.total))), !settled && h("button", { type: "button", onClick: () => { if (onAmount(null) === "open") return; setValue(String(item.total)); setMode("amount"); } }, "แก้ยอด"))),
+        const [dueOpen, setDueOpen] = useState(false), row = (label, value) => value && h("div", { key: label }, h("dt", null, label), h("dd", null, value)), late = short && !item.closed && owedLate(item) && item.due < TK, days = owedDays(item.due);
+        const status = item.closed ? ["ok", item.cancelled ? "งานแคนเซิล" : Math.abs(item.left) < .01 ? "ปิดแล้ว ครบ" : `ปิดแล้ว ${short ? "ขาด" : "เกิน"} ${fmtBaht(Math.abs(item.left))}`] : over ? ["ok", `เกิน ${fmtBaht(-item.left)} รอปิดยอด`] : !short ? ["ok", "ครบแล้ว รอปิดยอด"] : late ? ["rd", `เลย ${-days} วัน`] : ["due", item.got > 0 ? `ยังขาดจาก ${fmtBaht(item.total)}` : { advance: "ยังไม่ได้คืน", lend: "ยังไม่ได้คืน", job: item.upcoming ? days === 0 ? "งานวันนี้" : "ยังไม่ถึงวันงาน" : "ยังไม่ได้รับ", borrow: "ยังไม่ได้คืนเขา", forward: "ยังไม่ได้ส่ง" }[item.type]];
+        const log = [
+                    item.type === "advance" && { key: "bill", date: t.date, icon: item.icon, title: "จ่ายไปทั้งบิล", sub: `ส่วนของเรา ${fmtBaht(own)}`, value: "−" + fmtBaht(bill), tone: "out", onClick: () => onEditTxn(t) },
+                    ["lend", "borrow"].includes(item.type) && { key: "base", date: t.date, icon: item.icon, title: OWED_KIND[item.type], value: (incoming ? "−" : "+") + fmtBaht(item.total), tone: incoming ? "out" : "in", onClick: () => onEditTxn(t) },
+                    ...item.history.map(row => ({ key: row.key, date: row.date, icon: incoming ? "t_recv" : "t_repay", title: OWED_VERB[item.type], sub: row.tax ? `ถูกหักภาษี ${fmtBaht(row.tax)}` : "", value: (incoming ? "+" : "−") + fmtBaht(row.amount), tone: incoming ? "in" : "out", onClick: () => row.payment ? onEditPayment(row.payment) : onEditTxn(row.txn) }))].filter(Boolean);
+        const acts = mode || item.closed ? [] : [short && [owedVerb(item), onReceive], item.type !== "forward" && ["ปิดยอด", () => setMode("close")], !settled && ["แก้ยอด", () => { if (onAmount(null) === "open") return; setValue(String(item.total)); setMode("amount"); }], item.type === "job" && !t.closedAt && [sure ? "แตะอีกครั้งเพื่อลบ" : "ลบรายการ", () => sure ? onDeleteSource() : setSure(true), sure ? "del" : undefined]].filter(Boolean);
+        return h(Sheet, { title: item.title, onClose, header: h("div", { className: "jd-h", "data-sheet-header": true }, h(AppIcon, { name: item.icon }), h("div", null, h("h3", null, item.title), h("small", null, [OWED_KIND[item.deposit ? "deposit" : item.type], item.who || item.label].filter((text, i, list) => text && list.indexOf(text) === i).join(" · "))), h("button", { type: "button", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 18 }))) },
+            !mode && h("div", { className: "jd-amt" }, h("b", null, fmtBaht(item.closed ? item.total : Math.max(0, item.left))), h("span", { className: status[0] }, status[1])),
+            !mode && item.got > 0 && h("div", { className: "od-b" }, h(OwedBar, { item })),
+            !mode && h("dl", { className: "jd-dl" }, item.date && row({ advance: "จ่ายเมื่อ", job: "วันงาน", lend: "ให้ยืมเมื่อ", borrow: "ยืมเมื่อ", forward: "รับมาเมื่อ" }[item.type], owedDate(item.date)), item.got > 0 && row(amountName, fmtBaht(item.total)),
+                !item.closed && !["job", "forward"].includes(item.type) && row("ครบกำหนด", h("button", { type: "button", className: "od-d", "aria-expanded": dueOpen, onClick: () => setDueOpen(!dueOpen) }, item.due ? owedDate(item.due) : "ไม่ตั้ง", h("i", { className: "en-dn", "aria-hidden": true })))),
+            !mode && dueOpen && h("div", { className: "od-s" }, h("div", { className: "en-seg" }, [["", "ไม่ตั้ง"], [shift(7), "7 วัน"], [shift(30), "30 วัน"]].map(([day, label]) => h("button", { key: label, type: "button", "aria-pressed": item.due === day, onClick: () => onDue(day) }, label))), h("div", { className: "od-c" }, "หรือเลือกวันเอง", h(EntryDate, { chip: true, value: item.due || TK, label: "ครบกำหนด", onChange: onDue }))),
             mode === "amount" ? h("section", { className: "en-card en-stack" }, h("div", null, h("label", { className: "en-lab", htmlFor: "ow-new" }, amountName + " (บาท)"), h("input", { id: "ow-new", type: "number", inputMode: "decimal", className: "ow-big", value, onChange: e => { setValue(e.target.value); setError(""); } })),
                 h("div", { className: "en-sum" }, line("ยอดเดิม", item.total), item.type === "advance" && line("บิลเต็ม (เท่าเดิม)", bill), item.type === "advance" && line("ส่วนของเรา", Math.max(0, own + item.total - typed)), item.got > 0 && line(incoming ? "ได้รับแล้ว" : "จ่ายแล้ว", item.got), line(next > .009 ? "ยังค้างใหม่" : next < -.009 ? "เกินมา" : "ครบพอดี", Math.abs(next))),
                 h("p", { className: "en-note" }, ["lend", "borrow"].includes(item.type) ? "ยอดนี้คือเงินที่โอนจริง แก้แล้วยอดบัญชีและ Statement จะเปลี่ยนตาม ใช้ตอนกรอกผิด" : "ยอดบัญชีและ Statement ไม่เปลี่ยน"),
@@ -13095,15 +13111,9 @@ function EntryRows({ okText, lock = 0, gap = 0, auto = [], typing, rows, kind, c
                 item.type === "lend" && short && h("div", null, h("span", { className: "en-lab" }, "เงินที่ไม่ได้คืน"), h(EntryChoice, { label: "เงินที่ไม่ได้คืน", value: count, options: [[true, "นับเป็นรายจ่าย"], [false, "ไม่นับ"]], onChange: setCount })),
                 h("p", { className: "en-note" }, "ยอดบัญชีและ Statement ไม่เปลี่ยน ยังตรงกับธนาคารเหมือนเดิม"),
                 h("button", { type: "button", className: "en-big", onClick: () => { if (cancelling) onCancel(giveBack); else onSettle(count); leave(); } }, cancelling ? "ยืนยันยกเลิกงาน" : "ยืนยันปิดยอด"), h("button", { type: "button", className: "en-link", onClick: leave }, "ยังไม่ปิด"))
-            : h("div", { className: short && item.type !== "forward" ? "ow-acts" : "" }, short && h("button", { type: "button", className: "en-big", onClick: onReceive }, owedVerb(item)), item.type !== "forward" && h("button", { type: "button", className: "en-big" + (short ? " alt" : ""), onClick: () => setMode("close") }, "ปิดยอด")),
-            h("section", { className: "en-card" }, h("span", { className: "en-lab" }, "ประวัติ"),
-                h(DayList, { rows: [
-                    item.type === "advance" && { key: "bill", date: t.date, icon: item.icon, title: "จ่ายไปทั้งบิล", sub: `ส่วนของเรา ${fmtBaht(own)}`, value: "−" + fmtBaht(bill), tone: "out", onClick: () => onEditTxn(t) },
-                    ["lend", "borrow"].includes(item.type) && { key: "base", date: t.date, icon: item.icon, title: OWED_KIND[item.type], value: (incoming ? "−" : "+") + fmtBaht(item.total), tone: incoming ? "out" : "in", onClick: () => onEditTxn(t) },
-                    ...item.history.map(row => ({ key: row.key, date: row.date, icon: incoming ? "t_recv" : "t_repay", title: OWED_VERB[item.type], sub: row.tax ? `ถูกหักภาษี ${fmtBaht(row.tax)}` : "", value: (incoming ? "+" : "−") + fmtBaht(row.amount), tone: incoming ? "in" : "out", onClick: () => row.payment ? onEditPayment(row.payment) : onEditTxn(row.txn) }))].filter(Boolean) }),
-                !item.history.length && ["job", "forward"].includes(item.type) && h("p", { className: "en-note" }, "ยังไม่มีการรับหรือจ่าย")),
-            !mode && !item.closed && !["job", "forward"].includes(item.type) && h("section", { className: "en-card en-stack" }, h("div", null, h("span", { className: "en-lab" }, "เตือนเมื่อครบกำหนด"), h("div", { className: "en-seg" }, [["", "ไม่ตั้ง"], [shift(7), "7 วัน"], [shift(30), "30 วัน"]].map(([day, label]) => h("button", { key: label, type: "button", "aria-pressed": item.due === day, onClick: () => onDue(day) }, label)))), h(DateInput, { label: "หรือเลือกวันเอง", value: item.due, onChange: onDue })),
-            !mode && item.type === "job" && !t.closedAt && h("button", { type: "button", className: "en-del", onClick: () => sure ? onDeleteSource() : setSure(true) }, sure ? "แตะอีกครั้งเพื่อลบ" : "ลบรายการ")));
+            : null,
+            !mode && log.length > 0 && h("div", { className: "jd-pay" }, h(DayList, { rows: log })),
+            acts.length > 0 && h("div", { className: "jd-act", "data-sheet-actions": true }, acts.map(([label, run, tone], i) => h("button", { key: label, type: "button", className: tone || (i === 0 ? "pri" : undefined), onClick: run }, label))));
     }
     const sumOver = rows => round2(rows.reduce((sum, item) => sum + Math.max(0, -item.left), 0));
     function OwedPage(props) {
@@ -14287,16 +14297,10 @@ const pocketValid = !pocketError;
         setF(current => ({ ...current, transferPurpose: crossCurrency ? "exchange" : cash(fromAcc) && toAcc && !cash(toAcc) ? "deposit" : "general", investmentFlow: investmentGuess }));
       }, [f.kind, transferPair]);
 
-      useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute("content", receiveJobs || forwardOpen ? "#FAF7F2" : { in: "#DDF1E6", transfer: "#DFEAF8" }[f.kind] || "#FBE3D8"); }, [f.kind, receiveJobs, forwardOpen]);
+      useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute("content", { in: "#DDF1E6", transfer: "#DFEAF8" }[f.kind] || "#FBE3D8"); }, [f.kind]);
       const canForward = !initial && !paymentEditMode && onForwardTransaction && onUpdateIncomeSourcePayment;
       const forwardRows = useMemo(() => canForward ? pendingForwardRows(payments,transactions,incomeSources) : [],
           [canForward,payments,transactions,incomeSources]);
-      if (receiveJobs) return React.createElement(OwedReceive, { items: openJobs.filter(item => receiveJobs.includes(item.key)), accounts, transactions, payments, startAccountId: accountCurrency(mainAccount) === "THB" ? f.accountId : "", startDate: f.date, canNext: !!onNext, onClose: () => setReceiveJobs(null),
-        onSubmit: (rows, meta, next) => { if (!saveOwedRows(rows, meta, { addIncomeSourcePayment: onSaveIncomeSourcePayment })) return false; nextRef.current = !!next; closeAfterSave({ date: meta.date, accountId: meta.accountId }); return true; } });
-      if (forwardOpen && canForward) return React.createElement(ForwardExpense,{
-          rows:forwardRows, accounts, date:f.date, onBack:()=>setForwardOpen(false), onClose, onNext: onNext ? date => onNext({ ...carryOn(), date }) : null,
-          updatePayment:onUpdateIncomeSourcePayment, updateTransaction:onForwardTransaction
-      });
       const field = (label, control) => React.createElement("label", { key: label, className: "en-line" }, React.createElement("span", null, label), control);
       const moneyField = (label, value, onChange, placeholder = "0") => field(label, React.createElement("input", { type: "number", inputMode: "decimal", min: 0, "aria-label": label, value: value ?? "", placeholder, onChange: e => onChange(e.target.value) }));
       const pickTransfer = patch => setF(current => ({ ...current, ...patch, receivedAmount: "", sourceRateTHB: "", fxCostOverride: "", fxBuyPrice: "" }));
@@ -14548,15 +14552,19 @@ const pocketValid = !pocketError;
       const closeButton = h("button", { type: "button", className: "en-x", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 20 }));
       const header = h("div", { className: "en-top", "data-sheet-header": true },
         heading && h("div", { className: "en-title" }, h("h3", null, heading), closeButton),
-        showTypes && h("div", { className: "en-tabs", role: "group", "aria-label": "ทิศทางเงิน" }, [["out", "เงินออก"], ["in", "เงินเข้า"], ["transfer", "โอน"]].map(([kind, label]) => h("button", { key: kind, type: "button", "aria-pressed": f.kind === kind, onClick: () => { if (kind !== f.kind) chooseType(kind, ENTRY_TYPES[kind][0][0]); } }, label)), !heading && closeButton));
+        showTypes && h("div", { className: "en-tabs", role: "group", "aria-label": "ทิศทางเงิน" }, [["out", "เงินออก"], ["in", "เงินเข้า"], ["transfer", "โอน"]].map(([kind, label]) => h("button", { key: kind, type: "button", "aria-pressed": f.kind === kind, onClick: () => { if (kind !== f.kind) { setForwardOpen(false); setReceiveJobs(null); chooseType(kind, ENTRY_TYPES[kind][0][0]); } } }, label)), !heading && closeButton));
       const outChoices = f.kind === "out" && !isTransfer && cloudChoices.length > 0;
       const canMulti = !studioMode && (multi || f.kind === "out" && showCategory || linkedIncomeSource || f.kind === "in" && f.moneyType === "work_income" && !foreignIncome && !studioBookingLinkActive);
       const fromCompany = whtEligible && f.payerType === "company", showPayer = !isTransfer && f.kind === "in" && !studioMode && !fromCompany && f.moneyType !== "borrow";
       const typeIcon = value => f.kind === "transfer" ? "t_move" : TYPE_ICONS[value] || { "": "t_pay", advance: "t_adv", work_income: "t_inc", personal: "other" }[value];
       /* ชนิดของเงิน เรียงให้เห็นครบ แตะครั้งเดียว */
       const typeNow = typeInfo.value === "advance" ? "" : typeInfo.value, jobTab = f.kind === "in" && openJobs.length > 0;
-      const typeRow = !showTypes ? [] : f.kind === "transfer" ? canForward ? [{ key: "", label: "โอนระหว่างบัญชี", icon: "t_move" }, { key: "fwd", label: "ส่งต่อเงินที่รับไว้", icon: "t_fwd", badge: forwardRows.length, act: () => { setPadOpen(false); setForwardOpen(true); } }] : []
-        : ENTRY_TYPES[f.kind].filter(([value]) => value !== "advance").flatMap(([value, label]) => [{ key: value, label, icon: typeIcon(value) }, ...(value === "work_income" && jobTab ? [{ key: "job", label: "งานค้าง", icon: "work", badge: openJobs.length, act: () => { setPadOpen(false); setJobOpen(true); } }] : [])]);
+      const typeRow = !showTypes ? [] : f.kind === "transfer" ? canForward ? [{ key: "", label: "โอนระหว่างบัญชี", icon: "t_move", act: forwardOpen ? () => setForwardOpen(false) : undefined }, { key: "fwd", label: "ส่งต่อเงินที่รับไว้", icon: "t_fwd", badge: forwardRows.length, act: () => { setPadOpen(false); setForwardOpen(true); } }] : []
+        : ENTRY_TYPES[f.kind].filter(([value]) => value !== "advance").flatMap(([value, label]) => [{ key: value, label, icon: typeIcon(value) }, ...(value === "work_income" && jobTab ? [{ key: "job", label: "งานค้าง", icon: "work", badge: openJobs.length, act: () => { setPadOpen(false); setReceiveJobs(null); setJobOpen(true); } }] : [])]);
+      const forwarding = forwardOpen && !!canForward && f.kind === "transfer", typeBar = typeRow.length > 1 && h("div", { className: "en-ty", role: "group", "aria-label": "ชนิด", style: { "--c": typeRow.length } }, typeRow.map(({ key, label, icon, badge, act }) => h("button", { key, type: "button", "aria-pressed": f.kind === "transfer" ? forwarding === (key === "fwd") : receiveJobs ? key === "job" : act ? undefined : typeNow === key, "aria-haspopup": act && f.kind !== "transfer" ? "dialog" : undefined, "aria-label": badge ? `${label} ${badge} รายการ` : label, onClick: act || (() => { setReceiveJobs(null); if (typeNow !== key) chooseType(f.kind, key); }) }, h("span", { className: "ic" }, h(AppIcon, { name: icon }), badge > 0 && h("i", { className: "ow-bd red", "aria-hidden": true }, badge > 99 ? "99+" : badge)), label)));
+      if (receiveJobs) return h(OwedReceive, { key: receiveJobs.join(), header, typeBar, items: openJobs.filter(item => receiveJobs.includes(item.key)), accounts, transactions, payments, startAccountId: accountCurrency(mainAccount) === "THB" ? f.accountId : "", startDate: f.date, canNext: !!onNext, onClose: () => setReceiveJobs(null),
+        onSubmit: (rows, meta, next) => { if (!saveOwedRows(rows, meta, { addIncomeSourcePayment: onSaveIncomeSourcePayment })) return false; nextRef.current = !!next; closeAfterSave({ date: meta.date, accountId: meta.accountId }); return true; } });
+      if (forwarding) return h(ForwardExpense, { rows: forwardRows, accounts, transactions, payments, date: f.date, startAccountId: f.fromAccountId, header, typeBar, onClose, onNext: onNext ? date => onNext({ ...carryOn(), date }) : null, updatePayment: onUpdateIncomeSourcePayment, updateTransaction: onForwardTransaction });
       const canShare = showTypes && plain && f.kind === "out" && !multiOut && !LOAN_OUT_TYPES.includes(f.moneyType);
       const saveShare = share => { setShareOpen(false); setF(current => ({ ...current, sharedExpense: shareActive(share), share: shareActive(share) ? share : newShare("all") })); };
       const twin = dupConfirm && duplicateExisting ? transactions.find(t => t.id === duplicateExisting) : null;
@@ -14569,7 +14577,7 @@ const pocketValid = !pocketError;
         batch && batch.items.length > 0 && h(EntryBatch, { ...batch, accounts, transactions, payments, incomeSources, txnCategories, accountId: isTransfer ? f.fromAccountId : f.accountId }),
         h("button", { type: "button", className: "en-hero" + (heroText === "0" ? " zero" : ""), "data-k": f.kind, "aria-expanded": padOpen, "aria-label": `จำนวนเงิน ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onClick: tapTotal },
           h("span", { style: heroText.length > 9 ? { fontSize: heroText.length > 13 ? 28 : 36 } : undefined }, !isTransfer && h("i", { className: "en-pm", "aria-hidden": true }, f.kind === "in" ? "+" : "−"), h("small", null, isTransfer ? currencyMark(fromCurrency) : foreignIncome ? currencyMark(incomeCurrency) : "฿"), h("strong", null, heroText), padOpen && (!multi || onTotal) && h("i", { className: "en-caret", "aria-hidden": true })), heroSub && h("em", null, heroSub)),
-        typeRow.length > 1 && h("div", { className: "en-ty", role: "group", "aria-label": "ชนิด", style: { "--c": typeRow.length } }, typeRow.map(({ key, label, icon, badge, act }) => h("button", { key, type: "button", "aria-pressed": act ? undefined : typeNow === key, "aria-haspopup": act ? "dialog" : undefined, "aria-label": badge ? `${label} ${badge} รายการ` : label, onClick: act || (() => { if (typeNow !== key) chooseType(f.kind, key); }) }, h("span", { className: "ic" }, h(AppIcon, { name: icon }), badge > 0 && h("i", { className: "ow-bd red", "aria-hidden": true }, badge > 99 ? "99+" : badge)), label))),
+        typeBar,
         isTransfer && z_transfer,
         h("div", { className: "en-chs" },
           !isTransfer && (!(splitAccounts && f.kind === "in" && !studioMode) || !!linkedIncomeSource) && h(AccountDrop, { chip: true, transactions, payments, accounts, value: f.accountId, label: f.kind === "in" ? "เข้าบัญชี" : "จ่ายจากบัญชี",
