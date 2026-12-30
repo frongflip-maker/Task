@@ -1850,7 +1850,7 @@ i.ap-of{background:#F3E2D8}
 
 /* รอบ 21: เลือกสไตล์ไอคอน */
 .ic-pick{background:#fff;border-radius:22px;padding:14px}.ic-pick h2{font-size:15px;font-weight:700;margin:0 0 10px}
-.ic-pick>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ic-pick>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ic-pick button{border:1.5px solid var(--sage-line);border-radius:18px;padding:12px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .ic-pick button[aria-pressed=true]{border-color:var(--sage-brand);background:var(--sage-soft)}
 .ic-pick button>span{display:grid;grid-template-columns:repeat(2,30px);gap:8px}
@@ -3673,7 +3673,10 @@ try {
             "t_move": "<path d=\"M9 21H53M41 8L54 21\" fill=\"none\" stroke=\"#4C9DF5\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M55 43H11M23 56L10 43\" fill=\"none\" stroke=\"#FF7A59\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />"
         }
     };
-    const ICON_STYLES = [["overlap", "ซ้อนสี"], ["zoom", "ซูมชิด"], ["line", "เส้นอ้วน"]];
+    /* โทนอุ่น = รูปชุดซ้อนสี เปลี่ยนเฉพาะสี (อิฐ มัสตาร์ด มะกอก ฟ้าหม่น พลัม) แก้รูปที่ overlap ที่เดียว */
+    const WARM_COLORS = { "#FFC43D":"#E8B04A", "#FF7A59":"#D9734E", "#45C4A0":"#9CAA6E", "#FF9EB5":"#E5A794", "#8E7BF0":"#A56A78", "#4C9DF5":"#7C9EA3", "#7CC96B":"#B0B56C", "#C24A2C":"#A8442A", "#FFB591":"#EDC29F", "#D9441F":"#A8442A", "#8A2C14":"#74301D", "#1E8F6E":"#6B7A44", "#5B3FD0":"#74404F", "#5B3FA6":"#74404F", "#F0657A":"#C96F5A", "#7A3FA8":"#7D3B3A", "#F0901A":"#CC8426", "#1F6FC4":"#4F757B", "#3A4FC0":"#5F4A55", "#3A55B8":"#5F4A55", "#1E2340":"#3A2C26", "#E0651A":"#B9581F", "#5A3AA6":"#74404F", "#7A2413":"#64281A", "#7A2FA0":"#7D3B3A", "#B5321A":"#8F3520", "#2E8F7A":"#66783F", "#3C46B8":"#5F4A55", "#D42E4B":"#A8442A", "#6A3FB8":"#74404F", "#D9506E":"#B95C4C", "#FF8FA6":"#E09A86", "#5A2333":"#4A2A25", "#FFE6B0":"#F6E3BD", "#2C6FC2":"#4F757B", "#1E7A8C":"#4F757B", "#2E9E7E":"#6B7A44", "#8A3FA0":"#7D3B3A" };
+    ICON_SETS.warm = Object.fromEntries(Object.entries(ICON_SETS.overlap).map(([name, art]) => [name, art.replace(/#[0-9A-Fa-f]{6}/g, color => WARM_COLORS[color] || color)]));
+    const ICON_STYLES = [["overlap", "ซ้อนสี"], ["warm", "โทนอุ่น"], ["zoom", "ซูมชิด"], ["line", "เส้นอ้วน"]];
     /* ไอคอนที่เลือกได้ แบ่งเป็นหมวด (t_ เป็นไอคอนของระบบ ไม่ให้เลือก) */
     const ICON_GROUPS = [
         ["งานดนตรี", ["gig", "concert", "event", "wedding", "fest", "gala", "bar", "busk", "live", "cticket"]],
