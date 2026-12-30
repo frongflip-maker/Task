@@ -2998,7 +2998,10 @@ html:root .pop-bk>.pop-box .ps .rg-mg .wr[aria-pressed=true]{background:#2B2724;
 @keyframes pc-mv{0%,100%{transform:translateX(100%)}50%{transform:translateX(0)}}@keyframes pc-bob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes pc-sw{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}@keyframes pc-jp{0%,100%{transform:none}45%{transform:translateY(-9px)}}
 @media(prefers-reduced-motion:reduce){.pc-wk,.pc *{animation:none!important}}
 html:root body .rg.th-pg.dy-page .rg-tb{min-height:40px;padding-bottom:4px}html:root body .rg.th-pg.dy-page .rg-tb>div{gap:18px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{height:40px;font-size:17px;line-height:40px}
-@media(max-width:379px){html:root body .rg.th-pg.dy-page .rg-tb>div{gap:13px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{font-size:16px}}
+/* ── Round 98: แท็บที่เลือกขยายเหมือนโดนซูม (--z) ตัวอื่นเล็กลง วางเส้นฐานเดียวกัน แถวสูงเท่าเดิม ── */
+html:root body .rg.th-pg.dy-page .rg-tb{--z:26px}html:root body .rg.th-pg.dy-page .rg-tb>div{align-items:baseline;gap:15px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{font-size:16px;font-weight:500;transition:font-size .28s cubic-bezier(.3,1.5,.5,1),color .2s}html:root body .rg.th-pg.dy-page .rg-tb>div [aria-pressed=true],html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div [aria-pressed=true]{font-size:var(--z);font-weight:700}
+@media(max-width:379px){html:root body .rg.th-pg.dy-page .rg-tb>div{gap:12px}}@media(max-width:350px){html:root body .rg.th-pg.dy-page .rg-tb{--z:21px}html:root body .rg.th-pg.dy-page .rg-tb>div{gap:9px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{font-size:15px}html:root body .rg.th-pg.dy-page .rg-tb>div [aria-pressed=true],html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div [aria-pressed=true]{font-size:var(--z)}}
+@media(prefers-reduced-motion:reduce){html:root body .rg.th-pg.dy-page .rg-tb>div button{transition:none}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
