@@ -1912,7 +1912,7 @@ i.ap-of{background:#F3E2D8}
 .en-ml2 .en-memo{padding:0!important}.en-ml2 .en-memo .en-line{min-height:54px;border-bottom:1px solid var(--sage-line);border-top:0!important;grid-template-columns:108px minmax(0,1fr)}.en-ml2 .en-line>span{font-size:15px;color:var(--sage-ink)}.en-ml2 .en-line input{background:none!important}
 .en-pt.presets details{margin:0!important;padding:8px 0;font-size:14px!important;border-bottom:1px solid var(--sage-line)}.en-pt.presets summary{min-height:38px;display:flex;align-items:center;font-size:16px;font-weight:600;color:var(--sage-ink)}
 .sheet-full .sheet-footer:has(.txn-footer){background:var(--sage-canvas)!important;border:0!important;box-shadow:none!important;padding-top:4px}
-.txn-footer>p{text-align:center;font-size:13px!important;margin:0 0 4px!important}
+.txn-footer>p{text-align:center;font-size:13px!important;margin:0 0 4px!important}.et-clr{padding:12px 10px;margin:-12px 0;color:var(--sage-brand);font-weight:600}
 .sheet-full .txn-footer-actions,.txn-footer-actions{display:grid;grid-template-columns:56px minmax(0,1fr)!important;gap:8px}.sheet-full .txn-footer-actions.one,.txn-footer-actions.one{grid-template-columns:minmax(0,1fr)!important}
 .sheet-full .txn-footer-actions .form-save{width:100%;min-height:54px;border:0!important;border-radius:19px;background:var(--banner)!important;color:#fff!important;font-size:17px}
 .sheet-full .txn-footer-actions .form-save:disabled{background:#EBD9CF!important;color:#8A5A48!important;opacity:1}
@@ -2462,6 +2462,130 @@ html:has(.txn-footer[data-k=none]) :is(.sheet-full,.en-pop){--sage-brand:#7A5C4A
 .et-tag.nt{background:#F3ECE4;color:var(--sage-secondary)}
 .en-pop .pop-box>.en-sw{flex-direction:row-reverse;min-height:46px;padding:2px 2px}.en-pop .pop-box>.en-sw>span{flex:1;min-width:0}.en-pop .pop-box>.en-sw>i{width:48px;height:29px}.en-pop .pop-box>.en-sw>i::after{width:23px;height:23px}.en-pop .pop-box>.en-sw[aria-checked=true]>i::after{left:22px}.en-pop .pop-box>.en-sw:not([aria-checked=true])>i{background:#D8CEC4}
 .et-pcs button small{color:inherit!important}
+/* ── Round 73: หน้าธุรกรรมแบบ D1 · พื้นเบจ กล่องนวลไม่มีเส้น สีอยู่ที่ตัวหนังสือ (เฉพาะหน้าที่มีคลาส d1 ฟอร์มอื่นไม่เปลี่ยน) ── */
+html:has(.txn-footer.d1[data-k]) :is(.sheet-full,.en-pop){--sage-brand:#2B2724;--sage-soft:#ECE6DE;--banner:#2B2724;--kt:#ECE6DE;--sage-ink:#2B2724;--sage-secondary:#6D645D;--sage-line:#E8E1D8;--sage-canvas:#ECE6DE;--kc:#A83A22;--kl:#FFB9A6}
+html:has(.txn-footer.d1[data-k=in]) :is(.sheet-full,.en-pop){--kc:#17714A;--kl:#8FE0B6}html:has(.txn-footer.d1[data-k=transfer]) :is(.sheet-full,.en-pop){--kc:#1F5C9E;--kl:#A9CFFB}
+html:has(.txn-footer.d1) .top-edge:is(.ko,.ki,.kt){background-color:#ECE6DE!important}html:has(.pop-bk):has(.txn-footer.d1) .top-edge:is(.ko,.ki,.kt){background-color:#98948F!important}
+.sheet-full [data-sheet-body]:has(.et-pg.d1){background:#ECE6DE!important}
+html:has(.txn-footer.d1) .en-pop>.pop-box,.et-pg.d1,.txn-footer.d1{color:#2B2724}.et-pg.d1 .et-mv .ap-row{background:none!important}
+/* หัว: ปุ่มกลับเป็นเม็ด ชื่อหน้าตัวเล็กตรงกลาง เลื่อนพ้นยอดแล้วยอดขึ้นมาแทน */
+.et-hd.d1,.et-hero.d1{background:#ECE6DE!important;color:#2B2724;text-shadow:none}.et-hero.d1{border-radius:0;padding:4px 16px 4px}.et-hero.d1::before{display:none}
+.sheet-full .et-hd.d1[data-sheet-header]{height:calc(54px + var(--sa));padding:var(--sa) 16px 0}
+.sheet-full .et-hd.d1>button{min-height:44px;margin:0;padding:0 16px 0 10px;border-radius:22px;background:#FBF9F6;color:#2B2724!important;font-size:15px;font-weight:600}
+.sheet-full .et-hd.d1[data-sheet-header]>h3{color:#6D645D;font-size:15px;font-weight:500}.et-hd.d1 h3 span+span{color:var(--kc);font-size:18px;font-weight:600}
+/* แท็บตัวใหญ่ ชนิดเป็นเม็ดเลื่อนข้างได้ ยอดชิดซ้าย */
+.et-hero.d1 .en-tabs{justify-content:flex-start;gap:18px}.et-hero.d1 .en-tabs>button{flex:none;min-height:46px;border-radius:0;color:#82786F;font-size:29px;font-weight:600;line-height:1.45}.et-hero.d1 .en-tabs>[aria-pressed=true]{background:none;color:var(--kc)}
+.et-hero.d1 .en-ty{justify-content:flex-start;gap:6px;width:0;min-width:calc(100% + 32px);margin:6px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.et-hero.d1 .en-ty::-webkit-scrollbar{display:none}
+.et-hero.d1 .en-ty button{display:flex;align-items:center;gap:6px;flex:none;max-width:none;min-height:44px;padding:0 13px;border-radius:22px;background:#FBF9F6;color:#2B2724;font-size:15px;font-weight:500}.et-hero.d1 .en-ty [aria-pressed=true]{background:#2B2724;color:var(--kl);font-weight:600;box-shadow:none}
+.et-hero.d1 .en-ty .ic{display:contents}.et-hero.d1 .en-ty .ic .app-icon{display:none}.et-hero.d1 .en-ty .ow-bd{position:static;order:1;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#F7E4DD;color:#A83A22;font-size:12.5px;font-weight:600;line-height:20px;text-align:center}
+.et-hero.d1 .et-big{justify-content:flex-start;gap:1px;min-height:70px;margin-top:6px;color:#2B2724;font-size:56px;line-height:1.25;text-align:start}.et-hero.d1 .et-big :is(small,strong){color:var(--kc)!important}.et-hero.d1 .et-big small{font-size:1em;font-weight:600;opacity:1}.et-hero.d1 .et-big.zero :is(small,strong){color:#82786F!important;opacity:1}
+.et-hero.d1 .et-big.l{font-size:44px}.et-hero.d1 .et-big.l2{font-size:33px}.et-hero.d1 .en-caret{height:.76em;background:#2B2724}
+/* กล่องทุกใบ */
+.et-pg.d1 .et-body{padding:4px 16px 0}.et-pg.d1 :is(.et-nc,.et-cd),.et-pg.d1 .et-two .en-ch,.et-pg.d1 .et-body>:is(.en-card,.fw-e){border:0!important;border-radius:22px!important;background:#FBF9F6!important}
+.et-pg.d1 :is(.et-ls,.et-st,.et-in,.et-pcs,.et-cd>.en-link){border-top-color:#E8E1D8}.et-pg.d1 .et-lh{border-bottom-color:#E8E1D8}.et-pg.d1 .et-st>span+span{border-left-color:#E8E1D8}.et-pg.d1 :is(.et-r+.et-r,.et-p+.et-p,.et-mv .en-field+.en-field)::before{background:#E8E1D8}
+.et-pg.d1 .et-nc:has(input:focus){box-shadow:0 0 0 2px #2B2724}
+/* ชื่อ + สวิตช์รายการย่อย / คน + สวิตช์แบ่งให้คนอื่น */
+.d1-nr,.d1-wr{position:relative;display:flex;align-items:center}.d1-nr>.en-fld{flex:1;min-width:0}.d1-wr::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:#E8E1D8}
+.sheet-full [data-sheet-body]:has(.et-pg.d1) .et-nc .en-fld input{height:58px;font-size:16.5px;font-weight:500}.et-pg.d1 .et-nc input::placeholder{color:#6D645D;font-weight:400}.et-pg.d1 .d1-nr:has(.d1-sw) .en-fld input{padding-right:6px!important}
+.et-pg.d1 .et-nc .en-pt.input{position:static}.et-pg.d1 .et-nc .en-pt.input .en-sg{left:0;right:0;top:calc(100% + 6px);border:0;background:#FBF9F6}
+.d1-sw{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 13px 0 6px;color:#2B2724;font-size:14.5px;font-weight:600;white-space:nowrap}.d1-sw i{position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:#CFC6BC;transition:background .15s}.d1-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.d1-sw[aria-checked=true] i{background:#2B2724}.d1-sw[aria-checked=true] i::after{left:21px}
+.et-pg.d1 .et-wo{flex:1;width:auto;min-width:0;min-height:52px;padding:4px 14px 4px 16px;gap:10px;color:#2B2724;font-size:16px}.et-pg.d1 .et-wo .rt{color:#6D645D;font-size:15px}.et-pg.d1 .et-wo .rt .et-tag{font-size:13px}.et-pg.d1 .et-wo.no>svg:first-child{filter:grayscale(1);opacity:.75}.et-pg.d1 .d1-wr:has(.d1-sw) .et-wo{padding-right:4px}.et-pg.d1 .d1-wr:has(.d1-sw) .et-wo>:is(.rt,svg:last-child){display:none}
+/* บัญชี วันที่ ดาว */
+.et-pg.d1 .et-two .en-ch{min-height:54px;padding:0 13px;font-size:16px}.et-pg.d1 .et-two .en-ch.hl>span{color:#2B2724}.et-pg.d1 .et-two .en-dt{background:none;color:#6D645D;width:22px;height:22px}.et-pg.d1 .et-two .en-dt svg{width:21px;height:21px}.et-pg.d1 .et-two:has(.et-fv){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 54px!important}.et-pg.d1 .et-mv+.et-two:has(.et-fv){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 54px!important}.et-pg.d1 .et-two .et-fv{padding:0}.et-pg.d1 .et-two .et-fee{font-size:15px;padding:0 12px}
+/* หมวด */
+.et-pg.d1 .en-catbox{padding:6px 5px!important}.et-pg.d1 .en-catbox .en-cats button{padding:8px 1px 6px;border-radius:16px}.et-pg.d1 .en-catbox .en-cats [aria-pressed=true]{background:#ECE6DE;color:var(--kc);font-weight:600}
+/* แถวในการ์ด */
+.et-pg.d1 .et-tl{background:none}.et-pg.d1 .et-tl.no{background:#ECE6DE}.et-pg.d1 .et-s2{min-height:50px;padding:4px 13px 4px 16px}.et-pg.d1 .et-s2>.tt{flex:none;font-size:15px;font-weight:600}.et-pg.d1 .et-ab{height:36px;font-size:15px}.et-pg.d1 .et-ab:not(.np){padding:0 2px 0 8px;background:none}.et-pg.d1 [data-lift=others] .et-s2>.t{color:#2B2724;font-size:15px;font-weight:600}
+.et-pg.d1 .d1-tip{margin:-4px 16px 9px;color:#6D645D;font-size:13.5px;line-height:1.4}.et-pg.d1 .et-am:not(.fla,.on){background:#F2EDE6}.et-pg.d1 .et-am.on{background:#fff}.et-pg.d1 .et-am.in{color:#17714A}.et-pg.d1 .et-am.out{color:#A83A22}.et-pg.d1 .et-am.z{color:#82786F}
+.et-pg.d1 .et-tag{background:#ECE6DE;color:#57504A}.et-pg.d1 .et-tag.in{background:#E1EFE7;color:#17714A}.et-pg.d1 .et-tag.out{background:#F7E4DD;color:#A83A22}.et-pg.d1 .et-tag.wt{background:#FBEBCB;color:#7D4505}.et-pg.d1 .et-tag.bd{background:#FBE0E0;color:#A3202B}
+.et-pg.d1 .et-me{width:100%;margin:0;padding:6px 13px 6px 12px;border-radius:0;background:none}.et-pg.d1 .et-me::before{display:block}.et-pg.d1 .et-me .et-tl{background:none}.et-pg.d1 .et-me .et-am small{color:#6D645D}.et-pg.d1 .en-sw>i,.et-pg.d1 .et-cd .en-sw>i{width:46px;height:28px}.et-pg.d1 .en-sw>i::after{width:22px;height:22px}.et-pg.d1 .en-sw[aria-checked=true]>i::after{left:21px}.et-pg.d1 .en-sw:not([aria-checked=true])>i{background:#CFC6BC}
+.et-pg.d1 :is(.et-pcs,.en-seg) button{background:#ECE6DE}.et-pg.d1 :is(.et-pcs,.en-seg) [aria-pressed=true]{background:#2B2724;color:#fff}.et-pg.d1 .et-lk button,.et-pg.d1 .et-lg{background:#F2EDE6}
+.et-pg.d1 .et-body .en-bs{background:#FBF9F6!important}.et-pg.d1 .en-bn{border:0;background:#FBF9F6}.et-pg.d1 .en-job{background:#FBF9F6}
+/* ตัวเลือกเพิ่ม: ปุ่มท้ายเนื้อหา กางในหน้า */
+.d1-more{display:grid;gap:8px;padding-bottom:4px}.d1-mb{justify-self:end;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#FBF9F6;color:#2B2724;font-size:15px;font-weight:600}.d1-mb[aria-expanded=true]{background:#2B2724;color:#fff}.d1-mb>.dt{width:9px;height:9px;border-radius:50%;background:var(--kc)}.d1-mb[aria-expanded=true]>.dt{background:var(--kl)}
+.et-pg.d1 .d1-more .en-ml2{padding:0 16px}.et-pg.d1 .d1-more .en-ml2>*{border-bottom:0!important;padding-inline:0!important}.et-pg.d1 .d1-more .en-ml2>*+*{border-top:1px solid #E8E1D8}.d1-more .en-ml2 .en-memo .en-line{border-bottom:0!important}.et-pg.d1 .d1-more .en-link{min-height:52px;color:#2B2724;font-size:15.5px;font-weight:500;text-align:start;text-decoration:none}
+/* ล่างจอ */
+.txn-footer.d1 .et-sum{margin:0 0 9px;padding:2px 0;border-radius:0;background:none}.txn-footer.d1 .et-sum>span{padding:0 6px}.txn-footer.d1 .et-sum>span+span{border-left:0}.txn-footer.d1 .et-sum small{font-size:13px}.txn-footer.d1 .et-sum b{font-size:15.5px}.txn-footer.d1 .et-sum b.i{color:#17714A}.txn-footer.d1 .et-sum b.o{color:#A83A22}
+.sheet-full .txn-footer.d1 .txn-footer-actions{gap:10px}.sheet-full .txn-footer.d1 .txn-footer-actions .form-save{border-radius:27px;background:#2B2724!important;color:var(--kl)!important;font-weight:600}.sheet-full .txn-footer.d1 .txn-footer-actions .en-next{border:0!important;border-radius:27px;background:#FBF9F6!important;color:#2B2724!important;font-size:15px;font-weight:600}
+.sheet-full .txn-footer.d1 .txn-footer-actions .form-save[aria-disabled=true]{background:#D8CFC4!important;color:#57504A!important}.sheet-full .txn-footer.d1 .txn-footer-actions .en-next[aria-disabled=true]{color:#6D645D!important}
+.txn-footer.d1 .et-clr{color:#2B2724;text-decoration:underline;text-underline-offset:3px}
+/* แป้น */
+.sheet-full .sheet-footer:has(.txn-footer.d1 .en-keys){background:#FBF9F6!important;border-radius:26px 26px 0 0!important}.sheet-full .txn-footer.d1 .en-keys button{background:none;font-size:24px;font-weight:500}.sheet-full .txn-footer.d1 .en-keys .op{background:none;color:#6D645D}.txn-footer.d1 .en-keys button:active{background:#ECE6DE!important}
+.txn-footer.d1 .en-ks button{border-radius:22px;background:#ECE6DE}.txn-footer.d1 .en-ks .dn,.txn-footer.d1 .en-ks [aria-pressed=true]{background:#2B2724;color:#fff}
+@media(max-width:380px){.et-hero.d1 .en-tabs{gap:15px}.et-hero.d1 .en-tabs>button{font-size:26px}.d1-sw{gap:6px;padding-right:11px;font-size:13.5px}.et-pg.d1 .et-two .en-ch{font-size:14.5px;padding:0 10px}.et-pg.d1 .et-two .et-fv{padding:0}}
+@media(max-height:760px){.et-hero.d1 .et-big{min-height:58px;margin-top:2px;font-size:46px}.et-hero.d1 .et-big.l{font-size:38px}.et-hero.d1 .et-big.l2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.d1-sw i,.d1-sw i::after{transition:none}}
+/* ── Round 74: ฟอร์มที่เหลือใช้แบบ D1 ── */
+html:has(.txn-footer.d1[data-k=none]) :is(.sheet-full,.en-pop){--kc:#2B2724;--kl:#fff}html:has(.txn-footer.d1[data-k=none]) .top-edge.kn{background-color:#ECE6DE!important}html:has(.pop-bk):has(.txn-footer.d1[data-k=none]) .top-edge.kn{background-color:#98948F!important}
+.d1-h{margin:0;color:var(--kc);font-size:29px;font-weight:600;line-height:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et-hero.d1:not(:has(.et-big)){padding-bottom:10px}
+.et-hero.d1 .et-big>em{color:#6D645D!important;font-size:17px;font-weight:500;opacity:1;margin-left:4px;font-style:normal}.et-hero.d1>p{margin:-6px 0 8px;color:#6D645D;font-size:15px;font-weight:500;text-align:start}
+.et-pg.d1 .et-nc>.et-wo:only-child{width:100%;min-height:54px;font-size:16px}.et-pg.d1 .et-nc>.d1-wr:first-child::before{display:none}.et-pg.d1 .et-nc>.d1-wr:first-child{min-height:54px}
+.et-pg.d1 .et-two.ev{grid-template-columns:repeat(2,minmax(0,1fr))!important}.et-pg.d1 .et-two>div.et-fee{color:#6D645D}
+/* สถานะในหน้าจ่ายส่วนแบ่ง */
+.et-pg.d1 .et-body>.en-seg button{background:none;color:#6D645D;font-size:15px}.et-pg.d1 .et-body>.en-seg [aria-pressed=true]{background:#FBF9F6;color:#2B2724}
+/* ปุ่มราคา ประเภทธุรกิจ แจ้งเตือน */
+.et-pg.d1 .et-pcs small{color:#6D645D!important;opacity:1}.et-pg.d1 .et-pcs [aria-pressed=true] small{color:#fff!important}
+.et-pg.d1 .en-pls button{background:#ECE6DE;color:#2B2724}.et-pg.d1 .en-pls [aria-pressed=true]{background:#2B2724;color:#fff}.et-pg.d1 .d1-more .en-rem{padding:12px 0}
+.et-pg.d1 .d1-more .en-memo .en-line+.en-line{border-top:1px solid #E8E1D8!important}.et-pg.d1 .d1-more .en-memo .en-line{grid-template-columns:108px minmax(0,1fr)}
+/* รายการให้ติ๊ก */
+.et-pg.d1 .it-dot.on{background:#2B2724;border-color:#2B2724;color:#fff}.et-pg.d1 .bz-cn input{background:#F2EDE6!important}
+.et-pg.d1 .et-dl .ok[aria-pressed=true]{background:#2B2724;color:#fff}
+/* กล่องเด้งในโทนเดียวกัน: พื้นนวล ปุ่มเบจ ไม่มีเส้นขอบ */
+html:has(.txn-footer.d1) .en-pop>.pop-box:not(.wr),html:has(.txn-footer.d1) .en-pop>.pop-box:not(.wr)>.en-hd{background:#FBF9F6}
+html:has(.txn-footer.d1) .en-pop :is(.en-seg,.en-pls,.sh-grid,.sh-row,.et-pcs) button{border:0;border-radius:99px;background:#ECE6DE;color:#2B2724;font-weight:500}html:has(.txn-footer.d1) .en-pop :is(.en-seg,.en-pls,.sh-grid,.sh-row,.et-pcs) [aria-pressed=true]{background:#2B2724;color:#fff;font-weight:600}
+html:has(.txn-footer.d1) .en-pop :is(.en-tms label,.en-num,.sh-in){border-color:transparent;background:#F2EDE6}html:has(.txn-footer.d1) .en-pop :is(.en-num,.en-tms label) input{background:none!important}
+html:has(.txn-footer.d1) .en-pop .en-big{border-radius:26px}html:has(.txn-footer.d1) .en-pop .et-b2{border:0;border-radius:26px;background:#ECE6DE;color:#2B2724}html:has(.txn-footer.d1) .en-pop .en-note{color:#6D645D}.et-pg.d1 .en-note{color:#6D645D}
+html:has(.txn-footer.d1) .en-pop .wr-r{background:#F2EDE6}
+html:has(.txn-footer.d1) .en-pop .en-seg button{white-space:nowrap}html:has(.txn-footer.d1) .en-pop .en-seg:has(>:nth-child(4)) button{padding:0 2px;font-size:13.5px;letter-spacing:-.01em}
+@media(max-width:400px){.et-pg.d1 .et-pcs:not(.wr) button small{display:block;margin:-3px 0 0;font-size:11px}}
+/* ── Round 75: หน้าลงปฏิทิน (งาน จองห้อง To-do) · อิฐ = วันที่เลือก กรม = เวลา ดำ = ปุ่มหลัก เบจ = ปุ่มอื่น ── */
+.sheet-full .pl-top[data-sheet-header]{flex:none;height:env(safe-area-inset-top,0px);min-height:0;margin:0;padding:0;border:0;background:#E9E1D7}
+.sheet-full [data-sheet-body]:has(.pl-pg){display:flex;flex-direction:column;padding:0!important;background:#fff!important}
+.pl-pg{flex:1 0 auto;display:flex;flex-direction:column;background:#F8F7F2;color:#2B2724}
+.pl-pg .wl{height:60px;margin:0;width:100%!important;border-radius:0 0 24px 24px;background:#E9E1D7}.pl-pg .wl button{height:60px}.pl-pg .wl b{line-height:36px}.pl-pg .wl small{color:#6D645D}
+.pl-cal.off .pl-gd{opacity:.38;pointer-events:none}.pl-cal.off .wl{pointer-events:none}.pl-cal.off .wl button{opacity:.45!important}
+.pl-gd{padding:5px 14px 3px;text-align:center}.pl-dn,.pl-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.pl-dn small{color:#6D645D;font-size:12.5px;line-height:20px}
+.pl-wk{height:45px;border-top:1px solid #EAE4DB}.pl-gd.six .pl-wk{height:44px}.pl-wk button{display:block;height:44px;padding:2px 0 0;border-radius:12px}.pl-gd.six .pl-wk button{height:43px}
+.pl-wk .n{display:block;width:28px;height:28px;margin:0 auto;border-radius:50%;font-size:16px;font-weight:500;line-height:28px;font-variant-numeric:tabular-nums}.pl-wk .out{opacity:.4}
+.pl-wk [data-today] .n{background:#E9E1D7;font-weight:600}.pl-wk .rp .n{background:none;box-shadow:inset 0 0 0 1.5px #A8442A;color:#A8442A;font-weight:600}.pl-wk [aria-pressed=true] .n{background:#A8442A;color:#fff;font-weight:600}.pl-wk .bad .n{box-shadow:0 0 0 1px #F8F7F2,0 0 0 3px #C77A12}
+.pl-wk .dy-ics{height:14px}.pl-wk .dy-ics .app-icon{width:14px;height:14px}.pl-wk .bad .dy-ics{padding-top:2px}
+.pl-pk{display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;padding:0 4px;border-top:1px solid #EAE4DB;color:#6D645D;font-size:14.5px;text-align:start}.pl-pk>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl-pk b{color:#17714A;font-weight:600}
+.pl-pk>button{position:relative;flex:none;height:32px;padding:0 14px;border-radius:16px;background:#ECE6DE;color:#2B2724;font-weight:600}.pl-pk>button::after{content:"";position:absolute;inset:-6px 0}
+.pl-fm{flex:1 0 auto;position:relative;padding:8px 16px 4px;border-radius:26px 26px 0 0;background:#fff;box-shadow:0 -1px 0 #E9DFD4,0 -8px 24px -6px rgba(80,45,25,.2)}
+.pl-hd{display:flex;align-items:center;gap:6px;height:40px;margin-bottom:2px}.pl-hd h3{flex:1;min-width:0;margin:0;overflow:hidden;font-size:18px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.pl-hd>button{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#ECE6DE;color:#2B2724}.pl-hd>button::after{content:"";position:absolute;inset:-2px -3px}.pl-hd>.bin{color:#B3262F}.pl-hd>button:last-child{margin-right:-4px}
+.pl-tb{flex:1;display:flex;gap:6px;min-width:0}.pl-tb button{position:relative;height:34px;padding:0 13px;border-radius:17px;color:#6D645D;font-size:15px;font-weight:500;white-space:nowrap}.pl-tb button::after{content:"";position:absolute;inset:-5px 0}.pl-tb [aria-pressed=true]{background:#ECE6DE;color:#2B2724;font-weight:600}.pl-tb button:first-child:not([aria-pressed=true]){padding-left:0}
+.pl-tm{display:flex;align-items:center;gap:6px}.pl-tm .big{flex:1;min-width:0;height:46px;color:#172343;font-size:31.5px;font-weight:700;letter-spacing:-.015em;line-height:46px;text-align:start;white-space:nowrap;font-variant-numeric:tabular-nums}.pl-tm .big small{margin-left:5px;color:#6D645D;font-size:14px;font-weight:500;letter-spacing:0}
+.pl-tm.nx .big{font-size:28px}.pl-tm.nx .big small{color:#172343;font-weight:600}
+.pl-tm .st{flex:none;display:flex;align-items:center;height:42px;border-radius:21px;background:#ECE6DE;color:#2B2724}.pl-tm .st button{width:38px;height:42px;font-size:22px}.pl-tm .st span{width:50px;font-size:14.5px;font-weight:600;text-align:center;white-space:nowrap}.pl-tm .st.one span{width:auto;padding:0 16px}
+.pl-br{position:relative;height:10px;margin-top:3px;border-radius:6px;background:#EFE9E1;overflow:hidden}.pl-br i{position:absolute;top:0;bottom:0;border-radius:6px;background:#C9BDB2}.pl-br .me{background:#172343}.pl-hr{display:flex;justify-content:space-between;margin-top:2px;color:#6D645D;font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums}
+.pl-sc{padding:5px 0;border-top:1px solid #E8E1D8}.pl-hr+.pl-sc{margin-top:7px}.pl-hd+.pl-sc{margin-top:4px}
+.pl-nm{display:flex;align-items:center;gap:8px;min-height:44px}.pl-nm>b{font-size:20px;font-weight:600}
+.sheet-full [data-sheet-body] .pl-pg :is(.pl-nm,.pl-ln) input{flex:1;display:block;width:100%;min-width:0;height:44px;min-height:0;margin:0;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:none!important;box-shadow:none!important;color:#2B2724;font-size:20px;font-weight:600;text-overflow:ellipsis}.sheet-full [data-sheet-body] .pl-pg .pl-ln input{font-size:16px;font-weight:500}.pl-pg input::placeholder{color:#8C8279;font-weight:400;opacity:1}
+.pl-nm>button{position:relative;flex:none;height:36px;padding:0 13px;border-radius:18px;background:#ECE6DE;color:#2B2724;font-size:14px;font-weight:600}.pl-nm>button::after{content:"";position:absolute;inset:-4px 0}
+.pl-ln{display:flex;align-items:center;min-height:48px;margin-top:5px;border-top:1px solid #E8E1D8}.pl-ln span{flex:none;width:92px;color:#6D645D;font-size:15px}
+.pl-pg .en-card.en-catbox{margin:0 -6px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}.pl-pg .en-catbox .en-cats button{padding:7px 1px 5px;border-radius:15px}.pl-pg .en-catbox .en-cats [aria-pressed=true]{background:#ECE6DE;color:#2B2724;font-weight:600}
+.pl-ch{display:flex;gap:6px;margin:6px 0}.pl-ch button{flex:1;height:44px;border-radius:22px;background:#ECE6DE;color:#2B2724;font-size:15px;font-weight:500;white-space:nowrap}.pl-ch [aria-pressed=true]{background:#2B2724;color:#fff;font-weight:600}
+.pl-two{display:flex;align-items:center}.pl-two>*{flex:1 1 0;min-width:0;min-height:46px;text-align:start}.pl-two>*+*{margin:0;padding-left:14px;border-left:1px solid #E8E1D8}.pl-two :is(small,b){display:block;overflow:hidden;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}.pl-two small{color:#6D645D;font-size:12.5px}.pl-two b{font-size:16px;font-weight:600}.pl-two b.in{color:#17714A}.pl-two>p{display:flex;align-items:center;color:#6D645D;font-size:13px;line-height:1.4}
+.pl-cl{margin:2px 0 6px;padding:8px 13px;border-radius:15px;background:#FBEBCB;color:#7D4505;font-size:13.5px;line-height:1.45}.pl-pg .en-note{margin:4px 0;color:#6D645D}
+.sheet-full .sheet-footer:has(.txn-footer.pl-ft){position:relative;z-index:2;padding:6px 16px max(12px,env(safe-area-inset-bottom));background:#fff!important}.sheet-full .txn-footer.pl-ft .txn-footer-actions .en-next{background:#ECE6DE!important}.pl-ft.in{padding:10px 0 6px}.sheet-full .txn-footer.pl-ft .txn-footer-actions :is(.en-next,.form-save){min-height:52px}
+.pl-pg.kb .pl-wk:not(.cur){display:none}.sheet-full:has(.pl-pg.kb) .sheet-footer{display:none}
+/* กล่องเด้งของหน้านี้ */
+.pl-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding:0 4px}.pl-big b{color:#17714A;font-size:44px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.pl-big small{color:#6D645D;font-size:14.5px}
+.en-pop .pl-ps button{min-height:46px;line-height:1.25}.pl-ps small{display:block;font-size:11px;font-weight:500}
+.en-pop .pl-big~.en-kp .en-ks{display:none}.en-pop .pl-big~.en-kp .en-keys{margin:0;gap:2px}.en-pop .pl-big~.en-kp .en-keys button{min-height:48px;border-radius:16px;background:none;color:#2B2724;font-size:24px;font-weight:500}.en-pop .pl-big~.en-kp .en-keys .op{color:#6D645D}.en-pop .pl-big~.en-kp .en-keys button:active{background:#ECE6DE}.en-pop .pl-big~.en-kp .en-keys.pl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pl-old .dy-tr{grid-template-columns:28px minmax(0,1fr) auto}.pl-old .dy-tr em{color:#17714A}
+.pl-del{width:100%;min-height:50px;border-radius:26px;background:#FBE0E0;color:#A3202B;font-size:15px;font-weight:600}
+html:has(.txn-footer.pl-ft) .en-pop .en-memo .en-line{grid-template-columns:92px minmax(0,1fr)}html:has(.txn-footer.pl-ft) .en-pop .en-line input{border:0!important;outline:0!important;background:none!important;box-shadow:none!important}html:has(.txn-footer.pl-ft) .en-pop .en-rem{padding:2px 0 4px;border-bottom:0}
+/* ขอบบนจอ iPhone ใช้สีเดียวกับแถบเดือน */
+@media(max-width:560px){html.tb-on:has(.txn-footer.pl-ft) .top-edge.ko{display:block!important;background:#E9E1D7!important}html.tb-on:has(.pop-bk):has(.txn-footer.pl-ft) .top-edge.ko{background:#96918A!important}}
+@media(max-width:389px){.pl-tm .big{font-size:30px}.pl-tm.nx .big{font-size:26px}.pl-tm .st button{width:36px}}
+@media(max-width:374px){.pl-tm .big{font-size:28px}.pl-tm.nx .big{font-size:24px}.pl-tb button{padding:0 11px}.sheet-full [data-sheet-body] .pl-pg .pl-nm input{font-size:18px}}
+@media(max-width:350px){.pl-tm .big{font-size:23px}.pl-tm.nx .big{font-size:20px}.pl-tm .st button{width:34px}.pl-tm .st span{width:48px;font-size:14px}}
+html:has(.txn-footer.pl-ft) .en-pop .en-line>span{color:#2B2724;font-size:15px}html:has(.txn-footer.pl-ft) .en-pop :is(.en-rem,.en-sw) small{color:#6D645D}html:has(.txn-footer.pl-ft) .en-pop .en-memo>.en-line+.en-line{border-top-color:#E8E1D8}html:has(.txn-footer.pl-ft) .en-pop .en-sw{flex-direction:row-reverse}html:has(.txn-footer.pl-ft) .en-pop .en-sw>span{flex:1}html:has(.txn-footer.pl-ft) .en-pop .en-sw:not([aria-checked=true]) i{background:#CFC6BC}
+/* จอเตี้ย หรือเปิดในเบราว์เซอร์ที่มีแถบบนล่าง: ย่อปฏิทินให้ช่องกรอกอยู่ในจอ */
+@media(max-height:700px){.pl-pg .wl{height:52px}.pl-pg .wl button{height:52px}.pl-pg .wl b{line-height:32px}.pl-gd .pl-wk,.pl-gd.six .pl-wk{height:39px}.pl-gd .pl-wk button,.pl-gd.six .pl-wk button{height:38px;padding-top:1px}.pl-wk .n{width:25px;height:25px;font-size:15px;line-height:25px}.pl-wk .dy-ics{height:12px}.pl-wk .dy-ics .app-icon{width:12px;height:12px}.pl-pk{height:36px}.pl-hr{display:none}.pl-br+.pl-hr+.pl-sc{margin-top:9px}.pl-tm .big{height:42px;line-height:42px}.pl-tm .st,.pl-tm .st button{height:38px}.sheet-full .sheet-footer:has(.txn-footer.pl-ft){padding-top:4px;padding-bottom:max(8px,env(safe-area-inset-bottom))}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -4879,10 +5003,7 @@ function allocationDateAfter(day, months) {
         return { retryable: true, message: `${action}ไม่สำเร็จ · ${raw}` };
     };
     const APP_TABS = ["today", "more", "studio", "budget", "portfolio", "settings"];
-    const EVENT_ADD_MENU = [["income", "งานที่มีรายรับ", Briefcase], ["no-income", "งานที่ไม่มีรายรับ", CalendarDays], ["booking", "จอง Studio", Music]];
     const ADD_MENUS = {
-        today: [...EVENT_ADD_MENU, ["task-library", "เลือกจากคลังงาน", Target], ["todo", "เพิ่ม To-do (ไม่กำหนดวัน)", Check]],
-        calendar: [...EVENT_ADD_MENU, ["task-library", "เลือกจากคลังงาน", Target], ["todo", "เพิ่ม To-do (ไม่กำหนดวัน)", Check]],
         budget: [["txn-in", "เพิ่มรายรับ", TrendingUp], ["txn-out", "เพิ่มรายจ่าย", TrendingDown], ["txn-transfer", "โอนย้าย", Repeat]]
     };
     const addMenuFor = (tab) => ADD_MENUS[tab] || [];
@@ -8713,13 +8834,10 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const [dataMsg, setDataMsg] = useState("");
         const [fabOpen, setFabOpen] = useState(false);
         const [addSheet, setAddSheet] = useState(null);
-        const [libraryPick, setLibraryPick] = useState(null);
 
         const [pressedAdd, setPressedAdd] = useState(null);
         const [chromeless, setChromeless] = useState(false);
-        const [addRound, setAddRound] = useState({ n: 0, carry: null }); /* จดต่อ: เปิดฟอร์มเปล่าใบใหม่ */
-        const nextAdd = carry => setAddRound(current => ({ n: current.n + 1, carry }));
-        const openAdd = (kind) => { setPressedAdd(null); setFabOpen(false); nextAdd(null); setAddSheet(kind); };
+        const openAdd = (kind) => { setPressedAdd(null); setFabOpen(false); setAddSheet(kind); };
         const clearAdd = () => setAddSheet(null);
         /* To-dos are deliberately date-less: they never reach the Timeline, the
            calendar, .ics or the daily progress ring. */
@@ -9745,7 +9863,8 @@ const done = current.status !== "done";
             }
             if (!original?.seriesId)
                 return false;
-            const targets = events.filter(event => event.seriesId === original.seriesId && event.date >= original.date).map(event => stripLegacyEventFinance({ ...event, ...patch, date: event.date, seriesId: original.seriesId }));
+            const shiftDays = patch.date ? Math.round((parseK(patch.date).getTime() - parseK(original.date).getTime()) / 86400000) : 0; /* ย้ายวันในฟอร์มแล้วกด “ทุกครั้งต่อไป” = เลื่อนทั้งชุด */
+            const targets = events.filter(event => event.seriesId === original.seriesId && event.date >= original.date).map(event => stripLegacyEventFinance({ ...event, ...patch, date: shiftDays ? dkey(addDays(parseK(event.date), shiftDays)) : event.date, seriesId: original.seriesId }));
             const byId = new globalThis.Map(targets.map(event => [event.id, event]));
             setEvents(list => list.map(event => byId.get(event.id) || event));
             setIncomeSources(list => syncEventIncomeSources(list, targets));
@@ -10475,7 +10594,7 @@ const done = current.status !== "done";
             toggleEvent, delEvent, delEventSeries, editEvent, editEventSeries, shiftEventSeries, addEvent, addBooking, editBooking, updateReconcileStatus, offerUndo, fireToast, openAdd, addSheet, clearAdd, setChromeless, goTab: setTab, todos, addTodo, toggleTodo, delTodo, updateIncomeSourceExpected, closeIncomeSource, cancelIncomeSource };
         const NAV = [["today",CalendarDays,"วันนี้"],["studio",Briefcase,"ธุรกิจ"],["budget",Wallet,"บัญชี"],["more",MoreIcon,"เพิ่มเติม"]];
         const dockTab = tab === "portfolio" ? "budget" : tab === "settings" ? "more" : tab;
-        const openActions = () => tab === "budget" || tab === "studio" ? openAdd("txn-out") : setFabOpen(true);
+        const openActions = () => tab === "today" ? openAdd("plan") : tab === "budget" || tab === "studio" ? openAdd("txn-out") : setFabOpen(true);
         if (!loaded) {
             const h=React.createElement;
             return h("main",{className:"app-shell px-4 pt-10",style:{color:T.text}},
@@ -10537,11 +10656,7 @@ const done = current.status !== "done";
                 fabOpen && addMenuFor(tab).length > 0 && React.createElement(Sheet, {title:"เพิ่มรายการ",near:true,width:300,onClose:()=>setFabOpen(false)},
                     React.createElement("div",{className:"ios-menu"},addMenuFor(tab).map(([kind,label,Icon])=>
                         React.createElement("button",{key:kind,type:"button",onClick:()=>openAdd(kind)},React.createElement(Icon,{size:19}),label)))) ,
-                addSheet === "booking" && React.createElement(BookingModal, { key: "book" + addRound.n, canNext: true, carry: addRound.carry, bookings: bookings, events: events, defaultDate: addRound.carry?.date || sel, onClose: () => setAddSheet(null), onSave: (booking, carry) => { if (addBooking(booking) === false) return; if (carry) nextAdd(carry); else setAddSheet(null); } }),
-                addSheet === "todo" && React.createElement(TodoAddSheet, { onClose: clearAdd, onAdd: (title, note, next) => { if (addTodo(title, note) && !next) clearAdd(); } }),
-                addSheet === "task-library" && React.createElement(TaskLibrarySheet, { edits: taskLibraryEdits, onClose: () => setAddSheet(null), onEdits: setTaskLibraryEdits, onPick: task => { setAddSheet(null); setLibraryPick(task); } }),
-                libraryPick && React.createElement(EventModal, { events: events, transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, mode: "add", defaultDate: sel, initial: taskToEventDraft(libraryPick, sel), onClose: () => setLibraryPick(null), onSave: evs => { evs.forEach(addEvent); setLibraryPick(null); }, onSaveSeries: evs => { evs.forEach(addEvent); setLibraryPick(null); } }),
-                ["income", "no-income"].includes(addSheet) && React.createElement(EventModal, { events: events, transactions, txnCategories: txnCategories, setTxnCategories: setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory, key: "add" + addRound.n, mode: "add", eventKind: addSheet, canNext: true, carry: addRound.carry, defaultDate: addRound.carry?.date || sel, onClose: () => setAddSheet(null), onSave: (evs, carry) => { evs.forEach(addEvent); if (carry) nextAdd(carry); else setAddSheet(null); } }),
+                addSheet === "plan" && React.createElement(PlanAdd, { sel, bookings, library: { edits: taskLibraryEdits, onEdits: setTaskLibraryEdits }, job: { events, transactions, txnCategories, setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory }, onJobs: list => list.forEach(addEvent), onBooking: addBooking, onTodo: addTodo, onClose: clearAdd }),
                 !chromeless && React.createElement("nav",{className:"ios-dock","aria-label":"เมนูหลัก"},
                     React.createElement("div",null,((items)=>[...items.slice(0,2),React.createElement("button",{key:"add",type:"button",className:"dock-add","aria-label":"บันทึกรายการ",onClick:openActions},React.createElement("span",{"aria-hidden":true},"+"),"บันทึก"),...items.slice(2)])(NAV.map(([id,Icon,label])=>React.createElement("button",{
                         key:id,type:"button","aria-current":dockTab===id?"page":undefined,onClick:()=>{setTrail([]);setViewRestore(null);if(id==="budget" && tab==="budget")setBudgetVisit(v=>v+1);setTab(id);pageTop();}
@@ -10682,18 +10797,19 @@ if (["pending", "error", "conflict"].includes(cloudState))
                             sub.tasks.map(row)))));
                 })));
     }
-    function TodoAddSheet({ onClose, onAdd }) {
+    function TodoAddSheet({ onClose, onAdd, tabs, hidden, at, events = [] }) {
         const [title, setTitle] = useState("");
         const [note, setNote] = useState("");
-        const fieldStyle = { background: T.surf, color: T.text, border: `1px solid ${T.border}` };
-        const field = React.useRef(null), submit = next => { if (!title.trim()) return; onAdd(title, note, next === true); if (next === true) { setTitle(""); setNote(""); field.current?.focus(); } };
-        return React.createElement(Sheet, { title: "เพิ่ม To-do", onClose },
-            React.createElement("div", { className: "text-[11px] mb-3", style: { color: T.muted } }, "งานที่ทำเมื่อไหร่ก็ได้ ไม่ต้องกำหนดวัน · ติ๊กเสร็จแล้วหายจากรายการ"),
-            React.createElement(Label,null,"ชื่องาน"),
-            React.createElement("input", { ref: field, "data-sg": "todo", autoComplete: "off", "aria-label":"ชื่องาน", value: title, autoFocus: true, onChange: event => setTitle(event.target.value), onKeyDown: event => { if (event.key === "Enter") submit(); }, placeholder: "จะทำอะไร", className: "w-full px-3 py-3 rounded-xl text-sm outline-none mb-2", style: fieldStyle }),
-            React.createElement("details", {className:"form-fold mb-3"}, React.createElement("summary",null,"หมายเหตุ"),
-                React.createElement("input", { "data-sg": "todonote", autoComplete: "off", value: note, onChange: event => setNote(event.target.value), onKeyDown: event => { if (event.key === "Enter") submit(); }, placeholder: "โน้ต (ไม่บังคับ)", className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none mb-4", style: fieldStyle })),
-            saveRow({ next: true, need: !title.trim() && "ชื่องาน", onSave: submit, label: "บันทึก" }));
+        const [date, setDate] = useState(at?.date || TK);
+        usePlanDate(at, hidden, setDate);
+        const h = React.createElement, field = React.useRef(null), submit = next => { if (!title.trim()) return; onAdd(title, note, next === true); if (next === true) { setTitle(""); setNote(""); field.current?.focus(); } }, enter = event => { if (event.key === "Enter" && !event.nativeEvent.isComposing) submit(); }, need = !title.trim() && "ชื่องาน", fix = () => field.current?.focus();
+        return h(PlanPage, { title: "เพิ่ม To-do", tab: "todo", tabs, hidden, cur: date, onClose, off: true,
+            calendar: h(PlanCalendar, { cur: date, on: new Set(), events, onPick: () => {} }, h("span", null, "To-do ไม่ต้องเลือกวัน")),
+            footer: h("div", { className: "txn-footer-actions one two" }, h(SaveKey, { next: true, need, onFix: fix, onClick: () => submit(true) }, "บันทึก + จดต่อ"), h(SaveKey, { need, onFix: fix, onClick: () => submit(false) }, "เพิ่ม To-do")) },
+            h("div", { className: "pl-sc", "data-plan-type": true },
+                h("div", { className: "pl-nm" }, h("input", { ref: field, type: "text", "data-sg": "todo", autoComplete: "off", "aria-label": "ชื่องาน", value: title, autoFocus: true, onChange: event => setTitle(event.target.value), onKeyDown: enter, placeholder: "จะทำอะไร" })),
+                h("label", { className: "pl-ln" }, h("span", null, "หมายเหตุ"), h("input", { type: "text", "data-sg": "todonote", autoComplete: "off", "aria-label": "หมายเหตุ", value: note, onChange: event => setNote(event.target.value), onKeyDown: enter, placeholder: "ไม่ใส่ก็ได้" }))),
+            h("p", { className: "en-note" }, "งานที่ทำเมื่อไหร่ก็ได้ ติ๊กเสร็จแล้วหายจากรายการ"));
     }
     /* The page scrolls inside #root (it has height:100% and hides sideways overflow), so window.scrollTo did nothing. */
     function pageTop() {
@@ -11163,12 +11279,89 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 !allowConflict && React.createElement("button", { onClick: () => setAllowConflict(true), className: "w-full mt-2 py-2 rounded-lg text-[10px] font-bold", style: { background: hex(T.red, .18), color: T.red, border: `1px solid ${hex(T.red, .4)}` } }, "ยืนยันเลื่อนไปเวลาที่ซ้อนกัน")),
             React.createElement(SaveBtn, { disabled: !targetDate || (!!firstConflict && !allowConflict), onClick: save }, mode === "series" ? "เลื่อนครั้งนี้และรายการอนาคต" : "เลื่อนเฉพาะรายการนี้")));
     }
-    function EventModal({ onClose, onSave, onSaveSeries, mode = "add", eventKind = null, initial = null, defaultDate = null, carry = null, canNext = false, events = [], transactions = [], txnCategories, setTxnCategories, onRenameCategory, onDeleteCategory, onDelete, onDeleteSeries }) {
+    /* ---------- หน้าลงปฏิทิน: งาน · จองห้อง · To-do ใช้โครงเดียวกัน ---------- */
+    const PLAN_BAND = "#E9E1D7", PLAN_TABS = [["job", "งาน"], ["book", "จองห้อง"], ["todo", "To-do"]], PLAN_MONTH = { base: 15.5, grow: 10.5, ink: t => `rgb(${[[92, 43], [83, 39], [76, 36]].map(([a, b]) => Math.round(a + (b - a) * t)).join()})` };
+    const planSpan = hours => hours * 2 % 1 ? `${Math.floor(hours)}:${String(Math.round(hours % 1 * 60)).padStart(2, "0")} ชม.` : hours + " ชม.", planOver = f => !!f.startTime && !!f.endTime && f.endTime !== "00:00" && f.endTime <= f.startTime;
+    /* สลับแท็บแล้ววันที่เลือกไว้ตามไปด้วย ของที่พิมพ์ค้างในแต่ละแท็บยังอยู่ */
+    const usePlanDate = (at, hidden, use) => { const seen = React.useRef(at?.n); useEffect(() => { if (!at || seen.current === at.n) return; seen.current = at.n; if (!hidden) use(at.date); }, [at?.n]); };
+    function PlanPage({ title, tab, tabs, hidden, cur, onBin, onClose, off, calendar, footer, children }) {
+        const h = React.createElement, box = React.useRef(null), timer = React.useRef(0), [kb, setKb] = useState(false), typing = e => !!e.target.closest?.("[data-plan-type]") && e.target.tagName === "INPUT";
+        useEffect(() => () => clearTimeout(timer.current), []);
+        React.useLayoutEffect(() => { const body = kb && box.current?.closest("[data-sheet-body]"); if (body) body.scrollTop = 0; }, [kb]);
+        return h(Sheet, { full: true, hidden, tint: tabs ? null : PLAN_BAND, onClose, title, header: h("div", { className: "pl-top", "data-sheet-header": true }) },
+            h("div", { ref: box, className: "pl-pg" + (kb ? " kb" : ""), onFocus: e => { if (typing(e)) { clearTimeout(timer.current); setKb(true); } }, onBlur: e => { if (typing(e)) timer.current = setTimeout(() => setKb(false), 260); }, onKeyDown: e => { if (e.key === "Enter" && !e.nativeEvent.isComposing && typing(e)) e.target.blur(); } },
+                h("div", { className: "pl-cal" + (off ? " off" : "") }, calendar),
+                h("div", { className: "pl-fm" },
+                    h("header", { className: "pl-hd" }, tabs ? h("div", { className: "pl-tb", role: "group", "aria-label": "จะลงอะไร" }, PLAN_TABS.map(([id, text]) => h("button", { key: id, type: "button", "aria-pressed": tab === id, onClick: () => { if (tab !== id) tabs(id, cur); } }, text))) : h("h3", null, title),
+                        onBin && h("button", { type: "button", className: "bin", "aria-label": "ลบงาน", "aria-haspopup": "dialog", onClick: onBin }, h(Trash2, { size: 20 })),
+                        h("button", { type: "button", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 21 }))),
+                    children, kb && off && h("div", { className: "txn-footer d1 pl-ft in" }, footer))),
+            h("div", { "data-sheet-actions": true, "data-k": "plan", className: "txn-footer d1 pl-ft" }, !(kb && off) && footer));
+    }
+    /* แถบเดือน + ตารางเดือน · on = วันที่เลือก ring = วันที่ทำซ้ำ bad = วันที่เวลาชน */
+    function PlanCalendar({ cur, on, ring, bad, events, onPick, children }) {
+        const h = React.createElement, mine = React.useRef(cur), [month, setMonth] = useState(monthKey(cur));
+        const months = useMemo(() => { const now = monthKey(TK), mk = monthKey(cur), list = [], end = [addMonthKey(now, 36), addMonthKey(mk, 12)].sort()[1]; for (let m = [addMonthKey(now, -12), addMonthKey(mk, -1)].sort()[0]; m <= end; m = addMonthKey(m, 1)) list.push({ id: m, label: MONTHS_SHORT[Number(m.slice(5)) - 1], sub: m.slice(0, 4) }); return list; }, []);
+        useEffect(() => { if (cur !== mine.current) { mine.current = cur; setMonth(monthKey(cur)); } }, [cur]);
+        const byDate = useMemo(() => { const map = new globalThis.Map(); events.forEach(e => { if (calCounts(e)) map.set(e.date, [...(map.get(e.date) || []), e]); }); return map; }, [events]);
+        const first = parseK(month + "-01"), lead = (first.getDay() + 6) % 7, weeks = Math.ceil((lead + new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate()) / 7), rows = Array.from({ length: weeks }, (_, w) => Array.from({ length: 7 }, (_, i) => dkey(addDays(first, w * 7 + i - lead)))), here = Math.max(0, rows.findIndex(row => row.includes(cur)));
+        return h(React.Fragment, null, h(Wheel, { label: "เลือกเดือน", items: months, value: month, onChange: setMonth, look: PLAN_MONTH }),
+            h("div", { className: "pl-gd" + (weeks > 5 ? " six" : ""), role: "group", "aria-label": "เลือกวันที่" }, h("div", { className: "pl-dn", "aria-hidden": true }, [...WEEKDAYS.slice(1), WEEKDAYS[0]].map(name => h("small", { key: name }, name))),
+                rows.map((row, w) => h("div", { key: row[0], className: "pl-wk" + (w === here ? " cur" : "") }, row.map(k => { const list = byDate.get(k) || [], chosen = on.has(k), again = !chosen && !!ring?.has(k); return h("button", { key: k, type: "button", className: [monthKey(k) !== month && "out", again && "rp", bad?.has(k) && "bad"].filter(Boolean).join(" ") || undefined, "data-date": k, "data-today": k === TK || undefined, "aria-pressed": chosen, "aria-label": parseK(k).toLocaleDateString(DATE_LOCALE, { dateStyle: "full" }) + (list.length ? ` มี ${list.length} งาน` : " ไม่มีงาน") + (again ? " ทำซ้ำวันนี้" : "") + (bad?.has(k) ? " เวลาชน" : ""), onClick: () => { mine.current = k; onPick(k); } }, h("span", { className: "n" }, parseK(k).getDate()), calIcons(list)); }))),
+                h("div", { className: "pl-pk" }, children)));
+    }
+    /* เวลาตัวใหญ่ จำนวนชั่วโมงอยู่ขวา แถบล่างคือทั้งวัน เทา = งานเดิม */
+    function PlanTime({ f, day, allDay, fixed, onOpen, onAllDay, onSpan }) {
+        const h = React.createElement;
+        if (allDay) return h("div", { className: "pl-tm" }, h("button", { type: "button", className: "big", "aria-haspopup": "dialog", onClick: onAllDay }, "ทั้งวัน", h("small", null, "เป้าหมายของวัน")));
+        const over = planOver(f), span = hoursBetween(f.startTime, f.endTime) || Number(f.durationHours) || 1, x = m => Math.max(0, Math.min(100, (m - 360) / 12)), bar = e => { const s = toMin(e.startTime), left = x(s), n = tdSpan(e); return { left: left + "%", width: Math.max(0, x(s + n) - left) + "%" }; };
+        const step = way => { const next = way > 0 ? Math.floor(span * 2) / 2 + .5 : Math.ceil(span * 2) / 2 - .5; if (next >= .5 && (way < 0 || next <= 12)) onSpan(next); };
+        return h(React.Fragment, null,
+            h("div", { className: "pl-tm" + (over ? " nx" : "") }, h("button", { type: "button", className: "big", "aria-haspopup": "dialog", "aria-label": `เวลา ${f.startTime} ถึง ${f.endTime}${over ? " วันถัดไป" : ""} แตะเพื่อเปลี่ยน`, onClick: onOpen }, `${f.startTime} – ${f.endTime}`, over && h("small", null, "+1d")),
+                fixed ? h("div", { className: "st one" }, h("span", null, planSpan(span))) : h("div", { className: "st" }, h("button", { type: "button", "aria-label": "สั้นลงครึ่งชั่วโมง", onClick: () => step(-1) }, "−"), h("span", { role: "status" }, planSpan(span)), h("button", { type: "button", "aria-label": "ยาวขึ้นครึ่งชั่วโมง", onClick: () => step(1) }, "+"))),
+            h("div", { className: "pl-br", "aria-hidden": true }, day.map(e => h("i", { key: e.id, style: bar(e) })), h("i", { className: "me", style: bar(f) })),
+            h("div", { className: "pl-hr", "aria-hidden": true }, ["06:00", "11:00", "16:00", "21:00", "02:00"].map(t => h("span", { key: t }, t))));
+    }
+    const PlanCell = ({ label, value, tone, onClick }) => React.createElement("button", { type: "button", "aria-haspopup": "dialog", onClick }, React.createElement("small", null, label), React.createElement("b", { className: tone }, value));
+    const PlanClash = ({ hits }) => !hits.length ? null : React.createElement("p", { className: "pl-cl", role: "status" }, hits.length > 1 ? `ชนกับงานเดิม ${hits.length} วัน เช่น ${owedDate(hits[0].date)}` : `ชนกับ ${hits[0].title} ${hits[0].time}${hits[0].many ? " · " + owedDate(hits[0].date) : ""}`);
+    /* กรอกยอดในกล่อง ตัวเลขใหญ่อยู่บน แป้นอยู่ล่าง */
+    function PlanAmount({ title, value, plain, presets, note, go, none, onUse, onNone, onClose }) {
+        const h = React.createElement, fresh = React.useRef(true), [now, setNow] = useState({ text: String(value || ""), value: String(value || ""), working: false });
+        const press = key => { const wipe = fresh.current && /[\d.⌫]/.test(key); fresh.current = false; setNow(entryKeyPress(wipe ? "" : now.text, key)); }, sum = Number(now.value) || 0;
+        return h(EntryPopup, { title, onClose },
+            h("div", { className: "pl-big", role: "status" }, h("b", null, "฿" + entryAmountText(now.working ? String(round2(sum)) : now.text || "0")), h("small", null, now.working ? sumText(now.text) : note ? note(sum) : "")),
+            presets && h("div", { className: "en-pls pl-ps", role: "group", "aria-label": "ราคาที่ใช้บ่อย" }, presets.map(([amount, hint]) => h("button", { key: amount, type: "button", "aria-pressed": sum === amount, onClick: () => onUse(String(amount)) }, "฿" + amount, hint && h("small", null, hint)))),
+            h(EntryKeypad, { onKey: press, onDone: () => onUse(now.value), label: title, plain }),
+            h("div", { className: "et-two2" + (none ? "" : " one") }, none && h("button", { type: "button", className: "et-b2", onClick: onNone }, none), h("button", { type: "button", className: "en-big", onClick: () => onUse(now.value) }, go(sum))));
+    }
+    /* งานที่เคยทำ: ชื่อซ้ำเอาครั้งล่าสุด หรือไปเลือกจากคลังงาน */
+    function PlanPast({ events, onPick, onLibrary, onClose }) {
+        const h = React.createElement, list = useMemo(() => { const seen = new globalThis.Map(); [...events].filter(e => calCounts(e) && !e.bookingId && String(e.title || "").trim()).sort((a, b) => b.date.localeCompare(a.date)).forEach(e => { const key = e.title.trim(); if (!seen.has(key)) seen.set(key, e); }); return [...seen.values()].slice(0, 40); }, [events]);
+        return h(EntryPopup, { title: "เคยทำ", onClose }, onLibrary && h("button", { type: "button", className: "et-b2", onClick: onLibrary }, "เลือกจากคลังงาน"),
+            list.length ? h("div", { className: "dy-list pl-old" }, list.map(e => h("button", { key: e.id, type: "button", className: "dy-tr", onClick: () => onPick(e) }, h(AppIcon, { name: eventLook(e).icon }), h("span", { className: "x" }, h("b", null, e.title), h("small", null, [e.startTime, tdSpan(e) > 0 && tdDur(tdSpan(e), true), e.location].filter(Boolean).join(" · "))), e.incomeEnabled && Number(e.income) > 0 && h("em", null, fmtBaht(Number(e.income)))))) : h("p", { className: "en-note" }, "ยังไม่มีงานเดิม ลงงานแรกแล้วครั้งหน้าหยิบจากที่นี่ได้"));
+    }
+    /* กด + ในหน้าวันนี้: หน้าเดียวเลือกได้ 3 แบบ */
+    function PlanAdd({ sel, bookings, job, library, onJobs, onBooking, onTodo, onClose }) {
+        const h = React.createElement, [tab, setTab] = useState("job"), [seen, setSeen] = useState(["job"]), [at, setAt] = useState({ date: sel, n: 0 }), [round, setRound] = useState({ job: 0, book: 0 }), [carry, setCarry] = useState({});
+        const meta = () => document.querySelector('meta[name="theme-color"]'), [before] = useState(() => meta()?.getAttribute("content"));
+        React.useLayoutEffect(() => { meta()?.setAttribute("content", PLAN_BAND); return () => { if (before) meta()?.setAttribute("content", before); }; }, []);
+        const tabs = (id, date) => { setSeen(list => list.includes(id) ? list : [...list, id]); setAt(now => ({ date, n: now.n + 1 })); setTab(id); };
+        const again = (kind, next) => { if (!next) return onClose(); setCarry(now => ({ ...now, [kind]: next })); setAt(now => ({ ...now, date: next.date })); setRound(now => ({ ...now, [kind]: now[kind] + 1 })); };
+        const common = kind => ({ hidden: tab !== kind, tabs, at, onClose, canNext: true, carry: carry[kind] || null, defaultDate: at.date });
+        return h(React.Fragment, null,
+            h(EventModal, { key: "job" + round.job, ...common("job"), ...job, mode: "add", library, onSave: (list, next) => { onJobs(list); again("job", next); } }),
+            seen.includes("book") && h(BookingModal, { key: "book" + round.book, ...common("book"), bookings, events: job.events, onSave: (booking, next) => { if (onBooking(booking) !== false) again("book", next); } }),
+            seen.includes("todo") && h(TodoAddSheet, { key: "todo", hidden: tab !== "todo", tabs, at, events: job.events, onClose, onAdd: (title, note, next) => { if (onTodo(title, note) && !next) onClose(); } }));
+    }
+    /* ค่าตั้งต้นของฟอร์มจากงานเดิมหรือจากคลังงาน */
+    const eventDraft = (initial, date) => ({ remind: Array.isArray(initial.remind) ? initial.remind : [], title: initial.title || "", type: initial.type || "work", date: initial.date || date || TK, startTime: initial.startTime || "09:00", endTime: initial.endTime || "10:00", timeMode: initial.timeMode || (initial.durationHours ? "duration" : "end"), durationHours: initial.durationHours || hoursBetween(initial.startTime || "09:00", initial.endTime || "10:00") || 1, location: initial.location || "", note: initial.note || "", energyCost: initial.energyCost ?? 2, incomeEnabled: initial.incomeEnabled ?? ((Number(initial.income) || 0) > 0), income: initial.income || "", category: initial.category || (EVENT_TYPES[initial.type || "work"] || EVENT_TYPES.work).label, incomeSubtype: initial.incomeSubtype || "", customerName: initial.customerName || "", fitKind: initial.fitKind || "weight", fitParts: initial.fitParts || [], fitSport: initial.fitSport || "", fitRun: initial.fitRun || { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } });
+    function EventModal({ onClose, onSave, onSaveSeries, mode = "add", initial = null, defaultDate = null, carry = null, canNext = false, events = [], transactions = [], txnCategories, setTxnCategories, onRenameCategory, onDeleteCategory, onDelete, onDeleteSeries, tabs, hidden, at, library }) {
         const isEdit = mode === "edit";
         const [isGoal, setIsGoal] = useState(() => isEdit && initial?.isGoal === true);
         const [f, setF] = useState(initial
-            ? { remind: Array.isArray(initial.remind) ? initial.remind : [], title: initial.title || "", type: initial.type || "work", date: initial.date || defaultDate || TK, startTime: initial.startTime || "09:00", endTime: initial.endTime || "10:00", timeMode: initial.timeMode || (initial.durationHours ? "duration" : "end"), durationHours: initial.durationHours || hoursBetween(initial.startTime || "09:00", initial.endTime || "10:00") || 1, location: initial.location || "", note: initial.note || "", energyCost: initial.energyCost ?? 2, incomeEnabled: initial.incomeEnabled ?? ((Number(initial.income) || 0) > 0), income: initial.income || "", category: initial.category || (EVENT_TYPES[initial.type || "work"] || EVENT_TYPES.work).label, incomeSubtype: initial.incomeSubtype || "", customerName: initial.customerName || "", fitKind: initial.fitKind || "weight", fitParts: initial.fitParts || [], fitSport: initial.fitSport || "", fitRun: initial.fitRun || { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } }
-            : { remind: [0], title: "", type: "work", date: defaultDate || TK, startTime: "09:00", endTime: "10:00", timeMode: "duration", durationHours: 1, location: "", note: "", energyCost: 2, incomeEnabled: carry ? carry.incomeEnabled : eventKind === "income", income: "", category: normalizeIncomeCategory((txnCategories?.income || EVENT_CATEGORY_DEFAULTS)[0] || EVENT_TYPES.work.label), incomeSubtype: "", customerName: "", fitKind: "weight", fitParts: [], fitSport: "", fitRun: { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" }, ...(carry?.slot || {}) });
+            ? eventDraft(initial, defaultDate)
+            : { remind: [0], title: "", type: "work", date: defaultDate || TK, startTime: "09:00", endTime: "10:00", timeMode: "duration", durationHours: 1, location: "", note: "", energyCost: 2, incomeEnabled: !!carry?.incomeEnabled, income: "", category: normalizeIncomeCategory((txnCategories?.income || EVENT_CATEGORY_DEFAULTS)[0] || EVENT_TYPES.work.label), incomeSubtype: "", customerName: "", fitKind: "weight", fitParts: [], fitSport: "", fitRun: { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" }, ...(carry?.slot || {}) });
+        const [days, setDays] = useState(() => [f.date]); /* งานใหม่เลือกได้หลายวัน f.date = วันที่แตะล่าสุด */
         const [repeat, setRepeat] = useState(!!TASK_FREQ[initial?.libFreq]);
         const [repeatFreq, setRepeatFreq] = useState(() => (TASK_FREQ[initial?.libFreq] || {}).repeat?.freq || "week");
         const [repeatCount, setRepeatCount] = useState(() => (TASK_FREQ[initial?.libFreq] || {}).repeat?.count || 4);
@@ -11180,10 +11373,12 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const [allowConflict, setAllowConflict] = useState(false);
         useEffect(() => { setAllowConflict(false); }, [f.date, f.startTime, f.endTime, isGoal, repeat, repeatFreq, repeatCount, repeatDays]);
         const previewCandidates = (() => {
-            if (isEdit && initial?.seriesId)
-                return events.filter(event => event.seriesId === initial.seriesId && event.date >= initial.date).map(event => ({ ...f, date: event.date }));
+            if (isEdit && initial?.seriesId) {
+                const shift = Math.round((parseK(f.date).getTime() - parseK(initial.date).getTime()) / 86400000);
+                return events.filter(event => event.seriesId === initial.seriesId && event.date >= initial.date).map(event => ({ ...f, date: shift ? dkey(addDays(parseK(event.date), shift)) : event.date }));
+            }
             if (isEdit || !repeat)
-                return [f];
+                return isEdit || days.length < 2 ? [f] : [...days].sort().map(date => ({ ...f, date }));
             const cnt = Math.max(2, Math.min(52, Number(repeatCount) || 2));
             const baseDate = parseK(f.date);
             if (repeatFreq === "days") {
@@ -11217,13 +11412,19 @@ if (["pending", "error", "conflict"].includes(cloudState))
             return hit ? { candidate, hit } : null;
         }).filter(Boolean);
         const firstConflict = scheduleConflicts[0];
-        const h = React.createElement;
-        const [padOpen, setPadOpen] = useState(() => !isEdit && !!f.incomeEnabled), [calcText, setCalcText] = useState("");
-        const [whenOpen, setWhenOpen] = useState(false), [moreOpen, setMoreOpen] = useState(false), [repeatOpen, setRepeatOpen] = useState(false);
+        const h = React.createElement, page = React.useRef(null);
+        const [amountOpen, setAmountOpen] = useState(false), [pastOpen, setPastOpen] = useState(false), [libraryOpen, setLibraryOpen] = useState(false), [binOpen, setBinOpen] = useState(false);
+        const [picked, setPicked] = useState(false), [whenOpen, setWhenOpen] = useState(false), [moreOpen, setMoreOpen] = useState(false), [repeatOpen, setRepeatOpen] = useState(false);
         const patch = values => setF(current => ({ ...current, ...values })), income = !!f.incomeEnabled;
-        const fresh = React.useRef(true), pressKey = key => { const next = firstPress(fresh, calcText || String(f.income || ""), key); setCalcText(next.working ? next.text : ""); patch({ income: next.value }); };
-        const closePad = () => { setCalcText(""); setPadOpen(false); }, togglePad = () => { fresh.current = true; setCalcText(""); setPadOpen(open => !open); };
-        const pickKind = on => { fresh.current = true; setCalcText(""); patch({ incomeEnabled: on }); setPadOpen(on); };
+        const move = date => { setDays([date]); patch({ date }); }, pickDay = date => {
+            if (isEdit || repeat) return move(date);
+            if (!picked) { setPicked(true); if (days.length === 1) return move(date); } /* วันที่ตั้งมาให้ แตะครั้งแรก = ย้ายไปวันนั้น ครั้งต่อไป = เพิ่มวัน */
+            const next = !days.includes(date) ? [...days, date] : days.length > 1 ? days.filter(day => day !== date) : days;
+            setDays(next); patch({ date: next.includes(date) ? date : next.at(-1) });
+        };
+        usePlanDate(at, hidden, date => { if (date !== f.date) move(date); });
+        const useOld = event => { setPastOpen(false); const startTime = event.startTime || f.startTime, endTime = event.endTime || addHour(startTime), paid = !!(event.incomeEnabled ?? Number(event.income) > 0); patch({ title: event.title, type: event.type || "work", incomeEnabled: paid, income: paid ? event.income || "" : "", category: event.category || eventType(event.type, txnCategories).label, location: event.location || "", startTime, endTime, timeMode: event.timeMode || "end", durationHours: hoursBetween(startTime, endTime) || 1 }); };
+        const useLibrary = task => { setLibraryOpen(false); const preset = TASK_FREQ[task.freq]?.repeat; setF(eventDraft(taskToEventDraft(task, f.date), f.date)); setIsGoal(false); setDays([f.date]); setRepeat(!!preset); if (preset) { setRepeatFreq(preset.freq); setRepeatCount(preset.count); setRepeatDays(preset.days || []); } };
         const type = eventType(f.type, txnCategories);
         const pickType = label => { const next = eventTypes(txnCategories).find(row => row.label === label); if (next) setF(current => ({ ...current, type: next.id, category: current.category === type.label ? next.label : current.category })); };
         const onSaveType = (from, label, meta) => {
@@ -11300,6 +11501,11 @@ if (["pending", "error", "conflict"].includes(cloudState))
                             }
                             onSave(list, next && { date: base.date, incomeEnabled: base.incomeEnabled, slot: nextSlot(base.startTime, base.endTime) });
                         }
+                        else if (days.length > 1) {
+                            /* หลายวันที่แตะเลือก เก็บเป็นชุดเดียวกันเหมือนงานทำซ้ำ แก้หรือลบทั้งชุดได้ */
+                            const seriesId = uid();
+                            onSave([...days].sort().map(date => ({ ...base, date, seriesId })), next && { date: base.date, incomeEnabled: base.incomeEnabled, slot: nextSlot(base.startTime, base.endTime) });
+                        }
                         else {
                             onSave([base], next && { date: base.date, incomeEnabled: base.incomeEnabled, slot: nextSlot(base.startTime, base.endTime) });
                         }
@@ -11307,63 +11513,64 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const missing = [!f.title.trim() && "ชื่องาน", repeatBad && "วันที่จะทำซ้ำ"].filter(Boolean);
                 const remindText = (f.remind || []).length ? REMIND_CHOICES.filter(([minutes]) => f.remind.includes(minutes)).map(([, label]) => label).join(", ") : "";
         const FREQ = [["day", "ทุกวัน"], ["week", "ทุกสัปดาห์"], ["month", "ทุกเดือน"], ["days", "เลือกวัน"]], repeatTotal = repeatFreq === "days" ? repeatDays.length * (Number(repeatCount) || 0) : Number(repeatCount) || 0, repeatRule = repeatFreq === "days" ? "ทุก " + [...repeatDays].sort((a, b) => a - b).map(i => WEEKDAYS[i]).join(" ") : FREQ.find(([key]) => key === repeatFreq)[1];
-        const heroText = entryAmountText(f.income), kind = income ? "in" : "none", pageTitle = isEdit ? "แก้ไขงาน" : "เพิ่มงาน", typing = padOpen && income;
-        return h(Sheet, { full: true, onClose, title: pageTitle, header: h(TxHead, { kind, title: pageTitle, sum: income ? "฿" + heroText : f.title.trim() || pageTitle, onBack: onClose, onMore: () => { closePad(); setMoreOpen(true); }, moreOpen, moreOn: isGoal || !!String(f.location || "").trim() || !!String(f.note || "").trim() }) },
-            h("div", { className: "et-pg", ...padGuard(typing, closePad) },
-                h(TxHero, { kind, tabs: !isEdit && h(TxTabs, { kind: income, items: [[true, "งานมีรายรับ"], [false, "งานไม่มีรายรับ"]], label: "แบบของงาน", onPick: on => { if (income !== on) pickKind(on); } }), text: income ? heroText : null, on: typing, label: `รายได้ที่ตกลงไว้ ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: togglePad }),
-                h("div", { className: "en-body et-body" },
-                    h("section", { className: "et-nc" }, h("div", { className: "en-fld" }, h(EntryText, { "data-sg": "event", autoComplete: "off", "aria-label": "ชื่องาน", placeholder: "ชื่องาน เช่น สอนกลอง", value: f.title, onChange: title => patch({ title }) })),
-                        !isEdit && h(WhoRow, { art: h(RepeatArt), empty: !repeat, right: repeat ? null : "ไม่ซ้ำ", onClick: () => { closePad(); setRepeatOpen(true); } }, repeat ? h(React.Fragment, null, h("b", null, repeatRule), ` · ${repeatTotal} ครั้ง`) : "ทำซ้ำ")),
-                    h(WhenChips, { date: f.date, startTime: f.startTime, endTime: f.endTime, noTime: isGoal, onOpen: () => { closePad(); setWhenOpen(true); } }),
-                    clash && firstConflict && h(WarnPopup, { title: scheduleConflicts.length > 1 ? `เวลาชนกัน ${scheduleConflicts.length} วัน` : "เวลาชนกับงานเดิม", rows: [{ tag: `งานเดิม · ${owedDate(firstConflict.hit.date)}`, title: firstConflict.hit.title, icon: clashIcon(firstConflict.hit, txnCategories), value: `${firstConflict.hit.startTime}–${firstConflict.hit.endTime || addHour(firstConflict.hit.startTime)}` }, { tag: "งานใหม่", fresh: true, title: f.title.trim(), icon: clashIcon(f, txnCategories), value: `${f.startTime}–${f.endTime}` }], back: "แก้เวลา", go: "บันทึกซ้อนกัน", onClose: () => setClash(null), onBack: () => { setClash(null); setWhenOpen(true); }, onGo: () => { const run = clash; setClash(null); run(); } }),
-                    income ? h(CategoryCard, { key: "income", kind: "income", value: normalizeIncomeCategory(f.category), txnCategories, transactions, onPick: category => patch({ category }), onSave: saveCategory, onDelete: removeCategory, onBusy: closePad })
-                        : h(CategoryCard, { key: "event", kind: "event", value: type.label, txnCategories, transactions, events, onPick: pickType, onSave: onSaveType, onDelete: onDeleteType, onBusy: closePad }),
-                    !income && f.type === "studio" && h("p", { className: "en-note" }, "ถ้าเป็นการจองห้องซ้อมของลูกค้า ให้ใช้ “จอง Studio” จะได้นับชั่วโมงสะสมให้"),
-                    isEdit && initial?.icsAdded && h("p", { className: "en-note" }, "งานนี้เคยเพิ่มลงปฏิทินเครื่องแล้ว ถ้าแก้เวลา ให้กด “เพิ่มลงปฏิทิน” อีกครั้ง"),
-                    isEdit && onDelete && h("div", { className: "et-dl" },
-                        h("button", { type: "button", "aria-pressed": delConfirm === "one", onClick: () => delConfirm === "one" ? onDelete() : setDelConfirm("one") }, delConfirm === "one" ? "แตะอีกครั้งเพื่อลบงานนี้" : "ลบงานนี้"),
-                        onDeleteSeries && h("button", { type: "button", "aria-pressed": delConfirm === "series", onClick: () => delConfirm === "series" ? onDeleteSeries() : setDelConfirm("series") }, delConfirm === "series" ? "แตะอีกครั้งเพื่อลบทั้งชุด" : "ลบงานนี้และครั้งต่อ ๆ ไป"))),
-                whenOpen && h(EventWhen, { f, isGoal, onPatch: patch, onClose: () => setWhenOpen(false) }),
-                repeatOpen && h(EntryPopup, { title: "ทำซ้ำ", onClose: () => setRepeatOpen(false) },
+        const amount = Number(f.income) || 0, times = previewCandidates.length, extra = [String(f.location || "").trim(), String(f.note || "").trim() && "มีโน้ต"].filter(Boolean).join(" · ");
+        const fix = list => list[0] === "ชื่องาน" ? page.current?.querySelector(".pl-nm input")?.focus() : setRepeatOpen(true);
+        const setSpan = hours => patch({ timeMode: "duration", durationHours: hours, endTime: addDurationToTime(f.startTime, hours) }), title = isEdit ? "แก้ไขงาน" : tabs ? "ลงปฏิทิน" : "เพิ่มงาน";
+        const hits = scheduleConflicts.map(({ candidate, hit }) => ({ date: candidate.date, title: hit.title, time: `${hit.startTime}–${hit.endTime || addHour(hit.startTime)}`, many: times > 1 }));
+        return h(PlanPage, { title, tab: "job", tabs, hidden, cur: f.date, onClose, onBin: isEdit && onDelete ? () => setBinOpen(true) : null,
+            calendar: h(PlanCalendar, { cur: f.date, on: new Set(!isEdit && !repeat ? days : [f.date]), ring: !isEdit && repeat ? new Set(previewCandidates.map(item => item.date)) : null, bad: new Set(hits.map(hit => hit.date)), events, onPick: pickDay },
+                h("span", null, isEdit ? "แตะวันใหม่เพื่อย้ายงาน" : repeat ? `${repeatRule} · ${repeatTotal} ครั้ง` : times > 1 ? `เลือกไว้ ${times} วัน` : picked ? "แตะเพิ่มได้หลายวัน" : "แตะวันที่จะลง เลือกได้หลายวัน", !isEdit && times > 1 && income && amount > 0 && h(React.Fragment, null, " · รวม ", h("b", null, fmtBaht(round2(amount * times))))),
+                !isEdit && h("button", { type: "button", "aria-haspopup": "dialog", onClick: () => setRepeatOpen(true) }, repeat ? "แก้" : "ทำซ้ำ")),
+            footer: h("div", { className: "txn-footer-actions one" + ((isEdit ? onSaveSeries : canNext) ? " two" : "") },
+                isEdit && onSaveSeries && h(SaveKey, { next: true, need: missing, onFix: fix, onClick: () => guard(() => onSaveSeries(buildBase())) }, "ทุกครั้งต่อไป"),
+                !isEdit && canNext && h(SaveKey, { next: true, need: missing, onFix: fix, onClick: () => guard(() => saveNew(true)) }, "บันทึก + จดต่อ"),
+                h(SaveKey, { need: missing, onFix: fix, onClick: () => guard(() => isEdit ? onSave(buildBase()) : saveNew(false)) }, !isEdit ? "ลงปฏิทิน" : onSaveSeries ? "เฉพาะวันนี้" : "บันทึก")) },
+            h(PlanTime, { f, allDay: isGoal, day: events.filter(event => event.id !== initial?.id && event.date === f.date && calCounts(event) && event.startTime), onOpen: () => setWhenOpen(true), onAllDay: () => setMoreOpen(true), onSpan: setSpan }),
+            h("div", { ref: page, className: "pl-sc" },
+                h("div", { className: "pl-nm", "data-plan-type": true }, h(EntryText, { "data-sg": "event", autoComplete: "off", "aria-label": "ชื่องาน", placeholder: "งานอะไร", value: f.title, onChange: title => patch({ title }) }), !isEdit && h("button", { type: "button", "aria-haspopup": "dialog", onClick: () => setPastOpen(true) }, "เคยทำ")),
+                income ? h(CategoryCard, { key: "income", kind: "income", value: normalizeIncomeCategory(f.category), txnCategories, transactions, onPick: category => patch({ category }), onSave: saveCategory, onDelete: removeCategory })
+                    : h(CategoryCard, { key: "event", kind: "event", value: type.label, txnCategories, transactions, events, onPick: pickType, onSave: onSaveType, onDelete: onDeleteType }),
+                !income && f.type === "studio" && h("p", { className: "en-note" }, tabs ? "ถ้าเป็นการจองห้องซ้อมของลูกค้า ให้ใช้แท็บ “จองห้อง” จะได้นับชั่วโมงสะสมให้" : "ถ้าเป็นการจองห้องซ้อมของลูกค้า ให้ใช้ “จองห้อง” จะได้นับชั่วโมงสะสมให้")),
+            h("div", { className: "pl-sc pl-two" },
+                h(PlanCell, { label: !isEdit && times > 1 ? "รายรับครั้งละ" : "รายรับ", value: !income ? "ไม่มี" : amount > 0 ? fmtBaht(amount) : "ยังไม่รู้ยอด", tone: income && amount > 0 ? "in" : "", onClick: () => setAmountOpen(true) }),
+                h(PlanCell, { label: "สถานที่ เตือน โน้ต", value: extra || (isGoal ? "ใส่เพิ่ม" : remindText ? "เตือน" + (remindText === "ตอนเริ่ม" ? "" : " ") + remindText : "ไม่เตือน"), onClick: () => setMoreOpen(true) })),
+            h(PlanClash, { hits }),
+            isEdit && initial?.icsAdded && h("p", { className: "en-note" }, "งานนี้เคยเพิ่มลงปฏิทินเครื่องแล้ว ถ้าแก้เวลา ให้กด “เพิ่มลงปฏิทิน” อีกครั้ง"),
+            clash && firstConflict && h(WarnPopup, { title: scheduleConflicts.length > 1 ? `เวลาชนกัน ${scheduleConflicts.length} วัน` : "เวลาชนกับงานเดิม", rows: [{ tag: `งานเดิม · ${owedDate(firstConflict.hit.date)}`, title: firstConflict.hit.title, icon: clashIcon(firstConflict.hit, txnCategories), value: `${firstConflict.hit.startTime}–${firstConflict.hit.endTime || addHour(firstConflict.hit.startTime)}` }, { tag: "งานใหม่", fresh: true, title: f.title.trim(), icon: clashIcon(f, txnCategories), value: `${f.startTime}–${f.endTime}` }], back: "แก้เวลา", go: "บันทึกซ้อนกัน", onClose: () => setClash(null), onBack: () => { setClash(null); setWhenOpen(true); }, onGo: () => { const run = clash; setClash(null); run(); } }),
+            whenOpen && h(EventWhen, { f, timeOnly: true, onPatch: patch, onClose: () => setWhenOpen(false) }),
+            amountOpen && h(PlanAmount, { title: "รายรับ", value: f.income, none: "ไม่มีรายรับ", go: sum => sum > 0 ? "ใช้ยอดนี้" : "มี แต่ยังไม่รู้ยอด", onUse: value => { patch({ incomeEnabled: true, income: value }); setAmountOpen(false); }, onNone: () => { patch({ incomeEnabled: false, income: "" }); setAmountOpen(false); }, onClose: () => setAmountOpen(false) }),
+            pastOpen && h(PlanPast, { events, onPick: useOld, onLibrary: library ? () => { setPastOpen(false); setLibraryOpen(true); } : null, onClose: () => setPastOpen(false) }),
+            libraryOpen && h(TaskLibrarySheet, { edits: library.edits, onEdits: library.onEdits, onPick: useLibrary, onClose: () => setLibraryOpen(false) }),
+            moreOpen && h(EntryPopup, { title: "เพิ่มเติม", onClose: () => setMoreOpen(false) },
+                h("div", { className: "en-memo" },
+                    h("label", { className: "en-line" }, h("span", null, "สถานที่"), h(EntryText, { "data-sg": "place", autoComplete: "off", "aria-label": "สถานที่", placeholder: "เช่น สตูดิโอ", value: f.location, onChange: location => patch({ location }) })),
+                    h("label", { className: "en-line" }, h("span", null, "หมายเหตุ"), h(EntryText, { "data-sg": "eventnote", autoComplete: "off", "aria-label": "หมายเหตุ", placeholder: "เช่น ลูกค้าขอเลื่อน", value: f.note, onChange: note => patch({ note }) }))),
+                !isGoal && h("div", { className: "en-rem" }, h("b", null, "แจ้งเตือน"), h("small", null, remindText ? "เลือกได้หลายครั้ง ใช้เมื่อกด “เพิ่มลงปฏิทิน”" : "ไม่แจ้งเตือน"),
+                    h("div", { className: "en-pls w3", role: "group", "aria-label": "แจ้งเตือนก่อนเริ่ม" }, REMIND_CHOICES.map(([minutes, label]) => h("button", { key: minutes, type: "button", "aria-pressed": (f.remind || []).includes(minutes), onClick: () => setF(current => ({ ...current, remind: (current.remind || []).includes(minutes) ? current.remind.filter(value => value !== minutes) : [...(current.remind || []), minutes] })) }, label)))),
+                h(EntrySwitch, { on: isGoal, title: "เป็นเป้าหมายของวัน", hint: "แสดงบนสุดของหน้าวันนี้ โดยไม่กำหนดเวลา", onChange: setIsGoal }),
+                h("button", { type: "button", className: "en-big", onClick: () => setMoreOpen(false) }, "เสร็จ")),
+            binOpen && h(EntryPopup, { title: "ลบงานนี้ไหม", onClose: () => setBinOpen(false), action: h("button", { type: "button", onClick: () => setBinOpen(false) }, "ไม่ลบ") },
+                h("p", { className: "en-note" }, `${initial?.title || "(ไม่มีชื่อ)"} · ${owedDate(initial.date)}`),
+                h("button", { type: "button", className: "pl-del", onClick: () => { setBinOpen(false); onDelete(); } }, onDeleteSeries ? "ลบเฉพาะวันนี้" : "ลบงานนี้"),
+                onDeleteSeries && h("button", { type: "button", className: "pl-del", onClick: () => { setBinOpen(false); onDeleteSeries(); } }, "ลบงานนี้และครั้งต่อ ๆ ไป")),
+            repeatOpen && h(EntryPopup, { title: "ทำซ้ำ", onClose: () => setRepeatOpen(false) },
                     h(EntryChoice, { label: "ทำซ้ำแบบไหน", value: repeatFreq, options: FREQ, onChange: setRepeatFreq }),
                     repeatFreq === "days" && h("div", { className: "en-pls w7", role: "group", "aria-label": "วันที่ทำซ้ำ" }, WEEKDAYS.map((label, index) => h("button", { key: label, type: "button", "aria-pressed": repeatDays.includes(index), onClick: () => setRepeatDays(current => current.includes(index) ? current.filter(d => d !== index) : [...current, index]) }, label))),
                     h("label", { className: "en-num" }, h("span", null, repeatFreq === "days" ? "กี่สัปดาห์" : "กี่ครั้ง"), h("input", { type: "number", inputMode: "numeric", min: 2, max: 52, "aria-label": repeatFreq === "days" ? "ทำซ้ำกี่สัปดาห์" : "ทำซ้ำกี่ครั้ง", value: repeatCount, onChange: e => { const v = e.target.value; setRepeatCount(v === "" ? "" : Number(v)); }, onBlur: e => setRepeatCount(Math.max(2, Math.min(52, Number(e.target.value) || 2))) })),
                     h("p", { className: "en-note" }, `จะสร้างทั้งหมด ${repeatTotal} งาน แก้หรือลบทีหลังแยกทีละงานได้`),
-                    h("div", { className: "et-two2" + (repeat ? "" : " one") }, repeat && h("button", { type: "button", className: "et-b2", onClick: () => { setRepeat(false); setRepeatOpen(false); } }, "ไม่ซ้ำแล้ว"), h("button", { type: "button", className: "en-big", disabled: repeatFreq === "days" && !repeatDays.length, onClick: () => { setRepeat(true); setRepeatOpen(false); } }, "ใช้แบบนี้"))),
-                moreOpen && h(EntryPopup, { title: "ตัวเลือกเพิ่ม", onClose: () => setMoreOpen(false), action: h("button", { type: "button", onClick: () => setMoreOpen(false) }, "เสร็จ") }, h("div", { className: "en-ml2" },
-                    h("div", { className: "en-memo" },
-                        h("label", { className: "en-line" }, h("span", null, "สถานที่"), h(EntryText, { "data-sg": "place", autoComplete: "off", "aria-label": "สถานที่", placeholder: "เช่น สตูดิโอ", value: f.location, onChange: location => patch({ location }) })),
-                        h("label", { className: "en-line" }, h("span", null, "หมายเหตุ"), h(EntryText, { "data-sg": "eventnote", autoComplete: "off", "aria-label": "หมายเหตุ", placeholder: "เช่น ลูกค้าขอเลื่อน", value: f.note, onChange: note => patch({ note }) }))),
-                    !isGoal && h("div", { className: "en-rem" }, h("b", null, "แจ้งเตือน"), h("small", null, remindText ? "เลือกได้หลายครั้ง ใช้เมื่อกด “เพิ่มลงปฏิทิน”" : "ไม่แจ้งเตือน"),
-                        h("div", { className: "en-pls w3", role: "group", "aria-label": "แจ้งเตือนก่อนเริ่ม" }, REMIND_CHOICES.map(([minutes, label]) => h("button", { key: minutes, type: "button", "aria-pressed": (f.remind || []).includes(minutes), onClick: () => setF(current => ({ ...current, remind: (current.remind || []).includes(minutes) ? current.remind.filter(value => value !== minutes) : [...(current.remind || []), minutes] })) }, label)))),
-                    h(EntrySwitch, { on: isGoal, title: "เป็นเป้าหมายของวัน", hint: "แสดงบนสุดของหน้าวันนี้ โดยไม่กำหนดเวลา", onChange: setIsGoal })))),
-            h("div", { "data-sheet-actions": true, "data-k": kind, className: "txn-footer" },
-                typing ? h(EntryKeypad, { onKey: pressKey, onDone: closePad, label: "รายได้ที่ตกลงไว้", text: calcText }) : h(React.Fragment, null, income && Number(f.income) > 0 && h(SumBar, { rows: !isEdit && repeat && repeatTotal > 1 ? [["ครั้งละ", fmtBaht(Number(f.income)), "i"], [`รวม ${repeatTotal} ครั้ง`, fmtBaht(round2(Number(f.income) * repeatTotal)), "i"]] : [["รอรับเงิน", fmtBaht(Number(f.income)), "i"], !isGoal && ["เวลา", `${hoursBetween(f.startTime, f.endTime) || 1} ชั่วโมง`]] }),
-                h("div", { className: "txn-footer-actions one" + ((isEdit ? onSaveSeries : canNext) ? " two" : "") },
-                    isEdit && onSaveSeries && h(SaveKey, { next: true, need: missing, onClick: () => guard(() => onSaveSeries(buildBase())) }, "บันทึกทุกครั้งต่อไป"),
-                    !isEdit && canNext && h(SaveKey, { next: true, need: missing, onClick: () => guard(() => saveNew(true)) }, "บันทึก + จดต่อ"),
-                    h(SaveKey, { need: missing, onClick: () => guard(() => isEdit ? onSave(buildBase()) : saveNew(false)) }, !isEdit ? "เพิ่มงาน" : onSaveSeries ? "บันทึกเฉพาะวันนี้" : "บันทึก")))));
-    }
-    /* วันที่ | เวลา ของงานและการจอง หน้าตาเดียวกับ บัญชี | วันที่ */
-    function WhenChips({ date, startTime, endTime, noTime, onOpen }) {
-        const h = React.createElement, day = parseK(date), tomorrow = dkey(addDays(parseK(TK), 1));
-        const text = date === TK ? "วันนี้" : date === tomorrow ? "พรุ่งนี้" : `${WEEKDAYS[day.getDay()]} ${day.getDate()} ${MONTHS_SHORT[day.getMonth()]}${day.getFullYear() === parseK(TK).getFullYear() ? "" : " " + String(day.getFullYear()).slice(2)}`;
-        const chip = (time, label, hint) => h("button", { type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-label": hint, onClick: onOpen }, h(ChipMark, { time }), h("span", null, label), h("i", { className: "en-dn", "aria-hidden": true }));
-        return h("div", { className: "en-chs et-two ev" },
-            chip(false, text, `วันที่ ${date} แตะเพื่อเปลี่ยน`),
-            !noTime && chip(true, `${startTime}–${endTime}`, `เวลา ${startTime} ถึง ${endTime} แตะเพื่อเปลี่ยน`));
+                    h("div", { className: "et-two2" + (repeat ? "" : " one") }, repeat && h("button", { type: "button", className: "et-b2", onClick: () => { setRepeat(false); setRepeatOpen(false); } }, "ไม่ซ้ำแล้ว"), h("button", { type: "button", className: "en-big", disabled: repeatFreq === "days" && !repeatDays.length, onClick: () => { setRepeat(true); setDays([f.date]); setRepeatOpen(false); } }, "ใช้แบบนี้"))));
     }
     const clashIcon = (event, settings) => event.incomeEnabled || Number(event.income) > 0 ? categoryIcon("income", normalizeIncomeCategory(event.category || "Work"), settings) : event.bookingId || event.type === "studio" ? categoryIcon("income", "Studio", settings) : categoryIcon("event", eventType(event.type, settings).label, settings);
-    /* วันและเวลาของงาน ในกล่องเดียว · fixed = ล็อกจำนวนชั่วโมง เลือกได้แค่เวลาเริ่ม */
-    function EventWhen({ f, isGoal, fixed, past, onPatch, onClose }) {
+    /* วันและเวลาของงาน ในกล่องเดียว · fixed = ล็อกจำนวนชั่วโมง เลือกได้แค่เวลาเริ่ม · timeOnly = วันเลือกจากปฏิทินแล้ว */
+    function EventWhen({ f, isGoal, fixed, past, timeOnly, onPatch, onClose }) {
         const h = React.createElement, tomorrow = dkey(addDays(parseK(TK), past ? -1 : 1)), quick = [1, 2, 3, 4], span = hoursBetween(f.startTime, f.endTime) || Number(f.durationHours) || 1;
         const [calendar, setCalendar] = useState(f.date !== TK && f.date !== tomorrow), [other, setOther] = useState(false);
         const setStart = startTime => { if (startTime) onPatch({ startTime, endTime: addDurationToTime(startTime, span), durationHours: span }); };
         const setEnd = endTime => { if (endTime) onPatch({ endTime, timeMode: "end", durationHours: hoursBetween(f.startTime, endTime) || span }); };
         const setSpan = hours => onPatch({ timeMode: "duration", durationHours: hours, endTime: addDurationToTime(f.startTime, hours) });
-        return h(EntryPopup, { title: "วันและเวลา", onClose },
-            h("div", { className: "en-seg", role: "group", "aria-label": "วันที่" }, [[TK, "วันนี้"], [tomorrow, past ? "เมื่อวาน" : "พรุ่งนี้"]].map(([date, text]) => h("button", { key: text, type: "button", "aria-pressed": !calendar && f.date === date, onClick: () => { onPatch({ date }); setCalendar(false); } }, text)), h("button", { type: "button", "aria-pressed": calendar, onClick: () => setCalendar(true) }, "เลือกวัน")),
-            calendar && h(EntryCalendar, { value: f.date, onPick: date => onPatch({ date }) }),
+        return h(EntryPopup, { title: timeOnly ? "เวลา" : "วันและเวลา", onClose },
+            !timeOnly && h("div", { className: "en-seg", role: "group", "aria-label": "วันที่" }, [[TK, "วันนี้"], [tomorrow, past ? "เมื่อวาน" : "พรุ่งนี้"]].map(([date, text]) => h("button", { key: text, type: "button", "aria-pressed": !calendar && f.date === date, onClick: () => { onPatch({ date }); setCalendar(false); } }, text)), h("button", { type: "button", "aria-pressed": calendar, onClick: () => setCalendar(true) }, "เลือกวัน")),
+            !timeOnly && calendar && h(EntryCalendar, { value: f.date, onPick: date => onPatch({ date }) }),
             !isGoal && h(React.Fragment, null,
                 h("div", { className: "en-tms" },
                     h("label", null, h("small", null, "เริ่ม"), h("input", { type: "time", "aria-label": "เวลาเริ่ม", value: f.startTime, onChange: e => setStart(e.target.value) })),
@@ -12276,8 +12483,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
             notifySaved("out", { amount: sum, accountId }); if (next && onNext) onNext(paidOn); else onClose();
         };
         const title = pageTitle || "จ่ายส่วนแบ่ง", icon = row => row.owner.depositHeld ? { icon: "t_repay" } : row.cost ? { icon: row.category && txnCategories ? categoryIcon("expense", row.category, txnCategories) : "bill" } : { art: h(PersonIcon) }, account = accounts.find(a => a.id === accountId);
-        return h(Sheet, { title, full: true, onClose, header: h(TxHead, { kind: "transfer", title, sum: fmtBaht(sum), onBack: onClose }) }, h("div", { className: "et-pg", ...padGuard(!!edit, stop) },
-            h(TxHero, { kind: "transfer", tabs, types, text: entryAmountText(String(sum)), label: `ยอดที่จ่าย ${sum} บาท` }),
+        return h(Sheet, { title, full: true, onClose, header: h(TxHead, { flat: true, bare: !tabs, kind: "transfer", title, sum: fmtBaht(sum), onBack: onClose }) }, h("div", { className: "et-pg d1", ...padGuard(!!edit, stop) },
+            h(TxHero, { flat: true, kind: "transfer", tabs, types, head: title, text: entryAmountText(String(sum)), label: `ยอดที่จ่าย ${sum} บาท` }),
             h("div", { className: "en-body et-body" },
                 h("div", { className: "en-chs et-two" }, h(AccountDrop, { chip: true, label: "จ่ายจากบัญชี", accounts, transactions, payments, value: accountId, onChange: setAccountId }), h(EntryDate, { chip: true, value: paidOn, label: "วันที่จ่าย", onChange: setPaidOn })),
                 done.length > 0 && h(EntryChoice, { label: "สถานะ", value: seg, options: [["wait", owed > 0 ? `ยังไม่จ่าย ${fmtBaht(owed)}` : "ยังไม่จ่าย"], ["done", "จ่ายครบแล้ว"]], onChange: value => { stop(); setSeg(value); } }),
@@ -12287,7 +12494,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                         sub: h(React.Fragment, null, short ? h(Tag, { tone: "wt" }, "ยังขาดอีก ", h("b", null, fmtBaht(round2(row.amount - valueOf(row))))) : row.cost ? h(Tag, { tone: "out" }, "รายจ่ายของฉัน") : row.owner.depositHeld ? null : h("span", null, "เงินของเขา"), !short && row.paid > 0 && h("span", null, `จ่ายแล้ว ${fmtBaht(row.paid)}`), !short && row.note && h("span", null, row.note)),
                         trail: on && h(TxAmount, { value: valueOf(row), on: edit === row.key, text: edit === row.key ? text : null, tone: "out", label: `จ่ายให้ ${row.name}`, onTap: () => { if (edit === row.key) return stop(); document.activeElement?.blur?.(); setText(null); setEdit(row.key); lift(); } }) }); })); })
                     : h(EmptyCard, { icon: "t_fwd", title: "ไม่มียอดที่ต้องจ่าย", hint: "เปิด “แบ่งส่วนให้คนอื่น” ตอนจดเงินเข้า แล้วจะมารอที่นี่" }), liftEnd)),
-            h("div", { "data-sheet-actions": true, "data-k": "transfer", className: "txn-footer" }, edit ? h(EntryKeypad, { onKey: press, onDone: stop, label: `จ่ายให้ ${active?.name || ""}`, text: text !== null && /[+\-×÷]/.test(text) ? text : "" }) : h(React.Fragment, null, error ? h("p", { role: "alert", className: "text-xs mb-2 en-err" }, error) : null,
+            h("div", { "data-sheet-actions": true, "data-k": "transfer", className: "txn-footer d1" }, edit ? h(EntryKeypad, { onKey: press, onDone: stop, label: `จ่ายให้ ${active?.name || ""}`, text: text !== null && /[+\-×÷]/.test(text) ? text : "" }) : h(React.Fragment, null, error ? h("p", { role: "alert", className: "text-xs mb-2 en-err" }, error) : null,
                 sum > 0 && h(SumBar, { rows: [[`จ่าย ${chosen.length} รายการ`, fmtBaht(sum), "o"], ["ค้างจ่ายอีก", fmtBaht(round2(owed - sum))], account && [`เหลือใน ${account.name}`, moneyIn(round2(nativeAccountBalance(account, transactions, payments) - sum))]] }),
                 h("div", { className: "txn-footer-actions one" + (onNext ? " two" : "") }, onNext && h(SaveKey, { next: true, need, onClick: () => save(true) }, "บันทึก + จดต่อ"), h(SaveKey, { need, onClick: () => save(false) }, sum ? `จ่าย ${fmtBaht(sum)}` : "จ่ายส่วนแบ่ง")))));
     }
@@ -12375,15 +12582,15 @@ if (["pending", "error", "conflict"].includes(cloudState))
     }
     /* แบนเนอร์: หัวติดบน ส่วนแท็บ ชนิด และยอดเงินเลื่อนไปกับหน้า เลื่อนพ้นแล้วยอดขึ้นไปแทนชื่อหน้า */
     const BANNER_TOP = { out: "#B1644B", in: "#4C876C", transfer: "#537DAD", none: "#84695A" };
-    function TxHead({ kind, title, sum, onBack, onMore, moreOn, moreOpen }) {
+    function TxHead({ kind, title, sum, onBack, onMore, moreOn, moreOpen, flat, bare }) {
         const h = React.createElement;
-        useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BANNER_TOP[kind]); }, [kind]);
-        return h("div", { className: "et-hd", "data-k": kind, "data-sheet-header": true },
+        useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute("content", flat ? "#ECE6DE" : BANNER_TOP[kind]); }, [kind]);
+        return h("div", { className: flat ? "et-hd d1" : "et-hd", "data-k": kind, "data-sheet-header": true },
             h("button", { type: "button", className: "ios-link en-back", "aria-label": "กลับ", onClick: onBack }, h(ChevronLeft, { size: 20 }), h("span", null, "กลับ")),
-            h("h3", null, h("span", null, title), h("span", { "aria-hidden": true }, sum)),
+            h("h3", null, h("span", null, bare ? "" : title), h("span", { "aria-hidden": true }, sum)),
             onMore ? h("button", { type: "button", className: "en-mb", "aria-haspopup": "dialog", "aria-expanded": !!moreOpen, onClick: onMore }, moreOn && h("i", { "aria-hidden": true }), "ตัวเลือกเพิ่ม") : h("span"));
     }
-    function TxHero({ kind, tabs, types, mark = "฿", text = "0", unit, on, note, label, onTap }) {
+    function TxHero({ kind, tabs, types, mark = "฿", text = "0", unit, on, note, label, onTap, flat, head }) {
         const h = React.createElement, sum = React.useRef(null), all = React.useRef(null);
         useEffect(() => {
             const body = all.current?.closest("[data-sheet-body]"), head = body?.parentElement?.querySelector(".et-hd"); if (!body || !head) return;
@@ -12391,7 +12598,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             body.addEventListener("scroll", move, { passive: true });
             return () => { body.removeEventListener("scroll", move); head.classList.remove("s"); };
         }, []);
-        return h("div", { ref: all, className: "et-hero", "data-k": kind }, tabs, types,
+        return h("div", { ref: all, className: flat ? "et-hero d1" : "et-hero", "data-k": kind }, tabs || flat && head && h("h2", { className: "d1-h" }, head), types,
             text !== null && h(onTap ? "button" : "div", { ref: sum, ...(onTap ? { type: "button", onClick: onTap, "aria-expanded": !!on, "data-pad": true } : { role: "status" }), className: "en-hero et-big" + (text === "0" ? " zero" : "") + (text.length > 13 ? " l2" : text.length > 9 ? " l" : ""), "data-k": kind, "aria-label": label },
                 mark && h("small", null, mark), h("strong", null, noZero(text, on)), on && h("i", { className: "en-caret", "aria-hidden": true }), unit && h("em", null, unit)),
             note && h("p", null, note));
@@ -12399,7 +12606,6 @@ if (["pending", "error", "conflict"].includes(cloudState))
     const TxTabs = ({ kind, items = [["out", "เงินออก"], ["in", "เงินเข้า"], ["transfer", "โอน"]], label = "ทิศทางเงิน", onPick }) => React.createElement("div", { className: "en-tabs", role: "group", "aria-label": label }, items.map(([id, text]) => React.createElement("button", { key: String(id), type: "button", "aria-pressed": kind === id, onClick: () => { if (kind !== id) onPick(id); } }, text)));
     /* บรรทัด "คน" ในการ์ดชื่อ ใช้แบบเดียวกันทุกชนิด แตะแล้วเปิดกล่องเลือกชื่อ */
     const WhoRow = ({ icon = "one", art, empty, right, children, onClick }) => React.createElement(onClick ? "button" : "div", { ...(onClick ? { type: "button", "aria-haspopup": "dialog", onClick } : {}), className: "et-wo" + (empty ? " no" : "") }, art || React.createElement(PersonIcon, { kind: icon }), React.createElement("span", { className: "t" }, children), right && React.createElement("span", { className: "rt" }, right), onClick && React.createElement(ChevronRight, { size: 15 }));
-    const RepeatArt = () => React.createElement("svg", { className: "app-icon", viewBox: "0 0 64 64", fill: "none", strokeWidth: 8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, React.createElement("path", { stroke: "#FF7A59", d: "M10 31v-4c0-6 4-10 10-10h33M44 7l10 10-10 10" }), React.createElement("path", { stroke: "#4C9DF5", d: "M54 33v4c0 6-4 10-10 10H11M20 57L10 47l10-10" }));
     /* แถวย่อยของยอดที่ล็อกไว้: แถว % คิดใหม่ตามยอด แถว "ที่เหลือ" เติมส่วนที่ขาดให้ */
     const fillRows = (rows, auto, total) => {
         if (!(total > 0)) return rows.map(row => row.pc != null ? { ...row, pc: undefined } : row);
@@ -12507,6 +12713,16 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     logo(a), h("b", null, a.name), h("small", null, Math.abs(balance(a)) >= 1000 ? money(a).replace(/\.\d+$/, "") : money(a))))) : h("p", { className: "en-note" }, "ยังไม่มีบัญชี")));
     }
     const EntrySwitch = ({ on, onChange, title, hint }) => React.createElement("button", { type: "button", role: "switch", "aria-checked": !!on, className: "en-sw", onClick: () => onChange(!on) }, React.createElement("i", { "aria-hidden": true }), React.createElement("span", null, React.createElement("b", null, title), hint && React.createElement("small", null, hint)));
+    /* ตัวเลือกเพิ่ม: ปุ่มท้ายเนื้อหา กางในหน้า */
+    function MoreOptions({ open, dot, onToggle, children }) {
+        const h = React.createElement, box = React.useRef(null);
+        useEffect(() => { if (!open) return; const timer = setTimeout(() => box.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); return () => clearTimeout(timer); }, [open]);
+        return h("div", { ref: box, className: "d1-more" }, h("button", { type: "button", className: "d1-mb", "aria-expanded": !!open, onClick: onToggle }, dot && h("i", { className: "dt", "aria-hidden": true }), "ตัวเลือกเพิ่ม", h("i", { className: "en-dn" + (open ? " up" : ""), "aria-hidden": true })), open && h("section", { className: "et-cd en-ml2" }, children));
+    }
+    /* ช่องจำนวนงวด: ป้ายซ้าย ตัวเลขขวา ขนาดเท่าช่องบัญชีกับวันที่ */
+    const CountChip = ({ label, value, unit, on, text, hint, onTap }) => React.createElement(onTap ? "button" : "div", { ...(onTap ? { type: "button", "data-pad": true, onClick: onTap, "aria-label": `${hint} ${value || 0} ${unit} แตะเพื่อแก้` } : {}), className: "en-ch et-fee" + (on ? " on" : "") }, React.createElement("small", null, label), React.createElement("span", null, noZero(String(on && text !== null ? text || "0" : value || 0), on), on && React.createElement("i", { className: "en-caret", "aria-hidden": true }), " " + unit));
+    /* สวิตช์เล็กท้ายแถว: คำอยู่ซ้าย สวิตช์อยู่ขวา */
+    const RowSwitch = ({ on, title, label, onChange }) => React.createElement("button", { type: "button", role: "switch", "aria-checked": !!on, "aria-label": label, className: "d1-sw", onClick: () => onChange(!on) }, title, React.createElement("i", { "aria-hidden": true }));
     const EntryChoice = ({ value, options, onChange, label }) => React.createElement("div", { className: "en-seg", role: "group", "aria-label": label }, options.map(([key, text]) => React.createElement("button", { key: String(key), type: "button", "aria-pressed": key === value, onClick: () => onChange(key) }, text)));
     function EntryLinkList({ label, groups, value, onPick, more, none, hint = "ไม่เลือกก็ได้", tone = "in", children }) {
         const h = React.createElement, shown = groups.filter(group => group.rows.length), blank = { id: "", amount: 0 };
@@ -13055,11 +13271,12 @@ if (["pending", "error", "conflict"].includes(cloudState))
             h("svg", { ref: svg, viewBox: "0 0 372 262", tabIndex: 0, role: "img", "aria-label": `กราฟส่วนต่างรายเดือน ${month ? monthLabel(month) : "ปี " + year} ปัดซ้ายขวาเพื่อเลื่อน` }),
             h("div", { className: "rf-bt" }, h(FlowSeg, { label: "ดูเป็น", value: !!month, items: [[false, "ปี"], [true, "เดือน"]], onChange: z => engine.current.zoom(z) }), h(FlowSeg, { label: "นับเงิน", value: all, items: [[false, "ของเรา"], [true, "ทั้งหมด"]], onChange: setAll })));
     }
+    const WHEEL_LOOK = { base: 15, grow: 8, ink: inkMix };
     /* แถบเลือกแบบปัด ตัวที่เลือกใหญ่ ตัวข้างๆ จาง ใช้เลือกปีหรือเดือนทุกหน้า */
-    function Wheel({ label, items, value, onChange, gap = 84 }) {
+    function Wheel({ label, items, value, onChange, gap = 84, look = WHEEL_LOOK }) {
         const h = React.createElement, box = React.useRef(null), st = React.useRef({ x: null, v: 0, raf: 0, dn: null, first: "", skip: false }).current, live = React.useRef(null), found = items.findIndex(item => item.id === value), index = found < 0 ? items.length - 1 : found, tall = items.some(item => item.sub);
         live.current = { items, index, onChange, gap };
-        const draw = () => { const { gap: g } = live.current; [...box.current.children].forEach((e, j) => { const off = j - st.x, far = Math.abs(off), f = clampTo(1 - far, 0, 1); e.style.visibility = far > 3.2 ? "hidden" : ""; if (far > 3.2) return; e.style.transform = `translate(-50%,0) translateX(${(off * g).toFixed(1)}px)`; e.style.opacity = (1 - clampTo((far - .4) * .34, 0, .74)).toFixed(3); e.firstChild.style.fontSize = (15 + 8 * f).toFixed(1) + "px"; e.firstChild.style.fontWeight = f > .5 ? 650 : 400; e.firstChild.style.color = inkMix(f); if (e.lastChild !== e.firstChild) e.lastChild.style.opacity = clampTo(f * 2 - 1, 0, 1); }); };
+        const draw = () => { const { gap: g } = live.current; [...box.current.children].forEach((e, j) => { const off = j - st.x, far = Math.abs(off), f = clampTo(1 - far, 0, 1); e.style.visibility = far > 3.2 ? "hidden" : ""; if (far > 3.2) return; e.style.transform = `translate(-50%,0) translateX(${(off * g).toFixed(1)}px)`; e.style.opacity = (1 - clampTo((far - .4) * .34, 0, .74)).toFixed(3); e.firstChild.style.fontSize = (look.base + look.grow * f).toFixed(1) + "px"; e.firstChild.style.fontWeight = f > .5 ? 650 : 400; e.firstChild.style.color = look.ink(f); if (e.lastChild !== e.firstChild) e.lastChild.style.opacity = clampTo(f * 2 - 1, 0, 1); }); };
         const wake = () => { if (st.raf || !box.current) return; let last = performance.now(); const tick = now => { st.raf = 0; if (!box.current) return; const dt = Math.min(.032, (now - last) / 1000 || .016), to = live.current.index; last = now; if (!(st.dn && st.dn.drag)) for (let k = 0; k < 2; k++) { st.v += ((to - st.x) * 150 - st.v * 22) * dt / 2; st.x += st.v * dt / 2; } const done = !st.dn && Math.abs(to - st.x) < .003 && Math.abs(st.v) < .02; if (done) { st.x = to; st.v = 0; } draw(); if (!done) st.raf = requestAnimationFrame(tick); }; if (ahReduceMotion() && !(st.dn && st.dn.drag)) { st.x = live.current.index; draw(); } else st.raf = requestAnimationFrame(tick); };
         React.useLayoutEffect(() => { if (st.x === null || st.first !== items[0].id) { st.x = index; st.v = 0; st.first = items[0].id; } draw(); wake(); }, [index, items.length, items[0].id]);
         React.useEffect(() => () => cancelAnimationFrame(st.raf), []);
@@ -13225,13 +13442,14 @@ if (["pending", "error", "conflict"].includes(cloudState))
     const withPlans = (rows, plans, transactions) => !plans?.length || !rows.length ? rows : rows.map((row, i) => i ? row : { ...row, others: [...(row.others || []), ...plans.map(plan => openPlan(plan, transactions))] });
     const COST_NAMES = ["ค่าเดินทาง", "ค่าเช่าอุปกรณ์", "ค่าอาหาร", "ค่าวัสดุ", "ค่าที่พัก"];
     /* แบ่งส่วนให้คนอื่น: แถวละ 1 คนหรือ 1 ค่าใช้จ่าย ยอดกรอกด้วยแป้นของหน้า (amount = ช่องยอดของแถวนั้น) · cats = ให้มีรายจ่ายของฉันด้วย */
-    function OthersCard({ on, hint, list, own, stat, people, amount, onToggle, onChange, onAdded, past = [], cats }) {
+    function OthersCard({ on, hint, list, own, stat, people, amount, onToggle, onChange, onAdded, past = [], cats, bare }) {
         const h = React.createElement, [ask, setAsk] = useState(""), [cost, setCost] = useState(false), [open, setOpen] = useState(""), [catOpen, setCatOpen] = useState(false), rows = list || [], person = rows.find(row => row.id === ask), opened = rows.find(row => row.id === open), patch = (id, next) => onChange(rows.map(row => row.id === id ? { ...row, ...next } : row));
         const costing = person ? isCost(person) : cost && !!cats, used = rows.filter(row => row.id !== ask).map(row => personKey(row.name)), known = !ask ? [] : (costing ? COST_NAMES : people()).filter(name => !used.includes(personKey(name)));
         const pick = name => { setAsk(""); if (person) return patch(person.id, { name }); const added = { ...newOther(), name, ...(costing ? { k: "c", category: "" } : {}) }; onChange([...rows.filter(row => String(row.name || "").trim() || Number(row.amount) > 0), added]); onAdded(added.id); };
         const mine = round2(own - costTotal(rows)), drop = id => { setOpen(""); onChange(rows.filter(row => row.id !== id)); };
         const setKind = k => patch(opened.id, k ? { k: "c", category: opened.category || "" } : { k: undefined, category: undefined, txnId: undefined });
-        return h("section", { className: "et-cd", "data-lift": "others" }, h(EntrySwitch, { on, title: "แบ่งส่วนให้คนอื่น", hint: on ? hint : "เช่น ทีมงาน หุ้นส่วน หรือค่าใช้จ่ายของงาน", onChange: onToggle }),
+        if (bare && !(on && list)) return null;
+        return h("section", { className: "et-cd", "data-lift": "others" }, !bare && h(EntrySwitch, { on, title: "แบ่งส่วนให้คนอื่น", hint: on ? hint : "เช่น ทีมงาน หุ้นส่วน หรือค่าใช้จ่ายของงาน", onChange: onToggle }),
             on && list && h(React.Fragment, null,
                 h("div", { className: "et-s2" }, rows.length || !past.length ? h("span", { className: "t", role: "status" }, rows.length ? "แบ่งไปแล้ว " : "เพิ่มคน หรือค่าใช้จ่าย", rows.length > 0 && h("b", { className: "o" }, fmtBaht(round2(othersTotal(rows) + costTotal(rows))))) : h("div", { className: "et-lk" }, past.map(job => h("button", { key: job.title, type: "button", onClick: () => onChange(job.list.filter(row => cats || !row.k).map(row => ({ ...newOther(), ...row }))) }, "เหมือน ", job.title))),
                     h(AddKey, { label: "เพิ่มคน หรือค่าใช้จ่าย", onClick: () => { setCost(false); setAsk("new"); } })),
@@ -13306,18 +13524,18 @@ if (["pending", "error", "conflict"].includes(cloudState))
     };
     
 /* การ์ดแยกรายการย่อย: บรรทัดสองซ้ายเป็นสถานะ ขวาเป็นปุ่มเพิ่ม แถวละ 1 รายการ แตะไอคอนเลือกหมวด แตะคำใต้ชื่อเพื่อแก้หรือลบ */
-    function SplitCard({ on = true, onToggle, hint = "บิลเดียวหลายหมวด", lock = 0, gap = 0, auto = [], typing, text, rows, kind, current, onCurrent, onPatch, onAdd, onRemove, sharing, others, owners, grossOf = Number, txnCategories, transactions, people = [], history }) {
+    function SplitCard({ on = true, onToggle, hint = "บิลเดียวหลายหมวด", lock = 0, gap = 0, auto = [], typing, text, rows, kind, current, onCurrent, onPatch, onAdd, onRemove, sharing, others, owners, grossOf = Number, txnCategories, transactions, people = [], history, bare, tip }) {
         const h = React.createElement, [pick, setPick] = useState(""), [open, setOpen] = useState(""), [issue, setIssue] = useState("");
         const names = useMemo(() => entryCategoryNames(kind, "", txnCategories, transactions), [kind, txnCategories, transactions]);
         if (!on) return h("section", { className: "et-cd" }, h(EntrySwitch, { on: false, title: "แยกรายการย่อย", hint, onChange: onToggle }));
         const amountOf = row => Number(row.amount) || 0, icon = row => categoryIcon(kind, row.category, txnCategories), label = row => row.title?.trim() || row.category || `รายการที่ ${rows.indexOf(row) + 1}`, tone = kind === "income" ? "in" : "out";
         const sum = round2(rows.reduce((total, row) => total + amountOf(row), 0)), bill = sharing && rows.some(row => shareActive(row.share)) ? billPeople(rows.map(row => ({ share: row.share, amount: amountOf(row) }))) : null, back = bill ? round2(sum - bill.me) : 0, theirs = others && others !== "tax" ? round2(rows.reduce((total, row) => total + othersTotal(row.others), 0)) : 0;
-        const state = !(lock > 0) ? "ใส่ยอดแต่ละแถวได้เลย รวมให้เอง" : Math.abs(gap) < .005 ? h(Tag, { tone: "in", ok: true }, "ครบแล้ว") : gap > 0 ? h(Tag, { tone: "wt" }, "เหลืออีก ", h("b", null, fmtBaht(gap))) : h(Tag, { tone: "bd" }, "เกินไป ", h("b", null, fmtBaht(-gap)));
+        const state = !(lock > 0) ? "ใส่ยอดแต่ละแถวได้เลย รวมให้เอง" : Math.abs(gap) < .005 ? rows.some(row => !(amountOf(row) > 0)) ? h(Tag, { tone: "wt" }, "ยังมีแถวที่ไม่ได้ใส่ยอด") : rows.some(row => !row.category) ? h(Tag, { tone: "wt" }, "ยอดครบ เหลือเลือกหมวด") : h(Tag, { tone: "in", ok: true }, "ครบแล้ว") : gap > 0 ? h(Tag, { tone: "wt" }, "เหลืออีก ", h("b", null, fmtBaht(gap))) : h(Tag, { tone: "bd" }, "เกินไป ", h("b", null, fmtBaht(-gap)));
         const typeTitle = (row, title) => onPatch(row.id, { title, ...(!row.category && history?.titles.includes(title.trim()) ? splitTitlePatch(title, false, history, null, txnCategories[kind]) : {}) });
         const grid = (now, use) => h(CategoryGroups, { kind, names, txnCategories, tile: name => h("button", { key: name, type: "button", "aria-pressed": name === now, onClick: () => use(name) }, h(AppIcon, { name: categoryIcon(kind, name, txnCategories) }), h("span", null, name)) });
         const picking = rows.find(row => row.id === pick), opened = rows.find(row => row.id === open), close = () => { if (opened?.others && othersIssue(opened.others, grossOf(opened.amount))) onPatch(opened.id, { others: undefined }); setOpen(""); setIssue(""); }, remove = rows.length > 1 ? () => { setOpen(""); setIssue(""); onRemove(opened.id); } : undefined;
-        return h("section", { className: "et-cd", "data-lift": "split" }, h(EntrySwitch, { on: true, title: "แยกรายการย่อย", onChange: onToggle }),
-            h("div", { className: "et-s2" }, h("span", { className: "t", role: "status" }, state), h(AddKey, { label: "เพิ่มรายการ", onClick: onAdd })),
+        return h("section", { className: "et-cd", "data-lift": "split" }, !bare && h(EntrySwitch, { on: true, title: "แยกรายการย่อย", onChange: onToggle }),
+            h("div", { className: "et-s2" }, bare && lock > 0 && h("b", { className: "tt" }, "รายการย่อย"), h("span", { className: "t", role: "status" }, state), h(AddKey, { label: "เพิ่มรายการ", onClick: onAdd })), tip && h("p", { className: "d1-tip" }, tip),
             h("div", { className: "et-ls" }, rows.map((row, i) => {
                 const no = `รายการที่ ${i + 1}`, busy = typing && row.id === current, shared = sharing && shareActive(row.share), mixed = others && row.others?.length > 0, show = () => { onCurrent(row.id); setIssue(""); setOpen(row.id); };
                 return h("div", { key: row.id, className: "et-r", "data-row": row.id },
@@ -13418,11 +13636,12 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const problem = !sorted.length ? "เลือกงาน" : !(total > 0) ? "จำนวนเงิน" : !accountId ? "บัญชี" : noOwner, tone = outgoing ? "out" : "in", cap = single ? owedVerb(first) : `รับรวม ${sorted.length} รายการ`, sum = "฿" + heroText;
         const amountKey = (key, value, label, note, color = tone) => h(TxAmount, { value, on: edit === key, text: edit === key ? text : null, tone: color, label, note, onTap: () => begin(key) }), noteOf = item => { const [state, label] = stateOf(item); return state === "ok" ? "" : h("span", { className: "tn-" + state }, label); };
         const fullKey = off && !fixed && h("button", { type: "button", className: "et-ab np", onClick: full }, `${outgoing ? "จ่าย" : "รับ"}เต็มจำนวน`), payers = useMemo(() => outgoing ? [] : uniqueNames([...[...payments].reverse().map(row => row.payer), ...[...transactions].reverse().map(row => row.kind === "in" ? row.payer : ""), ...owners]), [outgoing, payments, transactions, owners]);
-        return h(Sheet, { title: cap, full: true, onClose, header: h(TxHead, { kind: kindOf, title: pageTitle || cap, sum, onBack: onClose, onMore: fixed ? undefined : () => { stop(); setMore(true); }, moreOpen: more, moreOn: !!note.trim() }) },
-            h("div", { className: "et-pg", ...padGuard(!!edit, stop) },
-                h(TxHero, { kind: kindOf, tabs, types, text: heroText, on: edit === "all", label: `${outgoing ? "จำนวนที่จ่าย" : "เงินที่เข้าบัญชี"} ${heroText} บาท${fixed ? "" : " แตะเพื่อแก้"}`, onTap: fixed ? undefined : () => begin("all") }),
+        const taxable = hasJob && sorted.length > 0, setTax = on => { stop(); setWht(on); if (on) lift("tax", false); }, toggleMixed = on => { stop(); setError(""); setMixed(on); if (on) lift("others", false); };
+        return h(Sheet, { title: cap, full: true, onClose, header: h(TxHead, { flat: true, bare: !tabs, kind: kindOf, title: pageTitle || cap, sum, onBack: onClose }) },
+            h("div", { className: "et-pg d1", ...padGuard(!!edit, stop) },
+                h(TxHero, { flat: true, kind: kindOf, tabs, types, head: cap, text: heroText, on: edit === "all", label: `${outgoing ? "จำนวนที่จ่าย" : "เงินที่เข้าบัญชี"} ${heroText} บาท${fixed ? "" : " แตะเพื่อแก้"}`, onTap: fixed ? undefined : () => begin("all") }),
                 h("div", { className: "en-body et-body" },
-                    !outgoing && h("section", { className: "et-nc" }, h(WhoRow, { empty: !payer.trim(), right: payer.trim() ? null : "ไม่ใส่ก็ได้", onClick: () => setAskPayer(true) }, payer.trim() ? h(React.Fragment, null, "โอนมาจาก ", h("b", null, payer.trim())) : "ใครโอนมา")),
+                    !outgoing && h("section", { className: "et-nc" }, h("div", { className: "d1-wr" }, h(WhoRow, { empty: !payer.trim(), right: payer.trim() ? null : "ไม่ใส่ก็ได้", onClick: () => setAskPayer(true) }, payer.trim() ? h(React.Fragment, null, "โอนมาจาก ", h("b", null, payer.trim())) : "ใครโอนมา"), plainJob && h(RowSwitch, { on: mixed, title: "แบ่งให้คนอื่น", label: "แบ่งส่วนให้คนอื่น", onChange: toggleMixed }))),
                     h("div", { className: "en-chs et-two" }, h(AccountDrop, { chip: true, label: outgoing ? "จ่ายจากบัญชี" : "เข้าบัญชี", accounts, transactions, payments, value: accountId, onChange: setAccountId }), h(EntryDate, { chip: true, value: date, label: outgoing ? "วันที่จ่าย" : "วันที่รับเงิน", onChange: setDate })),
                     choices && h("section", { className: "et-cd", "data-lift": "jobs" }, h("div", { className: "et-lh" }, h("b", null, "รับเงินจากงานไหน"), fullKey || h("span", null, picked.length ? `เลือกแล้ว ${picked.length} งาน` : pool.length > 1 ? "เลือกได้หลายงาน" : "")),
                         listed.map(item => { const on = picked.includes(item.key), days = owedDays(item.due); return h(PickLine, { key: item.key, on, icon: item.icon, title: item.title, value: fmtBaht(item.left), tone, onClick: () => toggle(item), trail: on && amountKey(item.key, gross(item), `ยอดของ ${item.title}`, noteOf(item)),
@@ -13432,13 +13651,15 @@ if (["pending", "error", "conflict"].includes(cloudState))
                         sorted.map(item => { const [state, label] = stateOf(item); return h("div", { key: item.key, className: "et-r" }, h("span", { className: "et-tl" }, h(AppIcon, { name: item.icon })), h("div", { className: "et-nm" }, h("b", null, item.title), h("span", { className: "et-sb" }, h("span", null, [item.who !== item.title && item.who, item.date && owedDate(item.date), !single && `ค้าง ${fmtBaht(item.left)}`].filter(Boolean).join(" · ")))),
                             single ? h(Tag, { tone: { ok: "in", lf: "wt", ov: "mv" }[state], ok: state === "ok" }, label) : amountKey(item.key, gross(item), `ยอดของ ${item.title}`, noteOf(item))); }),
                         loan && h("div", { className: "et-ls" }, h("div", { className: "et-r nt" }, h("div", { className: "et-nm" }, h("b", null, "ดอกเบี้ยในยอดนี้"), h("span", { className: "et-sb" }, "นับเป็นรายจ่ายเฉพาะส่วนนี้")), amountKey("interest", interest, "ดอกเบี้ยในยอดนี้")))),
-                    hasJob && sorted.length > 0 && h(TaxCard, { on: wht, onToggle: on => { stop(); setWht(on); }, rate, onRate: n => { stop(); setRate(n); }, gross: grossTotal, net: ownPart, cert, onCert: setCert }),
-                    plainJob && h(OthersCard, { on: mixed, list: others, own: ownPart, people: () => owners, past, cats: txnCategories && shareCats(txnCategories, transactions), amount: person => amountKey("other:" + person.id, Number(person.amount) || 0, `ส่วนของ ${person.name || "คนนี้"}`, undefined, "out"), onToggle: on => { stop(); setError(""); setMixed(on); if (on) lift("others", false); }, onChange: list => { setError(""); setBank(null); setOthers(list); }, onAdded: id => { setText(null); setEdit("other:" + id); lift(); } }),
+                    taxable && wht && h(TaxCard, { on: wht, onToggle: setTax, rate, onRate: n => { stop(); setRate(n); }, gross: grossTotal, net: ownPart, cert, onCert: setCert }),
+                    plainJob && h(OthersCard, { bare: true, on: mixed, list: others, own: ownPart, people: () => owners, past, cats: txnCategories && shareCats(txnCategories, transactions), amount: person => amountKey("other:" + person.id, Number(person.amount) || 0, `ส่วนของ ${person.name || "คนนี้"}`, undefined, "out"), onChange: list => { setError(""); setBank(null); setOthers(list); }, onAdded: id => { setText(null); setEdit("other:" + id); lift(); } }),
+                    !fixed && h(MoreOptions, { open: more, dot: !!note.trim(), onToggle: () => { stop(); setMore(!more); } },
+                    taxable && !wht && h(EntrySwitch, { on: wht, title: "บริษัทหักภาษี ณ ที่จ่าย", hint: "หักไว้ก่อนโอนให้เรา", onChange: setTax }),
+                    h("div", { className: "en-memo" },
+                    h("label", { className: "en-line" }, h("span", null, "บันทึกช่วยจำ"), h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "ไม่บังคับ", value: note, onChange: setNote })))),
                     liftEnd),
-                askPayer && h(PeoplePopup, { title: "ใครโอนมา", value: payer.trim(), clear: "ไม่ระบุ", people: payers, onPick: name => { setPayer(name); setAskPayer(false); }, onClose: () => setAskPayer(false) }),
-                more && h(EntryPopup, { title: "ตัวเลือกเพิ่ม", onClose: () => setMore(false), action: h("button", { type: "button", onClick: () => setMore(false) }, "เสร็จ") }, h("div", { className: "en-ml2" }, h("div", { className: "en-memo" },
-                    h("label", { className: "en-line" }, h("span", null, "บันทึกช่วยจำ"), h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "ไม่บังคับ", value: note, onChange: setNote })))))),
-            h("div", { "data-sheet-actions": true, "data-k": kindOf, className: "txn-footer" },
+                askPayer && h(PeoplePopup, { title: "ใครโอนมา", value: payer.trim(), clear: "ไม่ระบุ", people: payers, onPick: name => { setPayer(name); setAskPayer(false); }, onClose: () => setAskPayer(false) })),
+            h("div", { "data-sheet-actions": true, "data-k": kindOf, className: "txn-footer d1" },
                 edit ? h(EntryKeypad, { onKey: press, onDone: stop, label: edit === "all" ? outgoing ? "ยอดที่จ่าย" : "เงินที่เข้าบัญชี" : edit === "interest" ? "ดอกเบี้ยในยอดนี้" : other ? `ส่วนของ ${other.name}` : `ยอดของ ${sorted.find(item => item.key === edit)?.title || "งานนี้"}`, text: text !== null && /[+\-×÷]/.test(text) ? text : "" })
                     : h(React.Fragment, null, error && h("p", { role: "alert", className: "en-err" }, error),
                         total > 0 && sorted.length > 0 && h(SumBar, { rows: [hasJob ? ["รายได้ของฉัน", fmtBaht(round2(ownPart - planned)), "i"] : loan && interest > 0 ? ["ดอกเบี้ย", fmtBaht(interest), "o"] : [outgoing ? "จ่ายคืน" : "ได้คืน", fmtBaht(total), outgoing ? "o" : "i"], othersPart + planned > 0 && ["จ่ายให้คนอื่น", fmtBaht(round2(othersPart + planned)), "o"], (gap => gap > .009 && ["ยังขาดอีก", fmtBaht(gap), "o"])(round2(sorted.reduce((sum, item) => sum + Math.max(0, item.left - gross(item)), 0))), (account => account && accountCurrency(account) === "THB" && [`${outgoing ? "เหลือ" : "รวม"}ใน ${account.name}`, moneyIn(round2(nativeAccountBalance(account, transactions, payments) + (outgoing ? -total : total)))])(accounts.find(a => a.id === accountId))] }),
@@ -13647,22 +13868,20 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const missing = [!(amount > 0) && "จำนวนเงิน", !multi && !f.category && "หมวด", !f.name.trim() && "ชื่อรายการ", multi && f.splits.some(row => !row.category || !(Number(row.amount) > 0)) && "หมวดและยอดของรายการย่อย", multi && Math.abs(gap) > .009 && "ยอดย่อยให้ครบ", inst && (isEdit ? total < paidNow : base >= total) && "จำนวนงวด"].filter(Boolean);
         const save = next => onSave({ ...(initial || {}), id: initial?.id || uid(), name: f.name.trim(), amount, kind: f.kind, category: multi ? f.splits[0].category : f.category, splits: f.splits.map(row => ({ id: row.id, title: String(row.title || "").trim() || row.category, category: row.category, amount: Number(row.amount) || 0 })), dueDay: f.dueDay, varies: !inst && !!f.varies, lastAccountId: f.lastAccountId || null,
             installmentTotal: inst ? total : null, installmentBasePaid: inst ? base : 0, fixedCostTrackingVersion: 2, paidMonths: initial?.paidMonths || {}, startMonth: isEdit ? initial.startMonth || (inst ? monthKey(plan.rows[Math.min(base, plan.rows.length - 1)].date) : monthKey(TK)) : addMonthKey(monthKey(TK), nextMonth ? 1 : 0) }, next === true);
-        const heroText = entryAmountText(f.amount), title = !isEdit ? "เพิ่มรายการประจำ" : inst ? "แก้ไขรายการผ่อน" : "แก้ไขรายการประจำ", onMain = padOpen && !slot && !current, count = (key, value, label) => h(TxAmount, { value, unit: "งวด", on: padOpen && slot === key, text: slot === key ? text : null, label, onTap: () => padOpen && slot === key ? closePad() : openPad("", key) });
-        const months = [monthKey(TK), addMonthKey(monthKey(TK), 1)], lastMonth = isEdit && plan?.rows.length ? addMonthKey(monthKey(plan.rows[plan.rows.length - 1].date), total - plan.rows.length) : addMonthKey(months[nextMonth ? 1 : 0], Math.max(0, total - base - 1));
+        const heroText = entryAmountText(f.amount), title = !isEdit ? "เพิ่มรายการประจำ" : inst ? "แก้ไขรายการผ่อน" : "แก้ไขรายการประจำ", onMain = padOpen && !slot && !current, count = (key, value, label, hint) => h(CountChip, { value, unit: "งวด", on: padOpen && slot === key, text: slot === key ? text : null, label, hint, onTap: () => padOpen && slot === key ? closePad() : openPad("", key) });
+        const months = [monthKey(TK), addMonthKey(monthKey(TK), 1)], lastMonth = isEdit && plan?.rows?.length ? addMonthKey(monthKey(plan.rows[plan.rows.length - 1].date), total - plan.rows.length) : addMonthKey(months[nextMonth ? 1 : 0], Math.max(0, total - base - 1));
         const fixMissing = list => { const empty = f.splits.find(row => !(Number(row.amount) > 0)); if (list.includes("จำนวนเงิน")) openPad(follow && empty ? empty.id : ""); else if (multi && empty && list.some(text => /ย่อย/.test(text))) openPad(empty.id); };
-        return h(Sheet, { full: true, onClose, title, header: h(TxHead, { kind: "out", title, sum: "฿" + heroText, onBack: onClose }) },
-            h("div", { className: "et-pg", ...padGuard(padOpen, closePad) },
-                h(TxHero, { kind: "out", tabs: !isEdit && h(TxTabs, { kind: f.kind, items: [["recurring", "ทุกเดือน"], ["installment", "ผ่อนชำระ"]], label: "แบบของรายการ", onPick: kind => { closePad(); patch({ kind }); } }), text: heroText, unit: inst ? "/งวด" : "/เดือน", on: onMain, label: `ยอด${inst ? "ต่องวด" : "ต่อเดือน"} ${heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: () => onMain ? closePad() : openPad() }),
+        return h(Sheet, { full: true, onClose, title, header: h(TxHead, { flat: true, bare: isEdit, kind: "out", title, sum: "฿" + heroText, onBack: onClose }) },
+            h("div", { className: "et-pg d1", ...padGuard(padOpen, closePad) },
+                h(TxHero, { flat: true, kind: "out", tabs: !isEdit && h(TxTabs, { kind: f.kind, items: [["recurring", "ทุกเดือน"], ["installment", "ผ่อนชำระ"]], label: "แบบของรายการ", onPick: kind => { closePad(); patch({ kind }); } }), head: title, text: heroText, unit: inst ? "/งวด" : f.varies ? "/เดือน โดยประมาณ" : "/เดือน", on: onMain, label: `ยอด${inst ? "ต่องวด" : "ต่อเดือน"} ${heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: () => onMain ? closePad() : openPad() }),
                 h("div", { className: "en-body et-body" },
-                    h("section", { className: "et-nc" }, h("div", { className: "en-fld" }, h(EntryText, { "data-sg": "fixed", autoComplete: "off", "aria-label": "ชื่อรายการ", placeholder: inst ? "ชื่อรายการ เช่น ผ่อน iPad" : "ชื่อรายการ เช่น ค่าไฟ", value: f.name, onChange: name => patch({ name }) }))),
+                    h("section", { className: "et-nc" }, h("div", { className: "d1-nr" }, h("div", { className: "en-fld" }, h(EntryText, { "data-sg": "fixed", autoComplete: "off", "aria-label": "ชื่อรายการ", placeholder: inst ? "ชื่อรายการ เช่น ผ่อน iPad" : "ชื่อรายการ เช่น ค่าไฟ", value: f.name, onChange: name => patch({ name }) })), h(RowSwitch, { on: multi, title: "รายการย่อย", label: "แยกรายการย่อย", onChange: toggleSplit })),
+                        !inst && h("div", { className: "d1-wr" }, h("div", { className: "et-wo" }, h("span", { className: "t" }, "ยอดไม่เท่ากันทุกเดือน")), h(RowSwitch, { on: !!f.varies, title: "", label: "ยอดไม่เท่ากันทุกเดือน ใส่ยอดประมาณไว้ ตอนจ่ายค่อยแก้เป็นยอดจริง", onChange: varies => patch({ varies }) }))),
                     h("div", { className: "en-chs et-two" }, h(AccountDrop, { chip: true, label: "จ่ายจากบัญชี", accounts, transactions, payments, value: f.lastAccountId, onChange: lastAccountId => patch({ lastAccountId }) }),
                         h("button", { type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-label": `จ่ายทุก${fixedDayText(f.dueDay)} แตะเพื่อเปลี่ยน`, onClick: () => { closePad(); setPop("day"); } }, h(ChipMark), h("span", null, fixedDayText(f.dueDay)), h("i", { className: "en-dn", "aria-hidden": true }))),
+                    inst && h("div", { className: "en-chs et-two ev" }, count("total", total, "ผ่อนทั้งหมด", "ผ่อนทั้งหมดกี่งวด"), linked ? h(CountChip, { label: "จ่ายแล้ว", value: paidNow, unit: "งวด" }) : count("base", base, "จ่ายแล้ว", "จ่ายไปแล้วกี่งวด")),
                     !multi && h(CategoryCard, { kind: "expense", value: f.category, txnCategories, transactions, onPick: category => patch({ category }), onSave: saveCategory, onDelete: removeCategory, onBusy: closePad }),
-                    inst ? h("section", { className: "et-cd" },
-                        h("div", { className: "et-r nt" }, h("div", { className: "et-nm" }, h("b", null, "ผ่อนทั้งหมด"), h("span", { className: "et-sb" }, h("span", null, `จบ ${monthLabel(lastMonth)}`))), count("total", total, "ผ่อนทั้งหมดกี่งวด")),
-                        h("div", { className: "et-r nt" }, h("div", { className: "et-nm" }, h("b", null, "จ่ายไปแล้ว"), h("span", { className: "et-sb" }, linked ? "นับจากที่จ่ายในแอพ" : "ก่อนเริ่มใช้แอพ")), linked ? h("span", { className: "et-am fla" }, h("span", null, paidNow, h("em", { className: "un" }, "งวด"))) : count("base", base, "จ่ายไปแล้วกี่งวด")))
-                        : h("section", { className: "et-cd" }, h(EntrySwitch, { on: !!f.varies, title: "ยอดไม่เท่ากันทุกเดือน", hint: "ใส่ยอดประมาณไว้ ตอนจ่ายค่อยแก้เป็นยอดจริง", onChange: varies => patch({ varies }) })),
-                    h(SplitCard, { on: multi, onToggle: toggleSplit, typing: !!current, text, lock, gap, auto, rows: f.splits, kind: "expense", current: active, txnCategories, transactions, history, onCurrent: (id, pad) => { if (!pad) return; if (padOpen && active === id) closePad(); else openPad(id); }, onPatch: (id, values) => writeRows(rows => rows.map(row => row.id === id ? { ...row, ...values } : row)),
+                    multi && h(SplitCard, { bare: true, typing: !!current, text, lock, gap, auto, rows: f.splits, kind: "expense", current: active, txnCategories, transactions, history, onCurrent: (id, pad) => { if (!pad) return; if (padOpen && active === id) closePad(); else openPad(id); }, onPatch: (id, values) => writeRows(rows => rows.map(row => row.id === id ? { ...row, ...values } : row)),
                         onAdd: () => { const id = uid(); writeRows(rows => [...rows, { id, title: "", category: "", amount: "" }], auto.length || !(lock > 0) ? auto : [id]); openPad(id); }, onRemove: id => { writeRows(rows => rows.filter(row => row.id !== id), f.splits.length > 2 ? auto.filter(item => item !== id) : []); closePad(); } }),
                     isEdit && h("div", { className: "et-dl" }, h("button", { type: "button", className: "ok", onClick: () => onStop(!initial.stoppedAt) }, initial.stoppedAt ? "เปิดใช้อีกครั้ง" : inst ? "หยุดติดตามรายการนี้" : "หยุดรายการนี้"), h("button", { type: "button", "aria-pressed": !!sure, onClick: () => sure ? onDelete() : setSure("1") }, sure ? "แตะอีกครั้งเพื่อลบ" : "ลบรายการ")),
                     isEdit && h("p", { className: "en-note" }, "หยุดหรือลบแล้ว เงินที่จ่ายไปยังอยู่ใน Statement เหมือนเดิม"),
@@ -13671,8 +13890,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     h("div", { className: "en-cal fx-days", role: "group", "aria-label": "วันที่จ่าย" }, Array.from({ length: 30 }, (_, i) => i + 1).map(day => h("button", { key: day, type: "button", "aria-pressed": f.dueDay === day, onClick: () => patch({ dueDay: day }) }, day)), h("button", { type: "button", className: "wide", "aria-pressed": f.dueDay >= 31, onClick: () => patch({ dueDay: 31 }) }, "สิ้นเดือน")),
                     f.dueDay > 28 && f.dueDay < 31 && h("p", { className: "en-note" }, "เดือนที่ไม่มีวันนี้ จะใช้วันสุดท้ายของเดือน"),
                     !isEdit && h("div", null, h("span", { className: "en-lab" }, inst ? "งวดถัดไปเดือน" : "เริ่มเดือน"), h(EntryChoice, { label: "เริ่มเดือนไหน", value: nextMonth, options: [[false, monthLabel(months[0])], [true, monthLabel(months[1])]], onChange: setStartNext })))),
-            h("div", { "data-sheet-actions": true, "data-k": "out", className: "txn-footer" },
-                padOpen ? h(EntryKeypad, { onKey: pressKey, onDone: closePad, label: current ? `ยอดของ ${rowName(current)}` : slot === "base" ? "จ่ายไปแล้วกี่งวด" : inst ? "ยอดต่องวด" : "ยอดต่อเดือน", text: text !== null && /[+\-×÷]/.test(text) ? text : "",
+            h("div", { "data-sheet-actions": true, "data-k": "out", className: "txn-footer d1" },
+                padOpen ? h(EntryKeypad, { onKey: pressKey, onDone: closePad, label: current ? `ยอดของ ${rowName(current)}` : slot === "base" ? "จ่ายแล้วกี่งวดก่อนใช้แอพ" : inst ? "ยอดต่องวด" : "ยอดต่อเดือน", text: text !== null && /[+\-×÷]/.test(text) ? text : "",
                     modes: current && lock > 0 && f.splits.length > 1 ? [["b", "บาท"], ["p", "%"], ["r", "ที่เหลือ"]] : slot === "total" ? [3, 6, 10, 12, 24, 36].map(n => [n, String(n)]) : null, plain: slot ? "int" : "", mode: slot === "total" ? total : rowMode, onMode: value => { if (slot !== "total") return setRowMode(value); patch({ total: value }); closePad(); } }) : h(React.Fragment, null, amount > 0 && h(SumBar, { rows: inst ? [["รวมทั้งหมด", fmtBaht(round2(amount * total)), "o"], ["เหลือจ่าย", fmtBaht(round2(amount * (total - Math.max(base, paidNow)))), "o"], ["จบ", monthLabel(lastMonth)]] : [[f.varies ? "ต่อเดือน (ประมาณ)" : "ต่อเดือน", fmtBaht(amount), "o"], ["ต่อปี", fmtBaht(round2(amount * 12)), "o"]] }),
                 h("div", { className: "txn-footer-actions one" + (isEdit ? "" : " two") }, !isEdit && h(SaveKey, { next: true, need: missing, onFix: fixMissing, onClick: () => save(true) }, "บันทึก + จดต่อ"), h(SaveKey, { need: missing, onFix: fixMissing, onClick: () => save(false) }, "บันทึก")))));
     }
@@ -13786,15 +14005,15 @@ if (["pending", "error", "conflict"].includes(cloudState))
             onSave({ name, kind: f.kind, icon: f.icon }, opening);
         };
         const heroText = entryAmountText(f.opening);
-        return h(Sheet, { title: "แก้ไขธุรกิจ", full: true, onClose, header: h(TxHead, { kind: "transfer", title: "แก้ไขธุรกิจ", sum: "฿" + heroText, onBack: onClose }) },
-            h("div", { className: "et-pg", ...padGuard(padOpen, closePad) },
-                h(TxHero, { kind: "transfer", text: heroText, on: padOpen, note: "เงินทุนตั้งต้น", label: `เงินทุนตั้งต้น ${heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: () => { if (padOpen) return closePad(); document.activeElement?.blur?.(); setText(null); setPadOpen(true); } }),
+        return h(Sheet, { title: "แก้ไขธุรกิจ", full: true, onClose, header: h(TxHead, { flat: true, bare: true, kind: "transfer", title: "แก้ไขธุรกิจ", sum: "฿" + heroText, onBack: onClose }) },
+            h("div", { className: "et-pg d1", ...padGuard(padOpen, closePad) },
+                h(TxHero, { flat: true, head: "แก้ไขธุรกิจ", kind: "transfer", text: heroText, on: padOpen, note: "เงินทุนตั้งต้น", label: `เงินทุนตั้งต้น ${heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: () => { if (padOpen) return closePad(); document.activeElement?.blur?.(); setText(null); setPadOpen(true); } }),
                 h("div", { className: "en-body et-body" }, h(BusinessFields, { f, setF, onEdit: () => setError("") }),
                     error && h("p", { role: "alert", className: "en-err" }, error),
                     h("p", { className: "en-note" }, "เงินทุนตั้งต้นใช้แสดงยอดทุนเท่านั้น ไม่ขยับเงินในบัญชี"),
                     h("div", { className: "et-dl" }, h("button", { type: "button", className: "ok", "aria-pressed": sure, onClick: () => sure ? onArchive() : setSure(true) }, sure ? "แตะอีกครั้งเพื่อเก็บธุรกิจนี้" : "เก็บธุรกิจ (ซ่อนจากหน้านี้)")),
                     sure && h("p", { className: "en-note" }, "รายการและเงินใน Cloud ยังอยู่ครบ กู้คืนได้ที่ “+ เพิ่มธุรกิจ”"))),
-            h("div", { "data-sheet-actions": true, "data-k": "transfer", className: "txn-footer" }, padOpen ? h(EntryKeypad, { onKey: pressKey, onDone: closePad, label: "เงินทุนตั้งต้น", text: text !== null && /[+\-×÷]/.test(text) ? text : "" }) : h("div", { className: "txn-footer-actions one" }, h(SaveKey, { need: !f.name.trim() && "ชื่อธุรกิจ", onClick: save }, "บันทึก"))));
+            h("div", { "data-sheet-actions": true, "data-k": "transfer", className: "txn-footer d1" }, padOpen ? h(EntryKeypad, { onKey: pressKey, onDone: closePad, label: "เงินทุนตั้งต้น", text: text !== null && /[+\-×÷]/.test(text) ? text : "" }) : h("div", { className: "txn-footer-actions one" }, h(SaveKey, { need: !f.name.trim() && "ชื่อธุรกิจ", onClick: save }, "บันทึก"))));
     }
     const BUSINESS_KINDS = ["ร้านค้า", "บริการ", "ห้องซ้อมดนตรี", "บริษัท", "อื่นๆ"];
     /* ชื่อ ไอคอน ประเภท: แตะไอคอนเพื่อเปลี่ยน แบบเดียวกับแถวในรายการย่อย */
@@ -13831,8 +14050,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const press = key => { const next = entryKeyPress(text === null ? /[\d.⌫]/.test(key) ? "" : String(amounts[edit] || "") : text, key); setText(next.text); setError(""); setAmounts(c => ({ ...c, [edit]: next.value })); };
         const used = key => String(amounts[key] ?? "").trim() !== "", title = business ? "เพิ่มเงินทุน" : "เพิ่มธุรกิจ", nameOf = target => target ? (target.cloud || target.root).name : "";
         const fixMissing = list => { if (list[0].startsWith("ยอด") && targets[0]) open(targets[0].key); };
-        return h(Sheet, { title, full: true, onClose, header: h(TxHead, { kind: "transfer", title, sum: fmtBaht(total), onBack: onClose }) }, h("div", { className: "et-pg", ...padGuard(!!edit, stop) },
-            h(TxHero, { kind: "transfer", text: entryAmountText(String(total)), note: business ? `เข้า ${business.name}` : "เงินทุนเริ่มต้น", label: `เงินทุนรวม ${total} บาท` }),
+        return h(Sheet, { title, full: true, onClose, header: h(TxHead, { flat: true, bare: true, kind: "transfer", title, sum: fmtBaht(total), onBack: onClose }) }, h("div", { className: "et-pg d1", ...padGuard(!!edit, stop) },
+            h(TxHero, { flat: true, head: title, kind: "transfer", text: entryAmountText(String(total)), note: business ? `เข้า ${business.name}` : "เงินทุนเริ่มต้น", label: `เงินทุนรวม ${total} บาท` }),
             h("div", { className: "en-body et-body" }, !business && h(BusinessFields, { f, setF, onEdit: () => setError("") }),
                 targets.length === 0 ? h(EmptyCard, { icon: "bank", title: "ยังไม่มีบัญชีธนาคาร", hint: "เพิ่มในหน้า “บัญชี” ก่อน" }) : h("section", { className: "et-cd", "data-lift": "from" }, h("div", { className: "et-lh" }, h("b", null, business ? "แบ่งจากบัญชีไหน" : "เงินทุนอยู่บัญชีไหน"), !business && h("span", null, "ไม่ใส่ก็ได้")),
                     targets.map(target => { const on = edit === target.key; return h(React.Fragment, { key: target.key }, h("div", { className: "et-r" }, accLogo(target.cloud || target.root, accounts), h("div", { className: "et-nm" }, h("b", null, nameOf(target)), h("span", { className: "et-sb" }, h("span", null, target.cloud ? `มี ${moneyIn(balance(target.cloud))}` : `${own.length ? "Cloud ใหม่ · " : ""}แบ่งได้ ${moneyIn(Math.max(0, balance(target.root)))}`))), h(TxAmount, { value: amounts[target.key], on, text: on ? text : null, label: `เงินทุนจาก ${nameOf(target)}`, onTap: () => on ? stop() : open(target.key) })),
@@ -13841,7 +14060,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 h("p", { className: "en-note" }, "แบ่งจากเงินที่มีอยู่แล้ว ยอดธนาคารไม่เปลี่ยน"),
                 !business && archived.length > 0 && h("section", { className: "et-cd" }, h("div", { className: "et-lh" }, h("b", null, "ธุรกิจที่เก็บไว้")), archived.map(b => h("div", { key: b.id, className: "et-r" }, h("span", { className: "et-tl" }, h(AppIcon, { name: b.icon })), h("div", { className: "et-nm" }, h("b", null, b.name)), h("button", { type: "button", className: "et-ab np", onClick: () => onRestore(b.id) }, "กู้คืน")))),
                 error && h("p", { role: "alert", className: "en-err" }, error), liftEnd)),
-            h("div", { "data-sheet-actions": true, "data-k": "transfer", className: "txn-footer" }, edit ? h(EntryKeypad, { onKey: press, onDone: stop, label: `แบ่งจาก ${nameOf(targets.find(target => target.key === edit))}`, text: text !== null && /[+\-×÷]/.test(text) ? text : "" }) : h(React.Fragment, null, total > 0 && h(SumBar, { rows: [["แบ่งจาก", `${targets.filter(target => Number(amounts[target.key]) > 0).length + linked.length} บัญชี`], [`เข้า ${business?.name || f.name.trim() || "ธุรกิจนี้"}`, fmtBaht(total)]] }), h("div", { className: "txn-footer-actions one" }, h(SaveKey, { need: !business ? !f.name.trim() && "ชื่อธุรกิจ" : !linked.length && !targets.some(target => used(target.key)) && "ยอดอย่างน้อย 1 บัญชี", onFix: fixMissing, onClick: submit }, business ? total ? `เพิ่ม ${fmtBaht(total)}` : "เพิ่มเงินทุน" : "สร้างธุรกิจ")))));
+            h("div", { "data-sheet-actions": true, "data-k": "transfer", className: "txn-footer d1" }, edit ? h(EntryKeypad, { onKey: press, onDone: stop, label: `แบ่งจาก ${nameOf(targets.find(target => target.key === edit))}`, text: text !== null && /[+\-×÷]/.test(text) ? text : "" }) : h(React.Fragment, null, total > 0 && h(SumBar, { rows: [["แบ่งจาก", `${targets.filter(target => Number(amounts[target.key]) > 0).length + linked.length} บัญชี`], [`เข้า ${business?.name || f.name.trim() || "ธุรกิจนี้"}`, fmtBaht(total)]] }), h("div", { className: "txn-footer-actions one" }, h(SaveKey, { need: !business ? !f.name.trim() && "ชื่อธุรกิจ" : !linked.length && !targets.some(target => used(target.key)) && "ยอดอย่างน้อย 1 บัญชี", onFix: fixMissing, onClick: submit }, business ? total ? `เพิ่ม ${fmtBaht(total)}` : "เพิ่มเงินทุน" : "สร้างธุรกิจ")))));
     }
     function BusinessPage(props) {
         const h = React.createElement;
@@ -13973,7 +14192,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const go = carry => setRound(current => ({ n: current.n + 1, carry }));
         const items = round.n === 0 ? [] : [...transactions.filter(row => !start.current.t.has(row.id) && !row.investmentFeeFor && String(row.createdAt || "") >= start.current.at).map(raw => ({ type: "txn", raw })), ...payments.filter(row => !start.current.p.has(row.id)).map(raw => ({ type: "payment", raw }))].sort((a, b) => String(a.raw.createdAt || "").localeCompare(String(b.raw.createdAt || "")));
         return h(React.Fragment, null,
-            h(TxnModal, { ...modal, onForwardCost: addTxn, key: "new" + round.n, carry: round.carry, initialKind: round.carry?.kind || modal.initialKind, initialIncomeSourceId: round.n ? "" : modal.initialIncomeSourceId, onNext: go,
+            h(TxnModal, { ...modal, onForwardCost: addTxn, key: "new" + round.n, carry: round.carry, initialKind: round.carry?.kind || modal.initialKind, draftFrom: modal.initialKind, initialIncomeSourceId: round.n ? "" : modal.initialIncomeSourceId, onNext: go,
                 batch: { items, onEdit: setEdit, onDelete: row => row.type === "payment" ? modal.onDeleteIncomeSourcePayment?.(row.id) : delTxn(row.id) },
                 onSave: (list, carry) => { if (!list.map(row => addTxn(row)).every(result => result !== false)) return false; if (carry) go(carry); else modal.onClose(); return true; } }),
             edit && h(TxnModal, { ...modal, key: "edit" + edit.id, initial: edit, initialIncomeSourceId: "", onClose: () => setEdit(null), onSave: list => { const saved = applyEditedTransactionList(edit.id, list, updateTxn, addTxn); if (saved) setEdit(null); return saved; } }));
@@ -14014,7 +14233,7 @@ function TxnModal({
       bookings = [],
       onSavePaidStudioBookingIncome = null,
       onSaveManualIncome = null,
-      initialKind = "out",
+      initialKind = "out", draftFrom = initialKind,
       carry = null, batch = null, onNext = null,
     }) {
       const [expensePocket,setExpensePocket]=useState(initial?.businessId && initial.businessId!=="studio" ? Number(initial.businessAmount)<Number(initial.amount)-.009?"mixed":"studio" : initial?.pocketSplit ? Number(initial.pocketSplit.studio)===0?"personal":Number(initial.pocketSplit.personal)===0?"studio":"mixed" : initial?.studioExpense||studioMode?"studio":"personal");
@@ -14569,6 +14788,10 @@ const pocketValid = !pocketError;
       };
       const [savedDraft, setSavedDraft] = useState(readDraft);
       const [draftMessage, setDraftMessage] = useState("");
+      /* ออกจากหน้าโดยยังไม่บันทึก เก็บที่กรอกไว้ให้เอง เปิดจากปุ่มเดิมแล้วกลับมาครบ เฉพาะรายการใหม่ แยกตามปุ่มที่เปิด */
+      const autoKey = draftContext === "new" ? `${draftKey}:auto:${draftFrom}|${initialAccountId}|${initialBusinessId}` : "";
+      const autoDone = React.useRef(false), keepAuto = React.useRef(null), [autoOn, setAutoOn] = useState(false);
+      const clearAuto = () => { autoDone.current = true; try { if (autoKey) localStorage.removeItem(autoKey); } catch {} };
       const clearDraft = () => { try { localStorage.removeItem(draftKey); setSavedDraft(null); return true; } catch { return false; } };
       const keepUsedCategories = () => {
         if (studioMode || isTransfer) return;
@@ -14578,23 +14801,27 @@ const pocketValid = !pocketError;
         if (missing.length) setTxnCategories(current => ({ ...current, [key]: [...new Set([...(current[key] || []), ...missing])] }));
       };
       const carryOn = () => ({ kind: f.kind, date: f.date, accountId: f.accountId, fromAccountId: f.fromAccountId, toAccountId: f.toAccountId });
-      const onSave = rows => { const result = saveTransactions(rows, nextRef.current ? carryOn() : null); if (result !== false) { keepUsedCategories(); clearDraft(); } return result; };
-      const closeAfterSave = extra => { keepUsedCategories(); clearDraft(); if (nextRef.current && onNext) onNext({ ...carryOn(), ...extra }); else onClose(); };
+      const onSave = rows => { const result = saveTransactions(rows, nextRef.current ? carryOn() : null); if (result !== false) { keepUsedCategories(); clearDraft(); clearAuto(); } return result; };
+      const closeAfterSave = extra => { keepUsedCategories(); clearDraft(); clearAuto(); if (nextRef.current && onNext) onNext({ ...carryOn(), ...extra }); else onClose(); };
+      const draftValue = () => ({version:1, savedAt:new Date().toISOString(), day: TK, interestSet: interestTouched.current, f, linkedIncomeSourceId, linkedPaymentType, linkedAllocations, splitAccounts,
+          studioBookingForm, expensePocket, studioPart, ownerBusiness, incomeOwner, transferPocket, transferOnward, onwardAccountId, onwardNote, advancedOpen, fundingDraft, cloudOn, pocketTouched});
       const saveDraft = () => {
-        const value = {version:1, savedAt:new Date().toISOString(), f, linkedIncomeSourceId, linkedPaymentType, linkedAllocations, splitAccounts,
-          studioBookingForm, expensePocket, studioPart, ownerBusiness, incomeOwner, transferPocket, transferOnward, onwardAccountId, onwardNote, advancedOpen, fundingDraft, cloudOn, pocketTouched};
+        const value = draftValue();
         try { localStorage.setItem(draftKey, JSON.stringify(value)); setSavedDraft(value); setDraftMessage("เซฟดราฟแล้ว · ยังไม่ลงบัญชี"); }
         catch { setDraftMessage("เซฟดราฟไม่สำเร็จ พื้นที่จัดเก็บอาจเต็ม"); }
       };
       const restoreDraft = () => {
-        const value = readDraft();
+        const value = readDraft(); setAutoOn(false);
         if (!value) { setDraftMessage("ไม่พบดราฟที่บันทึกไว้"); return; }
         if (value.linkedIncomeSourceId && !incomeSources.some(source => source.id === value.linkedIncomeSourceId)) { setDraftMessage("งานที่ดราฟนี้เชื่อมไว้ถูกลบแล้ว กรุณาตรวจรายการเดิม"); return; }
+        applyDraft(value); setDraftMessage("ดึงดราฟแล้ว · ตรวจข้อมูลก่อนบันทึก");
+      };
+      const applyDraft = value => {
         setF({ share: newShare("all"), mix: false, owedShareId: "", whtShare: "me", ...value.f, ...(value.linkedAllocations?.some(row => row.role === "pass_through") ? { sharedIncome: true } : {}) }); setLinkedIncomeSourceId(value.linkedIncomeSourceId || ""); setLinkedPaymentType(value.linkedPaymentType || "full");
         setLinkedAllocations(nestOthers(value.linkedAllocations)); setSplitAccounts(!!value.splitAccounts);
         setStudioBookingForm(value.studioBookingForm); setExpensePocket(value.expensePocket); setStudioPart(value.studioPart); setOwnerBusiness(value.ownerBusiness || "studio"); setIncomeOwner(value.incomeOwner || ""); setFundingDraft(value.fundingDraft||[]); setCloudOn(value.cloudOn ?? (value.fundingDraft||[]).length>0); setPocketTouched(!!value.pocketTouched);
         setTransferPocket(value.transferPocket); setTransferOnward(!!value.transferOnward); setOnwardAccountId(value.onwardAccountId); setOnwardNote(value.onwardNote || "");
-        setAdvancedOpen(!!value.advancedOpen); setReceiptError(""); setDupConfirm(false); setDraftMessage("ดึงดราฟแล้ว · ตรวจข้อมูลก่อนบันทึก");
+        setAdvancedOpen(!!value.advancedOpen); setReceiptError(""); setDupConfirm(false);
       };
       const [forwardOpen, setForwardOpen] = useState(false);
       /* มียอดอยู่แล้ว (แก้ไข ทำซ้ำ รับเงินจากงาน) เริ่มแบบแป้นปิด จะได้เห็นปุ่มบันทึกเลย */
@@ -14622,6 +14849,31 @@ const pocketValid = !pocketError;
         const cash = account => account?.accountType === "cash";
         setF(current => ({ ...current, transferPurpose: crossCurrency ? "exchange" : cash(fromAcc) && toAcc && !cash(toAcc) ? "deposit" : "general", investmentFlow: investmentGuess }));
       }, [f.kind, transferPair]);
+      const typedAny = () => Number(f.amount) > 0 || Number(f.jobTotal) > 0 || Number(studioBookingForm.tipAmount) > 0 || f.sharedExpense || linkedAllocations.length > 1 || (f.recipientSplits || []).length > 0 || [f.title, f.note, f.transferNote, f.payer, f.owedBy, studioBookingForm.bandName, ...(f.splits || []).flatMap(row => [row.title, row.category])].some(text => String(text || "").trim());
+      keepAuto.current = () => {
+        if (!autoKey || autoDone.current) return;
+        try { const value = draftValue(), plain = draft => JSON.stringify({ ...draft, savedAt: "" }); if (!typedAny() || savedDraft && plain(savedDraft) === plain(value)) localStorage.removeItem(autoKey); else localStorage.setItem(autoKey, JSON.stringify(value)); } catch {}
+      };
+      useEffect(() => {
+        const keep = () => keepAuto.current(), hidden = () => { if (document.hidden) keep(); };
+        window.addEventListener("pagehide", keep); document.addEventListener("visibilitychange", hidden);
+        return () => { window.removeEventListener("pagehide", keep); document.removeEventListener("visibilitychange", hidden); keep(); };
+      }, []);
+      useEffect(() => {
+        if (!autoKey || carry) return;
+        let value = null; try { value = JSON.parse(localStorage.getItem(autoKey) || "null"); } catch {}
+        if (value?.version !== 1 || !value.f || !Array.isArray(value.linkedAllocations)) return;
+        /* งานหรือยอดยืมที่ผูกไว้ปิดไปแล้ว ไม่ต้องดึงกลับ */
+        const job = value.linkedIncomeSourceId && incomeSources.find(source => source.id === value.linkedIncomeSourceId), link = value.f.linkedExpenseId && transactions.find(t => t.id === value.f.linkedExpenseId);
+        if (value.linkedIncomeSourceId && !(job && incomeSourceRemainingAmount(job, payments) > 0)) return;
+        if (value.f.linkedExpenseId && !(link && (value.f.moneyType === "repay" ? round2(Number(link.amount) - borrowRepaid(link.id, transactions)) > 0 : value.f.moneyType !== "reimbursement" || owedOpen(link, transactions) > 0))) return;
+        const live = id => accounts.some(a => a.id === id && !a.archived), next = { ...value.f }, fresh = date => date === value.day ? TK : date;
+        ["accountId", "fromAccountId", "toAccountId"].forEach(key => { if (!live(next[key])) next[key] = f[key]; });
+        next.date = fresh(next.date); interestTouched.current = !!value.interestSet; lastPair.current = `${next.fromAccountId}|${next.toAccountId}`;
+        applyDraft({ ...value, f: next, fundingDraft: (value.fundingDraft || []).filter(row => live(row.accountId)), studioBookingForm: { ...value.studioBookingForm, bookingDate: fresh(value.studioBookingForm?.bookingDate) } });
+        setPadOpen(false); setAutoOn(true);
+      }, []);
+      const dropAuto = () => { clearAuto(); setAutoOn(false); onNext?.({ kind: initialKind }); };
 
       const canForward = !initial && !paymentEditMode && onForwardTransaction && onUpdateIncomeSourcePayment;
       const pastJobs = useMemo(() => pastShares(transactions, payments, incomeSources), [transactions, payments, incomeSources]);
@@ -14897,15 +15149,15 @@ const pocketValid = !pocketError;
         : ENTRY_TYPES[f.kind].filter(([value]) => value !== "advance").flatMap(([value, label]) => [{ key: value, label, icon: typeIcon(value) }, ...(value === "work_income" && jobTab ? [{ key: "job", label: "งานค้าง", icon: "work", badge: openJobs.length, act: () => { closePad(); if (editMode) setJobOpen(true); else setReceiveJobs([]); } }] : [])]);
       const forwarding = forwardOpen && !!canForward && f.kind === "transfer", typeBar = typeRow.length > 1 && h("div", { className: "en-ty", role: "group", "aria-label": "ชนิด", style: { "--c": typeRow.length } }, typeRow.map(({ key, label, icon, badge, act }) => h("button", { key, type: "button", "aria-pressed": f.kind === "transfer" ? forwarding === (key === "fwd") : receiveJobs || jobOpen ? key === "job" : act ? undefined : typeNow === key, "aria-label": badge ? `${label} ${badge} รายการ` : label, onClick: act || (() => { setReceiveJobs(null); setJobOpen(false); if (typeNow !== key) chooseType(f.kind, key); if (["reimbursement", "repay"].includes(key)) closePad(); else openPad(); }) }, h("span", { className: "ic" }, h(WhiteIcon, { name: icon }), badge > 0 && h("i", { className: "ow-bd", "aria-hidden": true }, badge > 99 ? "99+" : badge)), label)));
       const pageTitle = heading || "ธุรกรรม", pickAccount = accountId => setF(current => ({ ...current, accountId })), pickDate = date => setF(current => ({ ...current, date }));
-      if (receiveJobs && !openJobs.length) return h(Sheet, { key: "jobs", full: true, onClose, title: "งานค้าง", header: h(TxHead, { kind: "in", title: pageTitle, sum: "฿0", onBack: onClose }) }, h("div", { className: "et-pg" }, h(TxHero, { kind: "in", tabs, types: typeBar }), h("div", { className: "en-body et-body" },
+      if (receiveJobs && !openJobs.length) return h(Sheet, { key: "jobs", full: true, onClose, title: "งานค้าง", header: h(TxHead, { flat: true, kind: "in", title: pageTitle, sum: "฿0", onBack: onClose }) }, h("div", { className: "et-pg d1" }, h(TxHero, { flat: true, kind: "in", tabs, types: typeBar }), h("div", { className: "en-body et-body" },
           h("div", { className: "en-chs et-two" }, h(AccountDrop, { chip: true, transactions, payments, accounts, value: f.accountId, label: "เข้าบัญชี", onChange: pickAccount }), h(EntryDate, { chip: true, value: f.date, label: "วันที่", onChange: pickDate })),
           h(EmptyCard, { icon: "work", title: "ไม่มีงานค้างรับ", hint: "งานที่ยังไม่ได้เงินจะขึ้นที่นี่" }))),
-        h("div", { "data-sheet-actions": true, "data-k": "in", className: "txn-footer" }, h("div", { className: "txn-footer-actions one" + (onNext ? " two" : "") }, onNext && h(SaveKey, { next: true, need: "เลือกงานที่รับเงินมา" }, "บันทึก + จดต่อ"), h(SaveKey, { need: "เลือกงานที่รับเงินมา" }, "รับเงิน"))));
+        h("div", { "data-sheet-actions": true, "data-k": "in", className: "txn-footer d1" }, h("div", { className: "txn-footer-actions one" + (onNext ? " two" : "") }, onNext && h(SaveKey, { next: true, need: "เลือกงานที่รับเงินมา" }, "บันทึก + จดต่อ"), h(SaveKey, { need: "เลือกงานที่รับเงินมา" }, "รับเงิน"))));
       if (receiveJobs) return h(OwedReceive, { txnCategories, past: pastJobs, key: "jobs", pageTitle, tabs, types: typeBar, items: [], choices: openJobs, accounts, transactions, payments, startAccountId: accountCurrency(mainAccount) === "THB" ? f.accountId : "", startDate: f.date, canNext: !!onNext, onClose, 
         onSubmit: (rows, meta, next) => { if (!saveOwedRows(rows, meta, { addTxn: onForwardCost, addIncomeSourcePayment: onSaveIncomeSourcePayment })) return false; nextRef.current = !!next; closeAfterSave({ date: meta.date, accountId: meta.accountId }); return true; } });
-      if (jobOpen) return h(Sheet, { key: "form", full: true, onClose, title: heading, header: h(TxHead, { kind: "in", title: pageTitle, sum: fmtBaht(Number(f.amount) || 0), onBack: onClose }) }, h("div", { className: "et-pg" }, h(TxHero, { kind: "in", tabs, types: typeBar, text: entryAmountText(String(f.amount || "0")) }), h("div", { className: "en-body et-body" },
+      if (jobOpen) return h(Sheet, { key: "form", full: true, onClose, title: heading, header: h(TxHead, { flat: true, kind: "in", title: pageTitle, sum: fmtBaht(Number(f.amount) || 0), onBack: onClose }) }, h("div", { className: "et-pg d1" }, h(TxHero, { flat: true, kind: "in", tabs, types: typeBar, text: entryAmountText(String(f.amount || "0")) }), h("div", { className: "en-body et-body" },
           h(EntryLinkList, { label: "รับเงินจากงานไหน", hint: "", groups: [{ name: "งานค้าง", rows: openJobs.map(job => ({ id: job.key, date: job.date || TK, icon: job.icon, title: job.title, hint: job.who || job.raw.category || "งานค้างรับ", amount: job.left })) }], value: "", tone: "in", onPick: row => { setJobOpen(false); selectLinkedIncomeSource(row.id.slice(1), true); }, none: { icon: "work", title: "ไม่มีงานค้างรับ", hint: "งานที่ยังไม่ได้เงินจะขึ้นที่นี่" } }))),
-        h("div", { "data-sheet-actions": true, "data-k": "in", className: "txn-footer" }, h("div", { className: "txn-footer-actions one" }, h("button", { type: "button", className: "form-save", onClick: () => setJobOpen(false) }, "ไม่ผูกกับงาน"))));
+        h("div", { "data-sheet-actions": true, "data-k": "in", className: "txn-footer d1" }, h("div", { className: "txn-footer-actions one" }, h("button", { type: "button", className: "form-save", onClick: () => setJobOpen(false) }, "ไม่ผูกกับงาน"))));
       if (forwarding) return h(ForwardExpense, { txnCategories, done: doneShareJobs(payments, transactions, incomeSources), addTransaction: onForwardCost, rows: forwardRows, accounts, transactions, payments, date: f.date, startAccountId: f.fromAccountId, pageTitle, tabs, types: typeBar, onClose, onNext: onNext ? date => onNext({ ...carryOn(), date }) : null, updatePayment: onUpdateIncomeSourcePayment, updateTransaction: onForwardTransaction });
       const canShare = showTypes && plain && f.kind === "out" && !multiOut && !LOAN_OUT_TYPES.includes(f.moneyType);
       const saveShare = share => { setShareOpen(false); setF(current => ({ ...current, sharedExpense: shareActive(share), share: shareActive(share) ? share : newShare("all") })); };
@@ -14922,6 +15174,7 @@ const pocketValid = !pocketError;
         return f.moneyType === "borrow" ? [["ต้องคืนเขา", fmtBaht(amount), "o"], into] : f.moneyType !== "work_income" || foreignIncome ? [["เข้าบัญชี", foreignIncome ? moneyIn(amount, incomeCurrency) : fmtBaht(whtNet), "i"], into]
           : [["รายได้ของฉัน", fmtBaht(ownIncome), ownIncome < 0 ? "x" : "i"], othersSend > 0 && ["จ่ายให้คนอื่น", fmtBaht(othersSend), "o"], costSum > 0 && ["รายจ่ายงาน", fmtBaht(costSum), "o"], instalOn && jobTotal > whtGross && ["รอรับอีก", fmtBaht(round2(jobTotal - whtGross)), "i"], into];
       })();
+      const toggleMulti = () => { const next = !multi; setMulti(next); if (next) openPad("", false, true); else closePad(); };
       const pickMore = act => { act(); setMoreOpen(false); };
       const canNext = !!onNext && !editMode && !paymentEditMode && (!duplicateMode || additionalReceiptMode), allDone = !!batch && batch.items.length > 0 && !(Number(f.amount) > 0) && !linkedIncomeSource && !f.title.trim();
       /* แถวที่มีช่องยอดกรอกด้วยแป้น */
@@ -14941,14 +15194,15 @@ const pocketValid = !pocketError;
       const padAt = slot ? slots[slot] : null, rowPad = !slot && multi && !onTotal, padText = slot ? slotText !== null && /[+\-×÷]/.test(slotText) ? slotText : "" : rowPad && rowMode === "p" ? "" : calcText;
       const padLabel = padAt ? padAt.label : rowPad ? `ยอดของ ${activeRow?.title?.trim() || activeRow?.category || "รายการที่ " + (entryRows.indexOf(activeRow) + 1)}` : isTransfer ? crossCurrency ? "ยอดแลกออก" : "ยอดที่โอน" : f.kind === "in" ? whtOn && f.whtBase === "gross" ? "ยอดก่อนหักภาษี" : "เงินที่เข้าบัญชี" : loanOut ? "ยอดที่ให้ยืม" : f.moneyType === "repay" ? "ยอดที่คืน" : "ยอดที่จ่าย";
       const padModes = padAt ? padAt.modes : rowPad && lockValue > 0 && entryRows.length > 1 ? [["b", "บาท"], ["p", "%"], ["r", "ที่เหลือ"]] : null;
-      return h(Sheet, { key: "form", full: true, onClose, title: pageTitle, header: h(TxHead, { kind: f.kind, title: pageTitle, sum: mark + heroText, onBack: onClose, onMore: () => { closePad(); setMoreOpen(true); }, moreOpen, moreOn: cloudOn || fromCompany || !isTransfer && plain && !!String(f.note || "").trim() }) },
-        h("div", { className: "et-pg", ...padGuard(padOpen, closePad) },
-        h(TxHero, { kind: f.kind, tabs, types: typeBar, mark, text: heroText, on: onMain, label: `จำนวนเงิน ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: tapTotal }),
+      return h(Sheet, { key: "form", full: true, onClose, title: pageTitle, header: h(TxHead, { flat: true, kind: f.kind, title: pageTitle, sum: mark + heroText, onBack: onClose }) },
+        h("div", { className: "et-pg d1", ...padGuard(padOpen, closePad) },
+        h(TxHero, { flat: true, kind: f.kind, tabs, types: typeBar, mark, text: heroText, on: onMain, label: `จำนวนเงิน ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: tapTotal }),
         h("div", { className: "en-body et-body" },
         batch && batch.items.length > 0 && h(EntryBatch, { ...batch, accounts, transactions, payments, incomeSources, txnCategories, accountId: isTransfer ? f.fromAccountId : f.accountId }),
         h("section", { className: "et-nc" },
-          h("div", { className: "en-fld" }, isTransfer ? h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.transferNote || "", onChange: transferNote => setF(current => ({ ...current, transferNote })) }) : plain ? titlePicker("input") : h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.note || "", onChange: note => setF(current => ({ ...current, note })) })),
-          whoRow),
+          h("div", { className: "d1-nr" }, h("div", { className: "en-fld" }, isTransfer ? h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.transferNote || "", onChange: transferNote => setF(current => ({ ...current, transferNote })) }) : plain ? titlePicker("input") : h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "บันทึกช่วยจำ (ไม่ใส่ก็ได้)", value: f.note || "", onChange: note => setF(current => ({ ...current, note })) })),
+            canMulti && h(RowSwitch, { on: multi, title: "รายการย่อย", label: "แยกรายการย่อย", onChange: toggleMulti })),
+          (whoRow || othersAllowed) && h("div", { className: "d1-wr" }, whoRow, othersAllowed && h(RowSwitch, { on: othersOn, title: "แบ่งให้คนอื่น", label: "แบ่งส่วนให้คนอื่น", onChange: on => { toggleOthers(on); if (on && !multi) lift("others", false); } }))),
         isTransfer && z_transfer,
         h("div", { className: "en-chs et-two" },
           !isTransfer && (!(splitAccounts && f.kind === "in" && !studioMode) || !!linkedIncomeSource) && h(AccountDrop, { chip: true, transactions, payments, accounts, value: f.accountId, label: f.kind === "in" ? "เข้าบัญชี" : "จ่ายจากบัญชี",
@@ -14966,6 +15220,12 @@ const pocketValid = !pocketError;
           h("div", { className: "et-ls" }, row("interest", null, h("b", null, "ดอกเบี้ยในยอดนี้"), h("span", { className: "et-sb" }, "นับเป็นรายจ่ายเฉพาะส่วนนี้"), slotAmount("interest", { tone: "out" })))),
         z_foreign, z_route,
         showCategory && h(CategoryCard, { key: catKind + (typeNow === "personal"), kind: catKind, uncounted: f.kind === "in" && typeNow === "personal", value: f.kind === "in" && f.category ? normalizeIncomeCategory(f.category) : f.category, txnCategories, transactions, onPick: name => pickCategory(name), onSave: saveCategory, onDelete: removeCategory, onBusy: closePad }),
+        canMulti && multi && h(SplitCard, { bare: true, tip: multiIn && othersOn && "แตะใต้ชื่อแต่ละรายการ เพื่อใส่ส่วนของคนอื่น",
+          typing: rowPad && padOpen, text: rowMode === "p" ? slotText : fresh.current && !calcText ? null : calcText || String(activeRow?.amount || ""), lock: lockValue, gap: rowsGap, auto: autoRows, rows: entryRows, kind: catKind, current: activeRow?.id, sharing: multiOut, others: multiIn && othersOn ? whtOn ? "tax" : true : false, owners: knownOwners, grossOf, txnCategories, transactions, people: knownPeople, history: multiOut ? splitHistory : null,
+          onCurrent: (id, pad) => { const same = id === activeRow?.id && rowPad && padOpen; if (id !== activeRow?.id || !rowId) setRowId(id); if (!pad) return; if (same) return closePad(); openPad("", false, true); },
+          onPatch: (id, patch) => writeRows(rows => rows.map(row => row.id === id ? { ...row, ...patch } : row)),
+          onAdd: () => { const share = multiOut && sameShares(f.splits) ? copyShare(f.splits[0]?.share) : null, row = multiOut ? { id: uid(), title: "", category: "", amount: "", share } : { id: uid(), role: "principal", category: "", stage: "full", amount: "", title: "", recipientName: "", settled: false, settledDate: f.date || TK, settledAccountId: null }; writeRows(rows => [...rows, row], autoRows.length ? autoRows : [row.id]); setRowId(row.id); openPad("", false, true); },
+          onRemove: id => { writeRows(rows => rows.filter(row => row.id !== id)); closePad(); if (id === activeRow?.id) setRowId(""); } }),
         f.kind === "in" && f.moneyType === "work_income" && directIncome && h("p", { className: "en-note" }, `นับเป็นรายรับของ ${businessName(directIncome)}`),
         f.kind === "in" && f.moneyType === "work_income" && plain && !directIncome && owners.length > 0 && !!incomeOwner && h("section", { className: "en-card fl" }, h(PickRow, { label: "เป็นรายรับของ", value: incomeOwner, options: [{ id: "", label: "ส่วนตัว" }, ...owners.map(b => ({ id: b.id, label: b.name, icon: b.icon }))], onChange: setIncomeOwner })),
         f.kind === "out" && !isTransfer && directBusiness && h("p", { className: "en-note" }, `นับเป็นรายจ่ายของ ${businessName(directBusiness)} ทั้งยอด`),
@@ -14982,42 +15242,39 @@ const pocketValid = !pocketError;
           after: othersOn && h(TxStat, { rows: [["ส่งให้คนอื่น", fmtBaht(othersSend), "o"], ["เหลือในบัญชีเรา", fmtBaht(round2(whtNet - othersSend)), "i"], ["รายได้ของฉัน", fmtBaht(ownIncome), "i"]] }) },
           h("div", { className: "et-in" }, h("span", { className: "en-lab" }, "ตัวเลขที่กรอกคือ"), h(EntryChoice, { label: "ตัวเลขที่กรอกคือ", value: f.whtBase, options: [["net", "เงินเข้าบัญชีจริง"], ["gross", "ยอดก่อนหัก"]], onChange: whtBase => setF(current => ({ ...current, whtBase })) }),
             othersOn && h(React.Fragment, null, h("span", { className: "en-lab" }, "ภาษีที่ถูกหัก ใครรับ"), h(EntryChoice, { label: "ภาษีที่ถูกหัก ใครรับ", value: f.whtShare || "me", options: [["me", "ฉันรับไว้เอง"], ["avg", "เฉลี่ยทั้งวง"]], onChange: whtShare => setF(current => ({ ...current, whtShare })) }), h("p", { className: "en-note" }, `${f.whtShare === "avg" ? "หักจากส่วนของทุกคนตาม %" : "คนอื่นได้เต็มตามที่ตกลง"} · ใบ 50 ทวิ ออกเป็นชื่อเราทั้งก้อน`)))),
-        othersAllowed && h(OthersCard, { on: othersOn, list: multi ? null : singleOthers, own: round2(shareBase - othersTotal(singleOthers)), stat: instalOn, people: () => people(knownOwners), past: pastJobs, cats: shareCats(txnCategories, transactions), hint: multi && othersOn ? "แตะใต้ชื่อแต่ละรายการ เพื่อใส่ส่วนของคนอื่น" : "", amount: person => slotAmount("other:" + person.id, { tone: "out" }), onChange: setSingleOthers, onAdded: id => openPad("other:" + id), onToggle: on => { toggleOthers(on); if (on && !multi) lift("others", false); } }),
+        othersAllowed && h(OthersCard, { on: othersOn, list: multi ? null : singleOthers, own: round2(shareBase - othersTotal(singleOthers)), stat: instalOn, people: () => people(knownOwners), past: pastJobs, cats: shareCats(txnCategories, transactions), bare: true, amount: person => slotAmount("other:" + person.id, { tone: "out" }), onChange: setSingleOthers, onAdded: id => openPad("other:" + id) }),
         instalCan && (othersOn || instalOn) && h(InstalCard, { on: instalOn, now: whtGross, total: jobTotal, amount: slotAmount("job", { tone: "in" }), onToggle: on => { setF(current => ({ ...current, instal: on })); if (on) openPad("job"); else closePad(); } }),
-        canMulti && h(SplitCard, { on: multi, onToggle: () => { const next = !multi; setMulti(next); if (next) openPad("", false, true); else closePad(); }, hint: f.kind === "in" ? "เช่น ค่าตัว + Tips" : "บิลเดียวหลายหมวด",
-          typing: rowPad && padOpen, text: rowMode === "p" ? slotText : fresh.current && !calcText ? null : calcText || String(activeRow?.amount || ""), lock: lockValue, gap: rowsGap, auto: autoRows, rows: entryRows, kind: catKind, current: activeRow?.id, sharing: multiOut, others: multiIn && othersOn ? whtOn ? "tax" : true : false, owners: knownOwners, grossOf, txnCategories, transactions, people: knownPeople, history: multiOut ? splitHistory : null,
-          onCurrent: (id, pad) => { const same = id === activeRow?.id && rowPad && padOpen; if (id !== activeRow?.id || !rowId) setRowId(id); if (!pad) return; if (same) return closePad(); openPad("", false, true); },
-          onPatch: (id, patch) => writeRows(rows => rows.map(row => row.id === id ? { ...row, ...patch } : row)),
-          onAdd: () => { const share = multiOut && sameShares(f.splits) ? copyShare(f.splits[0]?.share) : null, row = multiOut ? { id: uid(), title: "", category: "", amount: "", share } : { id: uid(), role: "principal", category: "", stage: "full", amount: "", title: "", recipientName: "", settled: false, settledDate: f.date || TK, settledAccountId: null }; writeRows(rows => [...rows, row], autoRows.length ? autoRows : [row.id]); setRowId(row.id); openPad("", false, true); },
-          onRemove: id => { writeRows(rows => rows.filter(row => row.id !== id)); closePad(); if (id === activeRow?.id) setRowId(""); } }),
         nowLoans && h(LoanNow, { ...nowLoans, value: loanWho, tone: f.kind === "out" ? "in" : "out", onPick: who => setF(current => f.kind === "out" ? { ...current, owedBy: who } : { ...current, payer: who }) }),
         plain && z_hint,
         typeNote && !loanRows && h("p", { className: "en-note" }, typeNote),
         z_draft,
+        h("div", { className: "d1-more", "data-lift": "more" },
+          h("button", { type: "button", className: "d1-mb", "aria-expanded": moreOpen, onClick: () => { setMoreOpen(!moreOpen); if (!moreOpen) lift("more", false); } }, (fromCompany || !isTransfer && plain && !!String(f.note || "").trim()) && h("i", { className: "dt", "aria-hidden": true }), "ตัวเลือกเพิ่ม", h("i", { className: "en-dn" + (moreOpen ? " up" : ""), "aria-hidden": true })),
+          moreOpen && h("section", { className: "et-cd en-ml2" },
+          outChoices && !cloudOn && h(EntrySwitch, { on: cloudOn, title: "แบ่งจ่ายกับ Cloud", hint: "เช่น ค่าไฟบิลเดียว แต่เป็นของร้านส่วนหนึ่ง", onChange: on => pickMore(() => { setCloudOn(on); setPocketTouched(true); if (on) openPad("cloud:" + cloudChoices[0].id); }) }),
+          whtEligible && h(EntrySwitch, { on: fromCompany, title: "รับเงินจากบริษัท / นิติบุคคล", hint: "ใส่ภาษีหัก ณ ที่จ่ายได้", onChange: on => pickMore(() => { setF(current => ({ ...current, payerType: on ? "company" : "", ...(on ? { wht: true } : {}) })); if (on) lift("tax", false); }) }),
+          !isTransfer && plain && h("div", { className: "en-memo" }, h("label", { className: "en-line" }, h("span", null, "บันทึกช่วยจำ"), h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "เช่น กินกับวงหลังเล่นเสร็จ", value: f.note || "", onChange: note => setF(current => ({ ...current, note })) }))),
+          studioBookingLinkActive && h("div", { className: "en-memo" }, h("label", { className: "en-line" }, h("span", null, "ใครโอนมา"), h(EntryText, { "data-sg": "people", autoComplete: "off", "aria-label": "ใครโอนมา", placeholder: "ไม่ใส่ = ชื่อวง / ลูกค้า", value: f.payer, onChange: payer => setF(current => ({ ...current, payer })) }))),
+          z_transferNote,
+          h("button", { type: "button", className: "en-link", onClick: () => pickMore(saveDraft) }, "เก็บเป็นดราฟไว้ทำต่อ"))),
         liftEnd),
         shareOpen && h(ShareSheet, { title: "บิลนี้ใครออก", share: f.sharedExpense ? f.share : null, total: Number(f.amount) || 0, people: knownPeople, onClose: () => setShareOpen(false), onSave: saveShare }),
         asking && h(PeoplePopup, { key: ask, ...asking, onPick: name => { asking.onPick(name); setAsk(""); }, onClose: () => setAsk("") }),
         whenOpen && h(EventWhen, { past: true, f: { date: studioBookingForm.bookingDate, startTime: studioBookingForm.startTime, endTime: studioBookingForm.endTime }, onPatch: patch => setStudioBookingForm(current => ({ ...current, ...("date" in patch ? { bookingDate: patch.date } : {}), ...(patch.startTime ? { startTime: patch.startTime } : {}), ...(patch.endTime ? { endTime: patch.endTime } : {}) })), onClose: () => setWhenOpen(false) }),
         twin && h(WarnPopup, { title: "มีรายการนี้อยู่แล้ว", rows: [{ tag: `รายการเดิม · ${shortDate(twin.date)}`, title: twin.title, icon: transactionIcon({ dir: twin.kind, raw: twin }), value: fmtBaht(twin.amount) }, { tag: "รายการใหม่", fresh: true, title: f.title.trim(), icon: f.category ? categoryIcon(catKind, f.category, txnCategories) : typeIcon(typeNow), value: fmtBaht(Number(f.amount) || 0) }], back: "กลับไปแก้", go: "บันทึกซ้ำ", onBack: () => setDupConfirm(false), onClose: () => setDupConfirm(false), onGo: () => { dupOk.current = true; setDupConfirm(false); saveNow.current(); dupOk.current = false; } }),
-        favOpen && h(FavPopup, { key: "fav" + f.kind, kind: f.kind, items: favItems, now: { name: isTransfer ? "" : f.title.trim(), category: isTransfer || multi ? "" : f.kind === "in" && f.category ? normalizeIncomeCategory(f.category) : f.category, amount: Number(f.amount) || 0, fromAccountId: f.fromAccountId, toAccountId: f.toAccountId }, accounts, txnCategories, transactions, onPick: favPick, onSave: favSave, onDelete: favDrop, onMove: favMove, onClose: () => setFavOpen(false) }),
-        moreOpen && h(EntryPopup, { title: "ตัวเลือกเพิ่ม", onClose: () => setMoreOpen(false), action: h("button", { type: "button", onClick: () => setMoreOpen(false) }, "เสร็จ") }, h("div", { className: "en-ml2" },
-          outChoices && h(EntrySwitch, { on: cloudOn, title: "แบ่งจ่ายกับ Cloud", hint: "เช่น ค่าไฟบิลเดียว แต่เป็นของร้านส่วนหนึ่ง", onChange: on => pickMore(() => { setCloudOn(on); setPocketTouched(true); if (on) openPad("cloud:" + cloudChoices[0].id); }) }),
-          whtEligible && h(EntrySwitch, { on: fromCompany, title: "รับเงินจากบริษัท / นิติบุคคล", hint: "ใส่ภาษีหัก ณ ที่จ่ายได้", onChange: on => pickMore(() => { setF(current => ({ ...current, payerType: on ? "company" : "", ...(on ? { wht: true } : {}) })); if (on) lift("tax", false); }) }),
-          !isTransfer && plain && h("div", { className: "en-memo" }, h("label", { className: "en-line" }, h("span", null, "บันทึกช่วยจำ"), h(EntryText, { "data-sg": "txnnote", autoComplete: "off", "aria-label": "บันทึกช่วยจำ", placeholder: "เช่น กินกับวงหลังเล่นเสร็จ", value: f.note || "", onChange: note => setF(current => ({ ...current, note })) }))),
-          studioBookingLinkActive && h("div", { className: "en-memo" }, h("label", { className: "en-line" }, h("span", null, "ใครโอนมา"), h(EntryText, { "data-sg": "people", autoComplete: "off", "aria-label": "ใครโอนมา", placeholder: "ไม่ใส่ = ชื่อวง / ลูกค้า", value: f.payer, onChange: payer => setF(current => ({ ...current, payer })) }))),
-          z_transferNote,
-          h("button", { type: "button", className: "en-link", onClick: () => pickMore(saveDraft) }, "เก็บเป็นดราฟไว้ทำต่อ")))),
+        favOpen && h(FavPopup, { key: "fav" + f.kind, kind: f.kind, items: favItems, now: { name: isTransfer ? "" : f.title.trim(), category: isTransfer || multi ? "" : f.kind === "in" && f.category ? normalizeIncomeCategory(f.category) : f.category, amount: Number(f.amount) || 0, fromAccountId: f.fromAccountId, toAccountId: f.toAccountId }, accounts, txnCategories, transactions, onPick: favPick, onSave: favSave, onDelete: favDrop, onMove: favMove, onClose: () => setFavOpen(false) }), null),
 
 React.createElement(
           "div",
           {
-            "data-sheet-actions": true, "data-k": f.kind, className: "txn-footer"
+            "data-sheet-actions": true, "data-k": f.kind, className: "txn-footer d1"
           },
           React.createElement(
             React.Fragment,
             null,
             !padOpen && [receiptError, ...[shareError, othersError, pocketError].filter(text => /เกิน|ไม่พอ|มากกว่า|ระหว่าง/.test(text))].filter(Boolean).map(text => React.createElement("p", { key: text, role: "status", className: "en-err" }, text)),
             !padOpen && draftMessage && React.createElement("p", { role: "status" }, draftMessage),
+            !padOpen && autoOn && !draftMessage && onNext && React.createElement("p", { role: "status" }, "ที่กรอกค้างไว้ ยังไม่ได้บันทึก", React.createElement("button", { type: "button", className: "et-clr", onClick: dropAuto }, "ล้าง")),
             !padOpen && React.createElement(SumBar, { rows: sumRows }),
             padOpen ? React.createElement(EntryKeypad, { onKey: pressKey, onDone: closePad, label: padLabel, text: padText, modes: padModes, mode: padAt ? padAt.mode : rowMode, onMode: mode => padAt ? padAt.setMode(mode) : setRowMode(mode) }) :
             React.createElement("div", {className:"txn-footer-actions one" + (canNext ? " two" : "")},
@@ -15294,7 +15551,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             end.setDate(end.getDate() + 1);
         return [start.getTime(), end.getTime()];
     }
-    function BookingModal({ onClose, onSave, initial = null, bookings = [], events = [], loyaltyCustomer = null, defaultDate = null, carry = null, canNext = false }) {
+    function BookingModal({ onClose, onSave, initial = null, bookings = [], events = [], loyaltyCustomer = null, defaultDate = null, carry = null, canNext = false, tabs, hidden, at }) {
         const loyaltyMode = !!(loyaltyCustomer || initial?.loyaltyFree);
         /* ลูกค้าที่เคยจอง ล่าสุดขึ้นก่อน */
         const regulars = useMemo(() => { const seen = new globalThis.Map(); [...bookings].sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).forEach(booking => { const name = String(booking.bandName || "").trim(); if (!name) return; const row = seen.get(name); if (row) row.count += 1; else seen.set(name, { name, date: booking.date, count: 1 }); }); return [...seen.values()]; }, [bookings]);
@@ -15406,35 +15663,28 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 totalPrice: total,
             }, next === true && { date: base.date, slot: { ...nextSlot(base.startTime, base.endTime), studioService: base.studioService, ratePerHour: base.ratePerHour } });
         };
-        const title = loyaltyMode
-            ? (initial ? "แก้ไขการจองสิทธิ์ฟรี" : "จองสิทธิ์ฟรี 1 ชั่วโมง")
-            : (initial ? "แก้ไขรายการ Studio" : "เพิ่มรายการ Studio");
-        const h = React.createElement, teaching = f.studioService === "teaching", rate = Number(f.ratePerHour) || 0, band = normalizeCustomerName(f.bandName), visits = bookings.filter(booking => booking.id !== initial?.id && !booking.cancelled && personKey(booking.bandName) === personKey(band)).length;
-        const [whenOpen, setWhenOpen] = useState(false), [ask, setAsk] = useState(false), [padOpen, setPadOpen] = useState(false), [rateText, setRateText] = useState(null);
-        const closePad = () => { setPadOpen(false); setRateText(null); }, openPad = () => { document.activeElement?.blur?.(); setRateText(null); setPadOpen(true); }, setRate = ratePerHour => setF(current => ({ ...current, ratePerHour }));
-        const pressKey = key => { const next = entryKeyPress(rateText === null ? /[\d.⌫]/.test(key) ? "" : String(rate || "") : rateText, key); setRateText(next.text); setRate(Number(next.value) || 0); };
-        const patchWhen = patch => "date" in patch ? setF(current => ({ ...current, date: patch.date })) : changeTime(patch);
-        const missing = [!band && (teaching ? "ชื่อนักเรียน" : "ชื่อวง / ลูกค้า"), hrs <= 0 && "เวลา", !loyaltyMode && rate <= 0 && "ราคาต่อชั่วโมง"].filter(Boolean), [clash, setClash] = useState(null), guard = run => conflict ? setClash(() => run) : run();
-        const fixMissing = list => list[0].startsWith("ชื่อ") ? setAsk(true) : list[0] === "เวลา" ? setWhenOpen(true) : openPad();
-        const totalText = loyaltyMode ? "ฟรี" : entryAmountText(String(total));
-        return h(Sheet, { full: true, onClose, title, header: h(TxHead, { kind: "in", title, sum: (loyaltyMode ? "" : "฿") + totalText, onBack: onClose }) },
-            h("div", { className: "et-pg", ...padGuard(padOpen, closePad) },
-                h(TxHero, { kind: "in", tabs: !loyaltyMode && h(TxTabs, { kind: f.studioService, items: [["room", "ห้องซ้อม"], ["teaching", "สอน"]], label: "ประเภท Studio", onPick: value => { closePad(); changeStudioService(value); } }), mark: loyaltyMode ? "" : "฿", text: totalText, label: loyaltyMode ? "จองฟรี 1 ชั่วโมง" : `ยอดจอง ${total} บาท` }),
-                h("div", { className: "en-body et-body" },
-                    h("section", { className: "et-nc" }, loyaltyMode ? h(WhoRow, null, "ห้องซ้อมของ ", h("b", null, band))
-                        : h(WhoRow, { empty: !band, right: !band ? h(Tag, null, h("b", null, "เลือก")) : visits ? `เคยมา ${visits} ครั้ง` : null, onClick: () => { closePad(); setAsk(true); } }, band ? h(React.Fragment, null, teaching ? "สอน " : "ห้องซ้อมของ ", h("b", null, band)) : teaching ? "นักเรียน / ลูกค้าคนไหน" : "วงไหน / ลูกค้า")),
-                    h(WhenChips, { date: f.date, startTime: f.startTime, endTime: effectiveEndTime, onOpen: () => { closePad(); setWhenOpen(true); } }),
-                    loyaltyMode ? h("section", { className: "et-cd" }, h("div", { className: "et-r" }, h("span", { className: "et-tl" }, h(AppIcon, { name: "gift" })), h("div", { className: "et-nm" }, h("b", null, "ใช้ 5 ชั่วโมงสะสม"), h("span", { className: "et-sb" }, "จองฟรี 1 ชั่วโมง ไม่สร้างรายรับ"))))
-                        : h("section", { className: "et-cd" },
-                            h("div", { className: "et-r nt" }, h("div", { className: "et-nm" }, h("b", null, "ราคาต่อชั่วโมง"), h("span", { className: "et-sb" }, `${teaching ? "สอน" : "จอง"} ${hrs} ชั่วโมง`)), h(TxAmount, { value: rate, on: padOpen, text: rateText, label: "ราคาต่อชั่วโมง", onTap: () => padOpen ? closePad() : openPad() })),
-                            h("div", { className: "et-pcs", role: "group", "aria-label": "ราคาที่ใช้บ่อย" }, RATE_PRESETS.map(value => h("button", { key: value, type: "button", "aria-pressed": rate === value, onClick: () => { closePad(); setRate(value); } }, "฿" + value, value === recommendedRate && h("small", null, "แนะนำ"))))),
-                    clash && conflict && h(WarnPopup, { title: "เวลาชนกับรายการเดิม", rows: [{ tag: `รายการเดิม · ${owedDate(conflict.date)}`, title: conflict.title, icon: conflict.icon, value: `${conflict.startTime}–${conflict.endTime}` }, { tag: "จองใหม่", fresh: true, title: band, icon: categoryIcon("income", teaching ? "สอนกลอง" : "Studio"), value: `${f.startTime}–${effectiveEndTime}` }], back: "แก้เวลา", go: "บันทึกซ้อนกัน", onClose: () => setClash(null), onBack: () => { setClash(null); setWhenOpen(true); }, onGo: () => { const run = clash; setClash(null); run(); } }),
-                    h("p", { className: "en-note" }, loyaltyMode ? "ถ้ายกเลิกก่อนใช้ ชั่วโมงจะคืนให้อัตโนมัติ" : teaching ? "งานสอนไม่เข้าสะสมชั่วโมง" : "สะสมชั่วโมงเมื่อใช้เสร็จและชำระครบ")),
-                whenOpen && h(EventWhen, { f: { ...f, endTime: effectiveEndTime }, fixed: loyaltyMode ? "สิทธิ์ฟรีใช้ได้ครั้งละ 1 ชั่วโมง" : "", onPatch: patchWhen, onClose: () => setWhenOpen(false) }),
-                ask && h(PeoplePopup, { title: teaching ? "นักเรียน / ลูกค้า" : "วง / ลูกค้า", value: band, wide: true, people: regulars.map(row => row.name), onPick: bandName => { setF(current => ({ ...current, bandName })); setAsk(false); }, onClose: () => setAsk(false) })),
-            h("div", { "data-sheet-actions": true, "data-k": "in", className: "txn-footer" },
-                padOpen ? h(EntryKeypad, { onKey: pressKey, onDone: closePad, plain: "dec", label: "ราคาต่อชั่วโมง", text: rateText !== null && /[+\-×÷]/.test(rateText) ? rateText : "" }) : h(React.Fragment, null, (total > 0 || loyaltyMode) && h(SumBar, { rows: [[teaching ? "สอน" : "จอง", `${hrs} ชั่วโมง`], !loyaltyMode && ["ชั่วโมงละ", fmtBaht(rate)], [loyaltyMode ? "ค่าห้อง" : future ? "รอรับเงิน" : "รวม", loyaltyMode ? "ฟรี" : fmtBaht(total), "i"]] }),
-                h("div", { className: "txn-footer-actions one" + (canNext ? " two" : "") }, canNext && h(SaveKey, { next: true, need: missing, onFix: fixMissing, onClick: () => guard(() => save(true)) }, "บันทึก + จดต่อ"), h(SaveKey, { need: missing, onFix: fixMissing, onClick: () => guard(() => save(false)) }, initial ? "บันทึกการแก้ไข" : loyaltyMode ? "ใช้สิทธิ์และจอง" : "บันทึกการจอง")))));
+        const h = React.createElement, page = React.useRef(null), teaching = f.studioService === "teaching", rate = Number(f.ratePerHour) || 0, band = normalizeCustomerName(f.bandName), visits = band ? bookings.filter(booking => booking.id !== initial?.id && !booking.cancelled && personKey(booking.bandName) === personKey(band)).length : 0;
+        const [whenOpen, setWhenOpen] = useState(false), [ask, setAsk] = useState(false), [rateOpen, setRateOpen] = useState(false), who = teaching ? "ชื่อนักเรียน" : "ชื่อวง / ลูกค้า";
+        const move = date => setF(current => ({ ...current, date }));
+        usePlanDate(at, hidden, date => { if (date !== f.date) move(date); });
+        const missing = [!band && who, hrs <= 0 && "เวลา", !loyaltyMode && rate <= 0 && "ราคาต่อชั่วโมง"].filter(Boolean), [clash, setClash] = useState(null), guard = run => conflict ? setClash(() => run) : run();
+        const fixMissing = list => list[0].startsWith("ชื่อ") ? page.current?.querySelector(".pl-nm input")?.focus() : list[0] === "เวลา" ? setWhenOpen(true) : setRateOpen(true);
+        const shown = { ...f, endTime: effectiveEndTime }, title = loyaltyMode ? (initial ? "แก้ไขสิทธิ์ฟรี" : "จองสิทธิ์ฟรี 1 ชั่วโมง") : initial ? "แก้ไขการจอง" : "จองห้อง";
+        return h(PlanPage, { title, tab: "book", tabs, hidden, cur: f.date, onClose,
+            calendar: h(PlanCalendar, { cur: f.date, on: new Set([f.date]), bad: new Set(conflict ? [f.date] : []), events, onPick: move }, h("span", null, initial ? "แตะวันใหม่เพื่อย้ายการจอง" : "แตะวันที่จะจอง")),
+            footer: h("div", { className: "txn-footer-actions one" + (canNext ? " two" : "") }, canNext && h(SaveKey, { next: true, need: missing, onFix: fixMissing, onClick: () => guard(() => save(true)) }, "บันทึก + จดต่อ"), h(SaveKey, { need: missing, onFix: fixMissing, onClick: () => guard(() => save(false)) }, initial ? "บันทึก" : loyaltyMode ? "ใช้สิทธิ์และจอง" : "จองเลย")) },
+            h(PlanTime, { f: shown, fixed: loyaltyMode, day: events.filter(event => (!initial || event.bookingId !== initial.id) && event.date === f.date && calCounts(event) && event.startTime), onOpen: () => setWhenOpen(true), onSpan: hours => changeTime({ timeMode: "duration", durationHours: hours, endTime: addDurationToTime(f.startTime, hours) }) }),
+            h("div", { ref: page, className: "pl-sc" },
+                loyaltyMode ? h("div", { className: "pl-nm" }, h("b", null, band)) : h("div", { className: "pl-nm", "data-plan-type": true }, h(EntryText, { "data-sg": "band", autoComplete: "off", "aria-label": who, placeholder: who, value: f.bandName, onChange: bandName => setF(current => ({ ...current, bandName })) }), regulars.length > 0 && h("button", { type: "button", "aria-haspopup": "dialog", onClick: () => setAsk(true) }, visits ? `เคยมา ${visits} ครั้ง` : "เคยมา")),
+                !loyaltyMode && h("div", { className: "pl-ch", role: "group", "aria-label": "ประเภท Studio" }, [["room", "ห้องซ้อม"], ["teaching", "สอน"]].map(([value, text]) => h("button", { key: value, type: "button", "aria-pressed": f.studioService === value, onClick: () => { if (f.studioService !== value) changeStudioService(value); } }, text)), h("button", { type: "button", "aria-haspopup": "dialog", "aria-label": `ราคาต่อชั่วโมง ${rate} บาท แตะเพื่อแก้`, onClick: () => setRateOpen(true) }, `฿${entryAmountText(String(f.ratePerHour || 0))}/ชม.`))),
+            h("div", { className: "pl-sc pl-two" },
+                loyaltyMode ? h("div", null, h("small", null, "จองฟรี 1 ชั่วโมง ไม่สร้างรายรับ"), h("b", null, "ใช้ 5 ชั่วโมงสะสม")) : h(PlanCell, { label: `${planSpan(hrs)} × ฿${entryAmountText(String(f.ratePerHour || 0))}`, value: fmtBaht(total), tone: "in", onClick: () => setRateOpen(true) }),
+                h("p", null, loyaltyMode ? "ถ้ายกเลิกก่อนใช้ ชั่วโมงจะคืนให้อัตโนมัติ" : teaching ? "งานสอนไม่เข้าสะสมชั่วโมง" : "สะสมชั่วโมงเมื่อใช้เสร็จและชำระครบ")),
+            h(PlanClash, { hits: conflict ? [{ date: conflict.date, title: conflict.title, time: `${conflict.startTime}–${conflict.endTime}` }] : [] }),
+            clash && conflict && h(WarnPopup, { title: "เวลาชนกับรายการเดิม", rows: [{ tag: `รายการเดิม · ${owedDate(conflict.date)}`, title: conflict.title, icon: conflict.icon, value: `${conflict.startTime}–${conflict.endTime}` }, { tag: "จองใหม่", fresh: true, title: band, icon: categoryIcon("income", teaching ? "สอนกลอง" : "Studio"), value: `${f.startTime}–${effectiveEndTime}` }], back: "แก้เวลา", go: "บันทึกซ้อนกัน", onClose: () => setClash(null), onBack: () => { setClash(null); setWhenOpen(true); }, onGo: () => { const run = clash; setClash(null); run(); } }),
+            whenOpen && h(EventWhen, { f: shown, timeOnly: true, fixed: loyaltyMode ? "สิทธิ์ฟรีใช้ได้ครั้งละ 1 ชั่วโมง" : "", onPatch: changeTime, onClose: () => setWhenOpen(false) }),
+            rateOpen && h(PlanAmount, { title: "ราคาต่อชั่วโมง", value: rate || "", plain: "dec", presets: RATE_PRESETS.map(value => [value, value === recommendedRate && "แนะนำ"]), note: sum => `${planSpan(hrs)} รวม ${fmtBaht(Math.round(hrs * sum))}`, go: () => "ใช้ราคานี้", onUse: value => { setF(current => ({ ...current, ratePerHour: Number(value) || 0 })); setRateOpen(false); }, onClose: () => setRateOpen(false) }),
+            ask && h(PeoplePopup, { title: teaching ? "นักเรียน / ลูกค้า" : "วง / ลูกค้า", value: band, wide: true, people: regulars.map(row => row.name), onPick: bandName => { setF(current => ({ ...current, bandName })); setAsk(false); }, onClose: () => setAsk(false) }));
     }
     function PassThroughEditModal({ initial, accounts, onClose, onSave }) {
         const [f, setF] = useState({
@@ -20111,13 +20361,13 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             };
         }, [open]);
     }
-    function Sheet({ title, onClose, children, footer, full = false, onBack = null, header = null, near = false, width = 420 }) {
+    function Sheet({ title, onClose, children, footer, full = false, onBack = null, header = null, near = false, width = 420, hidden = false, tint = "#FAF7F2" }) {
         const box = React.useRef(null);
         useModalScrollLock(true);
         usePopupPlace(box, true, full ? null : near, width);
         React.useLayoutEffect(() => {
-            const meta = full && document.querySelector('meta[name="theme-color"]'); if (!meta) return;
-            const old = meta.getAttribute("content"); meta.setAttribute("content", "#FAF7F2");
+            const meta = full && tint && document.querySelector('meta[name="theme-color"]'); if (!meta) return;
+            const old = meta.getAttribute("content"); meta.setAttribute("content", tint);
             return () => meta.setAttribute("content", old);
         }, []);
         const body = [], actions = [];
@@ -20125,7 +20375,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             if (child.type === SaveBtn || child.props?.["data-sheet-actions"]) actions.push(child);
             else body.push(child);
         });
-        return ReactDOM.createPortal(React.createElement("div", { "data-sheet-backdrop": true, className: "fixed inset-0 z-40 flex items-end justify-center" + (full ? " sheet-full" : " pop-bk"), style: { background: "rgba(0,0,0,.72)", padding: "calc(env(safe-area-inset-top) + 14px) 12px max(8px, env(safe-area-inset-bottom))" }, onClick: e => { e.stopPropagation(); if (!full) onClose(); } },
+        return ReactDOM.createPortal(React.createElement("div", { "data-sheet-backdrop": true, className: "fixed inset-0 z-40 flex items-end justify-center" + (full ? " sheet-full" : " pop-bk"), style: { background: "rgba(0,0,0,.72)", padding: "calc(env(safe-area-inset-top) + 14px) 12px max(8px, env(safe-area-inset-bottom))", ...(hidden ? { display: "none" } : {}) }, onClick: e => { e.stopPropagation(); if (!full) onClose(); } },
             !full && React.createElement(PopTip),
             React.createElement("section", { ref: box, "data-sheet-panel": true, role:"dialog", "aria-modal":true, "aria-label":title, className: full ? "rounded-t-3xl" : "pop-box", style: { width: "min(100%, 432px)", maxWidth: "100%", background: T.surf, border: `1px solid ${T.border}` }, onClick: e => e.stopPropagation() },
                 header || React.createElement("div", { "data-sheet-header": true, className: "flex items-center justify-between", style:{background:T.surf} },
