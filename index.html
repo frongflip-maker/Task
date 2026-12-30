@@ -3002,6 +3002,22 @@ html:root body .rg.th-pg.dy-page .rg-tb{min-height:40px;padding-bottom:4px}html:
 html:root body .rg.th-pg.dy-page .rg-tb{--z:26px}html:root body .rg.th-pg.dy-page .rg-tb>div{align-items:baseline;gap:15px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{font-size:16px;font-weight:500;transition:font-size .28s cubic-bezier(.3,1.5,.5,1),color .2s}html:root body .rg.th-pg.dy-page .rg-tb>div [aria-pressed=true],html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div [aria-pressed=true]{font-size:var(--z);font-weight:700}
 @media(max-width:379px){html:root body .rg.th-pg.dy-page .rg-tb>div{gap:12px}}@media(max-width:350px){html:root body .rg.th-pg.dy-page .rg-tb{--z:21px}html:root body .rg.th-pg.dy-page .rg-tb>div{gap:9px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{font-size:15px}html:root body .rg.th-pg.dy-page .rg-tb>div [aria-pressed=true],html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div [aria-pressed=true]{font-size:var(--z)}}
 @media(prefers-reduced-motion:reduce){html:root body .rg.th-pg.dy-page .rg-tb>div button{transition:none}}
+/* ── Round 99: หน้าลงปฏิทินจัดวางแบบหน้าธุรกรรม · หัวข้อใหญ่สีอิฐ ปุ่มวันลงมาคู่กับเตือน ชื่อ รายรับ สถานที่อยู่กล่องเดียว โน้ตกับเป้าหมายอยู่ในตัวเลือกเพิ่ม ── */
+.pl-pg.nw .pl-hd{height:46px;margin-bottom:1px}.pl-pg.nw .pl-bd{padding-top:3px}.pl-pg.nw .pl-hd h3{color:var(--kc);font-size:26px;font-weight:600;line-height:46px}
+.pl-pg.nw .pl-tb{gap:18px}.pl-pg.nw .pl-tb button:nth-child(n){height:46px;padding:0;border-radius:0;background:none;color:#82786F;font-size:29px;font-weight:600;line-height:46px}.pl-pg.nw .pl-tb button:nth-child(n)[aria-pressed=true]{color:var(--kc)}
+.pl-pg.nw .pl-tm .big,.pl-pg.nw .pl-tm.nx .big small{color:#2B2724}
+.pl-pg.nw .pl-bd>.pl-sc.pl-rws.pl-mn:nth-of-type(n){margin-top:0;padding-bottom:0}.pl-mn:has(.pl-fd:focus-within){box-shadow:0 0 0 2px #2B2724}
+.pl-pg.nw .pl-mn .pl-fd,.pl-pg.nw .pl-mn .pl-fd:nth-child(n):focus-within,.pl-pg.nw .pl-mn .pl-fd:has(input:placeholder-shown:not(:focus)){padding:0;border-radius:0;background:none;box-shadow:none}.pl-pg.nw .pl-mn .pl-fd:has(input)::before{left:0}
+.pl-pg.nw .pl-mn .pl-nm>button{display:flex;align-items:center;gap:5px;padding:0 0 0 6px;background:none;font-size:14.5px}.pl-pg.nw .pl-mn .pl-nm+.rw{border-top:1px solid #E8E1D8}.pl-pg.nw .pl-mn .rw>span{display:flex;align-items:center;gap:10px;color:#2B2724}.pl-mn .rw>span svg{color:#6D645D}
+.pl-pg.nw .pl-cp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px}.pl-cp:has(.pl-ch){grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr)}
+.pl-cp .en-ch{width:100%;min-height:54px;padding:0 13px;border-radius:22px;background:#FBF9F6;color:#2B2724;font-size:16px}.pl-cp .en-ch>span{flex:1;min-width:0;text-align:start}.pl-cp .en-ch>svg{flex:none;color:#6D645D}.pl-cp .en-dt{width:22px;height:22px;margin-left:0;background:none;color:#6D645D}.pl-cp .en-dt svg{width:21px;height:21px}
+.pl-pg.nw .pl-cp .pl-ch{margin:0}.pl-pg.nw .pl-cp .pl-ch button{height:54px}.pl-pg.nw .pl-mo{margin-top:8px}.pl-pg.nw .pl-mo .pl-rws{padding-bottom:0}
+.pl-pg.nw.kb :is(.pl-mn>.rw,.pl-mn~.pl-cp){display:none}.pl-pg.nw.kb .pl-mn{order:0}.pl-pg.nw.kb .pl-mo{order:3}
+.pl-pg.nw{--low:168px}
+@media(max-width:380px){.pl-pg.nw .pl-tb{gap:15px}.pl-pg.nw .pl-tb button:nth-child(n){font-size:26px}.pl-pg.nw .pl-hd h3{font-size:23px}.pl-cp .en-ch{padding:0 10px;font-size:14.5px}}
+@media(max-width:350px){.pl-pg.nw .pl-tb{gap:12px}.pl-pg.nw .pl-tb button:nth-child(n){font-size:22px}.pl-cp:has(.pl-ch) .en-dt{display:none}}
+@media(max-height:700px){.pl-pg.nw{--low:156px}.pl-pg.nw .pl-cp,.pl-pg.nw .pl-mo{margin-top:7px}.pl-cp .en-ch,.pl-pg.nw .pl-cp .pl-ch button{min-height:48px;height:48px}}
+@media(max-height:600px){.pl-pg.nw{--low:150px}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -11908,6 +11924,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
     const planAgain = (freq, count, list, date) => { const n = Number(count) || 0, week = freq === "week" ? [parseK(date).getDay()] : [...list].sort((a, b) => (a + 6) % 7 - (b + 6) % 7), all = week.length === 7;
         if (freq === "day") return { short: "ทุกวัน", full: `ทุกวัน ${n} วัน` }; if (freq === "month") return { short: "ทุกเดือน", full: `ทุกเดือน วันที่ ${parseK(date).getDate()} · ${n} เดือน` };
         return all ? { short: "ทุกวัน", full: `ทุกวัน ${n} สัปดาห์` } : { short: week.length === 1 ? "ทุก" + DAY_TH[week[0]] : `${week.length} วัน/สัปดาห์`, full: `ทุกวัน${week.map(i => DAY_TH[i]).join(" ")} ${n} สัปดาห์` }; };
+    const PlanDay = React.createContext(null);
     function PlanPage({ title, tab, tabs, hidden, cur, count = 1, again, words, many, onMany, onAgain, onDay, down, setDown, onBin, onClose, off, calendar, footer, children }) {
         const h = React.createElement, box = React.useRef(null), sheet = React.useRef(null), timer = React.useRef(0), dt = React.useRef(null), pull = React.useRef(null), [kb, setKb] = useState(""), [ask, setAsk] = useState(false), typing = e => !!e.target.closest?.("[data-plan-type]") && e.target.tagName === "INPUT";
         useEffect(() => () => clearTimeout(timer.current), []);
@@ -11920,13 +11937,14 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const row = (key, name, hint, on, run) => h("button", { key, type: "button", "aria-pressed": on, onClick: run }, h("b", null, name), h("span", null, hint)), short = date => `${WEEKDAYS[parseK(date).getDay()]} ${planDay(date)}`, other = !one || cur !== TK && cur !== tomorrow;
         /* แถวที่พิมพ์ได้: เลื่อนขึ้นมาครึ่งบนก่อนแป้นพิมพ์เปิด */
         const lift = e => { const line = e.target.closest?.("[data-plan-row]"), body = line?.closest(".pl-bd"); if (!line) return; clearTimeout(timer.current); ReactDOM.flushSync(() => setKb("row")); const y = line.getBoundingClientRect().top - body.getBoundingClientRect().top; if (y > 130) body.scrollTop += y - 64; };
-        return h(Sheet, { full: true, hidden, tint: tabs ? null : PLAN_BAND, onClose, title, header: h("div", { className: "pl-top", "data-sheet-header": true }) },
+        /* ปุ่มวันอยู่ในเนื้อหา (PlanChips) แบบเดียวกับหน้าธุรกรรม */
+        const dayChip = off ? null : h("button", { ref: dt, type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-expanded": ask, "aria-label": `วันที่ลง ${words || week + label} แตะเพื่อเปลี่ยน`, onClick: () => setAsk(true) }, h(ChipMark), h("span", null, week + label), h("i", { className: "en-dn", "aria-hidden": true }));
+        return h(PlanDay.Provider, { value: dayChip }, h(Sheet, { full: true, hidden, tint: tabs ? null : PLAN_BAND, onClose, title, header: h("div", { className: "pl-top", "data-sheet-header": true }) },
             h("div", { ref: box, className: "pl-pg nw" + (down ? " dn" : "") + (kb === "name" ? " kb" : kb ? " kr" : ""), onMouseDown: lift, onFocus: e => { if (typing(e)) { clearTimeout(timer.current); setKb(e.target.closest("[data-plan-row]") ? "row" : "name"); } }, onBlur: e => { if (typing(e)) timer.current = setTimeout(() => setKb(""), 260); }, onKeyDown: e => { if (e.key === "Enter" && !e.nativeEvent.isComposing && typing(e)) e.target.blur(); } },
                 h("div", { className: "pl-cal", "aria-hidden": !down }, calendar),
                 h("div", { ref: sheet, className: "pl-fm" },
                     h("div", { className: "pl-gr", ...drag }, !off && h("button", { type: "button", className: "gb", "aria-label": down ? "เลื่อนแผ่นขึ้น" : "เลื่อนแผ่นลงดูปฏิทิน", onClick: () => show(!down) }),
                         h("header", { className: "pl-hd" }, tabs ? h("div", { className: "pl-tb", role: "group", "aria-label": "จะลงอะไร" }, PLAN_TABS.map(([id, text]) => h("button", { key: id, type: "button", "aria-pressed": tab === id, onClick: () => { if (tab !== id) { setDown(false); tabs(id, cur); } } }, text))) : h("h3", null, title),
-                            !off && h("button", { ref: dt, type: "button", className: "dt", "aria-haspopup": "dialog", "aria-expanded": down || ask, "aria-label": `วันที่ลง ${words || week + label} แตะเพื่อเปลี่ยน`, onClick: () => down ? show(false) : setAsk(true) }, h("span", null, week && h("i", null, week), label), h("u", { "aria-hidden": true })),
                             onBin && !down && h("button", { type: "button", className: "bin", "aria-label": "ลบงาน", "aria-haspopup": "dialog", onClick: onBin }, h(Trash2, { size: 20 })),
                             !down && h("button", { type: "button", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 21 })))),
                     h("div", { className: "pl-bd" }, words && !off && !down && h("button", { type: "button", className: "pl-wh", "aria-haspopup": again ? "dialog" : undefined, onClick: () => again ? onAgain() : show(!down) }, words), children, kb === "name" && h("div", { className: "txn-footer d1 pl-ft in" }, footer))),
@@ -11934,13 +11952,22 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     row("a", "วันนี้", short(TK), one && cur === TK, () => pick(TK)), row("b", "พรุ่งนี้", short(tomorrow), one && cur === tomorrow, () => pick(tomorrow)),
                     row("c", many ? "เลือกหลายวัน" : "เลือกวันอื่น", !again && other ? (one ? short(cur) : label) : many ? "หรือวันอื่น" : "", !again && other, () => { if (again) onMany(); show(true); }),
                     many && row("d", "ทำซ้ำ", again ? words.split(" · ")[0] : "เช่น ทุกวันเสาร์", !!again, () => { setAsk(false); popPress = { el: dt.current, rect: dt.current.getBoundingClientRect(), at: Date.now() }; onAgain(); })))),
-            h("div", { "data-sheet-actions": true, "data-k": "plan", className: "txn-footer d1 pl-ft" }, down ? h("div", { className: "txn-footer-actions one" }, h("button", { type: "button", className: "form-save", onClick: () => show(false) }, "เสร็จ")) : kb !== "name" && footer));
+            h("div", { "data-sheet-actions": true, "data-k": "plan", className: "txn-footer d1 pl-ft" }, down ? h("div", { className: "txn-footer-actions one" }, h("button", { type: "button", className: "form-save", onClick: () => show(false) }, "เสร็จ")) : kb !== "name" && footer)));
+    }
+    const PlanChips = ({ children }) => React.createElement("div", { className: "pl-sc pl-cp" }, React.useContext(PlanDay), children);
+    /* ตัวเลือกเพิ่ม: แถวที่ใส่ไว้แล้วโชว์บนหน้าเลย ที่เหลืออยู่หลังปุ่ม · rows = [[ใส่แล้วไหม, แถว]] */
+    function PlanMore({ rows }) {
+        const h = React.createElement, [open, setOpen] = useState(false), pin = React.useRef([]);
+        if (!open) rows.forEach(([on], i) => { if (on) pin.current[i] = true; });
+        const out = open ? [] : rows.filter((row, i) => pin.current[i]);
+        return h(React.Fragment, null, out.length > 0 && h("div", { className: "pl-sc pl-rws" }, out.map(([, row]) => row)),
+            out.length < rows.length && h("div", { className: "pl-sc pl-mo" }, h(MoreOptions, { open, cls: "pl-rws", onToggle: () => { if (open) pin.current = rows.map(([on]) => !!on); setOpen(!open); } }, rows.map(([, row]) => row))));
     }
     /* งานที่มีอยู่แล้วของวันที่แตะล่าสุด ขึ้นตอนดูปฏิทิน */
     const PlanHas = ({ date, list }) => React.createElement("p", { className: "pl-has" }, React.createElement("b", null, date === TK ? "วันนี้" : planDay(date)), " ", list.length ? list.slice().sort((a, b) => a.startTime.localeCompare(b.startTime)).map(e => `${e.startTime} ${e.title || "งาน"}`).join(" · ") : "ยังว่าง");
-    const PlanRow = ({ label, value, pre, tone, empty, onClick }) => React.createElement(onClick ? "button" : "div", { ...(onClick ? { type: "button", "aria-haspopup": "dialog", onClick } : {}), className: "rw" }, React.createElement("span", null, label), React.createElement("b", { className: (tone || "") + (empty ? " no" : "") }, pre && React.createElement("small", null, pre.trim()), value));
+    const PlanRow = ({ label, icon, value, pre, tone, empty, onClick }) => React.createElement(onClick ? "button" : "div", { ...(onClick ? { type: "button", "aria-haspopup": "dialog", onClick } : {}), className: "rw" }, React.createElement("span", null, icon && React.createElement(icon, { size: 20 }), label), React.createElement("b", { className: (tone || "") + (empty ? " no" : "") }, pre && React.createElement("small", null, pre.trim()), value));
     /* พิมพ์ในแถวได้เลย ตอนไม่ได้พิมพ์ข้อความยาวขึ้นบรรทัดใหม่ให้อ่านครบ */
-    const PlanText = ({ label, value, sg, onChange }) => React.createElement("label", { className: "rw tx" + (String(value || "").trim() ? " on" : ""), "data-plan-type": true, "data-plan-row": true }, React.createElement("span", null, label), React.createElement("div", null, React.createElement("p", { "aria-hidden": true }, value), React.createElement(EntryText, { "data-sg": sg, autoComplete: "off", "aria-label": label, placeholder: "ใส่เพิ่ม", value, onChange })));
+    const PlanText = ({ label, icon, value, sg, onChange }) => React.createElement("label", { className: "rw tx" + (String(value || "").trim() ? " on" : ""), "data-plan-type": true, "data-plan-row": true }, React.createElement("span", null, icon && React.createElement(icon, { size: 20 }), label), React.createElement("div", null, React.createElement("p", { "aria-hidden": true }, value), React.createElement(EntryText, { "data-sg": sg, autoComplete: "off", "aria-label": label, placeholder: "ใส่เพิ่ม", value, onChange })));
     const PlanSwitch = ({ label, hint, on, onChange }) => React.createElement("button", { type: "button", role: "switch", "aria-checked": !!on, className: "rw sw", onClick: () => onChange(!on) }, React.createElement("span", null, label, React.createElement("small", null, hint)), React.createElement("i", { "aria-hidden": true }));
     /* แถบเดือน + ตารางเดือน · on = วันที่เลือก ring = วันที่ทำซ้ำ bad = วันที่เวลาชน */
     function PlanCalendar({ cur, on, ring, bad, events, onPick, children }) {
@@ -11957,7 +11984,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
     /* เวลาตัวใหญ่ จำนวนชั่วโมงอยู่ขวา แถบล่างคือทั้งวัน เทา = งานเดิม */
     function PlanTime({ f, day, allDay, fixed, onOpen, onAllDay, onSpan }) {
         const h = React.createElement;
-        if (allDay) return h("div", { className: "pl-tm" }, h("div", { className: "big" }, "ทั้งวัน", h("small", null, "เป้าหมายของวัน")));
+        if (allDay) return h("div", { className: "pl-tm" }, h("div", { className: "big" }, "ไม่กำหนดเวลา"));
         const over = planOver(f), span = hoursBetween(f.startTime, f.endTime) || Number(f.durationHours) || 1;
         const step = way => { const next = way > 0 ? Math.floor(span * 2) / 2 + .5 : Math.ceil(span * 2) / 2 - .5; if (next >= .5 && (way < 0 || next <= 12)) onSpan(next); };
         return h(React.Fragment, null,
@@ -12174,17 +12201,18 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 h(SaveKey, { need: missing, ask: askName, onFix: fix, onClick: () => guard(() => isEdit ? onSave(buildBase()) : saveNew(false)) }, !isEdit ? "ลงปฏิทิน" : onSaveSeries ? "เฉพาะวันนี้" : "บันทึก")) },
             h(PlanTime, { f, allDay: isGoal, day: dayJobs, onOpen: () => setWhenOpen(true), onSpan: setSpan }),
             h(PlanClash, { hits }), h(PlanHas, { date: f.date, list: dayJobs }),
-            h("div", { ref: page, className: "pl-sc" },
-                h("div", { className: "pl-nm", "data-plan-type": true }, h(PlanField, null, h(EntryText, { "data-sg": "event", autoComplete: "off", "aria-label": "ชื่องาน", placeholder: "ใส่ชื่องาน", value: f.title, onChange: title => patch({ title }) })), !isEdit && h("button", { type: "button", "aria-haspopup": "dialog", onClick: () => setPastOpen(true) }, "เคยทำ")),
+            h("div", { ref: page, className: "pl-sc pl-rws pl-mn" },
+                h("div", { className: "pl-nm", "data-plan-type": true }, h(PlanField, null, h(EntryText, { "data-sg": "event", autoComplete: "off", "aria-label": "ชื่องาน", placeholder: "ใส่ชื่องาน", value: f.title, onChange: title => patch({ title }) })), !isEdit && h("button", { type: "button", "aria-haspopup": "dialog", onClick: () => setPastOpen(true) }, h(History, { size: 17 }), "เคยทำ")),
+                h(PlanRow, { icon: Wallet, label: !isEdit && times > 1 ? "รายรับครั้งละ" : "รายรับ", pre: !isEdit && times > 1 && income && amount > 0 ? `${fmtBaht(amount)} × ${times} = ` : "", value: !income ? "ไม่มี" : amount > 0 ? fmtBaht(isEdit ? amount : round2(amount * times)) : "ยังไม่รู้ยอด", tone: income && amount > 0 ? "in" : "", empty: !income, onClick: () => setAmountOpen(true) }),
+                h(PlanText, { label: "สถานที่", icon: MapPin, sg: "place", value: f.location, onChange: location => patch({ location }) })),
+            h(PlanChips, null, !isGoal && h("button", { type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-label": `เตือน ${remindText || "ไม่เตือน"} แตะเพื่อเปลี่ยน`, onClick: () => setRemindOpen(true) }, h(Bell, { size: 21 }), h("span", null, (f.remind || []).length > 1 ? `เตือน ${f.remind.length} ครั้ง` : remindText || "ไม่เตือน"), h("i", { className: "en-dn", "aria-hidden": true }))),
+            h("div", { className: "pl-sc" },
                 income ? h(CategoryCard, { key: "income", onOrder: names => setTxnCategories(c => setRowPins(c, "income", names)), kind: "income", value: normalizeIncomeCategory(f.category), txnCategories, transactions, onPick: category => patch({ category }), onSave: saveCategory, onDelete: removeCategory })
                     : h(CategoryCard, { key: "event", onOrder: names => setTxnCategories(c => setRowPins(c, "event", names)), kind: "event", value: type.label, txnCategories, transactions, events, onPick: pickType, onSave: onSaveType, onDelete: onDeleteType }),
                 !income && f.type === "studio" && h("p", { className: "en-note" }, tabs ? "ถ้าเป็นการจองห้องซ้อมของลูกค้า ให้ใช้แท็บ “จองห้อง” จะได้นับชั่วโมงสะสมให้" : "ถ้าเป็นการจองห้องซ้อมของลูกค้า ให้ใช้ “จองห้อง” จะได้นับชั่วโมงสะสมให้")),
-            h("div", { className: "pl-sc pl-rws" },
-                h(PlanRow, { label: !isEdit && times > 1 ? "รายรับครั้งละ" : "รายรับ", pre: !isEdit && times > 1 && income && amount > 0 ? `${fmtBaht(amount)} × ${times} = ` : "", value: !income ? "ไม่มี" : amount > 0 ? fmtBaht(isEdit ? amount : round2(amount * times)) : "ยังไม่รู้ยอด", tone: income && amount > 0 ? "in" : "", empty: !income, onClick: () => setAmountOpen(true) }),
-                h(PlanText, { label: "สถานที่", sg: "place", value: f.location, onChange: location => patch({ location }) }),
-                !isGoal && h(PlanRow, { label: "เตือน", value: remindText || "ไม่เตือน", empty: !remindText, onClick: () => setRemindOpen(true) }),
-                h(PlanText, { label: "โน้ต", sg: "eventnote", value: f.note, onChange: note => patch({ note }) }),
-                h(PlanSwitch, { label: "เป้าหมายของวัน", hint: "ขึ้นบนสุดของหน้าวันนี้ ไม่กำหนดเวลา", on: isGoal, onChange: setIsGoal })),
+            h(PlanMore, { rows: [
+                [!!String(f.note || "").trim(), h(PlanText, { key: "note", label: "โน้ต", sg: "eventnote", value: f.note, onChange: note => patch({ note }) })],
+                [isGoal, h(PlanSwitch, { key: "goal", label: "เป้าหมายของวัน", hint: "ขึ้นบนสุดของหน้าวันนี้ ไม่กำหนดเวลา", on: isGoal, onChange: setIsGoal })]] }),
             isEdit && initial?.icsAdded && h("p", { className: "en-note" }, "งานนี้เคยเพิ่มลงปฏิทินเครื่องแล้ว ถ้าแก้เวลา ให้กด “เพิ่มลงปฏิทิน” อีกครั้ง"),
             clash && firstConflict && h(WarnPopup, { title: scheduleConflicts.length > 1 ? `เวลาชนกัน ${scheduleConflicts.length} วัน` : "เวลาชนกับงานเดิม", rows: [{ tag: `งานเดิม · ${owedDate(firstConflict.hit.date)}`, title: firstConflict.hit.title, icon: clashIcon(firstConflict.hit, txnCategories), value: `${firstConflict.hit.startTime}–${firstConflict.hit.endTime || addHour(firstConflict.hit.startTime)}` }, { tag: "งานใหม่", fresh: true, title: f.title.trim(), icon: clashIcon(f, txnCategories), value: `${f.startTime}–${f.endTime}` }], back: "แก้เวลา", go: "บันทึกซ้อนกัน", onClose: () => setClash(null), onBack: () => { setClash(null); setWhenOpen(true); }, onGo: () => { const run = clash; setClash(null); run(); } }),
             whenOpen && h(EventWhen, { f, timeOnly: true, onPatch: patch, onClose: () => setWhenOpen(false) }),
@@ -13353,10 +13381,10 @@ if (["pending", "error", "conflict"].includes(cloudState))
     }
     const EntrySwitch = ({ on, onChange, title, hint }) => React.createElement("button", { type: "button", role: "switch", "aria-checked": !!on, className: "en-sw", onClick: () => onChange(!on) }, React.createElement("i", { "aria-hidden": true }), React.createElement("span", null, React.createElement("b", null, title), hint && React.createElement("small", null, hint)));
     /* ตัวเลือกเพิ่ม: ปุ่มท้ายเนื้อหา กางในหน้า */
-    function MoreOptions({ open, dot, onToggle, children }) {
+    function MoreOptions({ open, dot, cls = "et-cd en-ml2", onToggle, children }) {
         const h = React.createElement, box = React.useRef(null);
         useEffect(() => { if (!open) return; const timer = setTimeout(() => box.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60); return () => clearTimeout(timer); }, [open]);
-        return h("div", { ref: box, className: "d1-more" }, h("button", { type: "button", className: "d1-mb", "aria-expanded": !!open, onClick: onToggle }, dot && h("i", { className: "dt", "aria-hidden": true }), "ตัวเลือกเพิ่ม", h("i", { className: "en-dn" + (open ? " up" : ""), "aria-hidden": true })), open && h("section", { className: "et-cd en-ml2" }, children));
+        return h("div", { ref: box, className: "d1-more" }, h("button", { type: "button", className: "d1-mb", "aria-expanded": !!open, onClick: onToggle }, dot && h("i", { className: "dt", "aria-hidden": true }), "ตัวเลือกเพิ่ม", h("i", { className: "en-dn" + (open ? " up" : ""), "aria-hidden": true })), open && h("section", { className: cls }, children));
     }
     /* ช่องจำนวนงวด: ป้ายซ้าย ตัวเลขขวา ขนาดเท่าช่องบัญชีกับวันที่ */
     const CountChip = ({ label, value, unit, on, text, hint, onTap }) => React.createElement(onTap ? "button" : "div", { ...(onTap ? { type: "button", "data-pad": true, onClick: onTap, "aria-label": `${hint} ${value || 0} ${unit} แตะเพื่อแก้` } : {}), className: "en-ch et-fee" + (on ? " on" : "") }, React.createElement("small", null, label), React.createElement("span", null, noZero(String(on && text !== null ? text || "0" : value || 0), on), on && React.createElement("i", { className: "en-caret", "aria-hidden": true }), " " + unit));
@@ -16392,7 +16420,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             h(PlanHas, { date: f.date, list: dayJobs }),
             h("div", { ref: page, className: "pl-sc" },
                 loyaltyMode ? h("div", { className: "pl-nm" }, h("b", null, band)) : h("div", { className: "pl-nm", "data-plan-type": true }, h(PlanField, null, h(EntryText, { "data-sg": "band", autoComplete: "off", "aria-label": who, placeholder: "ใส่" + who, value: f.bandName, onChange: bandName => setF(current => ({ ...current, bandName })) })), regulars.length > 0 && h("button", { type: "button", "aria-haspopup": "dialog", onClick: () => setAsk(true) }, visits ? `เคยมา ${visits} ครั้ง` : "เคยมา")),
-                !loyaltyMode && h("div", { className: "pl-ch", role: "group", "aria-label": "ประเภท Studio" }, [["room", "ห้องซ้อม"], ["teaching", "สอน"]].map(([value, text]) => h("button", { key: value, type: "button", "aria-pressed": f.studioService === value, onClick: () => { if (f.studioService !== value) changeStudioService(value); } }, text)))),
+                h(PlanChips, null, !loyaltyMode && h("div", { className: "pl-ch", role: "group", "aria-label": "ประเภท Studio" }, [["room", "ห้องซ้อม"], ["teaching", "สอน"]].map(([value, text]) => h("button", { key: value, type: "button", "aria-pressed": f.studioService === value, onClick: () => { if (f.studioService !== value) changeStudioService(value); } }, text))))),
             h("div", { className: "pl-sc pl-rws" },
                 loyaltyMode ? h(PlanRow, { label: "ราคา", value: "ใช้ 5 ชั่วโมงสะสม" }) : h(PlanRow, { label: "ราคาชั่วโมงละ", value: `฿${entryAmountText(String(f.ratePerHour || 0))}`, onClick: () => setRateOpen(true) }),
                 !loyaltyMode && h(PlanRow, { label: `รวม ${planSpan(hrs)}`, value: fmtBaht(total), tone: "in" }),
