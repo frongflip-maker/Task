@@ -2986,6 +2986,19 @@ html:root .pop-bk>.pop-box .ps .rg-mg .wr[aria-pressed=true]{background:#2B2724;
 @media(max-width:560px){html.tb-on:has(.txn-footer.pl-ft) .top-edge.ko{background:#ECE6DE!important}html.tb-on:has(.pop-bk):has(.txn-footer.pl-ft) .top-edge.ko{background:#98948F!important}}
 @media(max-height:700px){.pl-pg.nw{--low:154px}.pl-pg.nw .pl-tm{margin-bottom:8px}.pl-pg.nw .pl-cl{margin-bottom:7px}.pl-pg.nw .pl-fd,.sheet-full [data-sheet-body] .pl-pg.nw .pl-nm .pl-fd input{height:48px}.pl-pg.nw .pl-fd{border-radius:20px}.pl-pg.nw .pl-fd:has(input)::before{top:12px!important}.pl-pg.nw .pl-bd>.pl-sc.pl-rws:nth-of-type(n),.pl-pg.nw .en-card.en-catbox{margin-top:7px}.pl-pg.nw .en-card.en-catbox{padding:3px 5px!important}.pl-pg.nw .pl-ln.nt{min-height:48px}}
 @media(max-height:600px){.pl-pg.nw{--low:148px}}
+/* ── Round 97: หัวหน้าวันนี้ · สโลแกนเป็นตัวนำ น้องดินสอเดินท้ายประโยค แท็บเล็กลงเป็นเมนู ── */
+.rg .th-me{height:56px;gap:11px;padding:0 14px 4px}.th-me .av{width:44px;height:44px}.rg .th-me .sl{flex:none;display:block;width:auto;height:auto;min-width:0;min-height:44px;border-radius:0;background:none;color:#2B2724;text-align:left}.th-me .sl::after{display:none}
+.th-me .sl :is(small,b){display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.th-me .sl small{color:#6D645D;font-size:14px;font-weight:400;line-height:20px}.th-me .sl b{font-size:min(23px,5.8vw);font-weight:700;line-height:1.4}
+.th-me:has(.bk) .sl{flex:1}
+.pc-ln{flex:1;align-self:stretch;min-width:33px;position:relative}.pc-wk{position:absolute;left:0;right:33px;bottom:1px;height:46px;transform:translateX(100%);pointer-events:none}
+.rg .th-me .pc{position:absolute;left:0;bottom:0;width:33px;height:46px;min-height:0;padding:0;border-radius:0;background:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}.pc::after{display:none}#root .rg .th-me .pc,#root .rg .th-me .pc svg{max-width:none!important;max-inline-size:none!important}.pc svg{display:block;width:33px;height:46px;overflow:visible}
+.pc g{transform-box:fill-box}.pc .bd{transform-origin:50% 100%}.pc :is(.l1,.l2,.a1,.a2){transform-origin:50% 0}.pc .a1{transform:rotate(28deg)}.pc .a2{transform:rotate(-28deg)}
+.pc-wk.walk{animation:pc-mv 5s ease-in-out 2}.walk .pc .bd{animation:pc-bob .36s ease-in-out 28 alternate}.walk .pc :is(.l1,.a2){animation:pc-sw .36s ease-in-out 28 alternate}.walk .pc :is(.l2,.a1){animation:pc-sw .36s ease-in-out 28 alternate-reverse}
+.joy .pc svg{animation:pc-jp .5s ease-out 4}.joy .pc .a1{transform:rotate(150deg)}.joy .pc .a2{transform:rotate(-150deg)}
+@keyframes pc-mv{0%,100%{transform:translateX(100%)}50%{transform:translateX(0)}}@keyframes pc-bob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes pc-sw{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}@keyframes pc-jp{0%,100%{transform:none}45%{transform:translateY(-9px)}}
+@media(prefers-reduced-motion:reduce){.pc-wk,.pc *{animation:none!important}}
+html:root body .rg.th-pg.dy-page .rg-tb{min-height:40px;padding-bottom:4px}html:root body .rg.th-pg.dy-page .rg-tb>div{gap:18px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{height:40px;font-size:17px;line-height:40px}
+@media(max-width:379px){html:root body .rg.th-pg.dy-page .rg-tb>div{gap:13px}html:root body .rg.th-pg.dy-page .rg-tb>div button,html:root body .rg.th-pg.dy-page .rg-tb:has(.lg)>div button{font-size:16px}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -11329,11 +11342,32 @@ if (["pending", "error", "conflict"].includes(cloudState))
             history && h("div", { className: "jd-pay" }, h(DayList, { rows: (payments || []).filter(p => p.incomeSourceId === source.id).sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(p => ({ key: p.id, date: p.date || source.dueDate || e.date, icon: "t_recv", title: incomeSourcePaymentTypeLabel(p.paymentType), sub: (accounts || []).find(a => a.id === p.accountId)?.name, value: "+" + fmtBaht(p.amount), tone: "in" })) })),
             h("div", { className: "jd-act", "data-sheet-actions": true }, buttons.map(([label, run], i) => h("button", { key: label, type: "button", className: i === 0 ? "pri" : undefined, onClick: run }, label))));
     }
-    /* หัวหน้า: รูปโปรไฟล์ (แตะไปตั้งค่า) + ชื่อจากบัญชี Google ที่ล็อกอิน ไม่มีรูป = ตัวอักษรแรก ไม่มีชื่อ = หน้าอีเมล */
-    function PageHello({ user, onOpen, more }) {
-        const h = React.createElement, meta = user?.user_metadata || {}, name = String(meta.full_name || meta.name || String(user?.email || "").split("@")[0] || "").trim(), src = meta.avatar_url || meta.picture || "", [bad, setBad] = useState("");
-        return h("div", { className: "th-me" }, h("button", { type: "button", "aria-label": "ตั้งค่า", onClick: onOpen }, src && bad !== src ? h("img", { src, alt: "", referrerPolicy: "no-referrer", onError: () => setBad(src) }) : h("span", null, name ? [...name][0].toUpperCase() : h(User, { size: 19 }))),
-            h("p", { title: name || undefined }, h("span", null, "Hello"), name && " " + name), more);
+    /* ค่าที่หน้าธุรกรรม (EntrySession) ต้องใช้ ใช้ร่วมกัน: หน้าธุรกิจ · หัวหน้าวันนี้ */
+    const entryProps = props => ({ draftOwnerId: props.authUser?.id || "local", accounts: props.accounts, transactions: props.transactions, payments: props.payments, incomeSources: props.incomeSources, bookings: props.bookings, customerProfiles: props.customerProfiles, txnCategories: props.txnCategories, setTxnCategories: props.setTxnCategories, onRenameCategory: props.renameTxnCategory, onDeleteCategory: props.deleteTxnCategory, expensePresets: props.expensePresets, setExpensePresets: props.setExpensePresets, incomePresets: props.incomePresets, setIncomePresets: props.setIncomePresets, payerNames: props.payerNames, setPayerNames: props.setPayerNames, txnTemplateDefaults: props.txnTemplateDefaults, setTxnTemplateDefaults: props.setTxnTemplateDefaults, onSaveIncomeSourcePayment: props.addIncomeSourcePayment, onUpdateIncomeSourcePayment: props.updateIncomeSourcePayment, onDeleteIncomeSourcePayment: props.deleteIncomeSourcePayment, onSavePaidStudioBookingIncome: props.addPaidStudioBookingIncome, onSaveManualIncome: props.addManualIncomeWithAllocations });
+    /* น้องดินสอ: เดินไปมาท้ายสโลแกน 2 รอบตอนเปิดแอป กระโดดเมื่อจดเพิ่ม แล้วยืนนิ่ง แตะให้เดินอีกได้ */
+    const PENCIL_ART = (() => { const line = (d, w = 2.6) => `<path d="${d}" fill="none" stroke="#2B2724" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        return `<svg viewBox="0 0 34 48" aria-hidden="true"><g class="l1">${line("M13 38V46H10")}</g><g class="l2">${line("M21 38V46H24")}</g><g class="bd"><path d="M8 16L17 1L26 16Z" fill="#F6E3BD"/><path d="M14 6L17 1L20 6Z" fill="#2B2724"/><rect x="8" y="15" width="18" height="20" fill="#E8B04A"/><path d="M8 34H26V37A4 4 0 0 1 22 41H12A4 4 0 0 1 8 37Z" fill="#A8442A"/><circle cx="13.5" cy="22" r="1.7" fill="#2B2724"/><circle cx="20.5" cy="22" r="1.7" fill="#2B2724"/>${line("M14 26.5Q17 30 20 26.5", 1.8)}<g class="a1">${line("M8 25V34")}</g><g class="a2">${line("M26 25V34")}</g></g></svg>`; })();
+    const pencilSeen = { opened: false, day: "", count: 0 };
+    function PencilPal({ count }) {
+        const h = React.createElement, [move, setMove] = useState(""), timer = React.useRef(0);
+        const play = (kind, wait = 0) => { clearTimeout(timer.current); timer.current = setTimeout(() => { setMove(""); requestAnimationFrame(() => requestAnimationFrame(() => { setMove(kind); timer.current = setTimeout(() => setMove(""), kind === "joy" ? 2100 : 10100); })); }, wait); };
+        useEffect(() => () => clearTimeout(timer.current), []);
+        useEffect(() => {
+            const more = pencilSeen.opened && pencilSeen.day === TK && count > pencilSeen.count, first = !pencilSeen.opened;
+            Object.assign(pencilSeen, { opened: true, day: TK, count });
+            if (more) play("joy", 2300); else if (first) play("walk", 300);
+        }, [count]);
+        return h("div", { className: "pc-ln" }, h("div", { className: "pc-wk " + move }, h("button", { type: "button", className: "pc", "aria-label": "ให้น้องดินสอเดิน", onClick: () => play("walk"), dangerouslySetInnerHTML: { __html: PENCIL_ART } })));
+    }
+    /* หัวหน้าวันนี้: รูปโปรไฟล์ (แตะไปตั้งค่า) + สโลแกนชวนจด (แตะเปิดหน้าธุรกรรม) + น้องดินสอ · จดแล้ว = จำนวนรายการเงินที่ลงวันที่วันนี้ นับแบบบรรทัดธนาคาร */
+    function PageHello({ app, now, more }) {
+        const h = React.createElement, user = app.authUser, meta = user?.user_metadata || {}, name = String(meta.full_name || meta.name || String(user?.email || "").split("@")[0] || "").trim(), nick = (name.match(/\(([^()]+)\)/)?.[1] || name.split(/\s+/)[0] || "").trim(), src = meta.avatar_url || meta.picture || "", [bad, setBad] = useState(""), [entry, setEntry] = useState(false);
+        const count = useMemo(() => new Set([...(app.transactions || []).filter(row => row.date === TK && !row.investmentFeeFor).map(row => bankLineKey(row) || "t" + row.id), ...(app.payments || []).filter(row => row.date === TK).map(row => bankLineKey(row) || "p" + row.id)]).size, [app.transactions, app.payments, TK]);
+        const ask = now >= 240 && now < 660 ? "เช้านี้จดยัง?" : now >= 1260 || now < 240 ? "ก่อนนอน จดยัง?" : "วันนี้จดยัง?", text = count ? `${more ? "" : "วันนี้"}จดแล้ว ${count} รายการ` : ask;
+        return h("div", { className: "th-me" }, h("button", { type: "button", className: "av", "aria-label": "ตั้งค่า", onClick: app.openSettings }, src && bad !== src ? h("img", { src, alt: "", referrerPolicy: "no-referrer", onError: () => setBad(src) }) : h("span", null, name ? [...name][0].toUpperCase() : h(User, { size: 19 }))),
+            h("button", { type: "button", className: "sl", "aria-haspopup": "dialog", "aria-label": text + " แตะเพื่อบันทึกรายการเงิน", onClick: () => setEntry(true) }, h("small", null, "สวัสดี", nick && " " + nick), h("b", null, text)),
+            more || h(PencilPal, { count }),
+            entry && h(EntrySession, { ...entryProps(app), addTxn: app.addTxn, updateTxn: app.updateTxn, delTxn: app.delTxn, initialKind: "out", onForwardTransaction: app.updateTxn, onClose: () => setEntry(false) }));
     }
     const workMark = list => !list.length ? "" : list.every(e => e.status === "done" || e.date < TK) ? "d" : "u";
     /* แถบวันแบบเลื่อน วันที่เลือกอยู่ในแคปซูลตรงกลาง */
@@ -11672,7 +11706,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     !canTick(e) ? circles && ce("span", { className: "td-cb no", "aria-hidden": true }) : ce("button", { type: "button", className: "td-cb", "aria-pressed": done, "aria-label": (done ? "ยกเลิกว่าทำแล้ว" : "ทำเสร็จแล้ว") + ": " + (e.title || ""), onClick: () => props.toggleEvent(e.id) }, ce(Check, { size: 14, strokeWidth: 3 })));
         };
         if (!props.pane) return ce("div", { className: "dy-page pl-pg th-pg rg" }, ce("h1", { className: "td-sr" }, "วันนี้"),
-            ce(PageHello, { user: props.authUser, onOpen: props.openSettings, more: (view === "w" ? rangeOf.from !== calRange("w", TK).from : sel !== TK) && ce("button", { type: "button", className: "bk", onClick: () => setSel(TK) }, view === "w" ? "กลับสัปดาห์นี้" : "กลับวันนี้") }),
+            ce(PageHello, { app: props, now: nowMin, more: (view === "w" ? rangeOf.from !== calRange("w", TK).from : sel !== TK) && ce("button", { type: "button", className: "bk", onClick: () => setSel(TK) }, view === "w" ? "กลับสัปดาห์นี้" : "กลับวันนี้") }),
             ce("div", { className: "rg-tb" }, ce("div", { role: "group", "aria-label": "มุมมองปฏิทิน" }, [["d", "วัน"], ["w", "สัปดาห์"], ["m", "เดือน"]].map(([key, label]) => ce("button", { key, type: "button", "aria-pressed": view === key, onClick: () => setView(key) }, label))),
                 ce("button", { type: "button", className: "rg-pl" + (calPeriod(view, sel).length > 15 ? " lg" : ""), "aria-haspopup": "dialog", "aria-label": (view === "w" ? "เลือกสัปดาห์ " : view === "d" ? "เลือกวัน " : "เลือกเดือน ") + calPeriod(view, sel), onClick: () => setMonthPop(true) }, calPeriod(view, sel), ce(ChevronDown, { size: 16 }))),
             view !== "d" && ce("div", { className: "td-sr" }, [[-1, "ก่อนหน้า"], [1, "ถัดไป"]].map(([n, label]) => ce("button", { key: n, type: "button", onClick: () => movePeriod(n) }, (view === "w" ? "สัปดาห์" : "เดือน") + label))),
@@ -14782,7 +14816,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             if (updateTxn(t.id, patch) !== false) fireToast(cloud ? "ปรับรายการแล้ว" : "คงไว้ตามเดิม", "save");
         };
         const cloudIds = places.filter(p => p.parent).map(p => p.account.id);
-        const modal = { draftOwnerId: props.authUser?.id || "local", accounts, transactions, payments, incomeSources, bookings: props.bookings, customerProfiles: props.customerProfiles, txnCategories: props.txnCategories, setTxnCategories: props.setTxnCategories, onRenameCategory: props.renameTxnCategory, onDeleteCategory: props.deleteTxnCategory, expensePresets: props.expensePresets, setExpensePresets: props.setExpensePresets, incomePresets: props.incomePresets, setIncomePresets: props.setIncomePresets, payerNames: props.payerNames, setPayerNames: props.setPayerNames, txnTemplateDefaults: props.txnTemplateDefaults, setTxnTemplateDefaults: props.setTxnTemplateDefaults, onSaveIncomeSourcePayment: props.addIncomeSourcePayment, onUpdateIncomeSourcePayment: props.updateIncomeSourcePayment, onDeleteIncomeSourcePayment: props.deleteIncomeSourcePayment, onSavePaidStudioBookingIncome: props.addPaidStudioBookingIncome, onSaveManualIncome: props.addManualIncomeWithAllocations };
+        const modal = { ...entryProps(props), accounts, transactions, payments, incomeSources };
         const booking = business?.id === "studio";
         const [oldOpen, setOldOpen] = useState(false), [placeOpen, setPlaceOpen] = useState(null);
         const chipsRef = React.useRef(null);
