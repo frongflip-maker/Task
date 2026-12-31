@@ -3062,7 +3062,7 @@ html:root .sheet-full [data-sheet-header].en-top{padding:0 14px 8px!important;ba
 .sh-gb{flex:none;height:20px;touch-action:none;cursor:grab}.sh-gb::before{content:"";display:block;width:44px;height:5px;margin:0 auto;border-radius:3px;background:#C9BDB2;transform:translateY(8px)}.sheet-full :is(.et-hd,.en-top)[data-sheet-header]{touch-action:none;user-select:none;-webkit-user-select:none}
 html:root .sheet-full .sh-x:nth-child(n){display:grid;place-items:center;justify-self:start;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:50%;background:#FBF9F6;color:#2B2724!important}
 .en-title.cl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}.en-title.cl h3{overflow:hidden;font-size:17px;font-weight:600;text-align:center;text-overflow:ellipsis;white-space:nowrap}
-.pl-tt{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:48px;margin:0 -2px;overflow:hidden;transition:height .32s cubic-bezier(.3,.8,.3,1),opacity .2s}.pl-tt b{color:#6D645D;font-size:15px;font-weight:500;text-align:center}.pl-gr:not(:has(.gb)){padding-top:18px}.pl-pg.nw.dn .pl-tt{height:0;opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){.pl-tt{transition:none}}
+.pl-tt{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:48px;margin:0 -2px;overflow:hidden;transition:height .32s cubic-bezier(.3,.8,.3,1),opacity .2s}.pl-tt b{color:#6D645D;font-size:15px;font-weight:500;text-align:center}.pl-gr:not(:has(.gb)){padding-top:0}.pl-pg.nw.dn .pl-tt{height:0;opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){.pl-tt{transition:none}}
 html:root .sheet-full .sheet-footer:nth-child(n){padding-bottom:max(14px,env(safe-area-inset-bottom))}
 html:has(.sheet-full){--pgc:#FAF7F2}html:has(.sheet-full):has(.td-page){--pgc:#F4B399}html:has(.sheet-full):has(.ah-page){--pgc:#F4C6B1}html[data-acct-bg]:has(.sheet-full){--pgc:var(--acs-top,#FAF7F2)}
 html:root.tb-on:has(.sheet-full) .top-edge{display:none!important}html:root.tb-on:has(.sheet-full) .top-edge.pg{display:block!important;z-index:130;height:env(safe-area-inset-top);background:color-mix(in srgb,var(--pgc) 54%,#281A14)!important;animation:pop-dim .3s ease-out}
@@ -9299,8 +9299,16 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         return {...account,pocketEnabled:true,studioPocketAdjustment:Math.round((value-studioPocketFlow(account.id,transactions,payments,sources))*100)/100};
     }
 
+    /* กลับเข้าแอพ: หายไปไม่นานอยู่หน้าเดิม นานแล้วเริ่มที่หน้าวันนี้ (นับจากตอนออกจากแอพ)
+       RELOAD = iPhone ปิดแอพไปแล้วโหลดใหม่ และกรณีข้ามวัน · AWAKE = แอพยังเปิดค้างอยู่ */
+    const HOME_AFTER = { RELOAD: 5 * 60000, AWAKE: 30 * 60000 }, LAST_SEEN = "taskroutine_last_seen";
+    const markSeen = () => { try { localStorage.setItem(LAST_SEEN, String(Date.now())); } catch {} };
+    const awayTooLong = (left, now, reloaded) => !(left > 0) || now - left > (reloaded || dkey(new Date(left)) !== dkey(new Date(now)) ? HOME_AFTER.RELOAD : HOME_AFTER.AWAKE);
+    /* มีของเปิดหรือพิมพ์ค้าง ห้ามพากลับหน้าแรก */
+    const busyNow = () => !!document.querySelector(".sheet-full:not(.sheet-out),.pop-bk,.en-pop,.qk") || !document.querySelector(".ios-dock") || !!document.activeElement?.matches?.("input,textarea,select");
     function App() {
         const [tab, setTab] = useState(() => { try {
+            if (awayTooLong(Number(localStorage.getItem(LAST_SEEN)), Date.now(), true)) return "today";
             const saved = localStorage.getItem("taskroutine_last_tab");
             return saved === "calendar" ? "today" : APP_TABS.includes(saved) ? saved : "today";
         }
@@ -9308,7 +9316,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             return "today";
         } });
         const budgetHomeMonth=React.useRef(monthKey(TK));
-        const [budgetVisit,setBudgetVisit]=useState(0);
+        const [budgetVisit,setBudgetVisit]=useState(0), [homeVisit,setHomeVisit]=useState(0);
         /* pages opened one after another; the top-left button goes back one at a time */
         const [trail,setTrail]=useState([]);
         const [viewRestore,setViewRestore]=useState(null);
@@ -10142,12 +10150,22 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 setDayKey(TK);
                 setSel(current => current === prevKey ? TK : current);
             };
-            const onVisible = () => { if (document.visibilityState === "visible") check(); };
-            const timer = setInterval(check, 60000);
+            let left = 0;
+            markSeen();
+            const leave = () => { left = left || Date.now(); markSeen(); };
+            const back = () => {
+                const from = left; left = 0; markSeen();
+                if (!from || !awayTooLong(from, Date.now(), false) || busyNow()) return;
+                setTrail([]); setViewRestore(null); setFabOpen(false); setSel(TK); calViewNow = "d"; setTab("today"); setHomeVisit(n => n + 1); pageTop();
+            };
+            const onVisible = () => { if (document.visibilityState !== "visible") return leave(); check(); back(); };
+            const timer = setInterval(() => { check(); if (!document.hidden) markSeen(); }, 60000);
             document.addEventListener("visibilitychange", onVisible);
             window.addEventListener("focus", check);
+            window.addEventListener("pagehide", leave);
             return () => {
                 clearInterval(timer);
+                window.removeEventListener("pagehide", leave);
                 document.removeEventListener("visibilitychange", onVisible);
                 window.removeEventListener("focus", check);
             };
@@ -11410,7 +11428,7 @@ const done = current.status !== "done";
         return (React.createElement("div", { style: { background: "transparent", color: T.text, fontFamily: "var(--ui-font)" }, className: "min-h-screen w-full flex justify-center" },
             React.createElement("div", { className: "app-shell flex flex-col min-h-screen relative" },
                 React.createElement("main", { ref: mainBox, className: "flex-1", style: { paddingBottom: 128 } },
-                    tab === "today" && React.createElement(Today, { ...shared, openActions, openSettings: () => { pushTrail({ label: "วันนี้", tab: "today" }); setTab("settings"); pageTop(); } }), 
+                    tab === "today" && React.createElement(Today, { ...shared, key: "today" + homeVisit, openActions, openSettings: () => { pushTrail({ label: "วันนี้", tab: "today" }); setTab("settings"); pageTop(); } }), 
                     tab === "more" && React.createElement(MorePage,{tools:{...shared,openActions},go:setTab,sync:{state:cloudState,msg:cloudMsg,waiting:hasPendingSync,at:syncedAt,retry:()=>syncCloudNow(true)}}),
                     tab === "studio" && React.createElement(BusinessPage, { ...shared }),
                     tab === "budget" && React.createElement(Budget, { ...shared, openActions, key:"accounts"+budgetVisit, rootMode:"accounts", budgetHomeMonth }),
@@ -12423,8 +12441,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
         useEffect(() => () => clearTimeout(timer.current), []);
         const tomorrow = dkey(addDays(parseK(TK), 1)), one = count < 2 && !again, day = parseK(cur), week = one && cur !== TK && cur !== tomorrow && planDay(cur).split(" ").length < 3 ? WEEKDAYS[day.getDay()] + " " : "", label = again ? again : count > 1 ? `${count} วัน` : cur === TK ? "วันนี้" : cur === tomorrow ? "พรุ่งนี้" : planDay(cur);
         const show = on => { document.activeElement?.blur?.(); clearTimeout(timer.current); setKb(""); setAsk(false); setDown(on); }, pick = date => { onDay(date); setAsk(false); };
-        /* ลากหัวแผ่นลงดูปฏิทิน ลากขึ้นกลับมากรอก */
-        const drag = off ? {} : { onPointerDown: e => { const el = sheet.current; pull.current = { y: e.clientY, at: down ? el.getBoundingClientRect().top - el.parentNode.getBoundingClientRect().top - el.offsetTop : 0, on: false }; },
+        /* ปกติลากหัวแผ่น = ทั้งกรอบลงตามนิ้ว (useFullSheet) · ตอนดูปฏิทินอยู่ ลากขึ้นกลับมากรอก */
+        const drag = off || !down ? {} : { onPointerDown: e => { const el = sheet.current; pull.current = { y: e.clientY, at: down ? el.getBoundingClientRect().top - el.parentNode.getBoundingClientRect().top - el.offsetTop : 0, on: false }; },
             onPointerMove: e => { const p = pull.current, el = sheet.current; if (!p) return; const dy = e.clientY - p.y; if (!p.on) { if (Math.abs(dy) < 8) return; p.on = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (error) {} } p.dy = dy; el.style.transition = "none"; el.style.transform = `translateY(${Math.max(0, p.at + dy)}px)`; },
             onPointerUp: () => { const p = pull.current, el = sheet.current; pull.current = null; el.style.transition = el.style.transform = ""; if (p?.on && Math.abs(p.dy) > 44 && (p.dy > 0) !== down) show(p.dy > 0); }, onPointerCancel: () => { pull.current = null; sheet.current.style.transition = sheet.current.style.transform = ""; }, onClickCapture: e => { if (pull.current?.on) e.stopPropagation(); } };
         const row = (key, name, hint, on, run) => h("button", { key, type: "button", "aria-pressed": on, onClick: run }, h("b", null, name), h("span", null, hint)), short = date => `${WEEKDAYS[parseK(date).getDay()]} ${planDay(date)}`, other = !one || cur !== TK && cur !== tomorrow;
@@ -12432,11 +12450,11 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const lift = e => { const line = e.target.closest?.("[data-plan-row]"), body = line?.closest(".pl-bd"); if (!line) return; clearTimeout(timer.current); ReactDOM.flushSync(() => setKb("row")); const y = line.getBoundingClientRect().top - body.getBoundingClientRect().top; if (y > 130) body.scrollTop += y - 64; };
         /* ปุ่มวันอยู่ในเนื้อหา (PlanChips) แบบเดียวกับหน้าธุรกรรม */
         const dayChip = off ? null : h("button", { ref: dt, type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-expanded": ask, "aria-label": `วันที่ลง ${words || week + label} แตะเพื่อเปลี่ยน`, onClick: () => setAsk(true) }, h(ChipMark), h("span", null, week + label), h("i", { className: "en-dn", "aria-hidden": true }));
-        return h(PlanDay.Provider, { value: dayChip }, h(Sheet, { full: true, hidden, grab: false, onClose, title, header: h("div", { className: "pl-top", "data-sheet-header": true }) },
+        return h(PlanDay.Provider, { value: dayChip }, h(Sheet, { full: true, hidden, grab: "plan", onClose, title, header: h("div", { className: "pl-top", "data-sheet-header": true }) },
             h("div", { ref: box, className: "pl-pg nw" + (down ? " dn" : "") + (kb === "name" ? " kb" : kb ? " kr" : ""), onMouseDown: lift, onFocus: e => { if (typing(e)) { clearTimeout(timer.current); setKb(e.target.closest("[data-plan-row]") ? "row" : "name"); } }, onBlur: e => { if (typing(e)) timer.current = setTimeout(() => setKb(""), 260); }, onKeyDown: e => { if (e.key === "Enter" && !e.nativeEvent.isComposing && typing(e)) e.target.blur(); } },
                 h("div", { className: "pl-cal", "aria-hidden": !down }, calendar),
                 h("div", { ref: sheet, className: "pl-fm" },
-                    h("div", { className: "pl-gr", ...drag }, !off && h("button", { type: "button", className: "gb", "aria-label": down ? "เลื่อนแผ่นขึ้น" : "เลื่อนแผ่นลงดูปฏิทิน", onClick: () => show(!down) }),
+                    h("div", { className: "pl-gr", ...drag }, off ? h("div", { className: "sh-gb", "aria-hidden": true }) : h("button", { type: "button", className: "gb", "aria-label": down ? "เลื่อนแผ่นขึ้น" : "เลื่อนแผ่นลงดูปฏิทิน", onClick: () => show(!down) }),
                         h("div", { className: "pl-tt" }, h("button", { type: "button", className: "sh-x", "aria-label": "ปิด", tabIndex: down ? -1 : undefined, onClick: onClose }, h(X, { size: 21 })), h("b", null, tabs ? "บันทึกงาน" : ""), onBin && h("button", { type: "button", className: "sh-x bin", "aria-label": "ลบงาน", "aria-haspopup": "dialog", tabIndex: down ? -1 : undefined, onClick: onBin }, h(Trash2, { size: 20 }))),
                         h("header", { className: "pl-hd" }, tabs ? h("div", { className: "pl-tb", role: "group", "aria-label": "จะลงอะไร" }, PLAN_TABS.map(([id, text]) => h("button", { key: id, type: "button", "aria-pressed": tab === id, onClick: () => { if (tab !== id) { setDown(false); tabs(id, cur); } } }, text))) : h("h3", null, title))),
                     h("div", { className: "pl-bd" }, words && !off && !down && h("button", { type: "button", className: "pl-wh", "aria-haspopup": again ? "dialog" : undefined, onClick: () => again ? onAgain() : show(!down) }, words), children, kb === "name" && h("div", { className: "txn-footer d1 pl-ft in" }, footer))),
@@ -13003,7 +13021,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                         React.createElement("div", null, "1. เปิดเมนูของเบราว์เซอร์"),
                         React.createElement("div", null, "2. เลือก “ติดตั้งแอป” หรือ “เพิ่มไปยังหน้าจอโฮม”"),
                         React.createElement("div", null, "3. ยืนยันการติดตั้ง"))),
-                React.createElement("div", { className: "text-[11px] mt-3 pt-3", style: { color: T.muted, borderTop: `1px solid ${T.border}`, lineHeight: 1.55 } }, "ติดตั้งแล้วแอปจะจำหน้าล่าสุดและใช้พื้นที่เต็มจอ ข้อมูลยังคงสำรองในเครื่องและ Supabase ตามเดิม")),
+                React.createElement("div", { className: "text-[11px] mt-3 pt-3", style: { color: T.muted, borderTop: `1px solid ${T.border}`, lineHeight: 1.55 } }, "ติดตั้งแล้วแอปจะใช้พื้นที่เต็มจอ ข้อมูลยังคงสำรองในเครื่องและ Supabase ตามเดิม")),
             React.createElement("button", { onClick: async () => { try {
                 await window.__taskroutineClearCache?.();
             }
@@ -21640,13 +21658,13 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             onInputCapture: () => { used.current = true; },
             onClickCapture: e => { const key = e.target.closest?.("button"); if (key && key.closest("[data-sheet-body],.en-keys,.en-pop,.pop-box") && !key.closest(".en-tabs,.pl-gr,.wr,.dn") && !key.hasAttribute("aria-haspopup") && !/^(ปิด|กลับ)$/.test(key.getAttribute("aria-label") || "")) used.current = true; },
             ...(grab ? {
-                onPointerDown: e => { if (e.target.closest?.(".sh-gb,[data-sheet-header]") && box.current.contains(e.target) && !e.target.closest("button,input")) pull.current = { y: e.clientY, at: e.timeStamp, dy: 0 }; },
+                onPointerDown: e => { const plan = grab === "plan"; if (e.target.closest?.(plan ? ".pl-pg:not(.dn) .pl-gr" : ".sh-gb,[data-sheet-header]") && box.current.contains(e.target) && !e.target.closest(plan ? ".sh-x,input" : "button,input")) pull.current = { y: e.clientY, at: e.timeStamp, dy: 0 }; },
                 onPointerMove: e => { const p = pull.current; if (!p) return; const dy = Math.max(0, e.clientY - p.y); if (!p.on) { if (dy < 6) return; p.on = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (error) {} } p.dy = dy; box.current.style.transition = "none"; box.current.style.transform = `translateY(${dy}px)`; back.current.querySelector(".sh-dm").style.opacity = Math.max(.15, 1 - dy / 700); },
                 onPointerUp: e => { const p = pull.current; pull.current = null; if (!p?.on) return; if (p.dy > 120 || p.dy > 36 && p.dy / Math.max(1, e.timeStamp - p.at) > .6) leave(); else settle(); },
                 onPointerCancel: () => { const p = pull.current; pull.current = null; if (p?.on) settle(); }
             } : {})
         };
-        return { back, props: { on, leave }, handle: full && grab ? h("div", { className: "sh-gb", "aria-hidden": true }) : null,
+        return { back, props: { on, leave }, handle: full && grab === true ? h("div", { className: "sh-gb", "aria-hidden": true }) : null,
             warn: ask ? h(WarnPopup, { title: "ยังไม่ได้บันทึก", rows: [{ title: "ปิดแล้วที่กรอกไว้จะหาย", icon: "bill" }], back: "กรอกต่อ", go: "ปิดเลย", onBack: () => setAsk(false), onGo: () => { setAsk(false); used.current = false; onClose(); }, onClose: () => setAsk(false) }) : null };
     }
     function Sheet({ title, onClose, children, footer, full = false, onBack = null, header = null, near = false, hidden = false, grab = true, keeps = false }) {
@@ -21695,6 +21713,13 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         check("ประจำ: จ่ายแล้วไปเดือนถัดไป", fixedPlan(fxBill, [fxPay("a", { fixedPeriod: "2026-12" })], "2026-12-28").next.date, "2027-01-28");
         check("ประจำ: บิลเก่าไม่มีเดือนเริ่ม ขึ้นเดือนใหม่ยังค้าง", fixedPlan({ ...fxBill, startMonth: undefined, skips: {} }, [], "2027-01-02").due.length, 2);
         check("ประจำ: หยุดแล้วไม่เตือน", fixedDue([{ ...fxBill, stoppedAt: "2026-12-01" }], [], "2026-12-28").length, 0);
+        const seenAt = (day, time) => new Date(`${day}T${time}:00`).getTime(), noon = seenAt("2026-12-30", "12:00");
+        check("กลับเข้าแอพ: โหลดใหม่ใน 5 นาทีอยู่หน้าเดิม", awayTooLong(noon, seenAt("2026-12-30", "12:04"), true), false);
+        check("กลับเข้าแอพ: โหลดใหม่เกิน 5 นาทีไปหน้าแรก", awayTooLong(noon, seenAt("2026-12-30", "12:06"), true), true);
+        check("กลับเข้าแอพ: แอพยังเปิดอยู่ 20 นาทีอยู่หน้าเดิม", awayTooLong(noon, seenAt("2026-12-30", "12:20"), false), false);
+        check("กลับเข้าแอพ: แอพยังเปิดอยู่เกิน 30 นาทีไปหน้าแรก", awayTooLong(noon, seenAt("2026-12-30", "12:31"), false), true);
+        check("กลับเข้าแอพ: ข้ามเที่ยงคืนแป๊บเดียวอยู่หน้าเดิม", awayTooLong(seenAt("2026-12-30", "23:58"), seenAt("2026-12-31", "00:01"), false), false);
+        check("กลับเข้าแอพ: ข้ามวันเกิน 5 นาทีไปหน้าแรก", awayTooLong(seenAt("2026-12-30", "23:58"), seenAt("2026-12-31", "00:10"), false), true);
         check("ชื่อลูกค้าตัดช่องว่างซ้ำ", normalizeCustomerName("  วง   ABC  "), "วง ABC");
         check("สิทธิ์ฟรีถือว่าชำระแล้ว", bookingPaidByIncomeSource({ loyaltyFree: true }, [], []), true);
         const loyaltyPaidBookings = [
