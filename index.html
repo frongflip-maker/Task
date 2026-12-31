@@ -3024,6 +3024,9 @@ html:root body .rg.th-pg.dy-page .rg-tb{--z:26px}html:root body .rg.th-pg.dy-pag
 html:root .et-hero.d1 .en-tabs,html:root .pl-pg.nw .pl-tb{align-items:baseline;gap:15px;height:46px}html:root .et-hero.d1 .en-tabs>button,html:root .pl-pg.nw .pl-tb button:nth-child(n){height:46px;min-height:46px;font-size:16px;font-weight:500;line-height:46px;transition:font-size .28s cubic-bezier(.3,1.5,.5,1),color .2s}html:root .et-hero.d1 .en-tabs>[aria-pressed=true],html:root .pl-pg.nw .pl-tb button:nth-child(n)[aria-pressed=true]{font-size:26px;font-weight:700}
 @media(max-width:350px){html:root .et-hero.d1 .en-tabs,html:root .pl-pg.nw .pl-tb{gap:10px}html:root .et-hero.d1 .en-tabs>button,html:root .pl-pg.nw .pl-tb button:nth-child(n){font-size:15px}html:root .et-hero.d1 .en-tabs>[aria-pressed=true],html:root .pl-pg.nw .pl-tb button:nth-child(n)[aria-pressed=true]{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html:root .et-hero.d1 .en-tabs>button,html:root .pl-pg.nw .pl-tb button:nth-child(n){transition:none}}
+/* ── Round 101: สัปดาห์ เวลาจบลงบรรทัดล่าง (แบบเดียวกับจอเล็ก) ชื่องานไม่โดนตัดกลางคำ ── */
+.wk .x b{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media(max-width:429px){.rg.th-pg .wk .t,.rg.th-pg .wk .bl .t{width:auto;min-width:54px}.wk .t i{display:block}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -9427,6 +9430,12 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             setLocalSaveError(current => current.startsWith("เก็บคิวซิงก์ไม่สำเร็จ") ? "" : current);
             return true;
         };
+        /* ส่งขึ้น Cloud สำเร็จแต่คำตอบหลุด (ปิด/สลับแอปทันที): จำตราเวลาที่ส่งไว้ ถ้าบน Cloud คือชุดที่เครื่องนี้ส่งเอง ให้ส่งต่อจากชุดนั้น ไม่นับว่าชนกับอุปกรณ์อื่น */
+        const sentKey = `tr_sync_sent:${authUser?.id || ""}`;
+        const sentSync = () => { try { const rows = JSON.parse(localStorage.getItem(sentKey) || "[]"); return Array.isArray(rows) ? rows : []; } catch { return []; } };
+        const markSyncSent = (at, base) => { try { localStorage.setItem(sentKey, JSON.stringify([...sentSync(), { at, base: base || "" }].slice(-8))); } catch { } };
+        const clearSyncSent = () => { try { localStorage.removeItem(sentKey); } catch { } };
+        const isOwnSync = (remote, base) => !!remote?.data?.savedAt && sentSync().some(row => row.at === remote.data.savedAt && row.base === (base || ""));
         const syncCloudNow = async (manual = false, override = null) => {
             if (!loaded || !authUser || !sb) {
                 if (manual) {
@@ -9476,6 +9485,18 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 const version=validateTaskRoutineSnapshot(attemptedSnapshot);
                 const outgoingSnapshot={...(version<SCHEMA_VERSION?migrate(attemptedSnapshot):attemptedSnapshot),revision:nextRevision,savedAt:nextUpdatedAt};
                 let saved;
+                const resumeOwn = async remote => {
+                    cloudUpdatedAt.current = remote.updated_at;
+                    cloudRevision.current = Number(remote.data.revision) || 0;
+                    if (!await savePendingSync(syncQueue.load(authUser.id)?.snapshot || attemptedSnapshot, remote.updated_at, cloudRevision.current)) return false;
+                    clearSyncSent();
+                    cloudReady.current = true;
+                    cloudDirty.current = true;
+                    setCloudState("pending");
+                    setCloudMsg("ส่งชุดก่อนแล้ว · กำลังซิงก์รายการล่าสุด");
+                    return succeeded = true;
+                };
+                markSyncSent(nextUpdatedAt, baseUpdatedAt);
                 if (baseUpdatedAt) {
                     const { data, error } = await cloudQuery("บันทึกข้อมูล", () => sb.from("app_state")
                         .update({ data: outgoingSnapshot, updated_at: nextUpdatedAt })
@@ -9489,6 +9510,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                         const { data: remote, error: remoteError } = await cloudQuery("ตรวจข้อมูลล่าสุด", () => sb.from("app_state").select("data,updated_at").eq("user_id", authUser.id).maybeSingle());
                         if (remoteError)
                             throw remoteError;
+                        if (isOwnSync(remote, baseUpdatedAt))
+                            return await resumeOwn(remote);
                         const remoteRevision = Number(remote?.data?.revision) || 0;
                         cloudDirty.current = true;
                         setCloudConflict({ data: remote?.data || null, updatedAt: remote?.updated_at || null, revision: remoteRevision });
@@ -9508,6 +9531,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                             const { data: remote, error: remoteError } = await cloudQuery("ตรวจข้อมูลจากอุปกรณ์อื่น", () => sb.from("app_state").select("data,updated_at").eq("user_id", authUser.id).maybeSingle());
                             if (remoteError)
                                 throw remoteError;
+                            if (isOwnSync(remote, baseUpdatedAt))
+                                return await resumeOwn(remote);
                             const remoteRevision = Number(remote?.data?.revision) || 0;
                             cloudDirty.current = true;
                             setCloudConflict({ data: remote?.data || null, updatedAt: remote?.updated_at || null, revision: remoteRevision });
@@ -9530,6 +9555,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     await savePendingSync(remaining.snapshot, saved.updated_at, cloudRevision.current);
                     cloudDirty.current = true;
                 }
+                clearSyncSent();
                 setHasPendingSync(!!syncQueue.load(authUser.id));
                 succeeded = true;
                 cloudReady.current = true;
@@ -9713,6 +9739,16 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     return "skip";
                 const remoteSnapshot=migrate(remote.data);
                 const remoteRevision = Number(remote.data?.revision) || 0;
+                const waiting = syncQueue.load(authUser.id);
+                if ((Number(remote.data.version)||1)>=5 && (cloudDirty.current || waiting) && isOwnSync(remote, waiting ? waiting.baseUpdatedAt : cloudUpdatedAt.current)) {
+                    if (!await savePendingSync(waiting?.snapshot || buildSnapshot(), remote.updated_at, remoteRevision)) return "skip";
+                    cloudUpdatedAt.current = remote.updated_at;
+                    cloudRevision.current = remoteRevision;
+                    cloudDirty.current = true;
+                    clearSyncSent();
+                    setTimeout(() => cloudSyncFn.current?.(), 100);
+                    return "same";
+                }
                 if ((Number(remote.data.version)||1)<5 || cloudDirty.current || syncQueue.load(authUser.id)) {
                     setCloudConflict({ data: remote.data, updatedAt: remote.updated_at, revision: remoteRevision });
                     setCloudState("conflict");
@@ -9954,7 +9990,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     const recovered=migrate(recovery);
                     cloudApplying.current = true;
                     applySnapshot(recovered);
-                    if (data && (Number(data.data.version)||1)<5 || (pending.baseUpdatedAt || null) !== remoteUpdatedAt) {
+                    if (data && (Number(data.data.version)||1)<5 || (pending.baseUpdatedAt || null) !== remoteUpdatedAt && !isOwnSync(data, pending.baseUpdatedAt)) {
                         cloudUpdatedAt.current = remoteUpdatedAt;
                         cloudRevision.current = remoteRevision;
                         cloudDirty.current = true;
@@ -10892,8 +10928,10 @@ const done = current.status !== "done";
             setIncomeSources(list => list.map(source => {
                 if (source.id !== target.incomeSourceId)
                     return source;
-                const remaining = incomeSourceRemainingAmount(source, nextPayments);
-                return { ...source, status: remaining <= 0 ? "paid" : "open", updatedAt: new Date().toISOString() };
+                /* งานที่ปิดยอดไว้ (ไม่ใช่งานแคนเซิล) เปิดกลับเป็นค้างรับตามยอดเดิม */
+                const opened = source.closedAt && !source.cancelledAt ? { ...source, expectedAmount: Number(source.originalExpected) || Number(source.expectedAmount) || 0, originalExpected: undefined, closedAt: undefined } : source;
+                const remaining = incomeSourceRemainingAmount(opened, nextPayments);
+                return { ...opened, status: remaining <= 0 ? "paid" : "open", updatedAt: new Date().toISOString() };
             }));
             saved("del", { text: "ลบแล้ว" });
             return true;
@@ -10952,11 +10990,17 @@ const done = current.status !== "done";
             if (current)
                 clearStatementMatches((current.kind === "transfer" ? "tr" : "t") + id);
             if (current?.investmentFeeFor) return;
-            const removed = transactions.filter(t => t.id === id || t.investmentFeeFor === id);
+            /* เงินคืนที่ผูกกับรายการนี้ลบไปด้วย ไม่งั้นยอดบัญชีค้าง (หน้าต่างยืนยันบอกยอดก่อน เลิกทำได้ทั้งชุด) */
+            const removed = transactions.filter(t => t.id === id || t.investmentFeeFor === id || !!current && t.linkedExpenseId === id), gone = new Set(removed.map(t => t.id));
             removed.forEach(t => clearStatementMatches("t" + t.id));
-            setTransactions(ts => ts.filter(t => t.id !== id && t.investmentFeeFor !== id));
+            setTransactions(ts => ts.filter(t => !gone.has(t.id)));
             if (current)
                 offerUndo(`ลบ "${current.title || "ธุรกรรม"}" พร้อมค่าธรรมเนียมแล้ว`, () => setTransactions(ts => [...ts.filter(t => !removed.some(r => r.id === t.id)), ...removed]));
+        };
+        /* ชื่อหมวดรายรับเก็บซ้ำอยู่ในเงินที่รับแล้ว (payments) ต้องเปลี่ยนตาม ไม่งั้นรายงานแยกเป็น 2 หมวด */
+        const movePaymentCategory = (from, to) => {
+            const move = rows => Array.isArray(rows) && rows.some(a => a.role !== "pass_through" && a.category === from) ? rows.map(a => a.role !== "pass_through" && a.category === from ? { ...a, category: to } : a) : rows;
+            setPayments(list => list.map(p => { const allocations = move(p.allocations), held = move(p.depositHeld?.allocations); return allocations === p.allocations && held === p.depositHeld?.allocations ? p : { ...p, allocations, ...(p.depositHeld ? { depositHeld: { ...p.depositHeld, allocations: held } } : {}) }; }));
         };
         const renameTxnCategory = (kind, oldName, newName) => {
             if (kind === "income" && CORE_INCOME_CATEGORIES.includes(oldName))
@@ -10969,6 +11013,7 @@ const done = current.status !== "done";
             setTxnCategories(c => c.order?.[key]?.includes(oldName) ? { ...c, order: { ...c.order, [key]: c.order[key].map(x => x === oldName ? next : x) } } : c);
             setTxnCategories(c => { const saved = c.meta?.[key]?.[oldName]; if (!saved) return c; const group = { ...c.meta[key], [next]: saved }; delete group[oldName]; return { ...c, meta: { ...c.meta, [key]: group } }; });
             if (key === "income") {
+                movePaymentCategory(oldName, next);
                 setEvents(es => es.map(event => event.category === oldName ? { ...event, category: next } : event));
                 setIncomeSources(list => list.map(source => source.category === oldName ? { ...source, category: next, updatedAt: new Date().toISOString() } : source));
             }
@@ -10997,9 +11042,11 @@ const done = current.status !== "done";
                 const withFallback = remaining.includes(fallback) ? remaining : [...remaining, fallback];
                 return { ...c, [key]: key === "income" ? normalizeIncomeCategories(withFallback) : withFallback };
             });
-            if (key === "income")
+            if (key === "income") {
+                movePaymentCategory(name, fallback);
                 setEvents(es => es.map(event => event.category === name ? { ...event, category: fallback } : event));
                 setIncomeSources(list => list.map(source => source.category === name ? { ...source, category: fallback, updatedAt: new Date().toISOString() } : source));
+            }
             setTransactions(ts => ts.map(transaction => {
                 const category = transaction.kind === (key === "income" ? "in" : "out") && transaction.category === name ? fallback : transaction.category;
                 const splits = key === "expense" && Array.isArray(transaction.splits) ? transaction.splits.map(split => split.category === name ? { ...split, category: fallback } : split) : transaction.splits;
@@ -11385,10 +11432,20 @@ if (["pending", "error", "conflict"].includes(cloudState))
         return h("div", { className: "pc-ln" }, h("div", { className: "pc-wk " + move }, h("button", { type: "button", className: "pc", "aria-label": "ให้น้องดินสอเดิน", onClick: () => play("walk"), dangerouslySetInnerHTML: { __html: PENCIL_ART } })));
     }
     /* หัวหน้าวันนี้: รูปโปรไฟล์ (แตะไปตั้งค่า) + สโลแกนชวนจด (แตะเปิดหน้าธุรกรรม) + น้องดินสอ · จดแล้ว = จำนวนรายการเงินที่ลงวันที่วันนี้ นับแบบบรรทัดธนาคาร */
+    /* แตะรัว: ถ้าปุ่มที่เพิ่งแตะปิดหายไปแล้ว ครั้งที่ 2 ที่จุดเดิมจะไม่ทะลุไปโดนปุ่มข้างหลัง */
+    let lastTap = null;
+    document.addEventListener("click", event => {
+        if (!event.detail) return;
+        const before = lastTap, at = performance.now();
+        if (before && at - before.at < 450 && !before.el.isConnected && Math.hypot(event.clientX - before.x, event.clientY - before.y) < 24) { event.preventDefault(); event.stopPropagation(); return; }
+        lastTap = { el: event.target.closest?.("button,a,label,[role=button]") || event.target, x: event.clientX, y: event.clientY, at };
+    }, true);
     function PageHello({ app, now, more }) {
         const h = React.createElement, user = app.authUser, meta = user?.user_metadata || {}, name = String(meta.full_name || meta.name || String(user?.email || "").split("@")[0] || "").trim(), nick = (name.match(/\(([^()]+)\)/)?.[1] || name.split(/\s+/)[0] || "").trim(), src = meta.avatar_url || meta.picture || "", [bad, setBad] = useState(""), [entry, setEntry] = useState(false);
-        const count = useMemo(() => new Set([...(app.transactions || []).filter(row => row.date === TK && !row.investmentFeeFor).map(row => bankLineKey(row) || "t" + row.id), ...(app.payments || []).filter(row => row.date === TK).map(row => bankLineKey(row) || "p" + row.id)]).size, [app.transactions, app.payments, TK]);
-        const ask = now >= 240 && now < 660 ? "เช้านี้จดยัง?" : now >= 1260 || now < 240 ? "ก่อนนอน จดยัง?" : "วันนี้จดยัง?", text = count ? `${more ? "" : "วันนี้"}จดแล้ว ${count} รายการ` : ask;
+        /* หลังเที่ยงคืนถึงตี 4 ยังนับเป็นคืนเดิม รายการของเมื่อวานรวมด้วย */
+        const late = now < 240, days = late ? [TK, dkey(new Date(parseK(TK).setDate(parseK(TK).getDate() - 1)))] : [TK];
+        const count = useMemo(() => new Set([...(app.transactions || []).filter(row => days.includes(row.date) && !row.investmentFeeFor).map(row => bankLineKey(row) || "t" + row.id), ...(app.payments || []).filter(row => days.includes(row.date)).map(row => bankLineKey(row) || "p" + row.id)]).size, [app.transactions, app.payments, TK, late]);
+        const ask = now >= 240 && now < 660 ? "เช้านี้จดยัง?" : now >= 1260 || now < 240 ? "ก่อนนอน จดยัง?" : "วันนี้จดยัง?", text = count ? `${more || late ? "" : "วันนี้"}จดแล้ว ${count} รายการ` : ask;
         return h("div", { className: "th-me" }, h("button", { type: "button", className: "av", "aria-label": "ตั้งค่า", onClick: app.openSettings }, src && bad !== src ? h("img", { src, alt: "", referrerPolicy: "no-referrer", onError: () => setBad(src) }) : h("span", null, name ? [...name][0].toUpperCase() : h(User, { size: 19 }))),
             h("button", { type: "button", className: "sl", "aria-haspopup": "dialog", "aria-label": text + " แตะเพื่อบันทึกรายการเงิน", onClick: () => setEntry(true) }, h("small", null, "สวัสดี", nick && " " + nick), h("b", null, text)),
             more || h(PencilPal, { count }),
@@ -18695,7 +18752,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                         !item.paymentRaw && !fee && ["ทำซ้ำ", then(() => setDuplicateTxn({ ...raw, date: TK, reconcileStatus: "unchecked", moneyType: raw.moneyType === "reimbursement" ? "personal" : raw.moneyType, taxable: raw.moneyType === "reimbursement" ? false : raw.taxable, linkedExpenseId: "", fixedCostId: undefined, splits: (raw.splits || []).map(split => ({ ...split, id: uid() })), recipientSplits: (raw.recipientSplits || []).map(split => ({ ...split, id: uid(), settled: false, settledDate: "", settledAccountId: null })) }))]];
                 return React.createElement(TxnDetail, { key: item.id, item, accounts, transactions, payments, note: item.paymentRaw?.note || raw?.note, actions, onClose: close,
                     onDelete: fee || fixed ? undefined : then(() => { if (pass) { if (deletePassThroughData(item) !== false) notifySaved("del", { text: "ลบแล้ว" }); } else if (item.paymentRaw) deleteIncomeSourcePayment?.(item.paymentId); else delTxn(raw.id); }),
-                    askDelete: pass ? "ลบเฉพาะเงินส่วนของผู้อื่นก้อนนี้ รายการรับเงินต้นทางยังอยู่" : item.paymentRaw ? "ลบรายการรับเงินนี้?" : raw?.kind === "transfer" ? "ลบรายการโอนพร้อมค่าธรรมเนียมที่ผูกไว้?" : "ลบรายการนี้?",
+                    askDelete: pass ? "ลบเฉพาะเงินส่วนของผู้อื่นก้อนนี้ รายการรับเงินต้นทางยังอยู่" : item.paymentRaw ? "ลบรายการรับเงินนี้?" : raw?.kind === "transfer" ? "ลบรายการโอนพร้อมค่าธรรมเนียมที่ผูกไว้?" : (back => back.length ? `มีเงินคืนผูกอยู่ ${back.length} รายการ รวม ${fmtBaht(round2(back.reduce((sum, t) => sum + (Number(t.amount) || 0), 0)))} จะลบไปด้วยกัน` : "ลบรายการนี้?")(raw ? transactions.filter(t => t.linkedExpenseId === raw.id) : []),
                     noDelete: fee ? "ค่าธรรมเนียมผูกกับรายการโอน กดแก้ไขเพื่อเปลี่ยน หรือลบที่รายการโอน" : fixed ? "ลบก้อนนี้อย่างเดียวไม่ได้ ให้ลบที่รายการรับเงินต้นทาง" : "" });
             })(),
             editPassThrough && React.createElement(PassThroughEditModal, { initial: editPassThrough.initial, accounts, onClose: () => setEditPassThrough(null), onSave: data => { if (savePassThroughData(editPassThrough.item, data) !== false) setEditPassThrough(null); } }),
