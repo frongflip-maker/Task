@@ -3025,8 +3025,9 @@ html:root .et-hero.d1 .en-tabs,html:root .pl-pg.nw .pl-tb{align-items:baseline;g
 /* ── Round 101: สัปดาห์ เวลาจบลงบรรทัดล่าง (แบบเดียวกับจอเล็ก) ชื่องานไม่โดนตัดกลางคำ ── */
 .wk .x b{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 @media(max-width:429px){.rg.th-pg .wk .t,.rg.th-pg .wk .bl .t{width:auto;min-width:54px}.wk .t i{display:block}}
+:root{--pad-soft:#F3EFE9}/* สีแป้นและป้ายหน้าวันนี้ + เมนูล่าง เปลี่ยนที่นี่ที่เดียว */
 /* ── Round 102: เมนูล่างเติมสีเต็มไอคอน แป้นเบจเลื่อนตาม · หัวข้อหน้าวันนี้อยู่นอกกรอบ ── */
-html:root body .ios-dock.dk{--on:#A8442A;--pad:#EFE8DC;padding:5px!important;border-radius:34px}.ios-dock.dk>div{position:relative}
+html:root body .ios-dock.dk{--on:#A8442A;--pad:var(--pad-soft);padding:5px!important;border-radius:34px}.ios-dock.dk>div{position:relative}
 .dk .pad{position:absolute;top:0;bottom:0;left:0;width:20%;border-radius:28px;background:var(--pad);transition:transform .38s cubic-bezier(.3,1.25,.5,1),opacity .2s}
 html:root body .ios-dock.dk button{position:relative;min-width:0;min-height:56px;gap:2px;border-radius:28px;background:none!important;color:#5C534C!important;font-weight:600;white-space:nowrap;transition:color .2s}html:root body .ios-dock.dk button.on{color:var(--on)!important}
 .dk svg{display:block;width:26px;height:26px;overflow:visible;transition:transform .12s}.dk button:active svg{transform:scale(.86)}.dk svg *{transform-box:fill-box;transform-origin:center}
@@ -3034,9 +3035,13 @@ html:root body .ios-dock.dk button{position:relative;min-width:0;min-height:56px
 .dk .go{animation:dk-pop .45s ease-out}.dk .go .up{animation:dk-up .5s ease-out}.dk .go .pg{transform-origin:50% 0;animation:dk-pg .45s ease-out}.dk .go .sw{transform-origin:50% 0;animation:dk-sw .6s ease-out}.dk .go .tn{animation:dk-tn .5s cubic-bezier(.3,1.4,.5,1)}.dk .go .sl{animation:dk-sl .55s ease-out}.dk .go .d{animation:dk-up .4s ease-out both}.dk .go .d1{animation-delay:.08s}.dk .go .d2{animation-delay:.16s}
 @keyframes dk-pop{0%{transform:scale(.84)}50%{transform:scale(1.16)}100%{transform:scale(1)}}@keyframes dk-up{0%,100%{transform:translateY(0)}45%{transform:translateY(-3.5px)}75%{transform:translateY(.6px)}}@keyframes dk-pg{0%{transform:scaleY(.1)}100%{transform:scaleY(1)}}@keyframes dk-sw{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg)}55%{transform:rotate(10deg)}80%{transform:rotate(-4deg)}}@keyframes dk-tn{0%{transform:rotate(0)}100%{transform:rotate(180deg)}}@keyframes dk-sl{0%,100%{transform:translateX(0)}45%{transform:translateX(3.5px)}}
 @media(prefers-reduced-motion:reduce){.dk .pad,.dk svg,.dk .f{transition:none!important}.dk .go,.dk .go *{animation:none!important}}
-.rg.th-pg.dy-page .th-hd.oh{min-height:44px;margin:12px 0 4px;padding:0 24px;border:0}.rg.th-pg.dy-page .oh h2{color:#2B2724;font-size:20px;font-weight:700}.rg.th-pg.dy-page .oh .th-b:not(.tx){background:#ECE6DE}
-.rg.th-pg.dy-page .oh.mny{gap:14px}.rg.th-pg.dy-page .oh.mny h2{display:flex;flex:1 1 0;align-items:center;gap:8px;overflow:visible}.oh.mny i{flex:none;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:#ECE6DE;color:#B3262F;font-size:14px;font-style:normal;font-weight:700;line-height:26px;text-align:center;font-variant-numeric:tabular-nums}
+.rg.th-pg.dy-page .th-hd.oh{min-height:44px;margin:12px 0 4px;padding:0 24px;border:0}.rg.th-pg.dy-page .oh h2{color:#2B2724;font-size:20px;font-weight:700}.rg.th-pg.dy-page .oh .th-b:not(.tx){background:var(--pad-soft)}
+.rg.th-pg.dy-page .oh.mny{gap:14px}.rg.th-pg.dy-page .oh.mny h2{display:flex;flex:1 1 0;align-items:center;gap:8px;overflow:visible}.oh.mny i{flex:none;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--pad-soft);color:#5C534C;font-size:14px;font-style:normal;font-weight:700;line-height:26px;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:374px){.rg.th-pg.dy-page .th-hd.oh{padding:0 18px}.rg.th-pg.dy-page .oh h2{font-size:18px}.oh.mny i{min-width:22px;height:22px;font-size:12.5px;line-height:22px}}
+/* ── Round 103: ปุ่มบันทึกบอกสิ่งที่ขาด · ป้ายใต้ยอดเงิน · แป้นเลือกเดือนสีเดียวกับปุ่ม + เพิ่ม ── */
+.sheet-full .txn-footer.d1 .txn-footer-actions .form-save.ask[aria-disabled=true]{color:#2B2724!important}.form-save.ask.lg{font-size:13.5px!important;line-height:1.3}
+.rg.th-pg.dy-page .mn1 .nt{margin-top:6px;padding:0 11px;border-radius:14px;background:var(--pad-soft);color:#5C534C;font-size:13px;font-weight:500;line-height:28px;white-space:nowrap}.rg.th-pg.dy-page .mn1 .nt.rd,.rg.th-pg.dy-page .oh.mny i.rd{color:#A8442A}
+html:root body .rg.th-pg.dy-page .rg-tb .rg-pl{background:var(--pad-soft)}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -11988,9 +11993,10 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const [moneyPop, setMoneyPop] = useState(""), [payRow, setPayRow] = useState(null), total = (list, key) => fmtBaht(round2(list.reduce((sum, row) => sum + row[key], 0)));
         const moneyNote = date => { const days = owedDays(date); return days < 0 ? `เลย ${-days} วัน` : days === 0 ? "วันนี้" : days === 1 ? "พรุ่งนี้" : `อีก ${days} วัน`; };
         const bigTime = text => text.split(" ").map((part, i) => /\d/.test(part) ? React.createElement("strong", { key: i }, part) : React.createElement("span", { key: i }, part));
-        const moneyRows = [["bill", "ต้องจ่าย", tdBills, "บิล", "amount", row => row.date, row => row.cost.name], ["job", "รอรับเงิน", tdUnpaid, "งาน", "left", row => row.due, row => row.title]].filter(row => row[2].length).map(([id, label, list, unit, key, when, name]) => ({ id, label, sum: total(list, key), late: list.filter(row => when(row) < TK).length, note: list.length > 1 && !list.every(row => when(row) < TK) ? when(list[0]) < TK ? `${moneyNote(when(list[0]))} · รวม ${list.length} ${unit}` : `${list.length} ${unit} · ${moneyNote(when(list[0]))}` : `${moneyNote(when(list[0]))} · ${name(list[0])}` }));
+        /* เลขหลังหัวข้อ = กี่รายการ (สีอิฐถ้ามีที่ค้าง) · ใต้ยอด: ครบเมื่อไหร่ หรือค้างนานสุดกี่วัน (รายการแรกเก่าสุดเสมอ) */
+        const moneyRows = [["bill", "ต้องจ่าย", tdBills, "amount", row => row.date], ["job", "รอรับเงิน", tdUnpaid, "left", row => row.due]].filter(row => row[2].length).map(([id, label, list, key, when]) => { const days = owedDays(when(list[0])), many = list.length > 1, job = id === "job"; return { id, label, sum: total(list, key), n: list.length, late: days < 0, note: days < 0 ? `${job ? many ? "รอนานสุด" : "รอมา" : many ? "ค้างนานสุด" : "ค้างมา"} ${-days} วัน` : job ? "งานวันนี้" : days === 0 ? "ครบกำหนดวันนี้" : days === 1 ? "ครบพรุ่งนี้" : `ครบใน ${days} วัน` }; });
         const moneyPart = () => ce("section", { className: "mn mn1" + (moneyRows.length < 2 ? " one" : ""), "aria-label": "เรื่องเงินที่ต้องตาม", style: { "--n": Math.max(...moneyRows.map(row => row.sum.length)) } },
-            moneyRows.map(row => ce("button", { key: row.id, type: "button", className: row.id === "job" ? "in" : "out", "aria-haspopup": "dialog", "aria-label": `${row.label}${row.late ? ` เลยกำหนด ${row.late} รายการ` : ""} ${row.sum} ${row.note}`, onClick: () => setMoneyPop(row.id) }, ce("span", { className: "am" }, row.sum), ce("span", { className: "nt" + (row.late ? " rd" : "") }, row.note))));
+            moneyRows.map(row => ce("button", { key: row.id, type: "button", className: row.id === "job" ? "in" : "out", "aria-haspopup": "dialog", "aria-label": `${row.label} ${row.n} รายการ ${row.sum} ${row.note}`, onClick: () => setMoneyPop(row.id) }, ce("span", { className: "am" }, row.sum), ce("span", { className: "nt" + (row.late ? " rd" : "") }, row.note))));
         const lateNote = event => [`เลย ${-owedDays(event.date)} วัน`, event.seriesId && "ทำซ้ำ", shortDate(event.date) + (event.startTime ? ` ${event.startTime}` : "")].filter(Boolean).join(" · ");
         const lateRow = event => { const on = rescheduleEv?.event.id === event.id, open = () => event.bookingId ? props.openStudioBooking(event.bookingId) : setRescheduleEv({ event });
             return React.createElement("div", { key: event.id, className: "dy-todo" }, React.createElement("button", { type: "button", className: "td-cb", "aria-pressed": false, "aria-label": "ทำเสร็จแล้ว: " + event.title, onClick: () => props.toggleEvent(event.id) }, React.createElement(Check, { size: 14, strokeWidth: 3 })), React.createElement("button", { type: "button", className: "tx", onClick: open }, React.createElement("b", null, event.title || "(ไม่มีชื่อ)"), React.createElement("small", { className: "rd" }, lateNote(event))),
@@ -12043,9 +12049,9 @@ if (["pending", "error", "conflict"].includes(cloudState))
             view === "d" && ce(React.Fragment, null,
             ce(SpinWheel, { key: "w" + sel, onPick: setDetailId, day: sel, list: timed, focus: ringFocus, live: sel === TK ? tdLive : null, now: nowMin, tone: ringTone, lines: ringLines }),
             ended && ce("section", { className: "cd ask" }, ce("b", null, `${ended.title || "งานนี้"} จบแล้วใช่ไหม`), ce("small", null, `${ended.startTime} – ${ended.endTime || addHour(ended.startTime)} · ยังไม่ได้ติ๊กว่าเสร็จ`), ce("div", null, ce("button", { type: "button", className: "go", onClick: () => props.toggleEvent(ended.id) }, "ใช่ เสร็จแล้ว"), ce("button", { type: "button", "aria-haspopup": "dialog", onClick: () => ended.bookingId ? props.openStudioBooking(ended.bookingId) : setRescheduleEv({ event: ended }) }, ended.bookingId ? "เปิดการจอง" : "เลื่อนวัน"))),
-            agenda.length === 0 && !bills.length ? ce("section", { className: "cd" }, ce("div", { className: "th-em" }, ce("div", { className: "op" }, "ไม่มีงาน"), ce("button", { type: "button", className: "th-b", "aria-label": "เพิ่มงาน", onClick: props.openActions }, "+ เพิ่ม"))) :
+            agenda.length === 0 && !bills.length ? ce(React.Fragment, null, ce("div", { className: "th-hd oh" }, ce("h2", null, sel === TK ? "ตารางวันนี้" : "ตารางงาน"), ce("button", { type: "button", className: "th-b", "aria-label": "เพิ่มงาน", onClick: props.openActions }, "+ เพิ่ม")), ce("section", { className: "cd" }, ce("div", { className: "th-em" }, ce("div", { className: "op" }, "ไม่มีงาน")))) :
             (bills.length > 0 || !(ended && agenda.length === 1)) && ce(React.Fragment, null, ce("div", { className: "th-hd oh" }, ce("h2", null, sel === TK ? "ตารางวันนี้" : "ตารางงาน"), clash && ce("span", { className: "tg" }, "เวลาชน"), agenda.length ? ce("span", null, agenda.some(canTick) ? `${agenda.filter(e => e.status === "done").length}/${agenda.filter(e => !e.cancelled).length} เสร็จ` : `${agenda.filter(e => !e.cancelled).length} งาน`) : ce("button", { type: "button", className: "th-b", "aria-label": "เพิ่มงาน", onClick: props.openActions }, "+ เพิ่ม")), ce("section", { className: "cd" }, billPart(), agenda.length ? !(ended && agenda.length === 1) && ce("div", { className: "td-card td-ag nw" }, agenda.map(agendaRow)) : ce("div", { className: "th-em" }, ce("div", { className: "op" }, "ไม่มีงาน")))),
-            sel === TK && moneyRows.length > 0 && ce(React.Fragment, null, ce("div", { className: "th-hd oh mny", "aria-hidden": true }, moneyRows.map(row => ce("h2", { key: row.id, onClick: () => setMoneyPop(row.id) }, row.label, row.late > 0 && ce("i", null, row.late)))), ce("section", { className: "cd" }, moneyPart())),
+            sel === TK && moneyRows.length > 0 && ce(React.Fragment, null, ce("div", { className: "th-hd oh mny", "aria-hidden": true }, moneyRows.map(row => ce("h2", { key: row.id, onClick: () => setMoneyPop(row.id) }, row.label, ce("i", { className: row.late ? "rd" : undefined }, row.n)))), ce("section", { className: "cd" }, moneyPart())),
             ce("div", { className: "th-hd oh" }, ce("h2", null, "สิ่งที่ต้องทำ"), overdueEvents.length + openTodos.length > 0 && ce("button", { type: "button", className: "th-b tx", onClick: () => setAllTodos(true) }, "ดูทั้งหมด"), ce("button", { type: "button", className: "th-b", "aria-label": "เพิ่มสิ่งที่ต้องทำ", onClick: () => props.openAdd("plan-todo") }, "+ เพิ่ม")),
             ce("section", { className: "cd" }, overdueEvents.length + openTodos.length === 0 ? ce("div", { className: "th-em" }, ce("button", { type: "button", className: "op", onClick: () => setAllTodos(true) }, "ไม่มีสิ่งที่ต้องทำ")) : React.createElement("div",{className:"today-task-group"},
                 overdueEvents.length > 1 && ce("button", { type: "button", className: "dy-ov", "aria-expanded": showOverdue, "aria-label": `เลยกำหนด ${overdueEvents.length} รายการ`, onClick: () => setShowOverdue(value => !value) }, ce("i", null, overdueEvents.length), ce("b", null, "เลยกำหนด"), ce(ChevronDown, { size: 16, style: { transform: showOverdue ? "rotate(180deg)" : "none", transition: "transform .2s" } })),
@@ -13142,7 +13148,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             React.createElement(Input, { label: "ต้องการให้เหลือกี่ชั่วโมง", value, onChange: setValue, placeholder: "เช่น 1", type: "number" }),
             !valid && React.createElement("div", { className: "text-[11px] mb-3", style: { color: T.red } }, "กรอกตัวเลขตั้งแต่ 0 ชั่วโมงขึ้นไป"),
             React.createElement("div", { className: "text-[10px] mb-3", style: { color: T.muted } }, "ระบบเก็บเป็นค่าปรับแยกจากประวัติ Booking จึงไม่แก้รายรับ Payments หรือ Statement"),
-            React.createElement(SaveBtn, { disabled: !valid, onClick: () => valid && onSave(hours) }, "บันทึกชั่วโมงสะสม")));
+            React.createElement(SaveBtn, { need: !valid && "จำนวนชั่วโมง", onClick: () => valid && onSave(hours) }, "บันทึกชั่วโมงสะสม")));
     }
     function LoyaltyResetConfirmModal({ group, onClose, onConfirm }) {
         return (React.createElement(Sheet, { onClose, title: "ยืนยันรีเซ็ตชั่วโมง" },
@@ -13174,7 +13180,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             React.createElement(Input, { label: "อีเมล", value: email, onChange: setEmail, placeholder: "example@email.com", type: "email" }),
             React.createElement(Input, { label: "แท็ก", value: tags, onChange: setTags, placeholder: "เช่น ลูกค้าประจำ, นัดเย็น, อุปกรณ์เยอะ" }),
             React.createElement("div", { className: "mb-3" }, React.createElement(Label, null, "หมายเหตุลูกค้า"), React.createElement("textarea", { value: note, onChange: event => setNote(event.target.value), placeholder: "ข้อมูลที่ควรรู้ในการรับจองครั้งต่อไป", rows: 4, className: "w-full px-3 py-2.5 rounded-xl text-sm outline-none resize-none", style: { background: T.surf2, color: T.text, border: `1px solid ${T.border}` } })),
-            React.createElement(SaveBtn, { disabled: !validName, onClick: () => validName && onSave({ bandName: normalizeCustomerName(bandName), contactName: contactName.trim(), phone: phone.trim(), lineId: lineId.trim(), email: email.trim(), tags: tags.trim(), note: note.trim() }) }, "บันทึกข้อมูลลูกค้า"),
+            React.createElement(SaveBtn, { need: !validName && "ชื่อวง / ลูกค้า", onClick: () => validName && onSave({ bandName: normalizeCustomerName(bandName), contactName: contactName.trim(), phone: phone.trim(), lineId: lineId.trim(), email: email.trim(), tags: tags.trim(), note: note.trim() }) }, "บันทึกข้อมูลลูกค้า"),
             hasProfile && React.createElement("button", { type: "button", onClick: onDelete, className: "en-del" }, "ล้างเฉพาะข้อมูลติดต่อ"),
             React.createElement("div", { className: "text-[9px] text-center mt-2", style: { color: T.muted } }, "การล้างข้อมูลติดต่อจะไม่ลบลูกค้า ประวัติการจอง หรือยอดเงิน")));
     }
@@ -13963,9 +13969,13 @@ if (["pending", "error", "conflict"].includes(cloudState))
     }
     const needIcon = text => /^คน|ชื่อวง|ชื่อนักเรียน/.test(text) ? "t_adv" : /หมวด/.test(text) ? "other" : /บัญชี|Cloud/.test(text) ? "card" : /ยอด|เงิน|ราคา|เรท/.test(text) ? "money" : /เวลา|วัน|งวด/.test(text) ? "event" : /งาน/.test(text) ? "work" : "bill";
     /* ปุ่มบันทึกทุกฟอร์ม: need = สิ่งที่ยังขาด ถ้ามีจะเด้งบอกกลางจอแทนการบันทึก */
+    /* สิ่งที่ขาด → คำบนปุ่ม: ใส่… / เลือก… / แก้… ก่อน · ข้อความเตือนยาว ๆ ใช้ตามเดิม */
+    const NEED_SAY = { "ยอดย่อยให้ตรงกับยอดหลัก": "แก้ยอดย่อยให้ตรงก่อน", "หมวดและยอดให้ครบทุกรายการ": "ใส่หมวดและยอดให้ครบก่อน", "หมวดและยอดของรายการย่อย": "ใส่หมวดและยอดย่อยก่อน", "วันที่ต้องไม่ก่อนวันที่รับเงิน": "แก้วันที่ก่อน", "จำนวนงวด": "แก้จำนวนงวดก่อน", "คนที่มีส่วนในเงินนี้": "เลือกคนที่มีส่วนก่อน", "ยอดอย่างน้อย 1 บัญชี": "ใส่ยอดอย่างน้อย 1 บัญชีก่อน" };
+    const needSay = text => NEED_SAY[text] || (/ก่อน$|^ยังไม่|^ตรวจ/.test(text) ? text : /^(เลือก|ใส่|แก้|เพิ่ม|แตะ|กรอก)/.test(text) ? text + "ก่อน" : /^(บัญชี|หมวด|เวลา|วัน|งาน$)/.test(text) ? "เลือก" + text + "ก่อน" : /^(ชื่อ|จำนวน|ยอด|ราคา|ชั่วโมง|เรท)/.test(text) && !/เกิน|ไม่พอ|มากกว่า|ต้อง/.test(text) ? "ใส่" + text + "ก่อน" : text);
+    /* ปุ่มบันทึกทุกฟอร์ม: ยังขาดอะไร ปุ่มบอกทีละอย่าง แตะแล้วพาไปช่องนั้น (onFix คืน true) ไปไม่ได้ค่อยเด้งบอกกลางจอ */
     function SaveKey({ next, need, ask, onFix, onClick, children }) {
-        const h = React.createElement, [warn, setWarn] = useState(false), list = [...new Set([].concat(need || []).filter(Boolean))], off = list.length > 0;
-        return h(React.Fragment, null, h("button", { type: "button", className: next ? "en-next" : ask && off ? "form-save ask" : "form-save", "aria-disabled": off || undefined, onClick: ask && off ? () => onFix(list) : off ? () => { document.activeElement?.blur?.(); setWarn(true); } : onClick }, ask && off && !next ? ask : children),
+        const h = React.createElement, [warn, setWarn] = useState(false), list = [...new Set([].concat(need || []).filter(Boolean))], off = list.length > 0, say = off ? ask || needSay(list[0]) : "";
+        return h(React.Fragment, null, h("button", { type: "button", className: next ? "en-next" : off ? "form-save ask" + (say.length > 26 ? " lg" : "") : "form-save", "aria-disabled": off || undefined, onClick: off ? () => { document.activeElement?.blur?.(); if (ask ? (onFix?.(list), true) : onFix?.(list) === true) return; setWarn(true); } : onClick }, off && !next ? say : children),
             warn && off && h(WarnPopup, { title: "ยังกรอกไม่ครบ", rows: list.map(title => ({ title, icon: needIcon(title) })), go: "ไปกรอกต่อ", onGo: () => { setWarn(false); onFix?.(list); }, onClose: () => setWarn(false) }));
     }
     /* ช่องชื่อบนหน้าลงปฏิทิน แตะตรงไหนของช่องก็พิมพ์ได้ */
@@ -14014,7 +14024,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             h("div", { className: "sh-in" }, h(EntryText, { autoComplete: "off", "aria-label": "ชื่อ Cloud", placeholder: "ชื่อ เช่น ค่าประกัน", value: name, onChange: setName })),
             h(BigMoney, { value: amount, onChange: setAmount, label: "ย้ายเงินเข้า", bad: over, note: `${over ? "ย้ายได้ไม่เกิน" : "ย้ายเข้าได้ถึง"} ${moneyIn(Math.max(0, balance))}` }),
             open.length > 0 && h("div", null, h("span", { className: "en-lab" }, "เป็นเงินของ"), h("div", { className: "pill-l", role: "group", "aria-label": "เป็นเงินของ" }, [["", "ส่วนตัว"], ...open.map(b => [b.id, b.name])].map(([id, label]) => h("button", { key: id, type: "button", "aria-pressed": owner === id, onClick: () => setOwner(id) }, label)))),
-            h("button", { type: "button", className: "en-big", disabled: !name.trim() || value < 0 || over, onClick: () => { if (onCreate({ name: name.trim(), amount: value, business: owner, studio: owner === "studio" }) !== false) onClose(); } }, "สร้าง Cloud"));
+            h("button", { type: "button", className: "en-big", disabled: !name.trim() || value < 0 || over, onClick: () => { if (onCreate({ name: name.trim(), amount: value, business: owner, studio: owner === "studio" }) !== false) onClose(); } }, !name.trim() ? "ใส่ชื่อ Cloud ก่อน" : value < 0 || over ? "แก้ยอดก่อน" : "สร้าง Cloud"));
     }
     /* ข้อมูลส่งออกและสรุปภาษี ใช้ในรายงานบัญชี */
     function useExportData(props) {
@@ -14836,6 +14846,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
     const fixedDate = (month, day) => { const [y, m] = month.split("-").map(Number); return `${month}-${String(Math.min(Math.max(1, Number(day) || 31), new Date(y, m, 0).getDate())).padStart(2, "0")}`; };
     const fixedDayText = day => Number(day) >= 1 && Number(day) < 31 ? `วันที่ ${day}` : "สิ้นเดือน";
     const fixedIcon = (cost, settings) => categoryIcon("expense", cost.splits?.[0]?.category || cost.category, settings);
+    /* บิลประจำรุ่นเก่าไม่มีเดือนเริ่ม นับจาก Dec 2026 เสมอ ขึ้นเดือนใหม่แล้วของที่ค้างไม่หาย (บิลใหม่มีเดือนเริ่มทุกใบ) */
+    const fixedStart = cost => cost.startMonth || "2026-12";
     function fixedPlan(cost, transactions, today = TK) {
         const now = monthKey(today), amount = Number(cost.amount) || 0, day = cost.dueDay || 31, sum = list => round2(list.reduce((total, t) => total + (Number(t.amount) || 0), 0));
         const pays = transactions.filter(t => t.kind === "out" && t.fixedCostId === cost.id).sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")) || String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
@@ -14849,7 +14861,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             const open = rows.filter(row => !row.paid), next = open[0] || null, add = list => round2(list.reduce((value, row) => value + row.amount, 0));
             return { pays, rows, next, total, count: total - open.length, left: add(open), spent: add(rows.filter(row => row.paid)), ended: !next || !!cost.stoppedAt, due: cost.stoppedAt ? [] : open.filter(row => monthKey(row.date) <= now) };
         }
-        const start = cost.startMonth || now, paid = new Set(pays.map(t => t.fixedPeriod || monthKey(t.date))), done = month => paid.has(month) || !!cost.skips?.[month] || !!cost.paidMonths?.[month], row = month => ({ period: month, date: fixedDate(month, day), amount });
+        const start = fixedStart(cost), paid = new Set(pays.map(t => t.fixedPeriod || monthKey(t.date))), done = month => paid.has(month) || !!cost.skips?.[month] || !!cost.paidMonths?.[month], row = month => ({ period: month, date: fixedDate(month, day), amount });
         const due = []; let next = null;
         for (let i = 0, month = start; i < 600 && (month <= now || !next); i++, month = addMonthKey(month, 1)) if (!done(month)) { next = next || row(month); if (month <= now) due.push(row(month)); }
         return { pays, next, ended: !!cost.stoppedAt, due: cost.stoppedAt ? [] : due };
@@ -14864,7 +14876,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         return h(EntryPopup, { title: later ? `ยอดงวดที่ ${row.no}` : `จ่าย${row.no ? `งวดที่ ${row.no} · ` : ""}${cost.name}`, onClose },
             h(BigMoney, { value: amount, onChange: setAmount, note: (row.period && monthKey(TK) !== row.period ? `ของเดือน ${monthLabel(row.period)} · ` : "") + hint }),
             !later && h("div", { className: "en-chs" }, h(AccountDrop, { chip: true, label: "จ่ายจากบัญชี", accounts, transactions, payments, value: accountId, onChange: setAccountId }), h(EntryDate, { chip: true, txns: transactions, label: "วันที่จ่าย", value: date, onChange: setDate })),
-            h("button", { type: "button", className: "en-big", disabled: !(value > 0) || !later && !accountId, onClick: () => later ? onAmount(value) : onPay({ amount: value, date, accountId }) }, later ? "ใช้ยอดนี้" : "จ่ายแล้ว"),
+            h("button", { type: "button", className: "en-big", disabled: !(value > 0) || !later && !accountId, onClick: () => later ? onAmount(value) : onPay({ amount: value, date, accountId }) }, !(value > 0) ? "ใส่จำนวนเงินก่อน" : later ? "ใช้ยอดนี้" : !accountId ? "เลือกบัญชีก่อน" : "จ่ายแล้ว"),
             onSkip && h("button", { type: "button", className: "en-link fx-skip", onClick: onSkip }, row.period === monthKey(TK) ? "เดือนนี้ไม่ต้องจ่าย" : "เดือนนั้นไม่ต้องจ่าย"));
     }
     function FixedForm({ initial, carry, plan, accounts, transactions, payments, txnCategories, setTxnCategories, onRenameCategory, onDeleteCategory, onSave, onStop, onDelete, onClose }) {
@@ -14904,10 +14916,10 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const paidNow = plan?.count || 0, total = Math.max(1, Math.round(Number(f.total)) || 1), base = Math.min(Math.max(0, Math.round(Number(f.base)) || 0), total);
         const missing = [!(amount > 0) && "จำนวนเงิน", !multi && !f.category && "หมวด", !f.name.trim() && "ชื่อรายการ", multi && f.splits.some(row => !row.category || !(Number(row.amount) > 0)) && "หมวดและยอดของรายการย่อย", multi && Math.abs(gap) > .009 && "ยอดย่อยให้ครบ", inst && (isEdit ? total < paidNow : base >= total) && "จำนวนงวด"].filter(Boolean);
         const save = next => onSave({ ...(initial || {}), id: initial?.id || uid(), name: f.name.trim(), amount, kind: f.kind, category: multi ? f.splits[0].category : f.category, splits: f.splits.map(row => ({ id: row.id, title: String(row.title || "").trim() || row.category, category: row.category, amount: Number(row.amount) || 0 })), dueDay: f.dueDay, varies: !inst && !!f.varies, lastAccountId: f.lastAccountId || null,
-            installmentTotal: inst ? total : null, installmentBasePaid: inst ? base : 0, fixedCostTrackingVersion: 2, paidMonths: initial?.paidMonths || {}, startMonth: isEdit ? initial.startMonth || (inst ? monthKey(plan.rows[Math.min(base, plan.rows.length - 1)].date) : monthKey(TK)) : addMonthKey(monthKey(TK), nextMonth ? 1 : 0) }, next === true);
+            installmentTotal: inst ? total : null, installmentBasePaid: inst ? base : 0, fixedCostTrackingVersion: 2, paidMonths: initial?.paidMonths || {}, startMonth: isEdit ? initial.startMonth || (inst ? monthKey(plan.rows[Math.min(base, plan.rows.length - 1)].date) : fixedStart(initial)) : addMonthKey(monthKey(TK), nextMonth ? 1 : 0) }, next === true);
         const heroText = entryAmountText(f.amount), title = !isEdit ? "เพิ่มรายการประจำ" : inst ? "แก้ไขรายการผ่อน" : "แก้ไขรายการประจำ", onMain = padOpen && !slot && !current, count = (key, value, label, hint) => h(CountChip, { value, unit: "งวด", on: padOpen && slot === key, text: slot === key ? text : null, label, hint, onTap: () => padOpen && slot === key ? closePad() : openPad("", key) });
         const months = [monthKey(TK), addMonthKey(monthKey(TK), 1)], lastMonth = isEdit && plan?.rows?.length ? addMonthKey(monthKey(plan.rows[plan.rows.length - 1].date), total - plan.rows.length) : addMonthKey(months[nextMonth ? 1 : 0], Math.max(0, total - base - 1));
-        const fixMissing = list => { const empty = f.splits.find(row => !(Number(row.amount) > 0)); if (list.includes("จำนวนเงิน")) openPad(follow && empty ? empty.id : ""); else if (multi && empty && list.some(text => /ย่อย/.test(text))) openPad(empty.id); };
+        const fixMissing = list => { const empty = f.splits.find(row => !(Number(row.amount) > 0)); if (list[0] === "จำนวนเงิน") { openPad(follow && empty ? empty.id : ""); return true; } if (multi && empty && /ย่อย/.test(list[0])) { openPad(empty.id); return true; } };
         return h(Sheet, { full: true, onClose, title, header: h(TxHead, { flat: true, bare: isEdit, kind: "out", title, sum: "฿" + heroText, onBack: onClose }) },
             h("div", { className: "et-pg d1", ...padGuard(padOpen, closePad) },
                 h(TxHero, { flat: true, kind: "out", tabs: !isEdit && h(TxTabs, { kind: f.kind, items: [["recurring", "ทุกเดือน"], ["installment", "ผ่อนชำระ"]], label: "แบบของรายการ", onPick: kind => { closePad(); patch({ kind }); } }), head: title, text: heroText, unit: inst ? "/งวด" : f.varies ? "/เดือน โดยประมาณ" : "/เดือน", on: onMain, label: `ยอด${inst ? "ต่องวด" : "ต่อเดือน"} ${heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: () => onMain ? closePad() : openPad() }),
@@ -16081,7 +16093,7 @@ const pocketValid = !pocketError;
       const onTotal = lockable && padTotal;
       const tapTotal = () => { if (padOpen && !slot && (!lockable || padTotal)) return closePad(); openPad("", lockable); };
       /* กด "ไปกรอกต่อ" แล้วเปิดแป้นตรงช่องที่ยังขาด */
-      const fixMissing = list => { if (list.includes("จำนวนเงิน")) return openPad("", lockable); const empty = multi && entryRows.find(row => !(Number(row.amount) > 0)); if (empty && list.some(text => text.startsWith("ยอดของรายการ"))) { setRowId(empty.id); openPad("", false, true); } };
+      const fixMissing = list => { if (list[0] === "จำนวนเงิน") { openPad("", lockable); return true; } const empty = multi && entryRows.find(row => !(Number(row.amount) > 0)); if (empty && list.some(text => text.startsWith("ยอดของรายการ"))) { setRowId(empty.id); openPad("", false, true); } };
       const loanLeft = f.kind === "out" && f.moneyType === "repay" && f.linkedExpenseId ? (() => { const loan = pocketOthers.find(t => t.id === f.linkedExpenseId); return loan ? round2(Number(loan.amount) - borrowRepaid(loan.id, pocketOthers)) : null; })() : null, autoInterest = !editMode && loanLeft !== null && !interestTouched.current;
       useEffect(() => { if (!autoInterest) return; const extra = Math.max(0, round2((Number(f.amount) || 0) - loanLeft)), next = extra > 0 ? String(extra) : ""; setF(current => String(current.interestAmount || "") === next ? current : { ...current, interestAmount: next }); }, [autoInterest, f.amount, loanLeft]);
       const padValue = onTotal ? f.lockTotal : multi ? activeRow?.amount : f.amount;
@@ -16755,7 +16767,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             f.settled && React.createElement("div", { className: "ff-2" },
                 React.createElement("div", null, React.createElement(Label, null, "วันที่ส่ง"), React.createElement(FieldDate, { label: "วันที่ส่ง", value: f.settledDate, onChange: value => setF(current => ({ ...current, settledDate: value })) })),
                 React.createElement("div", null, React.createElement(Label, null, "บัญชีที่จ่ายออก"), React.createElement(FieldPick, { label: "บัญชีที่จ่ายออก", value: f.settledAccountId || "", options: [{ id: "", label: "เลือกบัญชี" }, ...accounts.filter(a => !a.archived && accountCurrency(a) === "THB").map(a => ({ id: a.id, label: accountLabel(a, accounts), logo: accLogo(a, accounts) }))], onChange: id => setF(current => ({ ...current, settledAccountId: id || null })) }))),
-            React.createElement(SaveBtn, { disabled: !valid, onClick: () => onSave({ ...f, recipientName: String(f.recipientName || "").trim(), amount: Number(f.amount) || 0 }) }, "บันทึกการส่งต่อ"));
+            React.createElement(SaveBtn, { need: !valid && (!String(f.recipientName || "").trim() ? "ชื่อผู้รับ" : !(Number(f.amount) > 0) ? "จำนวนเงิน" : exceedsAvailable ? "แก้ยอดที่เกิน" : !f.settledDate ? "วันที่ส่ง" : "บัญชี"), onClick: () => onSave({ ...f, recipientName: String(f.recipientName || "").trim(), amount: Number(f.amount) || 0 }) }, "บันทึกการส่งต่อ"));
     }
 
     /* ── สีประจำลำดับของหมวดกับช่องแบ่งเงิน ── */
@@ -16857,7 +16869,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                 !every.length && h(EmptyCard, { icon: "other", title: "ยังไม่มีหมวด", hint: "เพิ่มหมวดจากหน้าบันทึกก่อน", bare: true }),
                 h("div", { className: "ct-list ct-set" }, Object.keys(draft).map(category => { const row = every.find(item => item.category === category), spent = (expense ? row?.spent : row?.amount) || 0; return h("label", { key: category, className: "ct-row" }, h(AppIcon, { name: categoryIcon(side, category) }), h("span", null, h("b", null, category), spent > 0 && h("small", null, `${expense ? "ใช้ไป" : "ได้แล้ว"} ${fmtBaht(spent)}`)),
                     h("input", { type: "number", inputMode: "decimal", min: 0, placeholder: "ไม่ตั้ง", "aria-label": `${word} ${category} (บาท)`, value: draft[category], onChange: e => { const value = e.target.value; setDraft(now => ({ ...now, [category]: value })); } })); })),
-                h(SaveBtn, { disabled: bad, onClick: saveBudget }, "บันทึก" + word)));
+                h(SaveBtn, { need: bad && "แก้ยอดที่ไม่ถูกต้อง", onClick: saveBudget }, "บันทึก" + word)));
     }
     function holdingBroker(account,accounts) {
         const parent=accountParent(account,accounts);
@@ -18960,7 +18972,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                         editAcc.id && h("div",{className:"acl-e"},
                             h("button",{type:"button",onClick:()=>{setAccounts(list=>list.map(a=>a.id===editAcc.id?{...a,archived:!a.archived}:a));setEditAcc(null);if(!editAcc.archived&&[pageAccount?.id,mainAccount?.id].includes(editAcc.id))leaveAccount();}},editAcc.archived?"เปิดใช้งานอีกครั้ง":isCloud?"เลิกใช้ Cloud นี้ (ซ่อน)":"เลิกใช้บัญชีนี้ (ซ่อน)"),
                             usage===0 && h("button",{type:"button",className:"d",onClick:()=>{setAccounts(as=>as.filter(a=>a.id!==editAcc.id));setEditAcc(null);notifySaved("del",{text:"ลบบัญชีแล้ว"});}},"ลบ")),
-                        h(SaveBtn,{disabled:!editAcc.name.trim()||!Number.isFinite(Number(editAcc.startBalance)),onClick:save},editAcc.id?"บันทึก":"เพิ่มบัญชี"));
+                        h(SaveBtn,{need:!editAcc.name.trim()?isCloud?"ชื่อ Cloud":"ชื่อบัญชี":!Number.isFinite(Number(editAcc.startBalance))&&"ยอดเริ่มต้น",onClick:save},editAcc.id?"บันทึก":"เพิ่มบัญชี"));
                 })(),
                 cloudFor && React.createElement(CloudPopup,{account:cloudFor,balance:Math.round(nativeAccountBalance(cloudFor,transactions,payments)*100)/100,businesses,onClose:()=>setCloudFor(null),onCreate:draft=>createCloudIn(cloudFor,draft)}),
                 txFilterOpen && (() => {
@@ -21313,7 +21325,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                         React.createElement(TimeInput, { value: endTime, onChange: value => onChange({ endTime: value, durationHours: hoursBetween(startTime, value) || duration }) }))),
             durationMode && React.createElement("div", { className: "text-[10px] mt-1.5 px-1", style: { color: T.muted } }, compactLabels ? `จบเวลา ${addDurationToTime(startTime, duration)} น.` : `ระบบคำนวณเวลาจบให้อัตโนมัติ: ${addDurationToTime(startTime, duration)}`));
     }
-    const SaveBtn = ({ disabled, onClick, children }) => React.createElement("button", { type:"button", disabled, onClick, className:"form-save w-full active:scale-[.98]" }, children);
+    const SaveBtn = ({ disabled, need, onClick, children }) => React.createElement("button", { type:"button", disabled: disabled || !!need, onClick, className:"form-save w-full active:scale-[.98]" + (need ? " ask" : "") }, need ? needSay(need) : children);
     /* ---------- ตำแหน่ง Popup ทั้งแอพ: ตัวเลือกสั้นขึ้นใกล้ปุ่มที่กด นอกนั้นขึ้นกลางจอ ---------- */
     let popPress = null;
     window.addEventListener("click", e => {
@@ -21453,6 +21465,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         check("ประจำ: เดือนที่ข้ามไม่ค้าง", fixedPlan(fxBill, [], "2026-12-28").due.length, 1);
         check("ประจำ: ลืมจ่ายเดือนก่อนยังค้าง", fixedPlan({ ...fxBill, skips: {} }, [], "2026-12-28").due.length, 2);
         check("ประจำ: จ่ายแล้วไปเดือนถัดไป", fixedPlan(fxBill, [fxPay("a", { fixedPeriod: "2026-12" })], "2026-12-28").next.date, "2027-01-28");
+        check("ประจำ: บิลเก่าไม่มีเดือนเริ่ม ขึ้นเดือนใหม่ยังค้าง", fixedPlan({ ...fxBill, startMonth: undefined, skips: {} }, [], "2027-01-02").due.length, 2);
         check("ประจำ: หยุดแล้วไม่เตือน", fixedDue([{ ...fxBill, stoppedAt: "2026-12-01" }], [], "2026-12-28").length, 0);
         check("ชื่อลูกค้าตัดช่องว่างซ้ำ", normalizeCustomerName("  วง   ABC  "), "วง ABC");
         check("สิทธิ์ฟรีถือว่าชำระแล้ว", bookingPaidByIncomeSource({ loyaltyFree: true }, [], []), true);
