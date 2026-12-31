@@ -9306,6 +9306,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
     const awayTooLong = (left, now, reloaded) => !(left > 0) || now - left > (reloaded || dkey(new Date(left)) !== dkey(new Date(now)) ? HOME_AFTER.RELOAD : HOME_AFTER.AWAKE);
     /* มีของเปิดหรือพิมพ์ค้าง ห้ามพากลับหน้าแรก */
     const busyNow = () => !!document.querySelector(".sheet-full:not(.sheet-out),.pop-bk,.en-pop,.qk") || !document.querySelector(".ios-dock") || !!document.activeElement?.matches?.("input,textarea,select");
+    /* สลับเมนูล่าง: เฟดเฉพาะเนื้อหา ห้ามขยับหรือเฟดทั้งหน้า ไม่งั้นพื้นสีหัวหน้าจอหลุดจากแถบเวลาข้างบน */
+    const tabParts = el => [...el.children].flatMap(node => node.matches(".page-wrap,.ah-page,.td-page,.ah-hero") || node.querySelector(".page-wrap,.ah-page,.td-page,.ah-hero") ? tabParts(node) : [node]);
     function App() {
         const [tab, setTab] = useState(() => { try {
             if (awayTooLong(Number(localStorage.getItem(LAST_SEEN)), Date.now(), true)) return "today";
@@ -11384,7 +11386,7 @@ const done = current.status !== "done";
             toggleEvent, delEvent, delEventSeries, editEvent, editEventSeries, shiftEventSeries, addEvent, addBooking, editBooking, updateReconcileStatus, offerUndo, fireToast, openAdd, addSheet, clearAdd, setChromeless, goTab: setTab, todos, addTodo, toggleTodo, delTodo, updateIncomeSourceExpected, closeIncomeSource, cancelIncomeSource };
         /* เปลี่ยนหน้าหลัก: เนื้อหาเฟดขึ้นสั้น ๆ แถบเมนูอยู่นิ่ง */
         const mainBox = React.useRef(null), shownTab = React.useRef(tab);
-        React.useLayoutEffect(() => { if (shownTab.current === tab) return; shownTab.current = tab; if (!calmMotion()) mainBox.current?.animate?.([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 180, easing: "ease-out" }); }, [tab]);
+        React.useLayoutEffect(() => { if (shownTab.current === tab) return; shownTab.current = tab; if (!calmMotion() && mainBox.current?.animate) tabParts(mainBox.current).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" })); }, [tab]);
         const NAV = [["today",CalendarDays,"วันนี้"],["studio",Briefcase,"ธุรกิจ"],["budget",Wallet,"บัญชี"],["more",MoreIcon,"เพิ่มเติม"]];
         const dockTab = tab === "portfolio" ? "budget" : tab === "settings" ? "more" : tab;
         const openActions = () => tab === "today" ? openAdd("plan") : tab === "budget" || tab === "studio" ? openAdd("txn-out") : setFabOpen(true);
