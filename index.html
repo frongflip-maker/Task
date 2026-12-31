@@ -2064,10 +2064,10 @@ body,button,input,select,textarea{letter-spacing:.01em}
 /* แถบใต้เวลาเครื่องมืดตาม Popup */
 html.tb-on:has(.pop-bk) .top-edge{z-index:130;animation:pop-dim .16s ease-out}
 html.tb-on:has(.pop-bk) .top-edge.pg{background:#99918C}html.tb-on:has(.pop-bk) .top-edge.td{background:#966D5C}html.tb-on:has(.pop-bk) .top-edge.ah{background:#967769}html.tb-on:has(.pop-bk) .top-edge.ac{background:color-mix(in srgb,var(--acs-top,#FAF7F2) 54%,#281A14)}
-html.tb-on:has(.pop-bk):has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.pop-bk):has(.sheet-full) .top-edge.pg{display:block!important}
+
 @media(min-width:561px){html.tb-on:has(.pop-bk) .top-edge{display:none!important}}
 /* ── Round 34: หน้าเต็มจอใช้แถบเวลาสีครีม ── */
-html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.sheet-full) .top-edge.pg{display:block!important}
+
 /* ── Round 35: แถวรายการกลาง + หน้าค้างรับใหม่ ── */
 .st-row.it{background:none;color:var(--sage-ink);border:0}.sd-day .st-frame{background:none}
 .sd-day .st-row.it+.st-row.it,.sd-day .bz-acts+.st-row.it{border-top:1px solid #F5EBE4}
@@ -2229,7 +2229,6 @@ html.tb-on:has(.sheet-full) .top-edge{display:none!important}html.tb-on:has(.she
 .wr-a{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.wr-a button{min-height:50px;border:2px solid var(--sage-brand);border-radius:99px;background:#fff;color:var(--sage-brand);font-size:16px;font-weight:600}.wr-a .go{background:var(--sage-brand);color:#fff}@media(prefers-reduced-motion:reduce){.en-pop>.pop-box.wr,.wr header svg{animation:none!important}}
 /* แถบบนสุดของ iPhone ให้เป็นสีเดียวกับหน้าที่เปิดอยู่ */
 .top-edge.ko{background-color:#B1644B}.top-edge.ki{background-color:#4C876C}.top-edge.kt{background-color:#537DAD}
-@media(max-width:560px){html.tb-on:has(.sheet-full):not(:has(.pop-bk)) .top-edge{z-index:130;height:calc(6px + env(safe-area-inset-top))}html.tb-on:has(.txn-footer[data-k]):not(:has(.pop-bk)) .top-edge.pg{display:none!important}html.tb-on:has(.txn-footer[data-k=out]):not(:has(.pop-bk)) .top-edge.ko,html.tb-on:has(.txn-footer[data-k=in]):not(:has(.pop-bk)) .top-edge.ki,html.tb-on:has(.txn-footer[data-k=transfer]):not(:has(.pop-bk)) .top-edge.kt,html.tb-on:has(.txn-footer[data-k=none]):not(:has(.pop-bk)) .top-edge.kn{display:block!important}}
 .txn-footer[data-k]>p.mb-2{margin-bottom:2px}.sheet-full:has(.txn-footer[data-k]) .en-sln{min-height:33px}
 @media(max-width:350px){.en-ml .en-rw{gap:7px}.en-ml .en-rc{width:50px;min-width:0}.en-ml .en-chip{padding:0 8px;font-size:12px}}
 /* Round 51 */
@@ -2260,7 +2259,6 @@ body>li.ah-or{border:0!important;border-radius:16px!important;background:#fff!im
 /* Round 59 */
 .rv-r.in{min-height:0}.rv-r.in button.v{margin-right:0;min-width:86px}
 .en-big:disabled{background:color-mix(in srgb,var(--sage-brand) 20%,#F3F0EA)!important;color:color-mix(in srgb,var(--sage-brand) 75%,#fff)!important}
-@media(max-width:560px){html.tb-on:has(.pop-bk):has(.sheet-full .txn-footer[data-k]) .top-edge{height:calc(6px + env(safe-area-inset-top))}html.tb-on:has(.pop-bk):has(.sheet-full .txn-footer[data-k]) .top-edge.pg{display:none!important}html.tb-on:has(.pop-bk):has(.sheet-full .txn-footer[data-k=out]) .top-edge.ko{display:block!important;background:#724232}html.tb-on:has(.pop-bk):has(.sheet-full .txn-footer[data-k=in]) .top-edge.ki{display:block!important;background:#3B5544}html.tb-on:has(.pop-bk):has(.sheet-full .txn-footer[data-k=transfer]) .top-edge.kt{display:block!important;background:#3F4F67}html.tb-on:has(.pop-bk):has(.sheet-full .txn-footer[data-k=none]) .top-edge.kn{display:block!important;background:#594539}}
 /* Round 61 */
 .rv .fw-i{border-top:1px solid #F0E5DD}
 /* Round 63 */
@@ -2463,7 +2461,7 @@ html:has(.txn-footer[data-k=none]) :is(.sheet-full,.en-pop){--sage-brand:#7A5C4A
 /* ── Round 73: หน้าธุรกรรมแบบ D1 · พื้นเบจ กล่องนวลไม่มีเส้น สีอยู่ที่ตัวหนังสือ (เฉพาะหน้าที่มีคลาส d1 ฟอร์มอื่นไม่เปลี่ยน) ── */
 html:has(.txn-footer.d1[data-k]) :is(.sheet-full,.en-pop){--sage-brand:#2B2724;--sage-soft:#ECE6DE;--banner:#2B2724;--kt:#ECE6DE;--sage-ink:#2B2724;--sage-secondary:#6D645D;--sage-line:#E8E1D8;--sage-canvas:#ECE6DE;--kc:#A83A22;--kl:#FFB9A6}
 html:has(.txn-footer.d1[data-k=in]) :is(.sheet-full,.en-pop){--kc:#17714A;--kl:#8FE0B6}html:has(.txn-footer.d1[data-k=transfer]) :is(.sheet-full,.en-pop){--kc:#1F5C9E;--kl:#A9CFFB}
-html:has(.txn-footer.d1) .top-edge:is(.ko,.ki,.kt){background-color:#ECE6DE!important}html:has(.pop-bk):has(.txn-footer.d1) .top-edge:is(.ko,.ki,.kt){background-color:#98948F!important}
+
 .sheet-full [data-sheet-body]:has(.et-pg.d1){background:#ECE6DE!important}
 html:has(.txn-footer.d1) .en-pop>.pop-box,.et-pg.d1,.txn-footer.d1{color:#2B2724}.et-pg.d1 .et-mv .ap-row{background:none!important}
 /* หัว: ปุ่มกลับเป็นเม็ด ชื่อหน้าตัวเล็กตรงกลาง เลื่อนพ้นยอดแล้วยอดขึ้นมาแทน */
@@ -2514,7 +2512,7 @@ html:has(.txn-footer.d1) .en-pop>.pop-box,.et-pg.d1,.txn-footer.d1{color:#2B2724
 @media(max-height:760px){.et-hero.d1 .et-big{min-height:58px;margin-top:2px;font-size:46px}.et-hero.d1 .et-big.l{font-size:38px}.et-hero.d1 .et-big.l2{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.d1-sw i,.d1-sw i::after{transition:none}}
 /* ── Round 74: ฟอร์มที่เหลือใช้แบบ D1 ── */
-html:has(.txn-footer.d1[data-k=none]) :is(.sheet-full,.en-pop){--kc:#2B2724;--kl:#fff}html:has(.txn-footer.d1[data-k=none]) .top-edge.kn{background-color:#ECE6DE!important}html:has(.pop-bk):has(.txn-footer.d1[data-k=none]) .top-edge.kn{background-color:#98948F!important}
+html:has(.txn-footer.d1[data-k=none]) :is(.sheet-full,.en-pop){--kc:#2B2724;--kl:#fff}
 .d1-h{margin:0;color:var(--kc);font-size:29px;font-weight:600;line-height:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .et-hero.d1:not(:has(.et-big)){padding-bottom:10px}
 .et-hero.d1 .et-big>em{color:#6D645D!important;font-size:17px;font-weight:500;opacity:1;margin-left:4px;font-style:normal}.et-hero.d1>p{margin:-6px 0 8px;color:#6D645D;font-size:15px;font-weight:500;text-align:start}
@@ -2577,7 +2575,6 @@ html:has(.txn-footer.d1) .en-pop .en-seg button{white-space:nowrap}html:has(.txn
 .pl-del{width:100%;min-height:50px;border-radius:26px;background:#FBE0E0;color:#A3202B;font-size:15px;font-weight:600}
 html:has(.txn-footer.pl-ft) .en-pop .en-memo .en-line{grid-template-columns:92px minmax(0,1fr)}html:has(.txn-footer.pl-ft) .en-pop .en-line input{border:0!important;outline:0!important;background:none!important;box-shadow:none!important}html:has(.txn-footer.pl-ft) .en-pop .en-rem{padding:2px 0 4px;border-bottom:0}
 /* ขอบบนจอ iPhone ใช้สีเดียวกับแถบเดือน */
-@media(max-width:560px){html.tb-on:has(.txn-footer.pl-ft) .top-edge.ko{display:block!important;background:#E9E1D7!important}html.tb-on:has(.pop-bk):has(.txn-footer.pl-ft) .top-edge.ko{background:#96918A!important}}
 @media(max-width:389px){.pl-tm .big{font-size:30px}.pl-tm.nx .big{font-size:26px}.pl-tm .st button{width:36px}}
 @media(max-width:374px){.pl-tm .big{font-size:28px}.pl-tm.nx .big{font-size:24px}.pl-tb button{padding:0 11px}.sheet-full [data-sheet-body] .pl-pg .pl-nm input{font-size:18px}}
 @media(max-width:350px){.pl-tm .big{font-size:23px}.pl-tm.nx .big{font-size:20px}.pl-tm .st button{width:34px}.pl-tm .st span{width:48px;font-size:14px}}
@@ -2983,7 +2980,6 @@ html:root .pop-bk>.pop-box .ps .rg-mg .wr[aria-pressed=true]{background:#ECE6DE;
 .pl-pg.nw .pl-ln.nt{min-height:52px;margin-top:8px;padding:0 16px;border-top:0;border-radius:22px;background:#FBF9F6}.pl-pg.nw .pl-ln.nt:focus-within{box-shadow:0 0 0 2px #2B2724}.pl-pg.nw .pl-bd>.en-note,.pl-pg.nw .pl-sc:not(.pl-rws)>.en-note{margin:9px 16px 0}
 /* ปฏิทินเดือน: พื้นเดียวกัน ตารางวันอยู่บนกล่อง */
 .pl-pg.nw .pl-cal{background:#ECE6DE}.pl-pg.nw .pl-gd{background:#FBF9F6}.pl-pg.nw :is(.pl-wk,.pl-pk){border-top-color:#E8E1D8}.pl-pg.nw .pl-wk .bad .n{box-shadow:0 0 0 1px #FBF9F6,0 0 0 3px #C77A12}
-@media(max-width:560px){html.tb-on:has(.txn-footer.pl-ft) .top-edge.ko{background:#ECE6DE!important}html.tb-on:has(.pop-bk):has(.txn-footer.pl-ft) .top-edge.ko{background:#98948F!important}}
 @media(max-height:700px){.pl-pg.nw{--low:154px}.pl-pg.nw .pl-tm{margin-bottom:8px}.pl-pg.nw .pl-cl{margin-bottom:7px}.pl-pg.nw .pl-fd,.sheet-full [data-sheet-body] .pl-pg.nw .pl-nm .pl-fd input{height:48px}.pl-pg.nw .pl-fd{border-radius:20px}.pl-pg.nw .pl-fd:has(input)::before{top:12px!important}.pl-pg.nw .pl-bd>.pl-sc.pl-rws:nth-of-type(n),.pl-pg.nw .en-card.en-catbox{margin-top:7px}.pl-pg.nw .en-card.en-catbox{padding:3px 5px!important}.pl-pg.nw .pl-ln.nt{min-height:48px}}
 @media(max-height:600px){.pl-pg.nw{--low:148px}}
 /* ── Round 97: หัวหน้าวันนี้ · สโลแกนเป็นตัวนำ น้องดินสอเดินท้ายประโยค แท็บเล็กลงเป็นเมนู ── */
@@ -3056,6 +3052,24 @@ html:root body .th-me.qk-on textarea:is(:focus,:focus-visible){outline:0!importa
 .en-pls.qk-p{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.qk-c{max-height:56vh;overflow-y:auto;overscroll-behavior:contain}
 .qk-s{display:grid;gap:8px}.qk-s button{min-height:58px;padding:9px 16px;border-radius:18px;background:var(--pad-soft);text-align:left}.qk-s b{display:block;color:#2B2724;font-size:16px;font-weight:600;line-height:1.45}.qk-s small{display:block;color:#6D645D;font-size:13.5px;line-height:1.45}.qk-s .rd b{color:#A8442A}
 @media(prefers-reduced-motion:no-preference){.cd.qk{animation:qk-in .18s ease-out}}@keyframes qk-in{from{opacity:0;transform:translateY(-6px)}}
+/* ── Round 104: หน้าต่างกรอกข้อมูลเป็นแผ่นเกือบเต็มจอ พื้นหลังหรี่ ── */
+html:root .sheet-full{padding:calc(env(safe-area-inset-top) + 8px) 0 0!important;background:none!important}
+.sh-dm{position:absolute;inset:0;background:rgba(40,26,20,.46)}
+html:root .sheet-full>[data-sheet-panel]{position:relative;border-radius:34px 34px 0 0!important;overflow:hidden;background:#ECE6DE!important}
+html:root .sheet-full>[data-sheet-panel]:has(.en-top){background:#FAF7F2!important}html:root .sheet-full .en-top .sh-x:nth-child(n){background:var(--pad-soft)}
+.sheet-full .et-hd,.sheet-full .et-hero{--sa:0px}html:root .sheet-full .et-hd.d1[data-sheet-header]{height:48px;padding:0 14px}
+html:root .sheet-full [data-sheet-header].en-top{padding:0 14px 8px!important;background:none!important}html:root .sheet-full .pl-top[data-sheet-header]{height:0}.sheet-full .pl-pg.nw .pl-fm{top:0}
+.sh-gb{flex:none;height:20px;touch-action:none;cursor:grab}.sh-gb::before{content:"";display:block;width:44px;height:5px;margin:0 auto;border-radius:3px;background:#C9BDB2;transform:translateY(8px)}.sheet-full :is(.et-hd,.en-top)[data-sheet-header]{touch-action:none;user-select:none;-webkit-user-select:none}
+html:root .sheet-full .sh-x:nth-child(n){display:grid;place-items:center;justify-self:start;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:50%;background:#FBF9F6;color:#2B2724!important}
+.en-title.cl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}.en-title.cl h3{overflow:hidden;font-size:17px;font-weight:600;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.pl-tt{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:48px;margin:0 -2px;overflow:hidden;transition:height .32s cubic-bezier(.3,.8,.3,1),opacity .2s}.pl-tt b{color:#6D645D;font-size:15px;font-weight:500;text-align:center}.pl-gr:not(:has(.gb)){padding-top:18px}.pl-pg.nw.dn .pl-tt{height:0;opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){.pl-tt{transition:none}}
+html:root .sheet-full .sheet-footer:nth-child(n){padding-bottom:max(14px,env(safe-area-inset-bottom))}
+html:has(.sheet-full){--pgc:#FAF7F2}html:has(.sheet-full):has(.td-page){--pgc:#F4B399}html:has(.sheet-full):has(.ah-page){--pgc:#F4C6B1}html[data-acct-bg]:has(.sheet-full){--pgc:var(--acs-top,#FAF7F2)}
+html:root.tb-on:has(.sheet-full) .top-edge{display:none!important}html:root.tb-on:has(.sheet-full) .top-edge.pg{display:block!important;z-index:130;height:env(safe-area-inset-top);background:color-mix(in srgb,var(--pgc) 54%,#281A14)!important;animation:pop-dim .3s ease-out}
+html:root.tb-on:has(.sheet-full):has(.pop-bk) .top-edge.pg{background:color-mix(in srgb,var(--pgc) 29%,#281A14)!important;animation:none}
+html:root.tb-on:has(.sheet-out):not(:has(.sheet-full:not(.sheet-out))) .top-edge.pg{animation:sh-off .24s ease-in forwards}@keyframes sh-off{to{opacity:0}}
+@media(min-width:561px){html:root .sheet-full>[data-sheet-panel]{border-radius:30px!important}html:root.tb-on:has(.sheet-full) .top-edge{display:none!important}}
+@media(prefers-reduced-motion:reduce){html:root.tb-on:has(.sheet-full) .top-edge.pg{animation:none!important}}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -11350,6 +11364,9 @@ const done = current.status !== "done";
             nutrition, setNutrition, nutriTargets, setNutriTargets, foodLibrary, setFoodLibrary, exPresets, setExPresets, workoutPresets, setWorkoutPresets, accounts, setAccounts, txnCategories, setTxnCategories, renameTxnCategory, deleteTxnCategory, fixedCosts, setFixedCosts, closedMonths, setClosedMonths, statementTotals, setStatementTotals, statementImports, setStatementImports, statementOrder, setStatementOrder, expensePresets, setExpensePresets, incomePresets, setIncomePresets, payerNames, setPayerNames, txnTemplateDefaults, setTxnTemplateDefaults, expenseTargets, setExpenseTargets, incomeTargets, setIncomeTargets, investmentPlans, setInvestmentPlans, allocationSettings, setAllocationSettings, taxTypeMap, setTaxTypeMap, foreignTax, setForeignTax,
             exportData, importData, clearAllData, dataMsg, historyEntries, restoreHistory, clearHistory, pwaInstalled, pwaCanPrompt: !!installPrompt, pwaIsIos, requestPwaInstall,
             toggleEvent, delEvent, delEventSeries, editEvent, editEventSeries, shiftEventSeries, addEvent, addBooking, editBooking, updateReconcileStatus, offerUndo, fireToast, openAdd, addSheet, clearAdd, setChromeless, goTab: setTab, todos, addTodo, toggleTodo, delTodo, updateIncomeSourceExpected, closeIncomeSource, cancelIncomeSource };
+        /* เปลี่ยนหน้าหลัก: เนื้อหาเฟดขึ้นสั้น ๆ แถบเมนูอยู่นิ่ง */
+        const mainBox = React.useRef(null), shownTab = React.useRef(tab);
+        React.useLayoutEffect(() => { if (shownTab.current === tab) return; shownTab.current = tab; if (!calmMotion()) mainBox.current?.animate?.([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 180, easing: "ease-out" }); }, [tab]);
         const NAV = [["today",CalendarDays,"วันนี้"],["studio",Briefcase,"ธุรกิจ"],["budget",Wallet,"บัญชี"],["more",MoreIcon,"เพิ่มเติม"]];
         const dockTab = tab === "portfolio" ? "budget" : tab === "settings" ? "more" : tab;
         const openActions = () => tab === "today" ? openAdd("plan") : tab === "budget" || tab === "studio" ? openAdd("txn-out") : setFabOpen(true);
@@ -11392,7 +11409,7 @@ const done = current.status !== "done";
         }
         return (React.createElement("div", { style: { background: "transparent", color: T.text, fontFamily: "var(--ui-font)" }, className: "min-h-screen w-full flex justify-center" },
             React.createElement("div", { className: "app-shell flex flex-col min-h-screen relative" },
-                React.createElement("main", { className: "flex-1", style: { paddingBottom: 128 } },
+                React.createElement("main", { ref: mainBox, className: "flex-1", style: { paddingBottom: 128 } },
                     tab === "today" && React.createElement(Today, { ...shared, openActions, openSettings: () => { pushTrail({ label: "วันนี้", tab: "today" }); setTab("settings"); pageTop(); } }), 
                     tab === "more" && React.createElement(MorePage,{tools:{...shared,openActions},go:setTab,sync:{state:cloudState,msg:cloudMsg,waiting:hasPendingSync,at:syncedAt,retry:()=>syncCloudNow(true)}}),
                     tab === "studio" && React.createElement(BusinessPage, { ...shared }),
@@ -11605,9 +11622,9 @@ if (["pending", "error", "conflict"].includes(cloudState))
         return React.createElement("button",{type:"button",className:"ios-link page-back","aria-label":"กลับไป "+label,onClick},React.createElement(ChevronLeft,{size:18}),React.createElement("span",null,label));
     }
     /* หัวของหน้าเต็มจอทุกหน้า: กลับอยู่ซ้าย ชื่ออยู่กลาง */
-    function BarTitle({ title, onBack }) {
+    function BarTitle({ title, onBack, close }) {
         const h = React.createElement;
-        return h("div", { className: "en-title" }, h("button", { type: "button", className: "ios-link en-back", "aria-label": "กลับ", onClick: onBack }, h(ChevronLeft, { size: 18 }), h("span", null, "กลับ")), h("h3", null, title));
+        return h("div", { className: "en-title" + (close ? " cl" : "") }, close ? h("button", { type: "button", className: "sh-x", "aria-label": "ปิด", onClick: onBack }, h(X, { size: 21 })) : h("button", { type: "button", className: "ios-link en-back", "aria-label": "กลับ", onClick: onBack }, h(ChevronLeft, { size: 18 }), h("span", null, "กลับ")), h("h3", null, title));
     }
     function PageHead({title,subtitle,onAdd,back:pageBack,children}) {
         const h=React.createElement;
@@ -12415,14 +12432,13 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const lift = e => { const line = e.target.closest?.("[data-plan-row]"), body = line?.closest(".pl-bd"); if (!line) return; clearTimeout(timer.current); ReactDOM.flushSync(() => setKb("row")); const y = line.getBoundingClientRect().top - body.getBoundingClientRect().top; if (y > 130) body.scrollTop += y - 64; };
         /* ปุ่มวันอยู่ในเนื้อหา (PlanChips) แบบเดียวกับหน้าธุรกรรม */
         const dayChip = off ? null : h("button", { ref: dt, type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-expanded": ask, "aria-label": `วันที่ลง ${words || week + label} แตะเพื่อเปลี่ยน`, onClick: () => setAsk(true) }, h(ChipMark), h("span", null, week + label), h("i", { className: "en-dn", "aria-hidden": true }));
-        return h(PlanDay.Provider, { value: dayChip }, h(Sheet, { full: true, hidden, tint: tabs ? null : PLAN_BAND, onClose, title, header: h("div", { className: "pl-top", "data-sheet-header": true }) },
+        return h(PlanDay.Provider, { value: dayChip }, h(Sheet, { full: true, hidden, grab: false, onClose, title, header: h("div", { className: "pl-top", "data-sheet-header": true }) },
             h("div", { ref: box, className: "pl-pg nw" + (down ? " dn" : "") + (kb === "name" ? " kb" : kb ? " kr" : ""), onMouseDown: lift, onFocus: e => { if (typing(e)) { clearTimeout(timer.current); setKb(e.target.closest("[data-plan-row]") ? "row" : "name"); } }, onBlur: e => { if (typing(e)) timer.current = setTimeout(() => setKb(""), 260); }, onKeyDown: e => { if (e.key === "Enter" && !e.nativeEvent.isComposing && typing(e)) e.target.blur(); } },
                 h("div", { className: "pl-cal", "aria-hidden": !down }, calendar),
                 h("div", { ref: sheet, className: "pl-fm" },
                     h("div", { className: "pl-gr", ...drag }, !off && h("button", { type: "button", className: "gb", "aria-label": down ? "เลื่อนแผ่นขึ้น" : "เลื่อนแผ่นลงดูปฏิทิน", onClick: () => show(!down) }),
-                        h("header", { className: "pl-hd" }, tabs ? h("div", { className: "pl-tb", role: "group", "aria-label": "จะลงอะไร" }, PLAN_TABS.map(([id, text]) => h("button", { key: id, type: "button", "aria-pressed": tab === id, onClick: () => { if (tab !== id) { setDown(false); tabs(id, cur); } } }, text))) : h("h3", null, title),
-                            onBin && !down && h("button", { type: "button", className: "bin", "aria-label": "ลบงาน", "aria-haspopup": "dialog", onClick: onBin }, h(Trash2, { size: 20 })),
-                            !down && h("button", { type: "button", "aria-label": "ปิด", onClick: onClose }, h(X, { size: 21 })))),
+                        h("div", { className: "pl-tt" }, h("button", { type: "button", className: "sh-x", "aria-label": "ปิด", tabIndex: down ? -1 : undefined, onClick: onClose }, h(X, { size: 21 })), h("b", null, tabs ? "บันทึกงาน" : ""), onBin && h("button", { type: "button", className: "sh-x bin", "aria-label": "ลบงาน", "aria-haspopup": "dialog", tabIndex: down ? -1 : undefined, onClick: onBin }, h(Trash2, { size: 20 }))),
+                        h("header", { className: "pl-hd" }, tabs ? h("div", { className: "pl-tb", role: "group", "aria-label": "จะลงอะไร" }, PLAN_TABS.map(([id, text]) => h("button", { key: id, type: "button", "aria-pressed": tab === id, onClick: () => { if (tab !== id) { setDown(false); tabs(id, cur); } } }, text))) : h("h3", null, title))),
                     h("div", { className: "pl-bd" }, words && !off && !down && h("button", { type: "button", className: "pl-wh", "aria-haspopup": again ? "dialog" : undefined, onClick: () => again ? onAgain() : show(!down) }, words), children, kb === "name" && h("div", { className: "txn-footer d1 pl-ft in" }, footer))),
                 ask && h(EntryPopup, { title: "ลงวันไหน", onClose: () => setAsk(false) }, h("div", { className: "pl-as" },
                     row("a", "วันนี้", short(TK), one && cur === TK, () => pick(TK)), row("b", "พรุ่งนี้", short(tomorrow), one && cur === tomorrow, () => pick(tomorrow)),
@@ -12488,8 +12504,6 @@ if (["pending", "error", "conflict"].includes(cloudState))
     /* กด + ในหน้าวันนี้: หน้าเดียวเลือกได้ 3 แบบ */
     function PlanAdd({ start = "job", sel, bookings, job, library, onJobs, onBooking, onTodo, onClose }) {
         const h = React.createElement, [tab, setTab] = useState(start), [seen, setSeen] = useState([...new Set(["job", start])]), [at, setAt] = useState({ date: sel, n: 0 }), [round, setRound] = useState({ job: 0, book: 0 }), [carry, setCarry] = useState({});
-        const meta = () => document.querySelector('meta[name="theme-color"]'), [before] = useState(() => meta()?.getAttribute("content"));
-        React.useLayoutEffect(() => { meta()?.setAttribute("content", PLAN_BAND); return () => { if (before) meta()?.setAttribute("content", before); }; }, []);
         const tabs = (id, date) => { setSeen(list => list.includes(id) ? list : [...list, id]); setAt(now => ({ date, n: now.n + 1 })); setTab(id); };
         const again = (kind, next) => { if (!next) return onClose(); setCarry(now => ({ ...now, [kind]: next })); setAt(now => ({ ...now, date: next.date })); setRound(now => ({ ...now, [kind]: now[kind] + 1 })); };
         const common = kind => ({ hidden: tab !== kind, tabs, at, onClose, canNext: true, carry: carry[kind] || null, defaultDate: at.date });
@@ -13731,12 +13745,10 @@ if (["pending", "error", "conflict"].includes(cloudState))
         return h("button", { type: "button", "data-pad": true, className: "et-am" + (tone ? " " + tone : "") + (on ? " on" : Number(value) > 0 ? "" : " z"), "aria-label": `${label} ${money} ${unit || "บาท"} แตะเพื่อแก้`, onClick: onTap }, h("span", null, shown, on && h("i", { className: "en-caret", "aria-hidden": true }), percent && "%", unit && h("em", { className: "un" }, unit)), small && h("small", null, small));
     }
     /* แบนเนอร์: หัวติดบน ส่วนแท็บ ชนิด และยอดเงินเลื่อนไปกับหน้า เลื่อนพ้นแล้วยอดขึ้นไปแทนชื่อหน้า */
-    const BANNER_TOP = { out: "#B1644B", in: "#4C876C", transfer: "#537DAD", none: "#84695A" };
     function TxHead({ kind, title, sum, onBack, onMore, moreOn, moreOpen, flat, bare }) {
         const h = React.createElement;
-        useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute("content", flat ? "#ECE6DE" : BANNER_TOP[kind]); }, [kind]);
         return h("div", { className: flat ? "et-hd d1" : "et-hd", "data-k": kind, "data-sheet-header": true },
-            h("button", { type: "button", className: "ios-link en-back", "aria-label": "กลับ", onClick: onBack }, h(ChevronLeft, { size: 20 }), h("span", null, "กลับ")),
+            h("button", { type: "button", className: "sh-x", "aria-label": "ปิด", onClick: onBack }, h(X, { size: 21 })),
             h("h3", null, h("span", null, bare ? "" : title), h("span", { "aria-hidden": true }, sum)),
             onMore ? h("button", { type: "button", className: "en-mb", "aria-haspopup": "dialog", "aria-expanded": !!moreOpen, onClick: onMore }, moreOn && h("i", { "aria-hidden": true }), "ตัวเลือกเพิ่ม") : h("span"));
     }
@@ -14149,7 +14161,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
     const PlanField = ({ children }) => React.createElement("label", { className: "pl-fd" }, children);
     const planNameFocus = el => { const body = el?.closest(".pl-bd"); if (body) body.scrollTop = 0; el?.focus(); };
     /* ---------- แถวฟอร์มแบบเดียวกันทุกหน้า: ชื่อซ้าย ค่าขวา ---------- */
-    const sheetTitle = (title, onClose) => React.createElement("div", { className: "en-top", "data-sheet-header": true }, React.createElement(BarTitle, { title, onBack: onClose }));
+    const sheetTitle = (title, onClose) => React.createElement("div", { className: "en-top", "data-sheet-header": true }, React.createElement(BarTitle, { title, onBack: onClose, close: true }));
     const FormText = ({ label, value, onChange, placeholder, sg }) => React.createElement("label", { className: "fr" }, React.createElement("span", null, label), React.createElement(EntryText, { ...(sg ? { "data-sg": sg } : {}), autoComplete: "off", "aria-label": label, placeholder, value: value || "", onChange }));
     const FormMoney = ({ label, unit = "฿", value, onChange }) => React.createElement("label", { className: "fr" }, React.createElement("span", null, label), React.createElement("span", { className: "mn" }, React.createElement("i", { "aria-hidden": true }, unit), React.createElement("input", { type: "number", inputMode: "decimal", "aria-label": label, placeholder: "0", value: value ?? "", style: { width: Math.max(1, String(value ?? "").replace(".", "").length + (String(value ?? "").includes(".") ? .4 : 0)) + .4 + "ch" }, onChange: e => onChange(e.target.value) })));
     const FormSwitch = ({ label, on, onChange, hint, disabled }) => React.createElement("div", { className: "fr sw" + (disabled ? " off" : "") }, React.createElement(EntrySwitch, { on, title: label, hint, onChange: next => { if (!disabled) onChange(next); } }));
@@ -16416,7 +16428,7 @@ const pocketValid = !pocketError;
       const padAt = slot ? slots[slot] : null, rowPad = !slot && multi && !onTotal, padText = slot ? slotText !== null && /[+\-×÷]/.test(slotText) ? slotText : "" : rowPad && rowMode === "p" ? "" : calcText;
       const padLabel = padAt ? padAt.label : rowPad ? `ยอดของ ${activeRow?.title?.trim() || activeRow?.category || "รายการที่ " + (entryRows.indexOf(activeRow) + 1)}` : isTransfer ? crossCurrency ? "ยอดแลกออก" : "ยอดที่โอน" : f.kind === "in" ? whtOn && f.whtBase === "gross" ? "ยอดก่อนหักภาษี" : "เงินที่เข้าบัญชี" : loanOut ? "ยอดที่ให้ยืม" : f.moneyType === "repay" ? "ยอดที่คืน" : "ยอดที่จ่าย";
       const padModes = padAt ? padAt.modes : rowPad && lockValue > 0 && entryRows.length > 1 ? [["b", "บาท"], ["p", "%"], ["r", "ที่เหลือ"]] : null;
-      return h(Sheet, { key: "form", full: true, onClose, title: pageTitle, header: h(TxHead, { flat: true, kind: f.kind, title: pageTitle, sum: mark + heroText, onBack: onClose }) },
+      return h(Sheet, { key: "form", full: true, keeps: !!autoKey, onClose, title: pageTitle, header: h(TxHead, { flat: true, kind: f.kind, title: pageTitle, sum: mark + heroText, onBack: onClose }) },
         h("div", { className: "et-pg d1", ...padGuard(padOpen, closePad) },
         h(TxHero, { flat: true, kind: f.kind, tabs, types: typeBar, mark, text: heroText, on: onMain, label: `จำนวนเงิน ${calcText || heroText} แตะเพื่อเปิดหรือปิดแป้นตัวเลข`, onTap: tapTotal }),
         h("div", { className: "en-body et-body" },
@@ -21589,13 +21601,61 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             };
         }, [open]);
     }
-    function Sheet({ title, onClose, children, footer, full = false, onBack = null, header = null, near = false, hidden = false, tint = "#FAF7F2" }) {
-        const box = React.useRef(null);
+    /* หน้าต่างกรอกข้อมูล = แผ่นเกือบเต็มจอชิดขอบข้างและล่าง เลื่อนขึ้นตอนเปิด เลื่อนลงตอนปิด
+       ปิดได้ 3 ทาง: กากบาท · แตะพื้นมืด · ปัดหัวกรอบลง · สองทางหลังถามก่อนถ้ากรอกค้างและฟอร์มไม่ได้จำไว้ (keeps)
+       สลับแท็บในฟอร์มหรือบันทึกแล้วจดต่อ = หน้าต่างเดิม ไม่เลื่อนใหม่ */
+    const SHEET_EASE = "cubic-bezier(.2,.85,.25,1)", calmMotion = () => !!window.matchMedia?.("(prefers-reduced-motion:reduce)").matches;
+    const dimHex = color => /^#[\da-f]{6}$/i.test(color || "") ? "#" + [40, 26, 20].map((ink, i) => Math.round(parseInt(color.slice(1 + i * 2, 3 + i * 2), 16) * .54 + ink * .46).toString(16).padStart(2, "0")).join("") : color;
+    let sheetGhost = null;
+    function sheetLeave(back) {
+        const ghost = back.cloneNode(true), from = back.querySelectorAll("*"), to = ghost.querySelectorAll("*");
+        ghost.classList.add("sheet-out"); ghost.inert = true; ghost.setAttribute("aria-hidden", "true"); ghost.removeAttribute("data-sheet-backdrop");
+        document.body.appendChild(ghost);
+        to.forEach((el, i) => { el.removeAttribute("id"); el.removeAttribute("role"); if (from[i].scrollTop) el.scrollTop = from[i].scrollTop; });
+        const panel = ghost.querySelector("[data-sheet-panel]"), time = { duration: 240, easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards" }, drop = () => { ghost.remove(); if (sheetGhost?.drop === drop) sheetGhost = null; };
+        ghost.querySelector(".sh-dm")?.animate([{ opacity: getComputedStyle(back.querySelector(".sh-dm")).opacity }, { opacity: 0 }], time);
+        panel.animate([{ transform: panel.style.transform || "none" }, { transform: "translateY(100%)" }], time).onfinish = drop;
+        setTimeout(drop, 400);
+        sheetGhost = { drop, fresh: true }; Promise.resolve().then(() => { if (sheetGhost?.drop === drop) sheetGhost.fresh = false; });
+    }
+    function useFullSheet({ box, full, hidden, grab, keeps, onClose }) {
+        const h = React.createElement, back = React.useRef(null), used = React.useRef(false), pull = React.useRef(null), [ask, setAsk] = useState(false);
+        React.useLayoutEffect(() => {
+            const el = back.current; if (!full || !el) return;
+            const others = [...document.querySelectorAll(".sheet-full:not(.sheet-out)")].filter(node => node !== el), swap = !!sheetGhost?.fresh;
+            if (swap) sheetGhost.drop();
+            if (!hidden && !swap && !others.some(node => node.style.display === "none") && !calmMotion() && el.animate) {
+                box.current.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 340, easing: SHEET_EASE });
+                el.querySelector(".sh-dm").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+            }
+            return () => { if (el.style.display !== "none" && !calmMotion() && el.animate) sheetLeave(el); };
+        }, []);
+        const settle = () => { const el = box.current, dim = back.current?.querySelector(".sh-dm"); if (!el) return; el.style.transition = "transform .26s " + SHEET_EASE; el.style.transform = ""; dim.style.opacity = ""; setTimeout(() => { if (box.current) box.current.style.transition = ""; }, 280); };
+        const leave = () => {
+            document.activeElement?.blur?.();
+            if (used.current && !keeps && box.current?.querySelector(".form-save")) { setAsk(true); return settle(); }
+            onClose(); setTimeout(() => box.current?.isConnected && settle(), 60);
+        };
+        const on = !full ? {} : {
+            onInputCapture: () => { used.current = true; },
+            onClickCapture: e => { const key = e.target.closest?.("button"); if (key && key.closest("[data-sheet-body],.en-keys,.en-pop,.pop-box") && !key.closest(".en-tabs,.pl-gr,.wr,.dn") && !key.hasAttribute("aria-haspopup") && !/^(ปิด|กลับ)$/.test(key.getAttribute("aria-label") || "")) used.current = true; },
+            ...(grab ? {
+                onPointerDown: e => { if (e.target.closest?.(".sh-gb,[data-sheet-header]") && box.current.contains(e.target) && !e.target.closest("button,input")) pull.current = { y: e.clientY, at: e.timeStamp, dy: 0 }; },
+                onPointerMove: e => { const p = pull.current; if (!p) return; const dy = Math.max(0, e.clientY - p.y); if (!p.on) { if (dy < 6) return; p.on = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (error) {} } p.dy = dy; box.current.style.transition = "none"; box.current.style.transform = `translateY(${dy}px)`; back.current.querySelector(".sh-dm").style.opacity = Math.max(.15, 1 - dy / 700); },
+                onPointerUp: e => { const p = pull.current; pull.current = null; if (!p?.on) return; if (p.dy > 120 || p.dy > 36 && p.dy / Math.max(1, e.timeStamp - p.at) > .6) leave(); else settle(); },
+                onPointerCancel: () => { const p = pull.current; pull.current = null; if (p?.on) settle(); }
+            } : {})
+        };
+        return { back, props: { on, leave }, handle: full && grab ? h("div", { className: "sh-gb", "aria-hidden": true }) : null,
+            warn: ask ? h(WarnPopup, { title: "ยังไม่ได้บันทึก", rows: [{ title: "ปิดแล้วที่กรอกไว้จะหาย", icon: "bill" }], back: "กรอกต่อ", go: "ปิดเลย", onBack: () => setAsk(false), onGo: () => { setAsk(false); used.current = false; onClose(); }, onClose: () => setAsk(false) }) : null };
+    }
+    function Sheet({ title, onClose, children, footer, full = false, onBack = null, header = null, near = false, hidden = false, grab = true, keeps = false }) {
+        const box = React.useRef(null), { back, props: fullProps, handle, warn } = useFullSheet({ box, full, hidden, grab, keeps, onClose });
         useModalScrollLock(true);
         usePopupPlace(box, true, full ? null : near, near ? POP_W : POP_WIDE);
         React.useLayoutEffect(() => {
-            const meta = full && tint && document.querySelector('meta[name="theme-color"]'); if (!meta) return;
-            const old = meta.getAttribute("content"); meta.setAttribute("content", tint);
+            const meta = full && document.querySelector('meta[name="theme-color"]'); if (!meta) return;
+            const old = meta.getAttribute("content"); meta.setAttribute("content", dimHex(old));
             return () => meta.setAttribute("content", old);
         }, []);
         const body = [], actions = [];
@@ -21603,16 +21663,17 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             if (child.type === SaveBtn || child.props?.["data-sheet-actions"]) actions.push(child);
             else body.push(child);
         });
-        return ReactDOM.createPortal(React.createElement("div", { "data-sheet-backdrop": true, className: "fixed inset-0 z-40 flex items-end justify-center" + (full ? " sheet-full" : " pop-bk"), style: { background: "rgba(0,0,0,.72)", padding: "calc(env(safe-area-inset-top) + 14px) 12px max(8px, env(safe-area-inset-bottom))", ...(hidden ? { display: "none" } : {}) }, onClick: e => { e.stopPropagation(); if (!full) onClose(); } },
-            !full && React.createElement(PopTip),
-            React.createElement("section", { ref: box, "data-sheet-panel": true, role:"dialog", "aria-modal":true, "aria-label":title, className: full ? "rounded-t-3xl" : "pop-box", style: { width: "min(100%, 432px)", maxWidth: "100%", background: T.surf, border: `1px solid ${T.border}` }, onClick: e => e.stopPropagation() },
+        return ReactDOM.createPortal(React.createElement("div", { ref: back, "data-sheet-backdrop": true, className: "fixed inset-0 z-40 flex items-end justify-center" + (full ? " sheet-full" : " pop-bk"), style: { background: "rgba(0,0,0,.72)", padding: "calc(env(safe-area-inset-top) + 14px) 12px max(8px, env(safe-area-inset-bottom))", ...(hidden ? { display: "none" } : {}) }, onClick: e => { e.stopPropagation(); if (!full) onClose(); else if (e.target.matches(".sheet-full,.sh-dm")) fullProps.leave(); } },
+            full ? React.createElement("i", { className: "sh-dm", "aria-hidden": true }) : React.createElement(PopTip),
+            React.createElement("section", { ref: box, "data-sheet-panel": true, role:"dialog", "aria-modal":true, "aria-label":title, className: full ? "rounded-t-3xl" : "pop-box", style: { width: "min(100%, 432px)", maxWidth: "100%", background: T.surf, border: `1px solid ${T.border}` }, onClick: e => e.stopPropagation(), ...fullProps.on },
+                handle,
                 header || !full && React.createElement(PopHead, { title, onClose }) || React.createElement("div", { "data-sheet-header": true, className: "flex items-center justify-between", style:{background:T.surf} },
                     onBack && React.createElement("button", { type:"button", "aria-label":"กลับ", onClick: onBack, className: "rounded-full flex items-center justify-center", style: { background: T.surf2 } }, React.createElement(ChevronLeft, { size: 20 })),
                     React.createElement("h3", { className: "font-bold text-lg" }, title),
                     React.createElement("button", { type:"button", "aria-label":"ปิด", onClick: onClose, className: "w-9 h-9 rounded-full flex items-center justify-center", style: { background: T.surf2 } },
                         React.createElement(X, { size: 18 }))),
                 React.createElement("div", { "data-sheet-body": true, tabIndex:0 }, body),
-                (actions.length > 0 || footer) && React.createElement("footer", {className:"sheet-footer"}, actions, footer))), document.body);
+                (actions.length > 0 || footer) && React.createElement("footer", {className:"sheet-footer"}, actions, footer), warn)), document.body);
     }
     function runCoreSelfTests() {
         const results = [];
