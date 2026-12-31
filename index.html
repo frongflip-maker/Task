@@ -4956,6 +4956,96 @@ function allocationDateAfter(day, months) {
         save(userId, item) { return auxiliaryStore.write(this.key(userId), item); },
         clear(userId, expected) { return auxiliaryStore.remove(this.key(userId), expected, arguments.length > 1); },
     };
+    /* ชุดข้อมูลล่าสุดที่เครื่องนี้กับ Cloud ตรงกัน ใช้เป็นฐานตอนรวมข้อมูลจากสองเครื่อง */
+    const syncBaseStore = {
+        key(userId) { return `${SYNC_QUEUE_KEY}:base:${userId || "anonymous"}`; },
+        load(userId) { return auxiliaryStore.read(this.key(userId)) || null; },
+        save(userId, item) { return auxiliaryStore.write(this.key(userId), item); },
+        sentKey(userId) { return `${SYNC_QUEUE_KEY}:sent:${userId || "anonymous"}`; },
+        loadSent(userId) { return auxiliaryStore.read(this.sentKey(userId))?.snapshot || []; },
+        saveSent(userId, rows) { return auxiliaryStore.write(this.sentKey(userId), { snapshot: rows }); },
+    };
+    /* รวมข้อมูลสองเครื่องแบบเทียบกับฐานเดิม: แก้คนละรายการเก็บทั้งคู่ · รายการเดียวกันใช้อันที่แก้ล่าสุด · ฝั่งหนึ่งลบอีกฝั่งแก้ เก็บอันที่แก้ */
+    /* Supabase เก็บแบบ jsonb สลับลำดับคีย์ได้ ต้องเรียงคีย์ก่อนเทียบ */
+    const canonData = value => JSON.stringify(value, (key, item) => item && typeof item === "object" && !Array.isArray(item) ? Object.fromEntries(Object.keys(item).sort().map(name => [name, item[name]])) : item);
+    function mergeSnapshots(base, local, remote) {
+        const canon = canonData;
+        const same = (a, b) => a === b || canon(a) === canon(b), plain = value => !!value && typeof value === "object" && !Array.isArray(value);
+        const localNewer = (Date.parse(local.savedAt) || 0) >= (Date.parse(remote.savedAt) || 0);
+        let clash = 0;
+        const newest = (l, r) => {
+            clash += 1;
+            const at = Date.parse(l?.updatedAt), bt = Date.parse(r?.updatedAt);
+            if (at && bt && at !== bt) return at > bt ? l : r;
+            if (!at !== !bt) return at ? l : r;
+            return localNewer ? l : r;
+        };
+        const byId = rows => { const map = new globalThis.Map(); for (const row of rows) { if (!plain(row) || row.id == null || map.has(row.id)) return null; map.set(row.id, row); } return map; };
+        const weave = (first, second, keep) => {
+            const out = first.filter(id => keep.has(id)), has = new Set(out);
+            second.forEach((id, index) => {
+                if (!keep.has(id) || has.has(id)) return;
+                let at = 0;
+                for (let i = index - 1; i >= 0; i--) if (has.has(second[i])) { at = out.indexOf(second[i]) + 1; break; }
+                out.splice(at, 0, id); has.add(id);
+            });
+            return out;
+        };
+        const ordered = (b, l, r, keep) => { const common = l.filter(id => b.includes(id) && r.includes(id)), was = b.filter(id => l.includes(id) && r.includes(id)); return common.some((id, i) => id !== was[i]) ? weave(l, r, keep) : weave(r, l, keep); };
+        const rows = (b, l, r) => {
+            const keep = new globalThis.Map();
+            new Set([...l.keys(), ...r.keys()]).forEach(id => {
+                const was = b.get(id), a = l.get(id), c = r.get(id);
+                const row = same(a, c) ? a : same(a, was) ? c : same(c, was) ? a : a === undefined ? c : c === undefined ? a : newest(a, c);
+                if (row !== undefined) keep.set(id, row);
+            });
+            return ordered([...b.keys()], [...l.keys()], [...r.keys()], keep).map(id => keep.get(id));
+        };
+        const join = (b, l, r) => {
+            if (same(l, r)) return l;
+            if (same(l, b)) return r;
+            if (same(r, b)) return l;
+            if (l == null || r == null) return l ?? r;
+            if (Array.isArray(l) && Array.isArray(r)) {
+                const old = Array.isArray(b) ? b : [], maps = [old, l, r].map(byId);
+                if (maps.every(Boolean)) return rows(...maps);
+                if ([...old, ...l, ...r].every(item => typeof item !== "object")) {
+                    const keep = new Set([...l, ...r].filter(item => old.includes(item) ? l.includes(item) && r.includes(item) : true));
+                    return ordered(old, l, r, keep);
+                }
+                return newest(l, r);
+            }
+            if (plain(l) && plain(r)) {
+                const out = {};
+                new Set([...Object.keys(r), ...Object.keys(l)]).forEach(key => { const value = join(plain(b) ? b[key] : undefined, l[key], r[key]); if (value !== undefined) out[key] = value; });
+                return out;
+            }
+            return newest(l, r);
+        };
+        const strip = ({ version, revision, savedAt, syncTrail, ...data }) => data;
+        const merged = join(strip(base), strip(local), strip(remote));
+        /* แถวแม่ที่ยังมีลูกอ้างถึงต้องไม่หาย (อีกเครื่องลบบัญชี/งาน แต่เครื่องนี้เพิ่งลงเงินไว้) */
+        const restore = (key, ids) => { const list = merged[key] || [], has = new Set(list.map(row => row.id)), back = []; ids.forEach(id => { if (!id || has.has(id)) return; const row = [local, remote].map(side => (side[key] || []).find(item => item.id === id)).find(Boolean); if (row) { has.add(id); back.push(row); } }); if (back.length) merged[key] = [...list, ...back]; };
+        restore("transactions", (merged.transactions || []).map(t => t.linkedExpenseId));
+        restore("incomeSources", (merged.payments || []).map(p => p.incomeSourceId));
+        restore("bookings", (merged.events || []).map(e => e.bookingId));
+        restore("accounts", [...(merged.transactions || []).flatMap(t => [t.accountId, t.fromAccountId, t.toAccountId]), ...(merged.payments || []).map(p => p.accountId)]);
+        /* งานเดียวกันแต่สองเครื่องต่างสร้างรายการค้างรับ: เหลืออันเดียว */
+        const first = new globalThis.Map(), moved = new globalThis.Map(), paid = new Set((merged.payments || []).map(p => p.incomeSourceId));
+        (merged.incomeSources || []).forEach(source => {
+            if (!["event", "studio"].includes(source.sourceType) || !source.sourceId) return;
+            const key = source.sourceType + ":" + source.sourceId, kept = first.get(key);
+            if (!kept) return void first.set(key, source);
+            const win = paid.has(source.id) && !paid.has(kept.id) ? source : kept, lose = win === kept ? source : kept;
+            first.set(key, win); moved.set(lose.id, win.id);
+        });
+        if (moved.size) {
+            const target = id => { while (moved.has(id)) id = moved.get(id); return id; };
+            merged.incomeSources = merged.incomeSources.filter(source => !moved.has(source.id));
+            merged.payments = (merged.payments || []).map(p => moved.has(p.incomeSourceId) ? { ...p, incomeSourceId: target(p.incomeSourceId) } : p);
+        }
+        return { merged, clash };
+    }
     function newestRecoverySnapshot(localSnapshot, pendingSnapshot) {
         if (!pendingSnapshot) return localSnapshot;
         if (!localSnapshot) return pendingSnapshot;
@@ -9255,10 +9345,14 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const cloudRetryDelay = React.useRef(4000);
         const cloudSyncFn = React.useRef(null);
         const cloudPullFn = React.useRef(null);
+        const syncBase = React.useRef(null), latestSnapshot = React.useRef(null), cloudReloadFn = React.useRef(null), cloudLoading = React.useRef(false), sentSnaps = React.useRef(null), cloudLoadRetry = React.useRef({ timer: null, delay: 4000 });
+        const [cloudLoadTry, setCloudLoadTry] = useState(0);
         const cloudLastPull = React.useRef(0);
         const cloudUpdatedAt = React.useRef(null);
         const cloudRevision = React.useRef(0);
         const cloudApplying = React.useRef(false);
+        const cloudLoadJob = React.useRef(null);
+        const cloudLoadStart = React.useRef(null);
         const cloudLoadAttempted = React.useRef(false);
         const [cloudConflict, setCloudConflict] = useState(null);
         const [localSaveError, setLocalSaveError] = useState(auxiliaryStore.error ? `เตรียมพื้นที่จัดเก็บไม่สำเร็จ: ${auxiliaryStore.error.message} · สำเนาเดิมยังถูกเก็บไว้` : "");
@@ -9430,11 +9524,62 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             setLocalSaveError(current => current.startsWith("เก็บคิวซิงก์ไม่สำเร็จ") ? "" : current);
             return true;
         };
+        latestSnapshot.current = buildSnapshot;
+        const keepSyncBase = async (data, updatedAt, sentAt = "", prev = "") => {
+            if (!authUser?.id || !data || !updatedAt) return;
+            syncBase.current = { snapshot: data, updatedAt, revision: Number(data.revision) || 0, sentAt, prev };
+            await syncBaseStore.save(authUser.id, syncBase.current);
+        };
+        /* สองเครื่องแก้พร้อมกัน: รวมให้เองแล้วส่งต่อ คืน false เมื่อไม่มีฐานเทียบ (ให้เลือกเองแบบเดิม) */
+        const mergeRemote = async (remote, opened = null) => {
+            const waiting = syncQueue.load(authUser?.id), expected = waiting ? waiting.baseUpdatedAt : cloudUpdatedAt.current;
+            /* ชุดที่ส่งแล้วคำตอบหลุดแต่ไปถึงจริง (อยู่ใน syncTrail ของ Cloud) เป็นฐานที่ใหม่กว่า ใช้อันนั้น รายการที่ลบหลังส่งจะไม่เด้งกลับ */
+            const trail = remote?.data?.syncTrail || [], known = syncBase.current?.snapshot?.syncTrail || [], landed = (sentSnaps.current || []).filter(row => [].concat(row.at).some(at => trail.includes(at) && !known.includes(at))).pop();
+            let base = landed ? { snapshot: landed.snapshot, updatedAt: expected } : syncBase.current;
+            /* ไม่มีฐานเก่า แต่รู้ว่าก่อนเริ่มโหลดหน้าจอเป็นอย่างไร: ใช้ชุดนั้นเทียบหาเฉพาะที่เพิ่งแก้ */
+            if (opened && (!base?.snapshot || base.updatedAt !== expected && !(expected && base.prev === expected))) base = { snapshot: opened, updatedAt: expected };
+            if (!base?.snapshot || !remote?.data || !remote.updated_at || base.updatedAt !== expected && !(expected && base.prev === expected)) return false;
+            if ([base.snapshot, remote.data].some(item => Number(item.version) !== SCHEMA_VERSION)) return false;
+            const own = () => migrate(latestSnapshot.current()), run = () => mergeSnapshots(migrate(base.snapshot), own(), migrate(remote.data));
+            try {
+                if (run().clash && !await saveHistoryCheckpoint(remote.data, "ข้อมูลอีกเครื่องก่อนรวม", true)) return false;
+                if (!await saveHistoryCheckpoint(own(), "ก่อนรวมกับอีกเครื่อง", true)) return false;
+                const revision = Number(remote.data.revision) || 0, merged = { ...own(), ...run().merged, version: SCHEMA_VERSION, revision, savedAt: new Date().toISOString() };
+                validateTaskRoutineSnapshot(merged);
+                syncBase.current = { snapshot: remote.data, updatedAt: remote.updated_at, revision, sentAt: "" };
+                cloudUpdatedAt.current = remote.updated_at;
+                cloudRevision.current = revision;
+                cloudReady.current = true;
+                cloudApplying.current = false;
+                cloudDirty.current = true;
+                applySnapshot(merged);
+                await savePendingSync(merged, remote.updated_at, revision);
+                await keepSyncBase(remote.data, remote.updated_at);
+                clearSyncSent();
+                setCloudConflict(null);
+                setCloudState("pending");
+                setCloudMsg("รวมข้อมูลจากอีกเครื่องแล้ว · กำลังซิงก์");
+                fireToast("รวมข้อมูลจากอีกเครื่องแล้ว");
+                return true;
+            }
+            catch (error) { return false; }
+        };
+        /* รอให้หน้าจอรับข้อมูลที่เพิ่งใส่ก่อน แล้วค่อยอ่านชุดล่าสุดมารวม */
+        const afterRender = async () => { const was = latestSnapshot.current; for (let i = 0; i < 40 && latestSnapshot.current === was; i++) await new Promise(done => setTimeout(done, 25)); };
+        const retryCloudLoad = now => {
+            const retry = cloudLoadRetry.current;
+            if (now) { clearTimeout(retry.timer); retry.timer = null; }
+            if (retry.timer) return;
+            const again = () => { retry.timer = null; if (!cloudReady.current && !cloudSnapshotBlocked.current && !cloudLoading.current) setCloudLoadTry(count => count + 1); };
+            if (now) return again();
+            retry.timer = setTimeout(again, retry.delay);
+            retry.delay = Math.min(60000, Math.round(retry.delay * 1.8));
+        };
         /* ส่งขึ้น Cloud สำเร็จแต่คำตอบหลุด (ปิด/สลับแอปทันที): จำตราเวลาที่ส่งไว้ ถ้าบน Cloud คือชุดที่เครื่องนี้ส่งเอง ให้ส่งต่อจากชุดนั้น ไม่นับว่าชนกับอุปกรณ์อื่น */
         const sentKey = `tr_sync_sent:${authUser?.id || ""}`;
         const sentSync = () => { try { const rows = JSON.parse(localStorage.getItem(sentKey) || "[]"); return Array.isArray(rows) ? rows : []; } catch { return []; } };
-        const markSyncSent = (at, base) => { try { localStorage.setItem(sentKey, JSON.stringify([...sentSync(), { at, base: base || "" }].slice(-8))); } catch { } };
-        const clearSyncSent = () => { try { localStorage.removeItem(sentKey); } catch { } };
+        const markSyncSent = (at, base) => { try { localStorage.setItem(sentKey, JSON.stringify([...sentSync(), { at, base: base || "" }].slice(-40))); } catch { } };
+        const clearSyncSent = () => { try { localStorage.removeItem(sentKey); } catch { } if (sentSnaps.current?.length) { sentSnaps.current = []; syncBaseStore.saveSent(authUser?.id, []); } };
         const isOwnSync = (remote, base) => !!remote?.data?.savedAt && sentSync().some(row => row.at === remote.data.savedAt && row.base === (base || ""));
         const syncCloudNow = async (manual = false, override = null) => {
             if (!loaded || !authUser || !sb) {
@@ -9456,7 +9601,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     setCloudMsg("ข้อมูลชนกัน · กรุณาเลือกข้อมูลที่จะใช้ก่อน");
                 return false;
             }
-            if (cloudSyncing.current) {
+            if (cloudSyncing.current || cloudLoading.current) {
                 cloudDirty.current = true;
                 return false;
             }
@@ -9489,6 +9634,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     cloudUpdatedAt.current = remote.updated_at;
                     cloudRevision.current = Number(remote.data.revision) || 0;
                     if (!await savePendingSync(syncQueue.load(authUser.id)?.snapshot || attemptedSnapshot, remote.updated_at, cloudRevision.current)) return false;
+                    await keepSyncBase(remote.data, remote.updated_at);
                     clearSyncSent();
                     cloudReady.current = true;
                     cloudDirty.current = true;
@@ -9496,7 +9642,12 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     setCloudMsg("ส่งชุดก่อนแล้ว · กำลังซิงก์รายการล่าสุด");
                     return succeeded = true;
                 };
+                outgoingSnapshot.syncTrail = [...(syncBase.current?.updatedAt === baseUpdatedAt && syncBase.current.snapshot?.syncTrail || []), nextUpdatedAt].slice(-40);
                 markSyncSent(nextUpdatedAt, baseUpdatedAt);
+                /* ลองส่งชุดเดิมซ้ำ: จำเวลารวมไว้แถวเดียว ไม่ให้ชุดที่ไปถึงแล้วถูกดันตกไป */
+                const sentRows = sentSnaps.current || [], lastSent = sentRows[sentRows.length - 1], content = canonData({ ...attemptedSnapshot, savedAt: "", revision: 0, syncTrail: 0 });
+                sentSnaps.current = lastSent?.content === content ? [...sentRows.slice(0, -1), { ...lastSent, at: [...lastSent.at, nextUpdatedAt].slice(-40) }] : [...sentRows, { at: [nextUpdatedAt], content, snapshot: outgoingSnapshot }].slice(-8);
+                syncBaseStore.saveSent(authUser.id, sentSnaps.current);
                 if (baseUpdatedAt) {
                     const { data, error } = await cloudQuery("บันทึกข้อมูล", () => sb.from("app_state")
                         .update({ data: outgoingSnapshot, updated_at: nextUpdatedAt })
@@ -9512,6 +9663,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                             throw remoteError;
                         if (isOwnSync(remote, baseUpdatedAt))
                             return await resumeOwn(remote);
+                        if (await mergeRemote(remote))
+                            return succeeded = true;
                         const remoteRevision = Number(remote?.data?.revision) || 0;
                         cloudDirty.current = true;
                         setCloudConflict({ data: remote?.data || null, updatedAt: remote?.updated_at || null, revision: remoteRevision });
@@ -9533,6 +9686,8 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                                 throw remoteError;
                             if (isOwnSync(remote, baseUpdatedAt))
                                 return await resumeOwn(remote);
+                            if (await mergeRemote(remote))
+                                return succeeded = true;
                             const remoteRevision = Number(remote?.data?.revision) || 0;
                             cloudDirty.current = true;
                             setCloudConflict({ data: remote?.data || null, updatedAt: remote?.updated_at || null, revision: remoteRevision });
@@ -9547,6 +9702,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 cloudUpdatedAt.current = saved.updated_at;
                 cloudRevision.current = Number(saved.data?.revision) || nextRevision;
                 setCloudConflict(null);
+                await keepSyncBase(outgoingSnapshot, saved.updated_at, attemptedSnapshot.savedAt || "", baseUpdatedAt || "");
                 const cleared = await syncQueue.clear(authUser.id, queued);
                 if (!cleared.ok)
                     reportLocalSaveError("ล้างคิวซิงก์ที่ส่งแล้วไม่สำเร็จ", cleared.error);
@@ -9662,6 +9818,11 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             if (s.fitnessConfirmed)
                 setFitnessConfirmed(s.fitnessConfirmed);
         };
+        /* จดพอดีจังหวะที่ข้อมูลจาก Cloud เข้ามา: หน้าจอไม่ตรงกับชุดที่ใส่ แปลว่ามีการแก้ ต้องส่งขึ้นด้วย */
+        const changedSince = s => {
+            const now = buildSnapshot(), put = { ...s, businesses: Array.isArray(s.businesses) ? s.businesses.filter(b => b && b.id) : [], statementOrder: s.statementOrder || {}, investmentPlans: s.investmentPlans || [], allocationSettings: normalizeAllocation(s.allocationSettings), foreignTax: normalizeForeignTax(s.foreignTax) };
+            return Object.keys(now).some(key => !["version", "revision", "savedAt"].includes(key) && put[key] && now[key] !== put[key] && canonData(now[key]) !== canonData(put[key]));
+        };
         const restoreHistory = async (historyId) => {
             const entry = historyStore.load().find(item => item?.id === historyId);
             let snapshot;
@@ -9692,11 +9853,12 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 if (version<5 && !window.confirm("การย้ายข้อมูล Cloud รุ่นเก่าอาจปรับหรือรีเซ็ตประวัติ Studio และ Budget บางส่วน ต้องการใช้ข้อมูลชุดนี้หรือไม่?")) return;
                 if (version<SCHEMA_VERSION && !await saveHistoryCheckpoint(conflict.data,"ก่อนอัปเกรดข้อมูล Cloud",true)) return;
                 if (!await saveHistoryCheckpoint(buildSnapshot(), "ก่อนใช้ข้อมูล Cloud", true)) return;
-                cloudApplying.current = true;
+                cloudApplying.current = remote;
                 applySnapshot(remote);
                 cloudUpdatedAt.current = conflict.updatedAt;
                 cloudRevision.current = conflict.revision;
                 cloudDirty.current = false;
+                await keepSyncBase(conflict.data, conflict.updatedAt);
                 setCloudConflict(null);
                 const cleared = await syncQueue.clear(authUser?.id);
                 if (!cleared.ok)
@@ -9718,7 +9880,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             await syncCloudNow(true, { allowConflict: true, updatedAt: conflict.updatedAt, revision: conflict.revision });
         };
         const pullCloudIfNewer = async (options = {}) => {
-            if (!loaded || !authUser || !sb || cloudConflict || cloudSyncing.current)
+            if (!loaded || !authUser || !sb || cloudConflict || cloudSyncing.current || cloudLoading.current)
                 return "skip";
             if (navigator.onLine === false)
                 return "skip";
@@ -9745,7 +9907,12 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     cloudUpdatedAt.current = remote.updated_at;
                     cloudRevision.current = remoteRevision;
                     cloudDirty.current = true;
+                    await keepSyncBase(remote.data, remote.updated_at);
                     clearSyncSent();
+                    setTimeout(() => cloudSyncFn.current?.(), 100);
+                    return "same";
+                }
+                if ((cloudDirty.current || waiting) && await mergeRemote(remote)) {
                     setTimeout(() => cloudSyncFn.current?.(), 100);
                     return "same";
                 }
@@ -9757,16 +9924,18 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     return "conflict";
                 }
                 if (!await saveHistoryCheckpoint(buildSnapshot(), "ก่อนดึงข้อมูลล่าสุดจาก Cloud", true)) return "skip";
+                if (cloudDirty.current || syncQueue.load(authUser.id)) { cloudLastPull.current = 0; return "skip"; }
                 if ((Number(remote.data.version)||1)<SCHEMA_VERSION &&
                     !await saveHistoryCheckpoint(remote.data,"ก่อนอัปเกรดข้อมูล Cloud",true))
                     throw new SnapshotFormatError("สร้างสำเนาข้อมูล Cloud ก่อนอัปเกรดไม่สำเร็จ");
                 cloudSnapshotBlocked.current=false;
-                cloudApplying.current = true;
+                cloudApplying.current = remoteSnapshot;
                 applySnapshot(remoteSnapshot);
                 cloudUpdatedAt.current = remote.updated_at;
                 cloudRevision.current = remoteRevision;
                 cloudDirty.current = false;
                 cloudReady.current = true;
+                keepSyncBase(remote.data, remote.updated_at);
                 setCloudState("synced");
                 setCloudMsg(`ใช้ข้อมูล Cloud revision ${remoteRevision} แล้ว`);
                 fireToast("อัปเดตข้อมูลล่าสุดแล้ว");
@@ -9782,6 +9951,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             }
         };
         cloudPullFn.current = pullCloudIfNewer;
+        cloudReloadFn.current = retryCloudLoad;
         useEffect(() => {
             const displayMode = window.matchMedia?.("(display-mode: standalone)");
             const updateInstalled = () => setPwaInstalled(!!displayMode?.matches || window.navigator.standalone === true);
@@ -9836,7 +10006,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     cloudRevision.current = 0;
                     setCloudConflict(null);
                 }
-                if (event !== "TOKEN_REFRESHED") {
+                if (event !== "TOKEN_REFRESHED" && (!session || !cloudReady.current && !cloudLoadAttempted.current)) {
                     setCloudState(session ? "loading" : "signed_out");
                     setCloudMsg(session ? "กำลังโหลดข้อมูลจาก Supabase…" : "ยังไม่ได้ล็อกอิน");
                 }
@@ -9855,7 +10025,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     if (!active) return;
                     if (raw && (Number(raw.version)||1)<5) { setStartupLegacy(true);return; }
                     const snapshot=migrate(raw);
-                    if (snapshot) applySnapshot(snapshot);
+                    if (snapshot) { cloudRevision.current = Number(snapshot.revision) || 0; applySnapshot(snapshot); }
                     setLoaded(true);
                 } catch (error) {
                     if (active) setStartupIssue(error instanceof SnapshotFormatError?error.message:"อ่านข้อมูลเดิมในเครื่องไม่ได้");
@@ -9964,8 +10134,20 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             cloudReady.current = false;
             cloudSnapshotBlocked.current=false;
             cloudLoadAttempted.current = false;
-            (async () => {
-                const pending = syncQueue.load(authUser.id);
+            cloudLoading.current = true;
+            cloudLoadStart.current = latestSnapshot.current();
+            /* โหลดทีละรอบเท่านั้น: รอบเก่าที่ยังรวมข้อมูลไม่เสร็จต้องจบก่อน ไม่งั้นชุดก่อนรวมจะทับชุดที่รวมแล้ว */
+            const before = cloudLoadJob.current;
+            cloudLoadJob.current = (async () => {
+                await before;
+                for (let i = 0; i < 300 && cloudSyncing.current && !cancelled; i++) await new Promise(done => setTimeout(done, 100));
+                if (cancelled) return;
+                const pending = syncQueue.load(authUser.id), kept = syncBase.current || syncBaseStore.load(authUser.id), mine = localRecoverySnapshot.current;
+                syncBase.current = kept;
+                sentSnaps.current = sentSnaps.current || syncBaseStore.loadSent(authUser.id);
+                /* เปิดตอนโหลด Cloud ไม่ได้: จำว่าข้อมูลในเครื่องต่อจากชุดไหน จะได้ไม่ถูกมองว่าชนกันทีหลัง */
+                if (pending) { cloudUpdatedAt.current = pending.baseUpdatedAt || null; cloudRevision.current = Number(pending.baseRevision) || 0; }
+                else if (kept && mine && (kept.sentAt ? Date.parse(mine.savedAt) >= Date.parse(kept.sentAt) - 5000 : (Number(mine.revision) || 0) === kept.revision)) { cloudUpdatedAt.current = kept.updatedAt; cloudRevision.current = kept.revision; }
                 setHasPendingSync(!!pending);
                 setCloudState("loading");
                 setCloudMsg("กำลังโหลดข้อมูลจาก Supabase…");
@@ -9975,10 +10157,12 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 cloudLoadAttempted.current = true;
                 if (error) {
                     const info = cloudErrorInfo(error, "โหลดข้อมูล");
-                    setCloudState("error");
+                    setCloudState(info.retryable ? "pending" : "error");
                     setCloudMsg(info.message);
+                    if (info.retryable) retryCloudLoad();
                     return;
                 }
+                cloudLoadRetry.current.delay = 4000;
                 const remoteSnapshot=data ? migrate(data.data) : null;
                 if (data && !remoteSnapshot) throw new SnapshotFormatError("ข้อมูล Cloud ว่างผิดรูปแบบ");
                 if (pending?.snapshot) {
@@ -9988,9 +10172,15 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     if ((Number(recovery?.version)||1)<5)
                         throw new SnapshotFormatError("ข้อมูลรอซิงก์มาจากรุ่นเก่า กรุณาตรวจสำเนาก่อนอัปเกรด");
                     const recovered=migrate(recovery);
-                    cloudApplying.current = true;
+                    cloudApplying.current = recovered;
                     applySnapshot(recovered);
                     if (data && (Number(data.data.version)||1)<5 || (pending.baseUpdatedAt || null) !== remoteUpdatedAt && !isOwnSync(data, pending.baseUpdatedAt)) {
+                        await afterRender();
+                        if (cancelled) return;
+                        if (data && await mergeRemote(data)) {
+                            setTimeout(() => cloudSyncFn.current?.(), 100);
+                            return;
+                        }
                         cloudUpdatedAt.current = remoteUpdatedAt;
                         cloudRevision.current = remoteRevision;
                         cloudDirty.current = true;
@@ -10002,6 +10192,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     cloudUpdatedAt.current = remoteUpdatedAt;
                     cloudRevision.current = remoteRevision;
                     if (!await savePendingSync(recovered, remoteUpdatedAt, remoteRevision) || cancelled) return;
+                    if (data) await keepSyncBase(data.data, remoteUpdatedAt);
                     cloudReady.current = true;
                     cloudDirty.current = true;
                     setCloudState("pending");
@@ -10016,15 +10207,21 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     const snapshot=remoteSnapshot;
                     const currentLocal=localRecoverySnapshot.current;
                     const comparable=value=>{
-                        const {savedAt,revision,version,...data}=value;
-                        return JSON.stringify(data);
+                        const {savedAt,revision,version,syncTrail,...data}=value;
+                        return canonData(data);
                     };
                     const differs=currentLocal && comparable(migrate(currentLocal))!==comparable(snapshot);
+                    const localWasNewer = !!mine && (Number(mine.revision)||0)>=(Number(snapshot.revision)||0) && Date.parse(mine.savedAt)>Date.parse(snapshot.savedAt||data.updated_at) && comparable(migrate(mine))!==comparable(snapshot);
                     const localIsNewer=differs && (Number(currentLocal.revision)||0)>=(Number(snapshot.revision)||0) &&
                         Date.parse(currentLocal.savedAt)>Date.parse(snapshot.savedAt||data.updated_at);
                     if (differs && !await saveHistoryCheckpoint(currentLocal, "ก่อนโหลดข้อมูล Cloud", true)) return;
                     if (cancelled) return;
-                    if (localIsNewer || remoteVersion<5) {
+                    const opened = cloudLoadStart.current, edited = !!opened && (!!syncQueue.load(authUser.id) || comparable(migrate(latestSnapshot.current()))!==comparable(migrate(opened)));
+                    if ((localIsNewer || edited) && remoteVersion>=5 && await mergeRemote(data, edited && !(opened.savedAt && localWasNewer) ? opened : null)) {
+                        setTimeout(() => cloudSyncFn.current?.(), 100);
+                        return;
+                    }
+                    if (localIsNewer || edited || remoteVersion<5) {
                         cloudUpdatedAt.current=data.updated_at||null;
                         cloudRevision.current=Number(snapshot.revision)||0;
                         cloudDirty.current=true;
@@ -10035,8 +10232,9 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     }
                     cloudUpdatedAt.current = data.updated_at || null;
                     cloudRevision.current = Number(snapshot?.revision) || 0;
-                    cloudApplying.current = true;
+                    cloudApplying.current = snapshot;
                     applySnapshot(snapshot);
+                    keepSyncBase(data.data, data.updated_at);
                     setCloudMsg("โหลดข้อมูลจาก Supabase แล้ว");
                 }
                 else {
@@ -10062,7 +10260,14 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     }
                     cloudUpdatedAt.current = created.updated_at;
                     cloudRevision.current = Number(created.data?.revision) || 1;
+                    keepSyncBase(created.data, created.updated_at, firstSnapshot.savedAt);
                     setCloudMsg("ย้ายข้อมูลเครื่องขึ้น Supabase แล้ว");
+                    const typed = syncQueue.load(authUser.id);
+                    if (typed) {
+                        savePendingSync(typed.snapshot, created.updated_at, cloudRevision.current);
+                        cloudDirty.current = true;
+                        setTimeout(() => cloudSyncFn.current?.(), 1500);
+                    }
                 }
                 cloudReady.current = true;
                 setCloudState("synced");
@@ -10077,20 +10282,30 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                     return;
                 }
                 const info = cloudErrorInfo(error, "โหลดข้อมูล");
-                setCloudState(navigator.onLine === false ? "pending" : "error");
+                setCloudState(info.retryable ? "pending" : "error");
                 setCloudMsg(info.message);
-            });
-            return () => { cancelled = true; };
-        }, [loaded, authUser?.id]);
+                if (info.retryable) retryCloudLoad();
+            }).finally(() => { if (!cancelled) cloudLoading.current = false; });
+            return () => { cancelled = true; cloudLoading.current = false; };
+        }, [loaded, authUser?.id, cloudLoadTry]);
         useEffect(() => {
             if (!loaded || !authUser || !sb)
                 return;
-            if (cloudSnapshotBlocked.current || !cloudReady.current && !cloudLoadAttempted.current)
+            if (cloudSnapshotBlocked.current)
                 return;
-            if (cloudApplying.current) {
-                cloudApplying.current = false;
+            /* จดระหว่างกำลังโหลด Cloud: เข้าคิวไว้ก่อน ชุดที่โหลดมาจะได้ไม่ทับ */
+            if (!cloudReady.current && !cloudLoadAttempted.current) {
+                if (!cloudApplying.current && cloudLoadStart.current && (syncQueue.load(authUser.id) || changedSince(cloudLoadStart.current))) {
+                    const waiting = syncQueue.load(authUser.id);
+                    savePendingSync(buildSnapshot(), waiting ? waiting.baseUpdatedAt : cloudUpdatedAt.current, waiting ? waiting.baseRevision : cloudRevision.current);
+                    cloudDirty.current = true;
+                }
                 return;
             }
+            const applied = cloudApplying.current;
+            cloudApplying.current = false;
+            if (applied && !changedSince(applied))
+                return;
             if (cloudConflict) {
                 const existing = syncQueue.load(authUser.id);
                 savePendingSync(buildSnapshot(), existing?.baseUpdatedAt ?? cloudUpdatedAt.current, existing?.baseRevision ?? cloudRevision.current);
@@ -10115,17 +10330,21 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         }, [loaded, authUser?.id, cloudConflict, events, bookings, incomeSources, payments, customerProfiles, loyaltyBase, transactions, capital, workouts, taskLibraryEdits, todos, nutrition, nutriTargets, foodLibrary, exPresets, workoutPresets, accounts, txnCategories, fixedCosts, closedMonths, statementTotals, statementImports, statementOrder, expensePresets, incomePresets, payerNames, txnTemplateDefaults, expenseTargets, incomeTargets, investmentPlans, allocationSettings, taxTypeMap, foreignTax, businesses, fitnessSplit, fitnessStartDay, fitnessConfirmed]);
         useEffect(() => {
             const flush = () => { if (cloudDirty.current) cloudSyncFn.current?.(); };
-            const pull = () => { cloudPullFn.current?.(); };
+            const pull = () => { if (!cloudReady.current && cloudLoadAttempted.current) cloudReloadFn.current?.(true); else cloudPullFn.current?.(); };
+            /* เปิดแอปค้างไว้: เช็กของใหม่เองทุก 30 วินาที */
+            const poll = setInterval(() => { if (document.visibilityState !== "visible" || navigator.onLine === false) return; if (cloudReady.current && cloudDirty.current) flush(); else pull(); }, 30000);
             const onVisibility = () => { if (document.visibilityState === "hidden")
                 flush();
             else
                 pull(); };
-            const onOnline = () => { flush(); pull(); };
+            const onOnline = () => { if (cloudReady.current) flush(); pull(); };
             window.addEventListener("online", onOnline);
             document.addEventListener("visibilitychange", onVisibility);
             return () => {
                 window.removeEventListener("online", onOnline);
                 document.removeEventListener("visibilitychange", onVisibility);
+                clearInterval(poll);
+                clearTimeout(cloudLoadRetry.current.timer);
                 if (cloudRetryTimer.current) clearTimeout(cloudRetryTimer.current);
             };
         }, []);
