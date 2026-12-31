@@ -3055,6 +3055,13 @@ html:root body .th-me.qk-on textarea:is(:focus,:focus-visible){outline:0!importa
 .qk-e p{margin:0 2px 10px;color:#6D645D;font-size:15px}.qk-e .ex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.qk-e .ex button{min-height:44px;padding:8px 16px;border-radius:22px;background:var(--pad-soft);color:#2B2724;font-size:15px;line-height:1.4;text-align:left}.qk-e>.qk-f{width:100%}
 .en-pls.qk-p{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.qk-c{max-height:56vh;overflow-y:auto;overscroll-behavior:contain}
 .qk-s{display:grid;gap:8px}.qk-s button{min-height:58px;padding:9px 16px;border-radius:18px;background:var(--pad-soft);text-align:left}.qk-s b{display:block;color:#2B2724;font-size:16px;font-weight:600;line-height:1.45}.qk-s small{display:block;color:#6D645D;font-size:13.5px;line-height:1.45}.qk-s .rd b{color:#A8442A}
+/* ── Round 105: แจ้งเตือนเข้ามือถือ ── */
+.pn{background:#fff;border-radius:22px;padding:14px 16px 10px}.pn h2{margin:0 0 2px}.pn .pn-t{margin-bottom:6px}
+.pn-r{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:6px 0}.pn-r+.pn-r,.pn-c+.pn-r,.pn-e+.pn-r{border-top:1px solid #EEE8E0}.pn-r b{display:block;color:#2B2724;font-size:16px;font-weight:600;line-height:1.45}.pn-r small{display:block;color:#6D645D;font-size:13.5px;line-height:1.45}
+#root .pn .pn-s{position:relative;flex:none;width:52px;height:32px;min-height:0;padding:0;border:0;border-radius:16px;background:#D3CAC0}#root .pn .pn-s::before{content:"";position:absolute;inset:-6px}#root .pn .pn-s::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .16s}#root .pn .pn-s[aria-checked=true]{background:#A8442A}#root .pn .pn-s[aria-checked=true]::after{transform:translateX(20px)}#root .pn .pn-s:disabled{opacity:.45}
+.pn .pn-c{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 14px}#root .pn .pn-c button{flex:none;width:auto;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:var(--pad-soft);color:#5C534C;font-size:14.5px;font-weight:500}#root .pn .pn-c [aria-pressed=true]{background:#2B2724;color:#fff;font-weight:600}
+.pn-e{margin:0;padding:0 0 12px;color:#A8442A;font-size:14px;line-height:1.5}#root .pn .pn-t{display:block;width:100%;min-height:48px;margin-top:8px;border:0;border-radius:24px;background:var(--pad-soft);color:#2B2724;font-size:15px;font-weight:600}
+.qk-d{width:100%;min-height:54px;padding:8px 16px;border-radius:18px;background:var(--pad-soft);text-align:left}.qk-d b{display:block;color:#2B2724;font-size:15.5px;font-weight:600}.qk-d small{display:block;color:#6D645D;font-size:13.5px}.qk-d[aria-pressed=true]{background:#2B2724}.qk-d[aria-pressed=true] :is(b,small){color:#fff}
 @media(prefers-reduced-motion:no-preference){.cd.qk{animation:qk-in .18s ease-out}}@keyframes qk-in{from{opacity:0;transform:translateY(-6px)}}
 </style>
 <script>
@@ -3855,7 +3862,7 @@ try {
     const EN_D = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
     const EN_M_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     /* Minutes before an event starts. 0 means "right when it starts". */
-    const REMIND_CHOICES = [[0, "ตอนเริ่ม"], [5, "5 นาที"], [10, "10 นาที"], [15, "15 นาที"], [30, "30 นาที"], [60, "1 ชม."]];
+    const REMIND_CHOICES = [[0, "ตอนเริ่ม"], [5, "5 นาที"], [10, "10 นาที"], [15, "15 นาที"], [30, "30 นาที"], [60, "1 ชม."], [180, "3 ชม."], [1440, "1 วันก่อน"]];
     const remindList = (event) => Array.isArray(event?.remind) ? [...new Set(event.remind.map(Number).filter(n => Number.isFinite(n) && n >= 0))].sort((a, b) => b - a) : [];
     const remindLabel = (minutes) => (REMIND_CHOICES.find(choice => choice[0] === minutes) || [minutes, `${minutes} นาที`])[1];
     const EN_M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -5452,7 +5459,7 @@ function allocationDateAfter(day, months) {
             L.push("LOCATION:" + icsEsc(e.location));
         if (descBits)
             L.push("DESCRIPTION:" + icsEsc(descBits));
-        const alarms = Array.isArray(e.remind) && e.remind.length ? [...new Set(e.remind.map(Number).filter(n => Number.isFinite(n) && n >= 0))] : [ICS_ALARM_MIN];
+        const leads = jobLeads(e), alarms = leads.length ? leads : [ICS_ALARM_MIN];
         alarms.sort((a, b) => b - a).forEach(minutes => {
             L.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(e.title || "แจ้งเตือน"), "TRIGGER:-PT" + minutes + "M", "END:VALARM");
         });
@@ -9285,6 +9292,121 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         return {...account,pocketEnabled:true,studioPocketAdjustment:Math.round((value-studioPocketFlow(account.id,transactions,payments,sources))*100)/100};
     }
 
+    /* ---------- แจ้งเตือนเข้ามือถือ (Web Push) ----------
+       เครื่องนี้แค่ส่ง "รายการที่ต้องเตือน" ขึ้น Supabase (push_sync) ตัวส่งจริงคือ supabase/push.sql + api/push.js
+       ค่าที่ตั้งเป็นของบัญชี ใช้ร่วมกันทุกเครื่อง (ตาราง push_settings) ส่วนการเปิดรับเป็นของแต่ละเครื่อง (push_devices) */
+    const PUSH_DEFAULT = { jobs: true, jobAt: [1440, 180], bills: true, billAt: [0], amount: false }, PUSH_DAYS = 60, PUSH_MAX = 300;
+    const pushClean = data => { const pick = (list, allowed, fallback) => Array.isArray(list) ? allowed.filter(n => list.map(Number).includes(n)) : fallback; return { jobs: data?.jobs !== false, jobAt: pick(data?.jobAt, REMIND_CHOICES.map(([n]) => n), PUSH_DEFAULT.jobAt), bills: data?.bills !== false, billAt: pick(data?.billAt, [0, 1], PUSH_DEFAULT.billAt), amount: data?.amount === true }; };
+    /* มีค่าเมื่อบัญชีนี้เปิดแจ้งเตือนอย่างน้อยหนึ่งเครื่อง · งานที่ไม่ได้ตั้งเวลาเตือนเองใช้ค่ารวม */
+    let pushPrefs = null;
+    const jobLeads = event => event?.remindSet || !pushPrefs ? remindList(event) : pushPrefs.jobAt;
+    const leadsText = list => list.length ? [...list].sort((a, b) => b - a).map(remindLabel).join(", ") : "ไม่เตือน";
+    const pushRows = ({ events, fixedCosts, transactions, prefs, now = new Date() }) => {
+        const rows = [], last = dkey(addDays(now, PUSH_DAYS)), today = dkey(now), nine = day => { const d = parseK(day); d.setHours(9, 0, 0, 0); return d; }, before = day => dkey(addDays(parseK(day), -1));
+        const add = (id, at, title, body, day) => { if (at > now) rows.push({ key: `${id}|${at.toISOString().slice(0, 16)}`, at: at.toISOString(), title, body, day }); };
+        if (prefs.jobs) (events || []).forEach(e => {
+            if (!e.date || e.date < today || e.date > last || e.isGoal || e.cancelled || e.status === "done" || e.bookingId) return;
+            const leads = e.remindSet ? remindList(e) : prefs.jobAt, name = e.title || "งาน", place = String(e.location || "").trim();
+            if (!e.startTime) {
+                if (leads.some(n => n >= 1440)) add(`j|${e.id}|d1`, nine(before(e.date)), `พรุ่งนี้มีงาน ${name}`, place, e.date);
+                if (leads.some(n => n < 1440)) add(`j|${e.id}|d0`, nine(e.date), `วันนี้มีงาน ${name}`, place, e.date);
+                return;
+            }
+            const start = parseK(e.date), [hour, minute] = e.startTime.split(":").map(Number), body = [e.startTime + (e.endTime ? `–${e.endTime}` : ""), place].filter(Boolean).join(" · "); start.setHours(hour, minute, 0, 0);
+            leads.forEach(n => add(`j|${e.id}|${n}`, new Date(start.getTime() - n * 6e4), n === 0 ? `ถึงเวลา ${name}` : n >= 1440 ? `พรุ่งนี้มีงาน ${name}` : `อีก ${remindLabel(n)} ${name}`, body, e.date));
+        });
+        if (prefs.bills) fixedDue(fixedCosts, transactions || [], last).forEach(row => {
+            if (row.date < today || row.date > last) return;
+            const part = row.no ? `งวด ${row.no}/${row.plan.total}` : "", body = [part, prefs.amount ? (row.cost.varies ? "≈ " : "") + fmtBaht(row.amount) : "แตะเพื่อดูยอด"].filter(Boolean).join(" · ");
+            prefs.billAt.forEach(n => add(`b|${row.key}|${n}`, nine(n ? before(row.date) : row.date), `${n ? "พรุ่งนี้" : "วันนี้"}ครบกำหนด ${row.cost.name}`, body, row.date));
+        });
+        return rows.sort((a, b) => a.at.localeCompare(b.at) || a.key.localeCompare(b.key)).slice(0, PUSH_MAX);
+    };
+    const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    const pushHere = { get on() { try { return localStorage.getItem("tr_push_here") === "1"; } catch { return false; } }, set on(value) { try { value ? localStorage.setItem("tr_push_here", "1") : localStorage.removeItem("tr_push_here"); } catch { } } };
+    const pushBytes = text => Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - text.length % 4) % 4)), c => c.charCodeAt(0));
+    const pushRegistration = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error("sw")), 8000))]);
+    const pushServerKey = async () => { const response = await fetch("/api/push", { cache: "no-store" }); const data = await response.json().catch(() => null); if (!response.ok || !data?.key) throw new Error("setup"); return data.key; };
+    const pushAsk = async query => { const { data, error } = await query; if (error) throw new Error(/PGRST20[25]|42P01|42883/.test(String(error.code)) ? "setup" : String(error.message || "net")); return data; };
+    /* ลงทะเบียนเครื่องนี้กับ Supabase · กุญแจฝั่งเซิร์ฟเวอร์เปลี่ยนแล้วสมัครใหม่ให้เอง */
+    const pushRegister = async () => {
+        const key = await pushServerKey(), registration = await pushRegistration(), bytes = pushBytes(key); let sub = await registration.pushManager.getSubscription();
+        const old = sub?.options?.applicationServerKey; if (sub && old && String(new Uint8Array(old)) !== String(bytes)) { await sub.unsubscribe(); sub = null; }
+        sub = sub || await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+        const json = sub.toJSON(); await pushAsk(sb.rpc("push_save_device", { p_endpoint: sub.endpoint, p_p256dh: json.keys.p256dh, p_auth: json.keys.auth })); pushHere.on = true; return sub.endpoint;
+    };
+    const PUSH_SAY = { setup: "ยังตั้งค่าเซิร์ฟเวอร์แจ้งเตือนไม่เสร็จ (Supabase หรือ Vercel)", denied: "iPhone ปิดแจ้งเตือนของแอพนี้อยู่ เปิดได้ที่ ตั้งค่า > การแจ้งเตือน", sw: "แอพยังโหลดไม่เสร็จ ปิดแล้วเปิดใหม่อีกครั้ง" };
+    /* state: off = เครื่องนี้ยังไม่เปิด on = เปิดแล้ว · any = บัญชีนี้มีเครื่องที่เปิดอยู่ */
+    function usePush({ user, ready, events, fixedCosts, transactions }) {
+        const [info, setInfo] = useState({ loaded: false, prefs: PUSH_DEFAULT, here: false, any: false }), [busy, setBusy] = useState(false), [error, setError] = useState(""), [again, setAgain] = useState(0), sent = React.useRef(""), saving = React.useRef(0);
+        const say = problem => setError(PUSH_SAY[problem?.message] || "ต่อเซิร์ฟเวอร์ไม่ได้ ตรวจเน็ตแล้วลองใหม่");
+        useEffect(() => {
+            sent.current = ""; setError(""); if (!user?.id || !sb) return setInfo({ loaded: false, prefs: PUSH_DEFAULT, here: false, any: false });
+            let live = true;
+            (async () => {
+                try {
+                    const [row, devices] = await Promise.all([pushAsk(sb.from("push_settings").select("data").eq("user_id", user.id).maybeSingle()), pushAsk(sb.from("push_devices").select("id,endpoint").eq("user_id", user.id))]);
+                    let here = false, list = devices || [];
+                    if (pushSupported()) {
+                        const sub = await pushRegistration().then(registration => registration.pushManager.getSubscription()).catch(() => null);
+                        here = !!sub && list.some(item => item.endpoint === sub.endpoint);
+                        /* เคยเปิดไว้: ต่อทะเบียนใหม่ถ้าหลุดหรือกุญแจเปลี่ยน */
+                        if (pushHere.on && Notification.permission === "granted") try { const endpoint = await pushRegister(); if (!here) list = [...list, { endpoint }]; here = true; } catch { }
+                        if (!here && Notification.permission !== "granted") pushHere.on = false;
+                    }
+                    if (live) setInfo({ loaded: true, prefs: pushClean(row?.data || PUSH_DEFAULT), here, any: list.length > 0 });
+                } catch (problem) { if (live) setInfo(now => ({ ...now, loaded: true, setup: problem.message === "setup" })); }
+            })();
+            return () => { live = false; };
+        }, [user?.id]);
+        pushPrefs = info.any ? info.prefs : null;
+        /* ส่งเฉพาะตอนข้อมูลตรงกับ Cloud แล้ว เครื่องที่เปิดค้างไว้จะได้ไม่เอารายการเก่าไปทับ */
+        useEffect(() => {
+            if (!info.any || !ready || !sb) return;
+            const timer = setTimeout(async () => {
+                const rows = pushRows({ events, fixedCosts, transactions, prefs: info.prefs }), mark = JSON.stringify(rows); if (mark === sent.current) return;
+                try { await pushAsk(sb.rpc("push_sync", { p_rows: rows })); sent.current = mark; } catch { setTimeout(() => setAgain(n => n + 1), 60000); }
+            }, 2500);
+            return () => clearTimeout(timer);
+        }, [info.any, info.prefs, ready, events, fixedCosts, transactions, TK, again]);
+        const run = async work => { if (busy) return; setBusy(true); setError(""); try { await work(); } catch (problem) { say(problem); } finally { setBusy(false); } };
+        const turn = on => run(async () => {
+            if (on) {
+                const allowed = Notification.permission === "granted" ? "granted" : await Notification.requestPermission(); if (allowed !== "granted") throw new Error("denied");
+                await pushRegister(); await pushAsk(sb.from("push_settings").upsert({ user_id: user.id, data: info.prefs, updated_at: new Date().toISOString() })); sent.current = ""; setInfo(now => ({ ...now, here: true, any: true, setup: false }));
+            } else {
+                const sub = await pushRegistration().then(registration => registration.pushManager.getSubscription());
+                if (sub) { await pushAsk(sb.rpc("push_remove_device", { p_endpoint: sub.endpoint })); await sub.unsubscribe().catch(() => { }); }
+                pushHere.on = false; const left = await pushAsk(sb.from("push_devices").select("id,endpoint").eq("user_id", user.id)); setInfo(now => ({ ...now, here: false, any: (left || []).length > 0 }));
+            }
+        });
+        const change = patch => { const prefs = pushClean({ ...info.prefs, ...patch }); setInfo(now => ({ ...now, prefs })); clearTimeout(saving.current); saving.current = setTimeout(() => pushAsk(sb.from("push_settings").upsert({ user_id: user.id, data: prefs, updated_at: new Date().toISOString() })).then(() => setError(""), say), 600); };
+        const test = () => run(async () => { await pushAsk(sb.rpc("push_test")); setInfo(now => ({ ...now, tested: Date.now() })); });
+        const leave = () => !pushHere.on ? null : Promise.race([(async () => { try { const sub = await pushRegistration().then(registration => registration.pushManager.getSubscription()); if (sub) { await pushAsk(sb.rpc("push_remove_device", { p_endpoint: sub.endpoint })); await sub.unsubscribe(); } } catch { } pushHere.on = false; })(), new Promise(resolve => setTimeout(resolve, 4000))]);
+        return { ...info, busy, error, turn, change, test, leave };
+    }
+    /* เลือกเวลาเตือนของงานเดียว: ตามค่ารวม หรือเลือกเองหลายเวลา */
+    function RemindPicker({ f, onPatch, onClose }) {
+        const h = React.createElement, own = !!f.remindSet || !pushPrefs, on = jobLeads(f), toggle = minutes => onPatch({ remindSet: true, remind: on.includes(minutes) ? on.filter(n => n !== minutes) : [...on, minutes] });
+        return h(EntryPopup, { title: "เตือน", sub: pushPrefs ? pushPrefs.jobs ? "เลือกได้หลายเวลา" : "ปิดเตือนเรื่องงานไว้ในหน้าตั้งค่า" : "เลือกได้หลายครั้ง ใช้เมื่อกด “เพิ่มลงปฏิทิน”", onClose },
+            pushPrefs && h("button", { type: "button", className: "qk-d", "aria-pressed": !own, onClick: () => onPatch({ remindSet: false }) }, h("b", null, "ตามที่ตั้งไว้"), h("small", null, leadsText(pushPrefs.jobAt))),
+            h("div", { className: "en-pls w3", role: "group", "aria-label": "เตือนก่อนเริ่ม" }, REMIND_CHOICES.map(([minutes, label]) => h("button", { key: minutes, type: "button", "aria-pressed": own && on.includes(minutes), onClick: () => own ? toggle(minutes) : onPatch({ remindSet: true, remind: [minutes] }) }, label))),
+            h("button", { type: "button", className: "en-big", onClick: onClose }, "เสร็จ"));
+    }
+    function PushCard({ push, installed, ios }) {
+        const h = React.createElement, can = pushSupported(), { prefs } = push, on = push.here, toggle = (key, value, all) => push.change({ [key]: prefs[key].includes(value) ? prefs[key].filter(n => n !== value) : all.filter(n => n === value || prefs[key].includes(n)) });
+        const row = (title, sub, value, onChange, disabled) => h("div", { className: "pn-r" }, h("div", null, h("b", null, title), sub && h("small", null, sub)), h("button", { type: "button", role: "switch", className: "pn-s", "aria-label": title, "aria-checked": value, disabled, onClick: () => onChange(!value) }));
+        const chips = (key, list, label) => h("div", { className: "pn-c", role: "group", "aria-label": label }, list.map(([value, text]) => h("button", { key: value, type: "button", "aria-pressed": prefs[key].includes(value), onClick: () => toggle(key, value, list.map(([n]) => n)) }, text)));
+        const state = !can ? ios && !installed ? "เปิดแอพจากไอคอนบนหน้าจอโฮมก่อน ถึงจะเปิดได้" : "เบราว์เซอร์นี้ยังรับแจ้งเตือนไม่ได้" : push.setup ? PUSH_SAY.setup : on ? "เปิดอยู่ เด้งแม้ปิดแอพ" : push.any ? "เปิดไว้ที่เครื่องอื่นแล้ว" : "เด้งแม้ปิดแอพอยู่";
+        return h("section", { className: "pn", "aria-labelledby": "pn-h" }, h("h2", { id: "pn-h", className: "sec-h" }, "แจ้งเตือน"),
+            row("เตือนที่เครื่องนี้", state, on, push.turn, !can || push.busy || !push.loaded),
+            push.error && h("p", { className: "pn-e", role: "alert" }, push.error),
+            push.any && h(React.Fragment, null,
+                row("งาน", "ตั้งแยกทีละงานได้ในหน้าแก้ไขงาน", prefs.jobs, jobs => push.change({ jobs })), prefs.jobs && chips("jobAt", [...REMIND_CHOICES].reverse(), "เตือนงานก่อนเริ่ม"),
+                row("บิลต้องจ่าย", "จากหน้าจ่ายประจำ เตือน 09:00", prefs.bills, bills => push.change({ bills })), prefs.bills && chips("billAt", [[1, "1 วันก่อน"], [0, "วันครบกำหนด"]], "เตือนบิล"),
+                row("โชว์ยอดเงินบนจอล็อก", prefs.amount ? "" : "ซ่อนไว้ คนข้าง ๆ จะไม่เห็นยอด", prefs.amount, amount => push.change({ amount }))),
+            on && h("button", { type: "button", className: "pn-t", disabled: push.busy, onClick: push.test }, push.tested ? "ส่งแล้ว รอไม่เกิน 1–2 นาที" : "ลองส่งแจ้งเตือน"));
+    }
     function App() {
         const [tab, setTab] = useState(() => { try {
             const saved = localStorage.getItem("taskroutine_last_tab");
@@ -10082,7 +10204,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 return {};
             } };
             const tick = () => {
-                if (localStorage.getItem("tr_notify_events") === "off")
+                if (localStorage.getItem("tr_notify_events") === "off" || pushHere.on) /* เครื่องที่เปิดแจ้งเตือนจริงแล้ว เซิร์ฟเวอร์เป็นคนส่ง ไม่เตือนซ้ำ */
                     return;
                 if (!("Notification" in window) || Notification.permission !== "granted")
                     return;
@@ -10119,6 +10241,14 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             return () => clearInterval(id);
         }, [events]);
 
+        const push = usePush({ user: authUser, ready: loaded && cloudState === "synced" && !hasPendingSync, events, fixedCosts, transactions });
+        /* แตะแจ้งเตือนแล้วเปิดหน้าวันนี้ที่วันนั้น */
+        useEffect(() => {
+            const open = day => { if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return; setTrail([]); setTab("today"); setSel(day); };
+            const first = new URLSearchParams(location.search).get("day"); if (first) { open(first); history.replaceState(history.state, "", location.pathname); }
+            const heard = event => { if (event.data?.type === "PUSH_OPEN") open(event.data.day); };
+            navigator.serviceWorker?.addEventListener("message", heard); return () => navigator.serviceWorker?.removeEventListener("message", heard);
+        }, []);
         const [, setDayKey] = useState(TK);
         useEffect(() => {
             const check = () => {
@@ -10473,6 +10603,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                 return;
             let result;
             try {
+                await push.leave(); /* เครื่องที่ออกจากระบบแล้วไม่รับแจ้งเตือนของบัญชีนี้ต่อ */
                 result = await withCloudDeadline("ออกจากระบบ", () => sb.auth.signOut(), 10000);
             }
             catch (error) {
@@ -11341,7 +11472,7 @@ const done = current.status !== "done";
         const allBusinesses = useMemo(() => { const saved = businesses.find(b => b.id === "studio"); return [...(hasStudio || saved ? [{ id: "studio", name: "Blurryroom Studio", kind: "ร้านค้า", icon: "mic", ...saved }] : []), ...businesses.filter(b => b.id !== "studio")]; }, [businesses, hasStudio]);
         businessRegistry = allBusinesses;
         const saveBusiness = patch => setBusinesses(list => list.some(b => b.id === patch.id) ? list.map(b => b.id === patch.id ? { ...b, ...patch } : b) : [...list, patch]);
-        const shared = { quickAdd, openBudgetMenu: menu => { setBudgetAccountRequest({ menu, token: Date.now() }); setTab("budget"); }, budgetAccountRequest, clearBudgetAccountRequest: () => setBudgetAccountRequest(null), trail, setTrail, pushTrail, popTrail, viewRestore, clearViewRestore: () => setViewRestore(null), openBusinessAccount: id => { if (!id) return; pushTrail({ label: "ธุรกิจ", tab: "studio" }); setBudgetAccountRequest({ rootId: id, token: Date.now() }); setTab("budget"); }, T, businesses: allBusinesses, saveBusiness, sel, setSel, events: allEvents, todayEvents, bookings, incomeSources, payments, addIncomeSourcePayment, updateIncomeSourcePayment, deleteIncomeSourcePayment, addPaidStudioBookingIncome, addManualIncomeWithAllocations, deleteIncomeSourceOnly, budgetIncomeSourceRequest, clearBudgetIncomeSourceRequest, openIncomeSourceBudget,
+        const shared = { push, quickAdd, openBudgetMenu: menu => { setBudgetAccountRequest({ menu, token: Date.now() }); setTab("budget"); }, budgetAccountRequest, clearBudgetAccountRequest: () => setBudgetAccountRequest(null), trail, setTrail, pushTrail, popTrail, viewRestore, clearViewRestore: () => setViewRestore(null), openBusinessAccount: id => { if (!id) return; pushTrail({ label: "ธุรกิจ", tab: "studio" }); setBudgetAccountRequest({ rootId: id, token: Date.now() }); setTab("budget"); }, T, businesses: allBusinesses, saveBusiness, sel, setSel, events: allEvents, todayEvents, bookings, incomeSources, payments, addIncomeSourcePayment, updateIncomeSourcePayment, deleteIncomeSourcePayment, addPaidStudioBookingIncome, addManualIncomeWithAllocations, deleteIncomeSourceOnly, budgetIncomeSourceRequest, clearBudgetIncomeSourceRequest, openIncomeSourceBudget,
             loyaltyBase, resetLoyalty, setLoyaltyRemaining, toggleBookingDone, cancelBooking, archiveBooking, delBooking, delBand, customerProfiles, updateCustomerProfile, deleteCustomerProfile, studioBookingRequest, clearStudioBookingRequest, openStudioBooking,
             transactions, addTxn, updateTxn, delTxn, commitLinkedGold, commitDimeImport, capital, updateCapital,
             exportEventICS, exportDayICS, exportWeekICS, authUser, cloudState, cloudMsg, cloudConflict, localSaveError, hasPendingSync, resolveCloudConflict, syncCloudNow, signInWithGoogle, signOutSupabase,
@@ -11809,7 +11940,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const need = [!q.title && (job ? "ชื่องาน" : "ชื่อรายการ"), !job && !(amount > 0) && "จำนวนเงิน", bill && rep.k !== "month" && "จ่ายประจำตั้งได้แค่ทุกเดือน แตะเพื่อเปลี่ยน", plan && !dates.length && "วันที่จะทำซ้ำ", !plan && !account && "บัญชี"].filter(Boolean), ask = need[0]?.startsWith("จ่ายประจำ") ? need[0] : undefined;
         const save = () => {
             const base = { title: q.title, amount };
-            const done = app.quickAdd(plan ? { to: "job", ...base, dates, event: { title: q.title, type: type.id, startTime: start, endTime: end, timeMode: "end", durationHours: start ? hoursBetween(start, end) || 1 : 1, location: past.job?.location || "", note: "", energyCost: 2, isGoal: false, incomeEnabled: amount > 0, income: amount || 0, category: earns ? category : type.label, customerName: "", incomeSubtype: "", ...(start ? { remind: [0] } : {}) } }
+            const done = app.quickAdd(plan ? { to: "job", ...base, dates, event: { title: q.title, type: type.id, startTime: start, endTime: end, timeMode: "end", durationHours: start ? hoursBetween(start, end) || 1 : 1, location: past.job?.location || "", note: "", energyCost: 2, isGoal: false, incomeEnabled: amount > 0, income: amount || 0, category: earns ? category : type.label, customerName: "", incomeSubtype: "", ...(o.leads ? { remindSet: true, remind: o.leads } : start ? { remind: [0] } : {}) } }
                 : bill ? { to: "bill", ...base, cost: { name: q.title, amount, kind: "recurring", category, splits: [], dueDay: rep.day, varies: false, lastAccountId: account.id, installmentTotal: null, installmentBasePaid: 0, fixedCostTrackingVersion: 2, paidMonths: {}, startMonth: due.month } }
                 : { to: kind, ...base, date, accountId: account.id, category });
             if (done !== false) onSaved();
@@ -11818,7 +11949,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const choice = [...(q.rep ? [q.rep] : []), null, ...(kind === "out" ? [] : [{ k: "week", days: [parseK(date).getDay()] }]), { k: "month", day: parseK(date).getDate() }, ...(kind === "out" ? [] : [{ k: "day" }])].filter((row, i, list) => (kind !== "out" || !row || row.k === "month") && list.findIndex(other => quickAgain(other) === quickAgain(row)) === i);
         const close = () => setPop(""), pickPop = (title, rows, on, pick) => h(EntryPopup, { title, onClose: close }, h("div", { className: "en-pls qk-p", role: "group", "aria-label": title }, rows.map(([value, label]) => h("button", { key: label, type: "button", "aria-pressed": label === on, onClick: () => { pick(value); close(); } }, label))));
         const endText = row => { const d = parseK(date); return row.n === 12 ? "1 ปี" : row.n + " เดือน"; }, isType = job && !earns, tile = (name, icon, on, pick) => h("button", { key: name, type: "button", "aria-pressed": on, onClick: () => { pick(); close(); } }, h(AppIcon, { name: icon }), h("span", null, name));
-        const full = !rep && (() => onFull({ kind, item: job ? { title: q.title, type: type.id, date, startTime: start || "09:00", endTime: end || "10:00", timeMode: "end", durationHours: start ? hoursBetween(start, end) || 1 : 1, incomeEnabled: amount > 0, income: amount || "", category: earns ? category : type.label, location: past.job?.location || "", remind: [0] } : { title: q.title, amount: amount || "", kind, date, accountId: account?.id, category, ...(kind === "in" ? { moneyType: categoryMeta("income", category, txnCategories).effect === "count" ? "work_income" : "personal", taxable: categoryMeta("income", category, txnCategories).taxable } : {}) } }));
+        const full = !rep && (() => onFull({ kind, item: job ? { title: q.title, type: type.id, date, startTime: start || "09:00", endTime: end || "10:00", timeMode: "end", durationHours: start ? hoursBetween(start, end) || 1 : 1, incomeEnabled: amount > 0, income: amount || "", category: earns ? category : type.label, location: past.job?.location || "", ...(o.leads ? { remindSet: true, remind: o.leads } : { remind: [0] }) } : { title: q.title, amount: amount || "", kind, date, accountId: account?.id, category, ...(kind === "in" ? { moneyType: categoryMeta("income", category, txnCategories).effect === "count" ? "work_income" : "personal", taxable: categoryMeta("income", category, txnCategories).taxable } : {}) } }));
         return h("section", { className: "cd qk", "aria-label": "ตรวจก่อนบันทึก" },
             h(EntryChoice, { label: "จดเป็นอะไร", value: kind, options: [["out", "รายจ่าย"], ["in", "รายรับ"], ["job", "งาน"]], onChange: value => { onFocus?.(false); set({ kind: value }); } }),
             h("div", { className: "qk-h" }, h("div", { className: "am " + (amount > 0 ? kind === "out" ? "out" : "in" : "no") }, amount > 0 ? fmtBaht(amount) : job ? "ไม่มีค่าตัว" : "฿0", rep && amount > 0 && h("small", null, bill ? " / เดือน" : " / ครั้ง")), h("div", { className: "nm" + (q.title ? "" : " no") }, q.title || (job ? "ยังไม่มีชื่องาน" : "ยังไม่มีชื่อรายการ"))),
@@ -11827,12 +11958,14 @@ if (["pending", "error", "conflict"].includes(cloudState))
             h(QuickRow, { label: "ทำซ้ำ", onClick: () => setPop("rep") }, quickAgain(rep)),
             rep && !bill && span && h(QuickRow, { label: "ซ้ำนาน", onClick: () => setPop("end") }, `${endText(span)} · ${dates.length} ครั้ง`),
             h(QuickRow, { label: isType ? "ประเภทงาน" : "หมวด", onClick: () => setPop("cat") }, isType ? type.label : category),
+            plan && pushPrefs?.jobs && h(QuickRow, { label: "แจ้งเตือน", onClick: () => setPop("remind") }, leadsText(o.leads || pushPrefs.jobAt)),
             !plan && h(QuickRow, { label: kind === "in" ? "เข้าบัญชี" : "จ่ายจาก" }, h(AccountDrop, { chip: true, label: kind === "in" ? "เข้าบัญชี" : "จ่ายจากบัญชี", accounts, transactions, payments, value: account?.id, onChange: accountId => set({ accountId }) })),
             (plan && amount > 0 || bill) && h("p", { className: "qk-n" }, bill ? fixedCosts.some(cost => !cost.stoppedAt && String(cost.name || "").trim().toLocaleLowerCase("th") === key) ? `มี “${q.title}” ในจ่ายประจำอยู่แล้ว บันทึกอีกจะเป็น 2 รายการ` : "ลงในจ่ายประจำ ยังไม่ตัดเงินจนกว่าจะกดจ่าย" : rep ? "ขึ้นเป็นรอรับเงินทีละครั้ง เมื่อถึงวันงาน" : "ขึ้นเป็นรอรับเงิน เมื่องานจบ"),
             hits.length > 0 && h("p", { className: "qk-n rd", role: "status" }, `เวลาชนกับ ${hits[0].hit.title || "งานเดิม"} ${calDay(hits[0].day)} ${hits[0].hit.startTime}${hits.length > 1 ? ` และอีก ${hits.length - 1} วัน` : ""}`),
             h("div", { className: "qk-b" + (full ? "" : " one") }, full && h("button", { type: "button", className: "qk-f", "aria-haspopup": "dialog", onClick: full }, "กรอกแบบเต็ม"), h(SaveKey, { need, ask, onFix: () => { if (ask) setPop("rep"); else if (need[0] !== "บัญชี") onFocus?.(true); return true; }, onClick: save }, "บันทึก")),
             pop === "date" && h(EntryPopup, { title: "วันที่", onClose: close }, h(EntryCalendar, { value: date, events: job ? events : undefined, txns: job ? undefined : transactions, onPick: value => { set({ date: value }); close(); } })),
             pop === "time" && h(EventWhen, { f: { date, startTime: start || "09:00", endTime: end || "10:00", durationHours: long }, timeOnly: true, onPatch: values => set({ start: values.startTime ?? (start || "09:00"), end: values.endTime ?? (end || "10:00") }), onClose: () => { if (!start && !("start" in o)) set({ start: "09:00", end: "10:00" }); close(); } }),
+            pop === "remind" && h(RemindPicker, { f: { remindSet: !!o.leads, remind: o.leads || [] }, onPatch: values => set({ leads: values.remindSet ? values.remind : null }), onClose: close }),
             pop === "rep" && pickPop("ทำซ้ำ", choice.map(row => [row, quickAgain(row)]), quickAgain(rep), value => set({ rep: value })),
             pop === "end" && pickPop("ซ้ำนานแค่ไหน", spans.map(row => [row.n, `${endText(row)} (${row.dates.length} ครั้ง)`]), `${endText(span)} (${span.dates.length} ครั้ง)`, months => set({ months })),
             pop === "cat" && h(EntryPopup, { title: isType ? "ประเภทงาน" : "หมวด", wide: true, onClose: close }, isType ? h("div", { className: "en-cats" }, eventTypes(txnCategories).filter(row => !row.hidden).map(row => tile(row.label, row.icon, row.id === type.id, () => set({ type: row.id })))) : h("div", { className: "qk-c" }, h(CategoryGroups, { kind: catKind, names, txnCategories, tile: name => tile(name, categoryIcon(catKind, name, txnCategories), name === category, () => set({ cat: name })) }))));
@@ -12499,7 +12632,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             seen.includes("todo") && h(TodoAddSheet, { key: "todo", hidden: tab !== "todo", tabs, at, events: job.events, onClose, onAdd: (title, note, next) => { if (onTodo(title, note) && !next) onClose(); } }));
     }
     /* ค่าตั้งต้นของฟอร์มจากงานเดิมหรือจากคลังงาน */
-    const eventDraft = (initial, date) => ({ remind: Array.isArray(initial.remind) ? initial.remind : [], title: initial.title || "", type: initial.type || "work", date: initial.date || date || TK, startTime: initial.startTime || "09:00", endTime: initial.endTime || "10:00", timeMode: initial.timeMode || (initial.durationHours ? "duration" : "end"), durationHours: initial.durationHours || hoursBetween(initial.startTime || "09:00", initial.endTime || "10:00") || 1, location: initial.location || "", note: initial.note || "", energyCost: initial.energyCost ?? 2, incomeEnabled: initial.incomeEnabled ?? ((Number(initial.income) || 0) > 0), income: initial.income || "", category: initial.category || (EVENT_TYPES[initial.type || "work"] || EVENT_TYPES.work).label, incomeSubtype: initial.incomeSubtype || "", customerName: initial.customerName || "", fitKind: initial.fitKind || "weight", fitParts: initial.fitParts || [], fitSport: initial.fitSport || "", fitRun: initial.fitRun || { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } });
+    const eventDraft = (initial, date) => ({ remindSet: initial.remindSet === true, remind: Array.isArray(initial.remind) ? initial.remind : [], title: initial.title || "", type: initial.type || "work", date: initial.date || date || TK, startTime: initial.startTime || "09:00", endTime: initial.endTime || "10:00", timeMode: initial.timeMode || (initial.durationHours ? "duration" : "end"), durationHours: initial.durationHours || hoursBetween(initial.startTime || "09:00", initial.endTime || "10:00") || 1, location: initial.location || "", note: initial.note || "", energyCost: initial.energyCost ?? 2, incomeEnabled: initial.incomeEnabled ?? ((Number(initial.income) || 0) > 0), income: initial.income || "", category: initial.category || (EVENT_TYPES[initial.type || "work"] || EVENT_TYPES.work).label, incomeSubtype: initial.incomeSubtype || "", customerName: initial.customerName || "", fitKind: initial.fitKind || "weight", fitParts: initial.fitParts || [], fitSport: initial.fitSport || "", fitRun: initial.fitRun || { tKm: "", tPace: "", tTime: "", aKm: "", aPace: "", aTime: "" } });
     function EventModal({ sources = [], payments = [], onClose, onSave, onSaveSeries, mode = "add", initial = null, defaultDate = null, carry = null, canNext = false, events = [], transactions = [], txnCategories, setTxnCategories, onRenameCategory, onDeleteCategory, onDelete, onDeleteSeries, tabs, hidden, at, library }) {
         const isEdit = mode === "edit";
         const [isGoal, setIsGoal] = useState(() => isEdit && initial?.isGoal === true);
@@ -12595,10 +12728,11 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 base.endTime = "";
             }
             const remind = (!base.isGoal && f.startTime) ? remindList(f) : [];
-            if (remind.length)
+            if (remind.length || f.remindSet)
                 base.remind = remind;
             else
                 delete base.remind;
+            if (f.remindSet || initial?.remindSet) base.remindSet = !!f.remindSet; else delete base.remindSet;
             if (base.type !== "fitness") {
                 delete base.fitKind;
                 delete base.fitParts;
@@ -12657,7 +12791,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                         }
         };
         const missing = [!f.title.trim() && "ชื่องาน", repeatBad && "วันที่จะทำซ้ำ"].filter(Boolean);
-                const remindText = (f.remind || []).length ? REMIND_CHOICES.filter(([minutes]) => f.remind.includes(minutes)).map(([, label]) => label).join(", ") : "";
+                const leads = pushPrefs && !pushPrefs.jobs ? [] : jobLeads(f), remindText = leads.length ? leadsText(leads) : "";
         const FREQ = [["day", "ทุกวัน"], ["week", "ทุกสัปดาห์"], ["month", "ทุกเดือน"], ["days", "เลือกวัน"]], repeatTotal = repeatFreq === "days" ? repeatDays.length * (Number(repeatCount) || 0) : Number(repeatCount) || 0, repeatRule = repeatFreq === "days" ? "ทุก " + [...repeatDays].sort((a, b) => a - b).map(i => WEEKDAYS[i]).join(" ") : FREQ.find(([key]) => key === repeatFreq)[1];
         const [down, setDown] = useState(false);
         const dayJobs = events.filter(event => event.id !== initial?.id && event.date === f.date && calCounts(event) && event.startTime);
@@ -12680,7 +12814,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 h("div", { className: "pl-nm", "data-plan-type": true }, h(PlanField, null, h(EntryText, { "data-sg": "event", autoComplete: "off", "aria-label": "ชื่องาน", placeholder: "ใส่ชื่องาน", value: f.title, onChange: title => patch({ title }) })), !isEdit && h("button", { type: "button", "aria-haspopup": "dialog", onClick: () => setPastOpen(true) }, h(History, { size: 17 }), "เคยทำ")),
                 h(PlanRow, { icon: Wallet, label: !isEdit && times > 1 ? "รายรับครั้งละ" : "รายรับ", pre: !isEdit && times > 1 && income && amount > 0 ? `${fmtBaht(amount)} × ${times} = ` : "", value: !income ? "ไม่มี" : amount > 0 ? fmtBaht(isEdit ? amount : round2(amount * times)) : "ยังไม่รู้ยอด", tone: income && amount > 0 ? "in" : "", empty: !income, onClick: () => setAmountOpen(true) }),
                 h(PlanText, { label: "สถานที่", icon: MapPin, sg: "place", value: f.location, onChange: location => patch({ location }) })),
-            h(PlanChips, null, !isGoal && h("button", { type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-label": `เตือน ${remindText || "ไม่เตือน"} แตะเพื่อเปลี่ยน`, onClick: () => setRemindOpen(true) }, h(Bell, { size: 21 }), h("span", null, (f.remind || []).length > 1 ? `เตือน ${f.remind.length} ครั้ง` : remindText || "ไม่เตือน"), h("i", { className: "en-dn", "aria-hidden": true }))),
+            h(PlanChips, null, !isGoal && h("button", { type: "button", className: "en-ch", "aria-haspopup": "dialog", "aria-label": `เตือน ${remindText || "ไม่เตือน"} แตะเพื่อเปลี่ยน`, onClick: () => setRemindOpen(true) }, h(Bell, { size: 21 }), h("span", null, leads.length > 1 ? `เตือน ${leads.length} ครั้ง` : remindText || "ไม่เตือน"), h("i", { className: "en-dn", "aria-hidden": true }))),
             h("div", { className: "pl-sc" },
                 income ? h(CategoryCard, { key: "income", onOrder: names => setTxnCategories(c => setRowPins(c, "income", names)), kind: "income", value: normalizeIncomeCategory(f.category), txnCategories, transactions, onPick: category => patch({ category }), onSave: saveCategory, onDelete: removeCategory })
                     : h(CategoryCard, { key: "event", onOrder: names => setTxnCategories(c => setRowPins(c, "event", names)), kind: "event", value: type.label, txnCategories, transactions, events, onPick: pickType, onSave: onSaveType, onDelete: onDeleteType }),
@@ -12694,9 +12828,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             amountOpen && h(PlanAmount, { title: "รายรับ", value: f.income, none: "ไม่มีรายรับ", go: sum => sum > 0 ? "ใช้ยอดนี้" : "มี แต่ยังไม่รู้ยอด", onUse: value => { patch({ incomeEnabled: true, income: value }); setAmountOpen(false); }, onNone: () => { patch({ incomeEnabled: false, income: "" }); setAmountOpen(false); }, onClose: () => setAmountOpen(false) }),
             pastOpen && h(PlanPast, { events, onPick: useOld, onLibrary: library ? () => { setPastOpen(false); setLibraryOpen(true); } : null, onClose: () => setPastOpen(false) }),
             libraryOpen && h(TaskLibrarySheet, { edits: library.edits, onEdits: library.onEdits, onPick: useLibrary, onClose: () => setLibraryOpen(false) }),
-            remindOpen && h(EntryPopup, { title: "เตือน", sub: "เลือกได้หลายครั้ง ใช้เมื่อกด “เพิ่มลงปฏิทิน”", onClose: () => setRemindOpen(false) },
-                h("div", { className: "en-pls w3", role: "group", "aria-label": "เตือนก่อนเริ่ม" }, REMIND_CHOICES.map(([minutes, label]) => h("button", { key: minutes, type: "button", "aria-pressed": (f.remind || []).includes(minutes), onClick: () => setF(current => ({ ...current, remind: (current.remind || []).includes(minutes) ? current.remind.filter(value => value !== minutes) : [...(current.remind || []), minutes] })) }, label))),
-                h("button", { type: "button", className: "en-big", onClick: () => setRemindOpen(false) }, "เสร็จ")),
+            remindOpen && h(RemindPicker, { f, onPatch: patch, onClose: () => setRemindOpen(false) }),
             scope && h(SeriesScope, { item: initial, events, sources, payments, onClose: () => setScope(false), onPick: key => { setScope(false); guard(() => key === "one" ? onSave(buildBase()) : onSaveSeries(buildBase(), key === "all")); } }),
             binOpen && onDeleteSeries && h(SeriesScope, { del: true, item: initial, events, sources, payments, onClose: () => setBinOpen(false), onPick: key => { setBinOpen(false); if (key === "one") onDelete(); else onDeleteSeries(key === "all"); } }),
             binOpen && !onDeleteSeries && h(EntryPopup, { title: "ลบงานนี้ไหม", onClose: () => setBinOpen(false) },
@@ -12953,6 +13085,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                     authUser ? React.createElement("div", { className: "flex flex-col gap-1.5 shrink-0" },
                         React.createElement("button", { onClick: () => syncCloudNow?.(true), disabled: cloudState === "saving" || !!cloudConflict, className: "px-2.5 py-2 rounded-lg text-[10px] font-bold", style: { background: T.blue, color: "#fff", opacity: cloudState === "saving" || cloudConflict ? .55 : 1 } }, cloudState === "saving" ? "กำลังซิงก์…" : "ซิงก์ตอนนี้"),
                         React.createElement("button", { onClick: signOutSupabase, className: "px-2.5 py-1.5 rounded-lg text-[9px] font-bold", style: { background: T.surf2, color: T.sub, border: `1px solid ${T.border}` } }, "ออกจากระบบ")) : React.createElement("button", { onClick: signInWithGoogle, className: "px-3 py-2 rounded-lg text-[10px] font-bold shrink-0", style: { background: "#fff", color: "#fff" } }, "Google Login"))),
+            authUser && React.createElement(PushCard, { push: props.push, installed: pwaInstalled, ios: pwaIsIos }),
             React.createElement("section", { className: "ic-pick", "aria-labelledby": "ic-pick-h" },
                 React.createElement("h2", { id: "ic-pick-h", className: "sec-h" }, "สไตล์ไอคอน"),
                 React.createElement("div", { role: "group", "aria-labelledby": "ic-pick-h" }, ICON_STYLES.map(([id, label]) => {
@@ -13014,7 +13147,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                         React.createElement("div", { className: "text-[10px]", style: { color: T.muted } }, notifyPerm === "granted" ? "\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e41\u0e25\u0e49\u0e27 \u00b7 \u0e21\u0e35\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e41\u0e25\u0e30\u0e2a\u0e31\u0e48\u0e19\u0e15\u0e2d\u0e19\u0e2b\u0e21\u0e14\u0e40\u0e27\u0e25\u0e32" : notifyPerm === "denied" ? "\u0e16\u0e39\u0e01\u0e1b\u0e34\u0e14 \u00b7 \u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e21\u0e48\u0e17\u0e35\u0e48\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e02\u0e2d\u0e07\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07" : "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15")),
                     React.createElement("button", { type: "button", onClick: () => { try { localStorage.setItem("tr_notify_rest", restNotifyOn ? "off" : "on"); } catch (error) { } setRestNotifyOn(!restNotifyOn); }, className: "w-11 h-6 rounded-full shrink-0 relative", style: { background: restNotifyOn ? T.green : T.surf2, border: `1px solid ${restNotifyOn ? T.green : T.border}` } },
                         React.createElement("span", { style: { position: "absolute", top: 2, left: restNotifyOn ? 22 : 2, width: 18, height: 18, borderRadius: 999, background: "#fff", transition: "left .16s", boxShadow: "0 1px 3px rgba(0,0,0,.25)" } }))),
-                React.createElement("div", { className: "flex items-center gap-3 mb-2" },
+                !props.push.any && React.createElement("div", { className: "flex items-center gap-3 mb-2" },
                     React.createElement("div", { className: "flex-1 min-w-0" },
                         React.createElement("div", { className: "font-extrabold text-sm" }, "แจ้งเตือน Event"),
                         React.createElement("div", { className: "text-[10px]", style: { color: T.muted } }, "ตามเวลาที่ตั้งไว้ในแต่ละ Event · ทำงานเฉพาะตอนเปิดแอป")),

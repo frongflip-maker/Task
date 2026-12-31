@@ -1,4 +1,4 @@
-const SW_VERSION = "taskroutine-sw-4";
+const SW_VERSION = "taskroutine-sw-5";
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const LIB_CACHE = `${SW_VERSION}-lib`;
 const LIB_HOSTS = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "unpkg.com"];
@@ -115,17 +115,36 @@ self.addEventListener("message", event => {
     }
 });
 
+/* แจ้งเตือนจากเซิร์ฟเวอร์ (api/push.js) · iOS บังคับให้โชว์ทุกครั้งที่ได้รับ */
+self.addEventListener("push", event => {
+    let data = {};
+    try {
+        data = event.data ? event.data.json() : {};
+    } catch (error) {
+        data = {};
+    }
+    event.waitUntil(self.registration.showNotification(data.title || "TaskRoutine", {
+        body: data.body || "",
+        icon: "/icon-192.png",
+        tag: data.tag || undefined,
+        data: { day: data.day || "" }
+    }));
+});
+
 self.addEventListener("notificationclick", event => {
     event.notification.close();
+    const day = event.notification.data && event.notification.data.day || "";
     event.waitUntil((async () => {
         try {
             const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-            const target = all.find(client => client.url.includes(self.location.origin));
+            const target = all.find(client => new URL(client.url).origin === self.location.origin);
             if (target) {
+                if (day)
+                    target.postMessage({ type: "PUSH_OPEN", day });
                 await target.focus();
                 return;
             }
-            await self.clients.openWindow("/");
+            await self.clients.openWindow(day ? "/?day=" + encodeURIComponent(day) : "/");
         } catch (error) {
             // nothing else we can do
         }
