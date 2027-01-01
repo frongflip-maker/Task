@@ -3051,7 +3051,7 @@ html:root body .ios-dock.dk button{position:relative;min-width:0;min-height:56px
 .fan i{position:relative;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(60,42,30,.14);transition:transform .1s,background .1s}.fan button:active i{transform:scale(.86);background:#F3DDD2}.fan .app-icon{width:28px;height:28px}
 .fan.hit button:not(.me),.fan.hit .fan-c>b{opacity:.25;transition:opacity .16s}.fan .me{color:#A8442A}.fan .me i{background:#F3DDD2;animation:fan-hit .3s cubic-bezier(.3,1.6,.5,1)}.fan .me i::after{content:"";position:absolute;inset:0;border:3px solid #A8442A;border-radius:50%;animation:fan-ring .36s ease-out forwards}
 @keyframes fan-hit{0%{transform:scale(.86)}55%{transform:scale(1.16)}100%{transform:scale(1)}}@keyframes fan-ring{from{opacity:.8}to{opacity:0;transform:scale(1.6)}}
-.fan.out{pointer-events:none}.fan.out .fan-b>*,.fan.out .fan-c>*{opacity:0!important;transition:opacity .16s ease-in,transform .16s ease-in}.fan.out:not(.hit) button{transform:translate(var(--x),var(--y)) scale(.4)}
+.fan.out{pointer-events:none}.fan.out .fan-b>*,.fan.out .fan-c>*{opacity:0!important;transition:opacity .16s ease-in,transform .16s ease-in}.fan.out.hit .me{opacity:1!important}.fan.out:not(.hit) button{transform:translate(var(--x),var(--y)) scale(.4)}
 /* ปุ่ม JOD: อิฐเต็มปุ่ม ใหญ่ลอยพ้นแถบเมนู (--j = ขนาดรูป) กดแล้วเป็นสีดำ · เมนูอื่นที่เปิดอยู่ใช้สีดำ (--on) · ขอบลบกันไม่ให้ชื่อใต้ไอคอนหลุดแนว */
 html:root body .ios-dock.dk button.ad:not(.on){color:#A8442A!important}html:root body .ios-dock.dk button.ad{font-weight:700}
 .dk .ad svg{--j:76px;width:var(--j);height:var(--j);margin:calc(26px - var(--j) + 9px) 0 -9px;stroke-width:1.5;filter:drop-shadow(0 3px 6px rgba(43,39,36,.22))}.dk .ad .f{fill:#A8442A;stroke:none}.dk .ad .k{stroke:#FAF7F2}.dk .ad.on .f{fill:var(--on)}
@@ -11520,8 +11520,8 @@ const done = current.status !== "done";
     const FAN_ITEMS = [["plan-todo", "t_fin", "To-do"], ["plan-book", "mic", "จองห้อง"], ["plan", "event", "งาน"], ["txn-out", "t_pay", "เงินออก"], ["txn-in", "t_recv", "เงินเข้า"], ["txn-transfer", "t_move", "โอน"]];
     function AddFan({ out, onPick, onClose }) {
         const h = React.createElement, [box, setBox] = useState(null), [hit, setHit] = useState("");
-        /* กดแล้วปุ่มเด้ง เติมสี มีวงแผ่ออก แล้วค่อยเปิดฟอร์ม */
-        const press = kind => { if (hit || out) return; if (calmMotion()) return onPick(kind); setHit(kind); setTimeout(() => onPick(kind), 200); };
+        /* กดแล้วปุ่มเด้ง เติมสี มีวงแผ่ออก แล้วฟอร์มเปิดตามราว 0.13 วินาทีหลังกด (ตั้งรอ 72ms + เวลาวาดฟอร์ม) ไม่รอเอฟเฟกต์จบ */
+        const press = kind => { if (hit || out) return; if (calmMotion()) return onPick(kind); setHit(kind); setTimeout(() => onPick(kind), 72); };
         React.useLayoutEffect(() => {
             const read = () => { const dock = document.querySelector(".ios-dock.dk")?.getBoundingClientRect(); if (dock) setBox({ x: dock.left + dock.width / 2, up: window.innerHeight - dock.top, w: window.innerWidth }); };
             const key = e => e.key === "Escape" && onClose();
