@@ -3041,7 +3041,14 @@ html:root body .ios-dock.dk button{position:relative;min-width:0;min-height:56px
 .rg.th-pg.dy-page .oh.mny{gap:14px}.rg.th-pg.dy-page .oh.mny h2{display:flex;flex:1 1 0;align-items:center;gap:8px;overflow:visible}.oh.mny i{flex:none;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--pad-soft);color:#5C534C;font-size:14px;font-style:normal;font-weight:700;line-height:26px;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:374px){.rg.th-pg.dy-page .th-hd.oh{padding:0 18px}.rg.th-pg.dy-page .oh h2{font-size:18px}.oh.mny i{min-width:22px;height:22px;font-size:12.5px;line-height:22px}}
 /* ── Round 108: เมนูครึ่งวงกลมเหนือปุ่มบันทึก ── */
-.fan{position:fixed;inset:0;z-index:29;touch-action:none}
+/* หน้าตรวจสลิป: แถวแบบเดียวกับหน้าจ่ายประจำ วางบนพื้นครีม มีเส้นคั่น */
+.sl-pg{display:grid;gap:18px;align-content:start;max-width:35rem;margin:0 auto}.sl-r{padding:10px 0}.sl-r+.sl-r{border-top:1px solid #E8E1D8}.sl-l{display:grid;grid-template-columns:32px minmax(0,1fr) auto 44px;gap:0 11px;align-items:center;min-height:52px}
+.sl-l .app-icon{width:28px;height:28px}.sl-n{display:block;width:100%;min-height:48px;text-align:start;color:#2B2724}.sl-n b{display:block;overflow:hidden;font-size:16px;font-weight:600;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}.sl-n small,.sl-a small{display:block;color:#6D645D;font-size:14px;font-weight:400;line-height:1.45}.sl-n small{overflow-wrap:anywhere}.sl-n .br{color:#A8442A;font-weight:600}
+.sl-a{color:#2B2724;font-size:16px;font-weight:600;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}.sl-a.br{color:#A8442A}.sl-p{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F3EFE9}.sl-p .app-icon{width:24px;height:24px}.sl-p[aria-pressed=true]{background:#F3DDD2;box-shadow:inset 0 0 0 1.5px #A8442A}
+.sl-c{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px 43px}.sl-c button,.sl-tp .en-ch,.sl-tp>button{min-height:44px;padding:0 15px;border-radius:99px;background:#F3EFE9;color:#A8442A;font-size:14.5px;font-weight:600}.sl-c [aria-pressed=true]{background:#A8442A;color:#fff}.sl-tp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:-4px}.sl-tp .en-ch{border:0}.sl-off{opacity:.55}.sl-off .sl-l{grid-template-columns:32px minmax(0,1fr) auto}.sl-ld{display:grid;justify-items:center;gap:12px;padding:20px 0;color:#6D645D;font-size:15px}.sl-ld i{display:block;width:180px;height:6px;border-radius:9px;background:#EFE4DB;overflow:hidden}.sl-ld u{display:block;height:100%;background:#A8442A;border-radius:9px;transition:width .2s}
+.sl-pg{--sage-ink:#2B2724}.sl-pg :is(.ow-hd,.ow-sum){color:#2B2724}.sl-pg .ow-sum :is(em,small){color:#6D645D}.sheet-footer:has(.sl-ft){border-top:0;background:#FAF7F2}.sl-ft{width:100%}.sl-ft .form-save{width:100%}
+.sl-e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sl-e .en-ch{display:flex;width:100%;min-width:0;max-width:none;margin:0;min-height:46px;padding:0 12px;border:0;background:#F2EDE6!important}.sl-e .en-ch>span:not(.ap-logo){flex:1;min-width:0;overflow:hidden;text-align:start;text-overflow:ellipsis;white-space:nowrap}
+.fan button{font-size:13px!important}.fan{position:fixed;inset:0;z-index:29;touch-action:none}
 /* จางที่แต่ละชั้น ไม่จางที่ตัวแม่ ไม่งั้นเบลอจะหายระหว่างเฟด */
 .fan-b,.fan-b>*{position:absolute;inset:0;pointer-events:none}.fan-b>*{animation:fan-bg .26s ease-out}.fan-b u{background:linear-gradient(rgba(250,247,242,0) 8%,rgba(250,247,242,.45) 38%,rgba(250,247,242,.86) 66%,rgba(250,247,242,.92))}
 .fan-b s{--a:6%;--b:30%;-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(transparent var(--a),#000 var(--b));mask-image:linear-gradient(transparent var(--a),#000 var(--b))}.fan-b s:nth-child(2){--a:22%;--b:50%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}.fan-b s:nth-child(3){--a:40%;--b:68%;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -9470,6 +9477,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const [dataMsg, setDataMsg] = useState("");
         const [fabOpen, setFabOpen] = useState(false);
         const [addSheet, setAddSheet] = useState(null);
+        const [slipFiles, setSlipFiles] = useState(null), slipInput = React.useRef(null);
 
         const [pressedAdd, setPressedAdd] = useState(null);
         const [chromeless, setChromeless] = useState(false);
@@ -10764,6 +10772,12 @@ const done = current.status !== "done";
             undo(label || `จด “${title}” แล้ว`, () => setTransactions(rows => rows.filter(row => row.id !== id)));
             return true;
         };
+        /* บันทึกจากหน้าตรวจสลิป หลายรายการพร้อมกัน + ปุ่มเลิกทำทั้งชุด · คืนค่าว่ารายการไหนลงได้ */
+        const addSlips = list => {
+            const ids = list.map(row => { const id = uid(); return addTxn({ ...row, newId: id }) === false ? "" : id; }), done = new Set(ids.filter(Boolean));
+            if (done.size) { undoRef.current = () => setTransactions(rows => rows.filter(row => !done.has(row.id))); setUndoInfo({ label: `จดจากสลิป ${done.size} รายการแล้ว` }); clearTimeout(undoTimer.current); undoTimer.current = setTimeout(() => { setUndoInfo(null); undoRef.current = null; }, 8000); }
+            return ids.map(Boolean);
+        };
         const customerProfilesList = () => Object.values(customerProfiles || {}).filter(profile => profile?.id);
         const findCustomerByName = name => {
             const key = customerNameKey(name);
@@ -11505,8 +11519,159 @@ const done = current.status !== "done";
                     React.createElement("div",{className:"ios-menu"},addMenuFor(tab).map(([kind,label,Icon])=>
                         React.createElement("button",{key:kind,type:"button",onClick:()=>openAdd(kind)},React.createElement(Icon,{size:19}),label)))) ,
                 ["plan", "plan-book", "plan-todo"].includes(addSheet) && React.createElement(PlanAdd, { start: { "plan-todo": "todo", "plan-book": "book" }[addSheet] || "job", sel: tab === "today" ? sel : TK, bookings, library: { edits: taskLibraryEdits, onEdits: setTaskLibraryEdits }, job: { events, transactions, txnCategories, setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory }, onJobs: list => list.forEach(addEvent), onBooking: addBooking, onTodo: addTodo, onClose: clearAdd }),
-                !chromeless && fan && React.createElement(AddFan, { out: fan === "out", onPick: pickFan, onClose: () => setFan("out") }),
+                !chromeless && fan && React.createElement(AddFan, { out: fan === "out", onPick: pickFan, onSlip: () => slipInput.current?.click(), onClose: () => setFan("out") }),
+                React.createElement("input", { ref: slipInput, type: "file", accept: "image/*", multiple: true, hidden: true, "aria-label": "เลือกรูปสลิป", onChange: e => { const files = [...e.target.files]; e.target.value = ""; if (files.length) setSlipFiles(files); } }),
+                slipFiles && React.createElement(SlipPage, { files: slipFiles, app: { accounts, transactions, payments, txnCategories, fixedCosts, setFixedCosts }, onSave: addSlips, onClose: () => setSlipFiles(null) }),
                 !chromeless && React.createElement(DockBar,{items:NAV,page:dockTab,fan:fan==="on",adding:!!addSheet||fan==="on",alert:["error","conflict"].includes(cloudState),onAdd:()=>setFan(now=>now==="on"?"out":"on"),onGo:id=>{setFan("");fanFrom.current="";setTrail([]);setViewRestore(null);if(id==="budget" && tab==="budget")setBudgetVisit(v=>v+1);setTab(id);pageTop();}}))));
+    }
+    /* ---------- สแกนสลิป: อ่านรูปในเครื่องด้วย jsQR + Tesseract.js ไม่ส่งรูปออกไปไหน (โหลดตัวอ่านครั้งแรกที่ใช้) ----------
+       รองรับหน้าสลิป Make by KBank ฝั่งเงินออก · ธนาคารอื่นอ่านได้แค่เลขอ้างอิงจาก QR ให้ใส่ยอดเอง */
+    const SlipIcon = ({ size = 28 }) => React.createElement("svg", { className: "app-icon", viewBox: "0 0 64 64", width: size, height: size, fill: "none", strokeWidth: 5.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+        React.createElement("path", { stroke: "#A8442A", d: "M6 18V12a6 6 0 0 1 6-6h6M46 6h6a6 6 0 0 1 6 6v6M58 46v6a6 6 0 0 1-6 6h-6M18 58h-6a6 6 0 0 1-6-6v-6" }), React.createElement("path", { stroke: "#E0A030", d: "M20 23h24M20 33h24M20 43h13" }));
+    const slipLibrary = (urls, test) => { if (test()) return Promise.resolve(); return urls.reduce((before, url) => before.catch(() => new Promise((ok, fail) => { const tag = document.createElement("script"), stop = setTimeout(() => { tag.remove(); fail(); }, 20000); tag.src = url; tag.crossOrigin = "anonymous"; tag.onload = () => { clearTimeout(stop); test() ? ok() : fail(); }; tag.onerror = () => { clearTimeout(stop); tag.remove(); fail(); }; document.head.append(tag); })), Promise.reject()); };
+    const openSlipReader = async () => {
+        await Promise.all([slipLibrary(["https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js", "https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"], () => !!window.jsQR), slipLibrary(["https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js", "https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"], () => !!window.Tesseract)]);
+        return window.Tesseract.createWorker(["tha", "eng"]);
+    };
+    /* QR บนสลิป: 00 = { 00 ชนิด, 01 รหัสธนาคาร, 02 เลขอ้างอิง } · ไม่มียอดเงิน */
+    const slipTags = text => { const out = {}; for (let i = 0; i + 4 <= text.length;) { const size = Number(text.slice(i + 2, i + 4)); if (!/^\d{4}$/.test(text.slice(i, i + 4))) return {}; out[text.slice(i, i + 2)] = text.slice(i + 4, i + 4 + size); i += 4 + size; } return out; };
+    const slipQr = text => { const row = slipTags(slipTags(String(text || ""))["00"] || ""); return row["00"] === "000001" && row["02"] ? { bank: row["01"], ref: `${row["01"]}:${row["02"]}` } : null; };
+    const SLIP_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    const slipMoney = text => { const hit = String(text || "").replace(/\s/g, "").match(/(?:^|[^\d.,])((?:[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d*|0)\.\d{2})(?!\d)/); return hit ? Number(hit[1].replace(/,/g, "")) : null; };
+    async function readSlip(file, worker) {
+        const url = URL.createObjectURL(file), img = new Image();
+        try { await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = url; }); } finally { setTimeout(() => URL.revokeObjectURL(url), 0); }
+        const W = 988, H = Math.min(4000, Math.round(img.naturalHeight * W / img.naturalWidth)), page = document.createElement("canvas"); page.width = W; page.height = H;
+        const pen = page.getContext("2d", { willReadFrequently: true }); pen.fillStyle = "#fff"; pen.fillRect(0, 0, W, H); pen.drawImage(img, 0, 0, W, H);
+        const code = window.jsQR(pen.getImageData(0, 0, W, H).data, W, H), qr = slipQr(code?.data);
+        if (!qr) return null;
+        const spots = Object.entries(code.location || {}).filter(([key, p]) => /Corner$/.test(key) && p).map(([, p]) => p);
+        /* กล่องโน้ตสีขาวท้ายสลิป ไม่มีกล่อง = ไม่ได้เขียนโน้ต */
+        const edge = pen.getImageData(100, H - 110, 700, 3).data, boxed = edge.every(value => value > 246);
+        if (spots.length) { const xs = spots.map(p => p.x), ys = spots.map(p => p.y), x = Math.min(...xs) - 24, y = Math.min(...ys) - 24; pen.fillRect(x, y, Math.max(...xs) - x + 24, Math.max(...ys) - y + 60); }
+        /* พื้นสลิปไล่สี แปลงเป็นขาวดำก่อน ไม่งั้นหัวสลิปอ่านไม่ออก */
+        const gray = pen.getImageData(0, 0, W, H), g = gray.data; for (let i = 0; i < g.length; i += 4) g[i] = g[i + 1] = g[i + 2] = g[i] * .299 + g[i + 1] * .587 + g[i + 2] * .114; pen.putImageData(gray, 0, 0);
+        const look = async (source, mode) => { await worker.setParameters({ tessedit_pageseg_mode: String(mode) }); return (await worker.recognize(source)).data; };
+        const crop = (x, y, w, h, k = 2) => { const part = document.createElement("canvas"); part.width = Math.round(w * k); part.height = Math.round(h * k); const p = part.getContext("2d"); p.imageSmoothingQuality = "high"; p.drawImage(page, x, y, w, h, 0, 0, part.width, part.height); return part; };
+        const all = await look(page, 6), lines = (all.lines || []).map(line => ({ text: String(line.text || "").trim(), ...line.bbox })), find = test => lines.find(line => test.test(line.text));
+        const head = find(/COMPLETED/i), amountAt = find(/^Amount/i), feeAt = find(/^Fee/i), day = String(all.text || "").match(/(\d{1,2})\s+([A-Za-z]{3})\s+(20\d\d)\s+(\d\d[:.]\d\d)/), month = day ? SLIP_MONTHS.indexOf(day[2].toLowerCase()) : -1;
+        const out = { ...qr, date: month >= 0 ? `${day[3]}-${String(month + 1).padStart(2, "0")}-${day[1].padStart(2, "0")}` : "", time: day ? day[4].replace(".", ":") : "", amount: null, note: "", to: "", toNo: "", from: "", topUp: /TOP\s*UP/i.test(all.text || ""), known: false };
+        if (!head || !amountAt || !feeAt || feeAt.y0 <= amountAt.y1) return out;
+        out.known = true;
+        /* ยอด: อ่านเฉพาะช่องยอด 2 รอบคนละขนาด แล้วเทียบกับที่อ่านทั้งใบ ถ้าขัดกันเว้นว่างให้ใส่เอง */
+        const y = amountAt.y1 + 6, read = async k => slipMoney((await look(crop(30, y, 460, feeAt.y0 - y - 8, k), 7)).text), close = await read(2), again = await read(1.5), wide = lines.filter(line => line.y0 > amountAt.y0 + 10 && line.y1 < feeAt.y0 + 10).map(line => slipMoney(line.text)).find(value => value > 0);
+        out.amount = close > 0 && again === close && !(wide > 0 && Math.abs(wide - close) > .004) ? close : null;
+        const people = lines.filter(line => line.y0 > head.y1 && line.y1 < amountAt.y0), split = people.findIndex(line => /\d{4}/.test(line.text) && !/20\d\d/.test(line.text));
+        out.from = people[split]?.text.match(/\d{4}/)?.[0] || "";
+        if (split >= 0) {
+            const top = people[split].y1 + 12, rows = String((await look(crop(130, top, 610, amountAt.y0 - top - 24), 6)).text || "").split("\n").map(row => row.trim()).filter(Boolean), no = rows.findIndex(row => /\d{4}/.test(row));
+            out.to = (no > 0 ? rows.slice(0, no) : rows.slice(0, 1)).join(" ").replace(/^[^A-Za-zก-๙]+/, ""); out.toNo = rows[no]?.match(/\d{4}(?!.*\d{4})/)?.[0] || "";
+        }
+        /* เลข 1 ในโน้ตเพี้ยนง่ายตอนขยายภาพ อ่านขนาดจริงกับขยาย แล้วเอาอันที่มั่นใจกว่า */
+        if (boxed) { const tries = [await look(crop(45, H - 118, 815, 76, 1), 7), await look(crop(45, H - 118, 815, 76, 1.5), 7)], note = String((tries[1].confidence > tries[0].confidence ? tries[1] : tries[0]).text || "").trim(); if (!/Transaction|Reference|Shop ID|Merchant/i.test(note)) out.note = note; }
+        return out;
+    }
+    const SLIP_WORDS = [["เครื่องดื่ม", /coke|cola|pepsi|sprite|water/i], ["กาแฟ", /coffee|latte|espresso|cafe/i], ["อาหาร", /ก.?ว.?ยเต|food|rice|lunch|dinner/i]];
+    /* เงินออกหนึ่งรายการที่หารหรือจ่ายแทนคนอื่น เก็บแบบเดียวกับหน้าธุรกรรม */
+    const slipShare = (share, amount) => {
+        if (!shareActive(share)) return {};
+        const bill = billPeople([{ share, amount }]), owed = Math.min(amount, round2(bill.people.reduce((sum, person) => sum + person.amount, 0)));
+        return owed > 0 ? { moneyType: "advance", share: packShare(share, amount), reimbursableAmount: owed, personalAmount: round2(Math.max(0, amount - owed)), owedBy: bill.people.map(person => person.name).filter(Boolean).join(", "), ...(bill.people.length > 1 ? { owedShares: bill.people.map(person => ({ id: uid(), name: person.name, amount: person.amount })) } : {}) } : {};
+    };
+    const slipRows = (reads, { transactions, fixedCosts, names }) => {
+        const used = new Set(), refs = new Set(transactions.map(t => t.slipRef).filter(Boolean)), same = (a, b) => personKey(a) === personKey(b), latest = test => transactions.reduce((best, t) => t.kind === "out" && !t.splits?.length && !AUTO_CATEGORIES.includes(t.category) && names.includes(t.category) && test(t) && (!best || String(t.date) >= String(best.date)) ? t : best, null);
+        return reads.map(slip => {
+            const title = slip.note || slip.to || "โอนเงิน", done = refs.has(slip.ref); refs.add(slip.ref);
+            const twin = !done && slip.amount > 0 && transactions.find(t => !used.has(t.id) && !t.slipRef && t.kind !== "in" && t.date === slip.date && Math.abs(Number(t.amount) - slip.amount) < .005); if (twin) used.add(twin.id);
+            const words = `${title} ${slip.to}`, guess = [...SLIP_WORDS, ...QUICK_CATS].find(([name, test]) => test.test(title) && names.includes(name)) || [...SLIP_WORDS, ...QUICK_CATS].find(([name, test]) => test.test(words) && names.includes(name));
+            const category = (latest(t => same(t.title, title)) || slip.toNo && latest(t => t.slipTo === slip.toNo))?.category || guess?.[0] || "";
+            const term = title.match(/(\d{1,3})\s*\/\s*(\d{1,3})(?!\d)/), loan = term && fixedCosts.map(cost => ({ cost, plan: cost.kind === "installment" && !cost.stoppedAt ? fixedPlan(cost, transactions) : null })).find(row => row.plan?.total === Number(term[2]) && row.plan.next?.no === Number(term[1]));
+            const asks = done ? [] : [twin && "twin", loan ? "fixed" : /หาร/.test(title) ? "share" : /^คืน/.test(title) ? "repay" : slip.topUp ? "move" : ""].filter(Boolean);
+            return { ...slip, id: uid(), title, category, done, twin: twin || null, loan: loan || null, asks, picks: {}, act: "", share: null };
+        });
+    };
+    function SlipPage({ files, app, onSave, onClose }) {
+        const h = React.createElement, { accounts, transactions, payments, txnCategories, fixedCosts, setFixedCosts } = app, names = useMemo(() => entryCategoryNames("expense", "", txnCategories, transactions), [txnCategories, transactions]);
+        const [rows, setRows] = useState([]), [queue, setQueue] = useState(files), [count, setCount] = useState(0), [bad, setBad] = useState(0), [error, setError] = useState(""), [turn, setTurn] = useState(0);
+        const [pop, setPop] = useState(null), [catOpen, setCatOpen] = useState(false), [accountId, setAccount] = useState(""), more = React.useRef(null), live = React.useRef({}), worker = React.useRef(null);
+        live.current = { rows, transactions, fixedCosts, names };
+        useEffect(() => () => { worker.current?.then(w => w.terminate()).catch(() => {}); }, []);
+        useEffect(() => {
+            if (!queue.length) return; let on = true;
+            (async () => {
+                let reader; setCount(0); setError("");
+                try { worker.current = worker.current || openSlipReader(); reader = await worker.current; } catch (e) { worker.current = null; if (on) setError("โหลดตัวอ่านสลิปไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่"); return; }
+                const reads = []; let miss = 0;
+                for (const file of queue) { if (!on) return; try { const slip = await readSlip(file, reader); slip ? reads.push(slip) : miss++; } catch (e) { miss++; } if (on) setCount(n => n + 1); }
+                if (!on) return;
+                const old = new Set(live.current.rows.map(row => row.ref)), seen = new Set(), fresh = reads.filter(slip => !old.has(slip.ref) && !seen.has(slip.ref) && seen.add(slip.ref));
+                setRows(list => [...list, ...slipRows(fresh, live.current)].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))); setBad(n => n + miss); setQueue([]);
+            })();
+            return () => { on = false; };
+        }, [queue, turn]);
+        /* บัญชีต้นทาง: จำจากสลิปใบก่อนที่เลขบัญชีเดียวกัน ครั้งแรกหาบัญชีที่ชื่อ Make */
+        const usable = accounts.filter(a => !a.archived && accountCurrency(a) === "THB"), past = rows.length ? [...transactions].reverse().find(t => t.slipFrom && rows.some(row => row.from && t.slipFrom === row.from)) : null;
+        const from = usable.find(a => a.id === accountId) || usable.find(a => a.id === (past?.fromAccountId || past?.accountId)) || usable.find(a => /make|เมค/i.test(a.name)) || defaultEntryAccount(accounts), fromOf = row => usable.find(a => a.id === row.accountId) || from;
+        const patch = (id, next) => setRows(list => list.map(row => row.id === id ? { ...row, ...next } : row)), pick = (row, ask, value, next = {}) => patch(row.id, { picks: { ...row.picks, [ask]: value }, ...next });
+        const skipped = row => row.done || row.act === "skip", open = rows.filter(row => !skipped(row)), asking = rows.filter(row => !row.done && (row.asks.length || !(row.amount > 0) || !row.date)), ready = rows.filter(row => !row.done && !asking.includes(row)), done = rows.filter(row => row.done);
+        const waits = row => !skipped(row) && (row.asks.some(ask => !row.picks[ask]) || !(row.amount > 0) || !row.date), left = asking.filter(waits), first = left[0], sum = list => round2(list.reduce((value, row) => value + (row.act === "skip" ? 0 : Number(row.amount) || 0), 0));
+        const owed = round2(open.reduce((value, row) => value + (row.act ? 0 : Number(row.amount) - shareParts(row.share, row.amount).me || 0), 0)), total = sum(open);
+        const loans = transactions.filter(t => t.kind === "in" && !t.settlement && t.moneyType === "borrow" && round2(Number(t.amount) - borrowRepaid(t.id, transactions)) > .009), people = useMemo(() => { const list = []; [...rememberedPeople(transactions), ...[...transactions].reverse().filter(t => ["borrow", "reimbursement"].includes(t.moneyType)).map(t => t.payer), ...rememberedOwners(transactions, payments)].forEach(name => { const clean = String(name || "").trim(); if (clean && !list.some(item => personKey(item) === personKey(clean))) list.push(clean); }); return list; }, [transactions, payments]);
+        const ASK = {
+            twin: row => [["new", "เป็นรายการใหม่", () => pick(row, "twin", "new", { act: "" })], ["skip", "จดไว้แล้ว ข้ามใบนี้", () => pick(row, "twin", "skip", { act: "skip" })]],
+            fixed: row => [["fixed", `ตัดงวด ${row.loan.plan.next.no}/${row.loan.plan.total}`, () => pick(row, "fixed", "fixed", { act: "fixed", share: null })], ["out", "รายจ่ายทั่วไป", () => pick(row, "fixed", "out", { act: "" })]],
+            share: row => [["mine", "ส่วนของฉันแล้ว", () => pick(row, "share", "mine", { share: null, act: "" })], ["whole", "จ่ายทั้งบิล", () => setPop({ kind: "share", id: row.id, ask: true })]],
+            repay: row => [["out", "รายจ่าย", () => pick(row, "repay", "out", { act: "" })], ["repay", "คืนเงินที่ยืม", () => loans.length ? setPop({ kind: "loan", id: row.id }) : pick(row, "repay", "repay", { act: "repay", loanId: "", share: null })]],
+            move: row => [["out", "รายจ่าย", () => pick(row, "move", "out", { act: "" })], ["move", "ย้ายเข้าวอลเล็ต", () => setPop({ kind: "move", id: row.id })]]
+        };
+        const say = row => { const day = row.date ? `${Number(row.date.slice(8))} ${MONTHS_SHORT[Number(row.date.slice(5, 7)) - 1]}` : "", parts = shareParts(row.share, row.amount), lead = day ? day + " · " : "";
+            if (row.done) return lead + "เคยบันทึกแล้ว"; if (row.act === "skip") return lead + "ข้ามใบนี้"; if (!(row.amount > 0)) return lead + (row.known ? "อ่านยอดไม่ชัด" : "ธนาคารนี้ยังอ่านยอดไม่ได้");
+            if (row.act === "fixed") return lead + row.loan.cost.name; if (row.act === "repay") return lead + "คืนเงินที่ยืม"; if (row.act === "move") return lead + "ไป " + (accounts.find(a => a.id === row.toId)?.name || "วอลเล็ต");
+            if (shareActive(row.share)) return `${lead}รอรับ ${fmtBaht(round2(row.amount - parts.me))} · ${row.share.p.map(person => person.n).filter(Boolean).join(" ")}`;
+            if (row.twin && !row.picks.twin) return `${lead}ยอดตรงกับ “${row.twin.title || "รายการเดิม"}”`;
+            return h(React.Fragment, null, lead, row.category || h("span", { className: "br" }, "เลือกหมวด")); };
+        const icon = row => row.act === "repay" ? "t_repay" : row.act === "move" ? "t_move" : row.act === "fixed" ? categoryIcon("expense", row.loan.cost.category || "อื่นๆ", txnCategories) : row.category ? categoryIcon("expense", row.category, txnCategories) : "other";
+        const line = row => { const shared = !row.act && shareActive(row.share), off = skipped(row), empty = !(row.amount > 0); return h("div", { key: row.id, className: "sl-r" + (off ? " sl-off" : "") },
+            h("div", { className: "sl-l" }, h(AppIcon, { name: icon(row) }), h("button", { type: "button", className: "sl-n", "aria-haspopup": "dialog", "aria-label": `แก้ ${row.title}`, disabled: row.done, onClick: () => setPop({ kind: "edit", id: row.id, d: { title: row.title, amount: row.amount > 0 ? String(row.amount) : "", date: row.date, category: row.category, accountId: fromOf(row)?.id } }) }, h("b", null, row.title), h("small", null, say(row))),
+                h("span", { className: "sl-a" + (empty ? " br" : "") }, empty ? "ใส่ยอด" : fmtBaht(shared ? shareParts(row.share, row.amount).me : row.amount), shared && h("small", null, `จาก ${fmtBaht(row.amount)}`)),
+                !off && h("button", { type: "button", className: "sl-p", "aria-haspopup": "dialog", "aria-pressed": shared, "aria-label": `หาร ${row.title} กับเพื่อน`, onClick: () => empty ? undefined : setPop({ kind: "share", id: row.id }) }, h(PersonIcon, { kind: "heads" }))),
+            !row.done && row.asks.map(ask => ask !== "twin" && row.act === "skip" ? null : h("div", { key: ask, className: "sl-c", role: "group", "aria-label": `${row.title} เป็นอะไร` }, ASK[ask](row).map(([value, label, run]) => h("button", { key: value, type: "button", "aria-pressed": row.picks[ask] === value, onClick: run }, label))))); };
+        const group = (title, list, value) => list.length > 0 && h("section", { className: "ow-gp" }, h("div", { className: "ow-hd" }, h("h2", null, title), value != null && h("b", null, fmtBaht(value))), list.map(line));
+        const need = !from ? "บัญชี" : left.length ? `เลือกอีก ${left.length} รายการ` : "";
+        const save = () => {
+            const list = [], keep = [];
+            open.forEach(row => {
+                const amount = Number(row.amount), accountId = fromOf(row).id, mark = { slipRef: row.ref, ...(row.from ? { slipFrom: row.from } : {}), ...(row.toNo ? { slipTo: row.toNo } : {}) }, base = { amount, date: row.date, note: "", ...mark }, add = t => { list.push({ ...base, ...t }); keep.push(row.id); };
+                if (row.act === "fixed") return addFixedPay({ cost: row.loan.cost, plan: row.loan.plan, row: row.loan.plan.next, amount, date: row.date, accountId }, { addTxn: add, setFixedCosts });
+                if (row.act === "move") return add({ kind: "transfer", title: "โอนย้าย", fromAccountId: accountId, toAccountId: row.toId, note: row.title });
+                add({ kind: "out", title: row.title.trim(), accountAmount: amount, currency: "THB", sourceRateTHB: 1, amountTHB: amount, accountId, payer: "", taxable: true, category: row.category || "อื่นๆ", ...(row.act === "repay" ? { moneyType: "repay", category: "คืนเงินยืม", linkedExpenseId: row.loanId || "", reimbursableAmount: 0, personalAmount: 0 } : slipShare(row.share, amount)) });
+            });
+            const ok = onSave(list), saved = new Set(keep.filter((id, i) => ok[i]));
+            if (ok.every(Boolean)) return onClose();
+            setRows(all => all.filter(row => !saved.has(row.id))); setError("บางรายการบันทึกไม่สำเร็จ ตรวจบัญชีและยอดอีกครั้ง");
+        };
+        const row = pop && rows.find(item => item.id === pop.id), shut = () => { setPop(null); setCatOpen(false); }, d = pop?.d, edit = next => setPop(now => ({ ...now, d: { ...now.d, ...next } })), busy = queue.length > 0, days = open.map(item => item.date).filter(Boolean).sort();
+        const span = days.length ? days[0] === days.at(-1) ? shortDate(days[0]) : `${shortDate(days[0])} – ${shortDate(days.at(-1))}` : "";
+        return h(Sheet, { title: "ตรวจสลิป", full: true, onClose, header: sheetTitle("ตรวจสลิป", onClose) },
+            h("div", { className: "sl-pg" },
+                h("input", { ref: more, type: "file", accept: "image/*", multiple: true, hidden: true, "aria-label": "เพิ่มรูปสลิป", onChange: e => { const list = [...e.target.files]; e.target.value = ""; if (list.length) setQueue(list); } }),
+                (rows.length > 0 || !busy) && h(HeroSum, { amount: total, sub: rows.length ? owed > 0 ? `ส่วนของฉัน ${fmtBaht(round2(total - owed))} · รอรับคืน ${fmtBaht(owed)}` : open.length ? `${open.length} สลิป · ${span}` : done.length ? "ทุกใบเคยบันทึกแล้ว" : "ข้ามทุกใบ" : "ยังไม่มีสลิป" }),
+                !busy && h("div", { className: "sl-tp" }, rows.length > 0 && h(AccountDrop, { chip: true, label: "จ่ายจากบัญชี", accounts, transactions, payments, value: from?.id, onChange: setAccount }), h("button", { type: "button", onClick: () => more.current.click() }, "+ เพิ่มรูป")),
+                busy && !error && h("div", { className: "sl-ld", role: "status" }, count ? `กำลังอ่านสลิป ${Math.min(count + 1, queue.length)}/${queue.length}` : "กำลังเตรียมตัวอ่านสลิป", h("i", { "aria-hidden": true }, h("u", { style: { width: Math.max(6, count / queue.length * 100) + "%" } }))),
+                error && h("p", { className: "en-err", role: "alert" }, error), error && busy && h("button", { type: "button", className: "en-big", onClick: () => setTurn(n => n + 1) }, "ลองใหม่"),
+                bad > 0 && h("p", { className: "en-note", role: "status" }, `มี ${bad} รูปที่ไม่พบ QR ของสลิป เลยข้ามไป`),
+                group("ช่วยเลือกหน่อย", asking, sum(asking)), group("พร้อมบันทึก", ready, sum(ready)), group("เคยบันทึกแล้ว", done)),
+            !busy && open.length > 0 && h("div", { "data-sheet-actions": true, className: "sl-ft" }, h(SaveKey, { need, ask: need && left.length ? need + "ก่อน" : undefined, onFix: () => { if (first && !(first.amount > 0 && first.date)) setPop({ kind: "edit", id: first.id, d: { title: first.title, amount: first.amount > 0 ? String(first.amount) : "", date: first.date, category: first.category, accountId: fromOf(first)?.id } }); return true; }, onClick: save }, `บันทึก ${open.length} รายการ`)),
+            row && pop.kind === "share" && h(ShareSheet, { title: row.title, share: row.share || { m: "eq", p: [] }, total: Number(row.amount), people, onClose: shut, onSave: share => { patch(row.id, { share, act: "", picks: { ...row.picks, ...Object.fromEntries(row.asks.filter(ask => ask !== "twin").map(ask => [ask, ask === "share" ? share ? "whole" : "mine" : "out"])) } }); shut(); } }),
+            row && pop.kind === "loan" && h(EntryPopup, { title: "คืนของรายการไหน", sum: fmtBaht(row.amount), tone: "o", near: false, onClose: shut }, h("div", { className: "pk-l" }, [...loans.map(t => [t.id, t.title, `${t.payer ? t.payer + " · " : ""}เหลือ ${fmtBaht(round2(Number(t.amount) - borrowRepaid(t.id, transactions)))}`]), ["", "ไม่ได้จดไว้ในแอป", "ไม่นับเป็นรายจ่าย"]].map(([id, label, hint]) => h("button", { key: id || "none", type: "button", "aria-pressed": row.act === "repay" && row.loanId === id, onClick: () => { pick(row, "repay", "repay", { act: "repay", loanId: id, share: null }); shut(); } }, h("span", null, h("b", null, label), h("small", null, hint)), h(PickDot, { on: row.act === "repay" && row.loanId === id }))))),
+            row && pop.kind === "move" && h(EntryPopup, { title: "ย้ายเข้าบัญชีไหน", sum: fmtBaht(row.amount), near: false, onClose: shut }, usable.some(a => a.id !== fromOf(row)?.id) ? h("div", { className: "ap-grid", role: "listbox", "aria-label": "บัญชีปลายทาง" }, usable.filter(a => a.id !== fromOf(row)?.id).map(a => h("button", { key: a.id, type: "button", role: "option", "aria-selected": row.toId === a.id, onClick: () => { pick(row, "move", "move", { act: "move", toId: a.id, share: null }); shut(); } }, accLogo(a, accounts), h("b", null, a.name)))) : h("p", { className: "en-note" }, "ยังไม่มีบัญชีอื่น เพิ่มบัญชีวอลเล็ตในหน้าบัญชีก่อน")),
+            row && pop.kind === "edit" && (catOpen ? h(EntryPopup, { title: "เลือกหมวด", wide: true, near: false, onClose: () => setCatOpen(false) }, h("div", { className: "qk-c" }, h(CategoryGroups, { kind: "expense", names, txnCategories, tile: name => h("button", { key: name, type: "button", "aria-pressed": name === d.category, onClick: () => { edit({ category: name }); setCatOpen(false); } }, h(AppIcon, { name: categoryIcon("expense", name, txnCategories) }), h("span", null, name)) })))
+                : h(EntryPopup, { title: "แก้รายการ", near: false, onClose: shut },
+                    h("div", { className: "sh-in" }, h(EntryText, { autoComplete: "off", "aria-label": "ชื่อรายการ", placeholder: "ชื่อรายการ", value: d.title, onChange: title => edit({ title }) })),
+                    h("section", { className: "en-card fl" }, h(FormMoney, { label: "จำนวนเงิน", value: d.amount, onChange: amount => edit({ amount }) })),
+                    h(RowCat, { name: d.category, icon: d.category && categoryIcon("expense", d.category, txnCategories), onClick: () => setCatOpen(true) }),
+                    h("div", { className: "sl-e" }, h(AccountDrop, { chip: true, label: "จ่ายจากบัญชี", accounts, transactions, payments, value: d.accountId, onChange: value => edit({ accountId: value }) }), h(EntryDate, { chip: true, txns: transactions, value: d.date || TK, label: "วันที่จ่าย", onChange: date => edit({ date }) })),
+                    h("div", { className: "et-two2" }, h("button", { type: "button", className: "et-b2", onClick: () => { setRows(list => list.filter(item => item.id !== row.id)); shut(); } }, "เอาออก"), h("button", { type: "button", className: "en-big", onClick: () => { const amount = round2(Number(d.amount) || 0); patch(row.id, { title: d.title.trim() || row.title, amount: amount > 0 ? amount : null, date: d.date || TK, category: d.category, ...(d.accountId !== from?.id ? { accountId: d.accountId } : { accountId: undefined }), ...(Math.abs(amount - Number(row.amount)) > .004 && shareActive(row.share) ? { share: null } : {}) }); shut(); } }, "ตกลง")))));
     }
     /* เมนูล่าง: หน้าที่เปิดอยู่ไอคอนเติมสีดำเต็ม แป้นเบจเลื่อนตาม แตะแล้วไอคอนซูมและขยับหนึ่งครั้ง · วาดไอคอนเองเพราะต้องเติมสีและขยับทีละชิ้น (f = พื้นที่เติมสี k = เส้นที่กลับสี) */
     const DOCK_ART = {
@@ -11517,23 +11682,23 @@ const done = current.status !== "done";
         more: h => [h("circle", { key: "f", className: "f", cx: 12, cy: 12, r: 10, stroke: "none" }), [7, 12, 17].map((cx, i) => h("circle", { key: cx, className: "d d" + i, cx, cy: 12, r: 1.6, stroke: "none" }))]
     };
     /* เมนูครึ่งวงกลมเหนือปุ่มบันทึก: ซ้าย = ตารางงาน ขวา = ธุรกรรม · เพิ่ม/สลับปุ่มที่ FAN_ITEMS ที่เดียว */
-    const FAN_ITEMS = [["plan-todo", "t_fin", "To-do"], ["plan-book", "mic", "จองห้อง"], ["plan", "event", "งาน"], ["txn-out", "t_pay", "เงินออก"], ["txn-in", "t_recv", "เงินเข้า"], ["txn-transfer", "t_move", "โอน"]];
-    function AddFan({ out, onPick, onClose }) {
+    const FAN_ITEMS = [["plan-todo", "t_fin", "To-do"], ["plan-book", "mic", "จองห้อง"], ["plan", "event", "งาน"], ["slip", "slip", "สแกนสลิป"], ["txn-out", "t_pay", "เงินออก"], ["txn-in", "t_recv", "เงินเข้า"], ["txn-transfer", "t_move", "โอน"]];
+    function AddFan({ out, onPick, onSlip, onClose }) {
         const h = React.createElement, [box, setBox] = useState(null), [hit, setHit] = useState("");
         /* กดแล้วปุ่มเด้ง เติมสี มีวงแผ่ออก แล้วฟอร์มเปิดตามราว 0.13 วินาทีหลังกด (ตั้งรอ 72ms + เวลาวาดฟอร์ม) ไม่รอเอฟเฟกต์จบ */
-        const press = kind => { if (hit || out) return; if (calmMotion()) return onPick(kind); setHit(kind); setTimeout(() => onPick(kind), 72); };
+        const press = kind => { if (hit || out) return; if (kind === "slip") { onSlip(); return calmMotion() ? onClose() : (setHit(kind), setTimeout(onClose, 72)); } if (calmMotion()) return onPick(kind); setHit(kind); setTimeout(() => onPick(kind), 72); };
         React.useLayoutEffect(() => {
             const read = () => { const dock = document.querySelector(".ios-dock.dk")?.getBoundingClientRect(); if (dock) setBox({ x: dock.left + dock.width / 2, up: window.innerHeight - dock.top, w: window.innerWidth }); };
             const key = e => e.key === "Escape" && onClose();
             read(); window.addEventListener("resize", read); window.addEventListener("keydown", key);
             return () => { window.removeEventListener("resize", read); window.removeEventListener("keydown", key); };
         }, []);
-        /* วงแคบ ให้นิ้วโป้งมือเดียวถึง: รัศมี 112 สูง 1.25 เท่า กันชื่อปุ่มชนกัน */
-        const size = 54, r = 112, tall = 1.25, last = FAN_ITEMS.length - 1;
+        /* วงแคบ ให้นิ้วโป้งมือเดียวถึง: รัศมี 132 สูง 1.24 เท่า กันชื่อปุ่มชนกัน */
+        const size = 52, r = 132, tall = 1.24, last = FAN_ITEMS.length - 1;
         return h("div", { className: "fan" + (out ? " out" : "") + (hit ? " hit" : ""), role: "dialog", "aria-modal": true, "aria-label": "จดอะไรดี", onClick: e => e.target === e.currentTarget && onClose() },
             h("div", { className: "fan-b", "aria-hidden": true }, h("s"), h("s"), h("s"), h("u")),
             box && h("div", { className: "fan-c", style: { left: box.x, bottom: box.up + size / 2 + 30, "--s": size + "px" } }, h("b", null, "จดอะไรดี?"),
-                FAN_ITEMS.map(([kind, icon, label], i) => { const a = Math.PI * (1 - i / last), x = Math.round(r * Math.cos(a)), y = Math.round(-r * tall * Math.sin(a)); return h("button", { key: kind, type: "button", className: hit === kind ? "me" : undefined, style: { left: 160 + x, top: y, "--x": -x + "px", "--y": size / 2 + 56 - y + "px", "--d": Math.min(i, last - i) * 22 + "ms" }, onClick: () => press(kind) }, h("i", null, h(AppIcon, { name: icon })), label); })));
+                FAN_ITEMS.map(([kind, icon, label], i) => { const a = Math.PI * (1 - i / last), x = Math.round(r * Math.cos(a)), y = Math.round(-r * tall * Math.sin(a)); return h("button", { key: kind, type: "button", className: hit === kind ? "me" : undefined, style: { left: 160 + x, top: y, "--x": -x + "px", "--y": size / 2 + 56 - y + "px", "--d": Math.min(i, last - i) * 22 + "ms" }, onClick: () => press(kind) }, h("i", null, icon === "slip" ? h(SlipIcon) : h(AppIcon, { name: icon })), label); })));
     }
     function DockBar({ items, page, adding, fan, alert, onAdd, onGo }) {
         const h = React.createElement, [hit, setHit] = useState({ id: "", n: 0 }), tabs = items.map(([id, , label]) => [id, label]), all = [...tabs.slice(0, 2), ["add", "JOD"], ...tabs.slice(2)], on = adding ? "add" : page, at = all.findIndex(([id]) => id === on);
