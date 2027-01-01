@@ -3029,7 +3029,7 @@ html:root .et-hero.d1 .en-tabs,html:root .pl-pg.nw .pl-tb{align-items:baseline;g
 .st-me b{flex:1;min-width:0;overflow:hidden;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;text-overflow:ellipsis;white-space:nowrap}.st-me small{flex:none;color:#6D645D;font-size:14px}.st-me svg{flex:none;color:#6D645D}
 :root{--pad-soft:#F3EFE9}/* สีแป้นและป้ายหน้าวันนี้ + เมนูล่าง เปลี่ยนที่นี่ที่เดียว */
 /* ── Round 102: เมนูล่างเติมสีเต็มไอคอน แป้นเบจเลื่อนตาม · หัวข้อหน้าวันนี้อยู่นอกกรอบ ── */
-html:root body .ios-dock.dk{--on:#A8442A;--pad:var(--pad-soft);padding:5px!important;border-radius:34px}.ios-dock.dk>div{position:relative}
+html:root body .ios-dock.dk{--on:#2B2724;--pad:var(--pad-soft);padding:5px!important;border-radius:34px}.ios-dock.dk>div{position:relative}
 .dk .pad{position:absolute;top:0;bottom:0;left:0;width:20%;border-radius:28px;background:var(--pad);transition:transform .38s cubic-bezier(.3,1.25,.5,1),opacity .2s}
 html:root body .ios-dock.dk button{position:relative;min-width:0;min-height:56px;gap:2px;border-radius:28px;background:none!important;color:#5C534C!important;font-weight:600;white-space:nowrap;transition:color .2s}html:root body .ios-dock.dk button.on{color:var(--on)!important}
 .dk svg{display:block;width:26px;height:26px;overflow:visible;transition:transform .12s}.dk button:active svg{transform:scale(.86)}.dk svg *{transform-box:fill-box;transform-origin:center}
@@ -3040,6 +3040,24 @@ html:root body .ios-dock.dk button{position:relative;min-width:0;min-height:56px
 .rg.th-pg.dy-page .th-hd.oh{min-height:44px;margin:12px 0 4px;padding:0 24px;border:0}.rg.th-pg.dy-page .oh h2{color:#2B2724;font-size:20px;font-weight:700}.rg.th-pg.dy-page .oh .th-b:not(.tx){background:var(--pad-soft)}
 .rg.th-pg.dy-page .oh.mny{gap:14px}.rg.th-pg.dy-page .oh.mny h2{display:flex;flex:1 1 0;align-items:center;gap:8px;overflow:visible}.oh.mny i{flex:none;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--pad-soft);color:#5C534C;font-size:14px;font-style:normal;font-weight:700;line-height:26px;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:374px){.rg.th-pg.dy-page .th-hd.oh{padding:0 18px}.rg.th-pg.dy-page .oh h2{font-size:18px}.oh.mny i{min-width:22px;height:22px;font-size:12.5px;line-height:22px}}
+/* ── Round 108: เมนูครึ่งวงกลมเหนือปุ่มบันทึก ── */
+.fan{position:fixed;inset:0;z-index:29;touch-action:none}
+/* จางที่แต่ละชั้น ไม่จางที่ตัวแม่ ไม่งั้นเบลอจะหายระหว่างเฟด */
+.fan-b,.fan-b>*{position:absolute;inset:0;pointer-events:none}.fan-b>*{animation:fan-bg .26s ease-out}.fan-b u{background:linear-gradient(rgba(250,247,242,0) 8%,rgba(250,247,242,.45) 38%,rgba(250,247,242,.86) 66%,rgba(250,247,242,.92))}
+.fan-b s{--a:6%;--b:30%;-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(transparent var(--a),#000 var(--b));mask-image:linear-gradient(transparent var(--a),#000 var(--b))}.fan-b s:nth-child(2){--a:22%;--b:50%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}.fan-b s:nth-child(3){--a:40%;--b:68%;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fan-c{position:absolute;width:320px;height:0;margin-left:-160px}
+.fan-c>b{position:absolute;left:90px;top:-14px;width:140px;color:#2B2724;font-size:20px;font-weight:700;line-height:28px;text-align:center;animation:fan-bg .3s ease-out}
+.fan button{position:absolute;display:grid;justify-items:center;gap:3px;width:68px;margin:calc(var(--s)/-2) 0 0 -34px;-webkit-tap-highlight-color:transparent;color:#2B2724;font-size:14px;font-weight:600;line-height:20px;white-space:nowrap;animation:fan-in .34s cubic-bezier(.25,1.3,.45,1) var(--d) backwards}
+.fan i{position:relative;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(60,42,30,.14);transition:transform .1s,background .1s}.fan button:active i{transform:scale(.86);background:#F3DDD2}.fan .app-icon{width:28px;height:28px}
+.fan.hit button:not(.me),.fan.hit .fan-c>b{opacity:.25;transition:opacity .16s}.fan .me{color:#A8442A}.fan .me i{background:#F3DDD2;animation:fan-hit .3s cubic-bezier(.3,1.6,.5,1)}.fan .me i::after{content:"";position:absolute;inset:0;border:3px solid #A8442A;border-radius:50%;animation:fan-ring .36s ease-out forwards}
+@keyframes fan-hit{0%{transform:scale(.86)}55%{transform:scale(1.16)}100%{transform:scale(1)}}@keyframes fan-ring{from{opacity:.8}to{opacity:0;transform:scale(1.6)}}
+.fan.out{pointer-events:none}.fan.out .fan-b>*,.fan.out .fan-c>*{opacity:0!important;transition:opacity .16s ease-in,transform .16s ease-in}.fan.out:not(.hit) button{transform:translate(var(--x),var(--y)) scale(.4)}
+/* ปุ่ม JOD: อิฐเต็มปุ่ม ใหญ่ลอยพ้นแถบเมนู (--j = ขนาดรูป) กดแล้วเป็นสีดำ · เมนูอื่นที่เปิดอยู่ใช้สีดำ (--on) · ขอบลบกันไม่ให้ชื่อใต้ไอคอนหลุดแนว */
+html:root body .ios-dock.dk button.ad:not(.on){color:#A8442A!important}html:root body .ios-dock.dk button.ad{font-weight:700}
+.dk .ad svg{--j:76px;width:var(--j);height:var(--j);margin:calc(26px - var(--j) + 9px) 0 -9px;stroke-width:1.5;filter:drop-shadow(0 3px 6px rgba(43,39,36,.22))}.dk .ad .f{fill:#A8442A;stroke:none}.dk .ad .k{stroke:#FAF7F2}.dk .ad.on .f{fill:var(--on)}
+.dk .x svg{transform:rotate(45deg) scale(.8)}.dk .x .go{animation:fan-x .32s cubic-bezier(.3,1.4,.5,1)}.dk .x .go .tn{animation:none}@keyframes fan-x{from{transform:rotate(0)}}
+@keyframes fan-bg{from{opacity:0}}@keyframes fan-in{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@media(prefers-reduced-motion:reduce){.fan,.fan *,.fan.out button,.fan i::after{animation:none!important;transition:none!important}}
 /* ── Round 103: ปุ่มบันทึกบอกสิ่งที่ขาด · ป้ายใต้ยอดเงิน · แป้นเลือกเดือนสีเดียวกับปุ่ม + เพิ่ม ── */
 .sheet-full .txn-footer.d1 .txn-footer-actions .form-save.ask[aria-disabled=true]{color:#2B2724!important}.form-save.ask.lg{font-size:13.5px!important;line-height:1.3}
 .rg.th-pg.dy-page .mn1 .nt{margin-top:6px;padding:0 11px;border-radius:14px;background:var(--pad-soft);color:#5C534C;font-size:13px;font-weight:500;line-height:28px;white-space:nowrap}.rg.th-pg.dy-page .mn1 .nt.rd,.rg.th-pg.dy-page .oh.mny i.rd{color:#A8442A}
@@ -9457,6 +9475,9 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const [chromeless, setChromeless] = useState(false);
         const openAdd = (kind) => { setPressedAdd(null); setFabOpen(false); setAddSheet(kind); };
         const clearAdd = () => setAddSheet(null);
+        /* เมนูครึ่งวงกลมเหนือปุ่มบันทึก: "" ปิด · "on" เปิด · "out" กำลังหุบ · fanFrom = หน้าที่กดมา จดเงินเสร็จแล้วพากลับหน้านั้น (ฟอร์มเงินอยู่ในหน้าบัญชี) */
+        const [fan, setFan] = useState(""), fanFrom = React.useRef("");
+        useEffect(() => { if (fan !== "out") return; const wait = setTimeout(() => setFan(""), 170); return () => clearTimeout(wait); }, [fan]);
         /* To-dos are deliberately date-less: they never reach the Timeline, the
            calendar, .ics or the daily progress ring. */
         const addTodo = (title, note = "") => {
@@ -11414,13 +11435,14 @@ const done = current.status !== "done";
             workouts, updateWorkouts: setWorkouts,
             nutrition, setNutrition, nutriTargets, setNutriTargets, foodLibrary, setFoodLibrary, exPresets, setExPresets, workoutPresets, setWorkoutPresets, accounts, setAccounts, txnCategories, setTxnCategories, renameTxnCategory, deleteTxnCategory, fixedCosts, setFixedCosts, closedMonths, setClosedMonths, statementTotals, setStatementTotals, statementImports, setStatementImports, statementOrder, setStatementOrder, expensePresets, setExpensePresets, incomePresets, setIncomePresets, payerNames, setPayerNames, txnTemplateDefaults, setTxnTemplateDefaults, expenseTargets, setExpenseTargets, incomeTargets, setIncomeTargets, investmentPlans, setInvestmentPlans, allocationSettings, setAllocationSettings, taxTypeMap, setTaxTypeMap, foreignTax, setForeignTax,
             exportData, importData, clearAllData, dataMsg, historyEntries, restoreHistory, clearHistory, pwaInstalled, pwaCanPrompt: !!installPrompt, pwaIsIos, requestPwaInstall,
-            toggleEvent, delEvent, delEventSeries, editEvent, editEventSeries, shiftEventSeries, addEvent, addBooking, editBooking, updateReconcileStatus, offerUndo, fireToast, openAdd, addSheet, clearAdd, setChromeless, goTab: setTab, todos, addTodo, toggleTodo, delTodo, updateIncomeSourceExpected, closeIncomeSource, cancelIncomeSource };
+            toggleEvent, delEvent, delEventSeries, editEvent, editEventSeries, shiftEventSeries, addEvent, addBooking, editBooking, updateReconcileStatus, offerUndo, fireToast, openAdd, addSheet, clearAdd, afterTxn: () => { const back = fanFrom.current; fanFrom.current = ""; if (back) setTab(back); }, setChromeless, goTab: setTab, todos, addTodo, toggleTodo, delTodo, updateIncomeSourceExpected, closeIncomeSource, cancelIncomeSource };
         /* เปลี่ยนหน้าหลัก: เนื้อหาเฟดขึ้นสั้น ๆ แถบเมนูอยู่นิ่ง */
         const mainBox = React.useRef(null), shownTab = React.useRef(tab);
         React.useLayoutEffect(() => { if (shownTab.current === tab) return; shownTab.current = tab; if (!calmMotion() && mainBox.current?.animate) tabParts(mainBox.current).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" })); }, [tab]);
         const NAV = [["today",CalendarDays,"วันนี้"],["studio",Briefcase,"ธุรกิจ"],["budget",Wallet,"บัญชี"],["more",MoreIcon,"เพิ่มเติม"]];
         const dockTab = tab === "portfolio" ? "budget" : tab === "settings" ? "more" : tab;
         const openActions = () => tab === "today" ? openAdd("plan") : tab === "budget" || tab === "studio" ? openAdd("txn-out") : setFabOpen(true);
+        const pickFan = kind => { setFan("out"); if (kind.startsWith("txn-") && tab !== "budget" && tab !== "studio") { fanFrom.current = tab; setTab("budget"); } openAdd(kind); };
         if (!loaded) {
             const h=React.createElement;
             return h("main",{className:"app-shell px-4 pt-10",style:{color:T.text}},
@@ -11482,10 +11504,11 @@ const done = current.status !== "done";
                 fabOpen && addMenuFor(tab).length > 0 && React.createElement(Sheet, {title:"เพิ่มรายการ",near:true,onClose:()=>setFabOpen(false)},
                     React.createElement("div",{className:"ios-menu"},addMenuFor(tab).map(([kind,label,Icon])=>
                         React.createElement("button",{key:kind,type:"button",onClick:()=>openAdd(kind)},React.createElement(Icon,{size:19}),label)))) ,
-                ["plan", "plan-todo"].includes(addSheet) && React.createElement(PlanAdd, { start: addSheet === "plan-todo" ? "todo" : "job", sel, bookings, library: { edits: taskLibraryEdits, onEdits: setTaskLibraryEdits }, job: { events, transactions, txnCategories, setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory }, onJobs: list => list.forEach(addEvent), onBooking: addBooking, onTodo: addTodo, onClose: clearAdd }),
-                !chromeless && React.createElement(DockBar,{items:NAV,page:dockTab,adding:!!addSheet||fabOpen&&addMenuFor(tab).length>0,alert:["error","conflict"].includes(cloudState),onAdd:openActions,onGo:id=>{setTrail([]);setViewRestore(null);if(id==="budget" && tab==="budget")setBudgetVisit(v=>v+1);setTab(id);pageTop();}}))));
+                ["plan", "plan-book", "plan-todo"].includes(addSheet) && React.createElement(PlanAdd, { start: { "plan-todo": "todo", "plan-book": "book" }[addSheet] || "job", sel: tab === "today" ? sel : TK, bookings, library: { edits: taskLibraryEdits, onEdits: setTaskLibraryEdits }, job: { events, transactions, txnCategories, setTxnCategories, onRenameCategory: renameTxnCategory, onDeleteCategory: deleteTxnCategory }, onJobs: list => list.forEach(addEvent), onBooking: addBooking, onTodo: addTodo, onClose: clearAdd }),
+                !chromeless && fan && React.createElement(AddFan, { out: fan === "out", onPick: pickFan, onClose: () => setFan("out") }),
+                !chromeless && React.createElement(DockBar,{items:NAV,page:dockTab,fan:fan==="on",adding:!!addSheet||fan==="on",alert:["error","conflict"].includes(cloudState),onAdd:()=>setFan(now=>now==="on"?"out":"on"),onGo:id=>{setFan("");fanFrom.current="";setTrail([]);setViewRestore(null);if(id==="budget" && tab==="budget")setBudgetVisit(v=>v+1);setTab(id);pageTop();}}))));
     }
-    /* เมนูล่าง: หน้าที่เปิดอยู่ไอคอนเติมสีอิฐเต็ม แป้นเบจเลื่อนตาม แตะแล้วไอคอนซูมและขยับหนึ่งครั้ง · วาดไอคอนเองเพราะต้องเติมสีและขยับทีละชิ้น (f = พื้นที่เติมสี k = เส้นที่กลับสี) */
+    /* เมนูล่าง: หน้าที่เปิดอยู่ไอคอนเติมสีดำเต็ม แป้นเบจเลื่อนตาม แตะแล้วไอคอนซูมและขยับหนึ่งครั้ง · วาดไอคอนเองเพราะต้องเติมสีและขยับทีละชิ้น (f = พื้นที่เติมสี k = เส้นที่กลับสี) */
     const DOCK_ART = {
         today: h => [h("rect", { key: "f", className: "f", x: 3, y: 5, width: 18, height: 16, rx: 4 }), h("path", { key: "r", className: "up", d: "M8 3v4M16 3v4" }), h("path", { key: "k", className: "k pg", d: "M6.5 10.5h11M8 14h.01M12 14h.01M16 14h.01M8 17.3h.01M12 17.3h.01" })],
         studio: h => h("g", { className: "sw" }, h("path", { d: "M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7" }), h("rect", { className: "f", x: 3, y: 7, width: 18, height: 13.5, rx: 3.5 }), h("path", { className: "k", d: "M8.5 9.5v8.5M15.5 9.5v8.5" })),
@@ -11493,12 +11516,31 @@ const done = current.status !== "done";
         budget: h => [h("path", { key: "r", className: "up", d: "M17.5 7V5.5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3V10" }), h("rect", { key: "f", className: "f", x: 3, y: 7, width: 17, height: 13.5, rx: 3.5 }), h("rect", { key: "w", className: "w sl", x: 14, y: 11, width: 7.5, height: 5.5, rx: 2.7 })],
         more: h => [h("circle", { key: "f", className: "f", cx: 12, cy: 12, r: 10, stroke: "none" }), [7, 12, 17].map((cx, i) => h("circle", { key: cx, className: "d d" + i, cx, cy: 12, r: 1.6, stroke: "none" }))]
     };
-    function DockBar({ items, page, adding, alert, onAdd, onGo }) {
-        const h = React.createElement, [hit, setHit] = useState({ id: "", n: 0 }), tabs = items.map(([id, , label]) => [id, label]), all = [...tabs.slice(0, 2), ["add", "บันทึก"], ...tabs.slice(2)], on = adding ? "add" : page, at = all.findIndex(([id]) => id === on);
+    /* เมนูครึ่งวงกลมเหนือปุ่มบันทึก: ซ้าย = ตารางงาน ขวา = ธุรกรรม · เพิ่ม/สลับปุ่มที่ FAN_ITEMS ที่เดียว */
+    const FAN_ITEMS = [["plan-todo", "t_fin", "To-do"], ["plan-book", "mic", "จองห้อง"], ["plan", "event", "งาน"], ["txn-out", "t_pay", "เงินออก"], ["txn-in", "t_recv", "เงินเข้า"], ["txn-transfer", "t_move", "โอน"]];
+    function AddFan({ out, onPick, onClose }) {
+        const h = React.createElement, [box, setBox] = useState(null), [hit, setHit] = useState("");
+        /* กดแล้วปุ่มเด้ง เติมสี มีวงแผ่ออก แล้วค่อยเปิดฟอร์ม */
+        const press = kind => { if (hit || out) return; if (calmMotion()) return onPick(kind); setHit(kind); setTimeout(() => onPick(kind), 200); };
+        React.useLayoutEffect(() => {
+            const read = () => { const dock = document.querySelector(".ios-dock.dk")?.getBoundingClientRect(); if (dock) setBox({ x: dock.left + dock.width / 2, up: window.innerHeight - dock.top, w: window.innerWidth }); };
+            const key = e => e.key === "Escape" && onClose();
+            read(); window.addEventListener("resize", read); window.addEventListener("keydown", key);
+            return () => { window.removeEventListener("resize", read); window.removeEventListener("keydown", key); };
+        }, []);
+        /* วงแคบ ให้นิ้วโป้งมือเดียวถึง: รัศมี 112 สูง 1.25 เท่า กันชื่อปุ่มชนกัน */
+        const size = 54, r = 112, tall = 1.25, last = FAN_ITEMS.length - 1;
+        return h("div", { className: "fan" + (out ? " out" : "") + (hit ? " hit" : ""), role: "dialog", "aria-modal": true, "aria-label": "จดอะไรดี", onClick: e => e.target === e.currentTarget && onClose() },
+            h("div", { className: "fan-b", "aria-hidden": true }, h("s"), h("s"), h("s"), h("u")),
+            box && h("div", { className: "fan-c", style: { left: box.x, bottom: box.up + size / 2 + 30, "--s": size + "px" } }, h("b", null, "จดอะไรดี?"),
+                FAN_ITEMS.map(([kind, icon, label], i) => { const a = Math.PI * (1 - i / last), x = Math.round(r * Math.cos(a)), y = Math.round(-r * tall * Math.sin(a)); return h("button", { key: kind, type: "button", className: hit === kind ? "me" : undefined, style: { left: 160 + x, top: y, "--x": -x + "px", "--y": size / 2 + 56 - y + "px", "--d": Math.min(i, last - i) * 22 + "ms" }, onClick: () => press(kind) }, h("i", null, h(AppIcon, { name: icon })), label); })));
+    }
+    function DockBar({ items, page, adding, fan, alert, onAdd, onGo }) {
+        const h = React.createElement, [hit, setHit] = useState({ id: "", n: 0 }), tabs = items.map(([id, , label]) => [id, label]), all = [...tabs.slice(0, 2), ["add", "JOD"], ...tabs.slice(2)], on = adding ? "add" : page, at = all.findIndex(([id]) => id === on);
         return h("nav", { className: "ios-dock dk", "aria-label": "เมนูหลัก" }, h("div", null,
             h("span", { className: "pad", "aria-hidden": true, style: { transform: `translateX(${Math.max(0, at) * 100}%)`, opacity: at < 0 ? 0 : 1 } }),
-            all.map(([id, label]) => h("button", { key: id, type: "button", className: on === id ? "on" : undefined, "aria-current": page === id ? "page" : undefined, "aria-label": id === "add" ? "บันทึกรายการ" : undefined, onClick: () => { setHit(last => ({ id, n: last.n + 1 })); id === "add" ? onAdd() : onGo(id); } },
-                h("svg", { key: hit.id === id ? hit.n : 0, className: hit.id === id ? "go" : undefined, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", "aria-hidden": true }, DOCK_ART[id](h)), label,
+            all.map(([id, label]) => h("button", { key: id, type: "button", className: (on === id ? "on" : "") + (id === "add" ? " ad" : "") + (fan && id === "add" ? " x" : "") || undefined, "aria-current": page === id ? "page" : undefined, "aria-label": id === "add" ? fan ? "ปิดเมนูบันทึก" : "บันทึกรายการ" : undefined, "aria-expanded": id === "add" ? !!fan : undefined, onClick: () => { setHit(last => ({ id, n: last.n + 1 })); id === "add" ? onAdd() : onGo(id); } },
+                h("svg", { key: hit.id === id ? hit.n : 0, className: hit.id === id ? "go" : undefined, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", "aria-hidden": true }, DOCK_ART[id](h)), fan && id === "add" ? "ปิด" : label,
                 id === "more" && alert && h("i", { className: "dock-dot", role: "img", "aria-label": "ซิงก์มีปัญหา" })))));
     }
     /* Single source of truth for the bell list and the home-screen badge.
@@ -18495,6 +18537,8 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         const [balCheck, setBalCheck] = useState(null); /* เช็คยอด: { text, away } away = ไปจดแยกอยู่ จดเสร็จแล้วกลับมาเทียบต่อ */
         const [txnKind, setTxnKind] = useState("out");
         const [entryFrom, setEntryFrom] = useState(null);
+        const txnWas = React.useRef(false);
+        useEffect(() => { if (txnWas.current && !txnOpen) props.afterTxn?.(); txnWas.current = txnOpen; }, [txnOpen]);
         const entryNext = (carry, since) => { setTxnIncomeSourceId(""); setTxnKind(carry.kind); setEntryFrom({ carry, since }); setTxnOpen(true); };
         const [editTxn, setEditTxn] = useState(null);
         const [duplicateTxn, setDuplicateTxn] = useState(null);
