@@ -11718,8 +11718,10 @@ const done = current.status !== "done";
         const need = !from ? "บัญชี" : left.length ? `เลือกอีก ${left.length} รายการ` : "";
         const save = () => {
             const list = [], keep = [];
-            open.forEach(row => {
-                const amount = Number(row.amount), accountId = fromOf(row).id, mark = { slipRef: row.ref, ...(row.from ? { slipFrom: row.from } : {}), ...(row.toNo ? { slipTo: row.toNo } : {}) }, base = { amount, date: row.date, note: "", ...mark }, add = t => { list.push({ ...base, ...t }); keep.push(row.id); };
+            /* เวลาในสลิปเป็นตัวเรียงใน Statement: จ่ายก่อนอยู่ล่าง จ่ายหลังอยู่บน · นาทีเดียวกันเรียงตามหน้านี้ · อ่านเวลาไม่ได้ใช้เวลาที่บันทึก */
+            const saved = Date.now(), stamp = (row, i) => { const at = /^\d\d:\d\d$/.test(row.time || "") ? new Date(`${row.date}T${row.time}:00`).getTime() : NaN; return new Date((Number.isFinite(at) ? at : saved) + open.length - i).toISOString(); };
+            open.forEach((row, i) => {
+                const amount = Number(row.amount), accountId = fromOf(row).id, mark = { slipRef: row.ref, ...(row.from ? { slipFrom: row.from } : {}), ...(row.toNo ? { slipTo: row.toNo } : {}) }, base = { amount, date: row.date, note: "", createdAt: stamp(row, i), ...mark }, add = t => { list.push({ ...base, ...t }); keep.push(row.id); };
                 if (row.act === "fixed") return addFixedPay({ cost: row.loan.cost, plan: row.loan.plan, row: row.loan.plan.next, amount, date: row.date, accountId }, { addTxn: add, setFixedCosts });
                 if (row.act === "move") return add({ kind: "transfer", title: "โอนย้าย", fromAccountId: accountId, toAccountId: row.toId, note: row.title });
                 const funds = fundsOf(row).map(item => { const owner = accountBusinessId(accounts.find(a => a.id === item.accountId)); return { ...item, ...(owner ? { businessId: owner } : {}) }; }), owner = accountBusinessId(fromOf(row)), rest = round2(amount - fundSum(funds)), studio = round2((owner === "studio" ? rest : 0) + fundSum(funds.filter(item => item.businessId === "studio")));
@@ -11727,9 +11729,9 @@ const done = current.status !== "done";
                 const parts = row.parts && !row.act ? slipParts(row.parts, row.share, amount) : null;
                 add({ kind: "out", title: row.title.trim(), accountAmount: amount, currency: "THB", sourceRateTHB: 1, amountTHB: amount, accountId, payer: "", taxable: true, ...paid, category: parts?.[0].category || row.category || "อื่นๆ", ...(parts ? { splits: parts.map(part => packSplit({ id: part.id, title: String(part.title || "").trim() || part.category, category: part.category, amount: part.amount, ...(categoryMeta("expense", part.category, txnCategories).effect === "none" ? { neutral: true } : {}) }, part.share)) } : {}), ...(row.act === "repay" ? { moneyType: "repay", category: "คืนเงินยืม", linkedExpenseId: row.loanId || "", reimbursableAmount: 0, personalAmount: 0 } : slipShare(row.share, amount, parts)) });
             });
-            const ok = onSave(list), saved = new Set(keep.filter((id, i) => ok[i]));
+            const ok = onSave(list), kept = new Set(keep.filter((id, i) => ok[i]));
             if (ok.every(Boolean)) return onClose();
-            setRows(all => all.filter(row => !saved.has(row.id))); setError("บางรายการบันทึกไม่สำเร็จ ตรวจบัญชีและยอดอีกครั้ง");
+            setRows(all => all.filter(row => !kept.has(row.id))); setError("บางรายการบันทึกไม่สำเร็จ ตรวจบัญชีและยอดอีกครั้ง");
         };
         const row = pop && rows.find(item => item.id === pop.id), shut = () => { setPop(null); setCatOpen(false); }, d = pop?.d, edit = next => setPop(now => ({ ...now, d: { ...now.d, ...next } })), busy = queue.length > 0, draftTotal = round2(Number(d?.amount) || 0), clouds = d && row && !row.act ? cloudsOf(d.accountId) : [], funds = d?.fundOn ? fundsIn(d.funds, d.accountId) : [], draftSum = round2(clouds.reduce((value, a) => value + slipFund(funds, a.id, draftTotal), 0)), draftRest = round2(draftTotal - draftSum), padFund = d?.pad && funds.find(item => item.accountId === d.pad) || null, padMode = padFund?.rest ? "r" : padFund?.pc != null ? "p" : "b", days = open.map(item => item.date).filter(Boolean).sort();
         const span = days.length ? days[0] === days.at(-1) ? shortDate(days[0]) : `${shortDate(days[0])} – ${shortDate(days.at(-1))}` : "";
