@@ -11565,13 +11565,68 @@ const done = current.status !== "done";
     const slipLibrary = (urls, test) => { if (test()) return Promise.resolve(); return urls.reduce((before, url) => before.catch(() => new Promise((ok, fail) => { const tag = document.createElement("script"), stop = setTimeout(() => { tag.remove(); fail(); }, 20000); tag.src = url; tag.crossOrigin = "anonymous"; tag.onload = () => { clearTimeout(stop); test() ? ok() : fail(); }; tag.onerror = () => { clearTimeout(stop); tag.remove(); fail(); }; document.head.append(tag); })), Promise.reject()); };
     const openSlipReader = async () => {
         await Promise.all([slipLibrary(["https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js", "https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"], () => !!window.jsQR), slipLibrary(["https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js", "https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"], () => !!window.Tesseract)]);
-        return window.Tesseract.createWorker(["tha", "eng"]);
+        /* ตัวที่สองอ่านอังกฤษล้วน ไว้เช็คซ้ำเฉพาะคำที่ตัวหลักอาจอ่านอังกฤษเป็นไทย · เปิดไม่ได้ก็ใช้ตัวหลักอย่างเดียว */
+        const [worker, latin] = await Promise.all([window.Tesseract.createWorker(["tha", "eng"]), window.Tesseract.createWorker("eng").catch(() => null)]), stop = worker.terminate;
+        return Object.assign(worker, { latin, terminate: () => { latin?.terminate(); return stop(); } });
     };
     /* QR บนสลิป: 00 = { 00 ชนิด, 01 รหัสธนาคาร, 02 เลขอ้างอิง } · ไม่มียอดเงิน */
     const slipTags = text => { const out = {}; for (let i = 0; i + 4 <= text.length;) { const size = Number(text.slice(i + 2, i + 4)); if (!/^\d{4}$/.test(text.slice(i, i + 4))) return {}; out[text.slice(i, i + 2)] = text.slice(i + 4, i + 4 + size); i += 4 + size; } return out; };
     const slipQr = text => { const row = slipTags(slipTags(String(text || ""))["00"] || ""); return row["00"] === "000001" && row["02"] ? { bank: row["01"], ref: `${row["01"]}:${row["02"]}` } : null; };
     const SLIP_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
     const slipMoney = text => { const hit = String(text || "").replace(/\s/g, "").match(/(?:^|[^\d.,])((?:[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d*|0)\.\d{2})(?!\d)/); return hit ? Number(hit[1].replace(/,/g, "")) : null; };
+    /* ข้อความไทยปนอังกฤษ: อ่านรวดเดียวทั้งบรรทัดแล้วสองภาษากวนกัน เลยตัดเป็นคำตามช่องว่างจริงในรูป อ่านทีละคำ 2 ขนาด แล้วเลือกอันที่สะกดเป็นไปได้ */
+    const SLIP_ODD = /^[\u0e30-\u0e3a\u0e45\u0e47-\u0e4e]|[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]{3}|[\u0e31\u0e34-\u0e39]{2}|[\u0e48-\u0e4b]{2}|[\u0e40-\u0e44]$|[\u0e40-\u0e44][\u0e30-\u0e3a\u0e47-\u0e4e]|[A-Za-z][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/;
+    const SLIP_MARK = /[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/;
+    const slipWordScore = (text, sure) => !text ? -99 : sure + (sure > 84 && /^[ก-๙.]+$/.test(text) && (SLIP_MARK.test(text) || /^[เแโใไ]|า/.test(text)) ? 6 : 0) - (SLIP_ODD.test(text) ? 40 : 0) - (/[ก-๙]/.test(text) && /[A-Za-z]/.test(text) ? 15 : 0) - (/[a-z][A-Z]/.test(text) ? 8 : 0) - (/[^ก-๙A-Za-z0-9.\/,&+\-()']/.test(text) ? 25 : 0) - (/[๐-๙]/.test(text) ? 20 : 0);
+    const slipWordFix = text => {
+        const word = text.replace(/\u0e4d([\u0e48-\u0e4b]?)\u0e32/g, "$1\u0e33").replace(/([\u0e48-\u0e4b])\1+/g, "$1").replace(/เเ/g, "แ").replace(/เ(?=[แโใไ])/g, "").replace(/น้า(?=มัน|$|แข็ง|หอม|ดื่ม|ปลา|เปล่า)/g, "น้ำ").replace(/^[|'"`_~‘’“”]+|[|'"`_~‘’“”]+$/g, "");
+        return /^[A-Zl|]{2,}$/.test(word) && /[A-Z]/.test(word) ? word.replace(/[l|]/g, "I") : word;
+    };
+    async function slipWords(strip, look, latin) {
+        const W = strip.width, H = strip.height, px = strip.getContext("2d").getImageData(0, 0, W, H).data, tone = new Uint8Array(W * H); for (let i = 0; i < tone.length; i++) tone[i] = px[i * 4];
+        const back = [...tone].sort((a, b) => a - b)[tone.length >> 1], low = tone.reduce((a, b) => Math.min(a, b), 255), cut = (low + back) / 2; if (back - low < 60) return "";
+        const rows = new Array(H).fill(0), cols = new Array(W).fill(0); tone.forEach((value, i) => { if (value < cut) { rows[Math.floor(i / W)]++; cols[i % W]++; } });
+        /* ความสูงตัวอักษรกลางบรรทัด ใช้แยกช่องว่างระหว่างคำออกจากช่องระหว่างตัวอักษร */
+        const soft = rows.map((_, i) => (rows[i - 1] || 0) + rows[i] + (rows[i + 1] || 0)), peak = Math.max(...soft); let body = 0, from = -1, last = -9; soft.forEach((value, i) => { if (value <= peak * .35) return; if (i - last > 2) from = i; last = i; body = Math.max(body, i - from + 1); });
+        const gap = Math.max(6, body * .5), top = Math.max(0, rows.findIndex(Boolean) - 10), end = Math.min(H, H - [...rows].reverse().findIndex(Boolean) + 10), parts = []; cols.forEach((value, x) => { if (!value) return; const now = parts[parts.length - 1]; if (now && x - now[1] <= gap) now[1] = x; else parts.push([x, x]); });
+        const h = end - top, clean = data => slipWordFix(String(data.text || "").replace(/\s+/g, "")), thai = text => /^[ก-๙.]+$/.test(text) && (SLIP_MARK.test(text) || /^[เแโใไ]|า/.test(text));
+        const piece = (a, b, k) => { const x = Math.max(0, a - 2), w = Math.min(W, b + 3) - x, part = document.createElement("canvas"), p = part.getContext("2d"); part.width = Math.round((w + 28) * k); part.height = Math.round((h + 28) * k); p.fillStyle = `rgb(${back},${back},${back})`; p.fillRect(0, 0, part.width, part.height); p.imageSmoothingQuality = "high"; p.drawImage(strip, x, top, w, h, 14 * k, 14 * k, w * k, h * k); return part; };
+        const main = async (a, b) => {
+            let best = { text: "", score: -98 };
+            for (const k of [1, 1.5, .75]) { if (k < 1 && best.score > 90) break; const data = await look(piece(a, b, k), 7), text = clean(data), score = slipWordScore(text, Number(data.confidence) || 0); if (score > best.score) best = { text, score }; }
+            return best;
+        };
+        /* คำอังกฤษต้องมั่นใจและตอบเหมือนกันทั้ง 2 ขนาด คำสั้นตัวเล็กล้วนไม่นับ เพราะคำไทยสั้น ๆ ชอบโดนอ่านเป็นแบบนั้น */
+        const english = async (a, b) => { const data = await look(piece(a, b, 1), 7, latin), text = clean(data); if (!/^[A-Za-z][A-Za-z0-9.'&+-]+$/.test(text) || !(/[A-Z]/.test(text) || text.length > 3) || data.confidence < 85) return null; const again = await look(piece(a, b, 1.5), 7, latin); return clean(again) === text && again.confidence >= 85 ? { text, score: Math.min(data.confidence, again.confidence) } : null; };
+        /* คำที่ไทยติดอังกฤษไม่เว้นวรรค (ข้าวSeaway): ให้ตัวอ่านอังกฤษชี้ว่าช่วงไหนเป็นอังกฤษ แล้วตัดตรงช่องระหว่างตัวอักษร อ่านแยกภาษา */
+        const mixed = async (a, b, whole) => {
+            if (!SLIP_MARK.test(whole.text) || whole.score < 70) { const only = await english(a, b); if (only && !/^[a-z]+[A-Z]/.test(only.text)) return only; if (only && only.score > whole.score) whole = only; }
+            const data = await look(piece(a, b, 1.5), 7, latin), marks = (data.words || []).flatMap(word => word.symbols || []), line = marks.map(mark => String(mark.text || " ")[0]).join(""), run = [...line.matchAll(/[A-Za-z]{3,}/g)].sort((one, two) => two[0].length - one[0].length)[0];
+            if (!run) return whole;
+            const place = x => Math.max(0, a - 2) + x / 1.5 - 14, x0 = place(marks[run.index].bbox.x0), x1 = place(marks[run.index + run[0].length - 1].bbox.x1), letters = []; for (let x = a; x <= b; x++) { if (!cols[x]) continue; const now = letters[letters.length - 1]; if (now && x - now[1] <= 1) now[1] = x; else letters.push([x, x]); }
+            /* รอยต่ออยู่ได้ทุกช่องระหว่างตัวอักษร ลองจากตัวพิมพ์ใหญ่ก่อน เพราะชื่อร้านมักขึ้นต้นด้วยตัวใหญ่ */
+            const near = body * .9, wide = body * 1.5, caps = marks.filter(mark => /[A-Z]/.test(mark.text)).map(mark => place(mark.bbox.x0)), starts = letters.map(l => l[0]).filter(x => x > a + near * .5 && x < b - wide), ends = letters.map(l => l[1]).filter(x => x > a + wide && x < b - near * .5), far = x => Math.min(...caps.map(cap => Math.abs(cap - x)), 999); starts.sort((one, two) => far(one) - far(two));
+            const pairs = [...(x1 > b - near ? starts.map(x => [x, b]) : []), ...(x0 < a + near ? ends.map(x => [a, x]) : []), ...starts.filter(x => far(x) < near).slice(0, 3).flatMap(x => ends.filter(end => end > x + wide).map(end => [x, end]))].slice(0, 36);
+            const plain = /^[ก-ฮ]+$/.test(whole.text) && whole.score > 93; let best = null;
+            for (const [from, to] of pairs) {
+                const word = await english(from, to); if (!word || (plain && word.text.length < 4) || (best && word.score < best.word.score - 8)) continue;
+                const before = from > a ? await main(a, letters.filter(l => l[1] < from).pop()[1]) : null, after = to < b ? await main(letters.find(l => l[0] > to)[0], b) : null, sides = [before, after].filter(Boolean), score = Math.min(word.score, ...sides.map(side => side.score));
+                if (sides.every(side => /^([ก-๙.0-9/]{2,}|\d)$/.test(side.text)) && sides.some(side => /[ก-๙]/.test(side.text)) && score > 75 && (!best || score + word.text.length * 3 > best.score + best.word.text.length * 3)) best = { word, score, from, to, text: (before?.text || "") + word.text + (after?.text || "") };
+                if (best && best.score > 91 && from > a && to === b) break;
+            }
+            if (!best) return whole;
+            const same = await main(best.from, best.to); return (thai(same.text) && same.score >= 94) || (/^[A-Za-z]+$/.test(whole.text) && whole.score > best.score + 2) ? whole : best;
+        };
+        const words = [];
+        for (const [a, b] of parts) {
+            let best = await main(a, b);
+            /* ไทยล้วนที่อ่านได้มั่นใจ หรืออังกฤษล้วนที่มั่นใจ ไม่ต้องเช็คซ้ำ */
+            const sure = thai(best.text) ? best.score > 93 && !/[ก-ฮ]{4}/.test(best.text) : /^[A-Za-z]+$/.test(best.text) && best.score > 91 && !/[a-z][A-Z]/.test(best.text);
+            if (latin && !sure && /[A-Za-zก-๙]/.test(best.text)) best = await mixed(a, b, best);
+            if (/[0-9A-Za-zก-๙]/.test(best.text)) words.push(best.text);
+        }
+        return words.join(" ");
+    }
     async function readSlip(file, worker) {
         const url = URL.createObjectURL(file), img = new Image();
         try { await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = url; }); } finally { setTimeout(() => URL.revokeObjectURL(url), 0); }
@@ -11585,7 +11640,7 @@ const done = current.status !== "done";
         if (spots.length) { const xs = spots.map(p => p.x), ys = spots.map(p => p.y), x = Math.min(...xs) - 24, y = Math.min(...ys) - 24; pen.fillRect(x, y, Math.max(...xs) - x + 24, Math.max(...ys) - y + 60); }
         /* พื้นสลิปไล่สี แปลงเป็นขาวดำก่อน ไม่งั้นหัวสลิปอ่านไม่ออก */
         const gray = pen.getImageData(0, 0, W, H), g = gray.data; for (let i = 0; i < g.length; i += 4) g[i] = g[i + 1] = g[i + 2] = g[i] * .299 + g[i + 1] * .587 + g[i + 2] * .114; pen.putImageData(gray, 0, 0);
-        const look = async (source, mode) => { await worker.setParameters({ tessedit_pageseg_mode: String(mode) }); return (await worker.recognize(source)).data; };
+        const look = async (source, mode, by = worker) => { await by.setParameters({ tessedit_pageseg_mode: String(mode) }); return (await by.recognize(source)).data; };
         const crop = (x, y, w, h, k = 2) => { const part = document.createElement("canvas"); part.width = Math.round(w * k); part.height = Math.round(h * k); const p = part.getContext("2d"); p.imageSmoothingQuality = "high"; p.drawImage(page, x, y, w, h, 0, 0, part.width, part.height); return part; };
         const all = await look(page, 6), lines = (all.lines || []).map(line => ({ text: String(line.text || "").trim(), ...line.bbox })), find = test => lines.find(line => test.test(line.text));
         const head = find(/COMPLETED/i), amountAt = find(/^Amount/i), feeAt = find(/^Fee/i), day = String(all.text || "").match(/(\d{1,2})\s+([A-Za-z]{3})\s+(20\d\d)\s+(\d\d[:.]\d\d)/), month = day ? SLIP_MONTHS.indexOf(day[2].toLowerCase()) : -1;
@@ -11596,13 +11651,16 @@ const done = current.status !== "done";
         const y = amountAt.y1 + 6, read = async k => slipMoney((await look(crop(30, y, 460, feeAt.y0 - y - 8, k), 7)).text), close = await read(2), again = await read(1.5), wide = lines.filter(line => line.y0 > amountAt.y0 + 10 && line.y1 < feeAt.y0 + 10).map(line => slipMoney(line.text)).find(value => value > 0);
         out.amount = close > 0 && again === close && !(wide > 0 && Math.abs(wide - close) > .004) ? close : null;
         const people = lines.filter(line => line.y0 > head.y1 && line.y1 < amountAt.y0), split = people.findIndex(line => /\d{4}/.test(line.text) && !/20\d\d/.test(line.text));
-        out.from = people[split]?.text.match(/\d{4}/)?.[0] || "";
+        let named = []; out.from = people[split]?.text.match(/\d{4}/)?.[0] || "";
         if (split >= 0) {
-            const top = people[split].y1 + 12, rows = String((await look(crop(130, top, 610, amountAt.y0 - top - 24), 6)).text || "").split("\n").map(row => row.trim()).filter(Boolean), no = rows.findIndex(row => /\d{4}/.test(row));
-            out.to = (no > 0 ? rows.slice(0, no) : rows.slice(0, 1)).join(" ").replace(/^[^A-Za-zก-๙]+/, ""); out.toNo = rows[no]?.match(/\d{4}(?!.*\d{4})/)?.[0] || "";
+            const top = people[split].y1 + 12, area = await look(crop(130, top, 610, amountAt.y0 - top - 24), 6), rows = String(area.text || "").split("\n").map(row => row.trim()).filter(Boolean), no = rows.findIndex(row => /\d{4}/.test(row));
+            out.to = (no > 0 ? rows.slice(0, no) : rows.slice(0, 1)).join(" ").replace(/^[^A-Za-zก-๙]+/, "");
+            named = (area.lines || []).filter(line => String(line.text || "").trim()).slice(0, no > 0 ? no : 1).map(({ bbox }) => [130, top + Math.max(0, bbox.y0 / 2 - 8), 610, (bbox.y1 - bbox.y0) / 2 + 16, 1]);
+            out.toNo = rows[no]?.match(/\d{4}(?!.*\d{4})/)?.[0] || "";
         }
-        /* เลข 1 ในโน้ตเพี้ยนง่ายตอนขยายภาพ อ่านขนาดจริงกับขยาย แล้วเอาอันที่มั่นใจกว่า */
-        if (boxed) { const tries = [await look(crop(45, H - 118, 815, 76, 1), 7), await look(crop(45, H - 118, 815, 76, 1.5), 7)], note = String((tries[1].confidence > tries[0].confidence ? tries[1] : tries[0]).text || "").trim(); if (!/Transaction|Reference|Shop ID|Merchant/i.test(note)) out.note = note; }
+        if (boxed) { const note = await slipWords(crop(45, H - 118, 815, 76, 1), look, worker.latin) || String((await look(crop(45, H - 118, 815, 76, 1.5), 7)).text || "").trim(); if (!/Transaction|Reference|Shop ID|Merchant/i.test(note)) out.note = note; }
+        /* ไม่มีโน้ต ชื่อผู้รับจะเป็นชื่อรายการ อ่านซ้ำทีละคำให้ชัด */
+        if (!out.note && named.length) { const again = []; for (const box of named) again.push(await slipWords(crop(...box), look, worker.latin)); out.to = again.filter(Boolean).join(" ").replace(/^[^A-Za-zก-๙]+/, "") || out.to; }
         return out;
     }
     const SLIP_WORDS = [["เครื่องดื่ม", /coke|cola|pepsi|sprite|water/i], ["กาแฟ", /coffee|latte|espresso|cafe/i], ["อาหาร", /ก.?ว.?ยเต|food|rice|lunch|dinner/i]];
