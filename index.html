@@ -11306,7 +11306,9 @@ const done = current.status !== "done";
             clearStatementMatches("ip" + paymentId);
             const nextPayments = payments.filter(payment => payment.id !== paymentId);
             setPayments(nextPayments);
-            setIncomeSources(list => list.map(source => {
+            /* เงินเข้าที่จดเอง (ไม่ได้มาจากงานหรือการจอง) ตัวงานเกิดพร้อมรายการนี้ ลบเงินก้อนสุดท้ายแล้วต้องหายไปด้วย ไม่งั้นค้างเป็นรอรับ · รับเป็นงวดที่ตั้งยอดเต็มไว้ยังรอรับต่อ */
+            const loose = source => source.id === target.incomeSourceId && source.sourceType === "manual" && !source.inTotal && !nextPayments.some(payment => payment.incomeSourceId === source.id);
+            setIncomeSources(list => list.filter(source => !loose(source)).map(source => {
                 if (source.id !== target.incomeSourceId)
                     return source;
                 /* งานที่ปิดยอดไว้ (ไม่ใช่งานแคนเซิล) เปิดกลับเป็นค้างรับตามยอดเดิม */
@@ -12784,19 +12786,17 @@ if (["pending", "error", "conflict"].includes(cloudState))
             h(EntryKeypad, { onKey: press, onDone: () => onUse(now.value), label: title, plain }),
             h("div", { className: "et-two2" + (none ? "" : " one") }, none && h("button", { type: "button", className: "et-b2", onClick: onNone }, none), h("button", { type: "button", className: "en-big", onClick: () => onUse(now.value) }, go(sum))));
     }
-    /* เช็คยอด: ใส่ยอดจากแอพธนาคาร เทียบกับยอดในแอพ แล้วจดส่วนที่ขาดทีเดียวหรือไปจดแยกเอง · ยอดที่พิมพ์เก็บไว้ที่หน้าบัญชี จะได้กลับมาเทียบต่อ */
+    /* เช็คยอด: ใส่ยอดจากแอพธนาคาร เทียบกับยอดในแอพ แล้วไปจดส่วนที่ขาดเอง · ยอดที่พิมพ์เก็บไว้ที่หน้าบัญชี จะได้กลับมาเทียบต่อ */
     const balanceGap = (bank, inApp) => round2((Number(bank) || 0) - (Number(inApp) || 0));
-    function BalanceCheck({ name, inApp, text, onText, hidden, onSave, onSplit, onClose }) {
-        const h = React.createElement, fresh = React.useRef(!!text), busy = React.useRef(false), typed = text !== "", gap = balanceGap(text, inApp), out = gap < 0, money = fmtBaht(Math.abs(gap));
+    function BalanceCheck({ name, inApp, text, onText, hidden, onSplit, onClose }) {
+        const h = React.createElement, fresh = React.useRef(!!text), typed = text !== "", gap = balanceGap(text, inApp), out = gap < 0, money = fmtBaht(Math.abs(gap));
         const press = key => { const wipe = fresh.current && /[\d.]/.test(key); fresh.current = false; onText(entryKeyPress(wipe ? "" : text, key).text); };
-        const save = () => { if (busy.current) return; busy.current = true; if (onSave(gap) === false) busy.current = false; };
         return h(EntryPopup, { title: "เช็คยอด", sub: name, onClose },
             h("div", { className: "bc-am" + (typed ? "" : " z") }, h("small", null, "ยอดในแอพธนาคารตอนนี้"), h("b", { role: "status" }, "฿" + entryAmountText(text || "0"))),
             h("div", { className: "bc-gp" + (!typed ? "" : gap === 0 ? " ok" : out ? " out" : " in"), role: "status" }, !typed ? h(React.Fragment, null, h("span", null, "ในแอพนี้"), h("b", null, hidden ? hiddenMoney("THB") : fmtBaht(inApp)))
                 : gap === 0 ? h(React.Fragment, null, h("span", null, "ตรงกันแล้ว"), h(Check, { size: 22, "aria-hidden": true })) : h(React.Fragment, null, h("span", null, out ? "เงินออกที่ยังไม่ได้จด" : "เงินเข้าที่ยังไม่ได้จด"), h("b", null, money))),
             h(EntryKeypad, { onKey: press, onDone: () => { if (typed && gap === 0) onClose(); }, label: "ยอดในแอพธนาคาร", plain: true }),
-            h("div", { className: "bc-bt" + (typed && gap ? "" : " one") }, typed && gap !== 0 && h("button", { type: "button", onClick: () => onSplit(out ? "out" : "in") }, "จดแยกเอง"),
-                h("button", { type: "button", className: "go", "aria-disabled": !typed || undefined, onClick: () => { if (typed) gap === 0 ? onClose() : save(); } }, !typed ? "ใส่ยอดก่อน" : gap === 0 ? "เสร็จ" : "บันทึกรวม " + money)));
+            h("div", { className: "bc-bt one" }, h("button", { type: "button", className: "go", "aria-disabled": !typed || undefined, onClick: () => { if (typed) gap === 0 ? onClose() : onSplit(out ? "out" : "in"); } }, !typed ? "ใส่ยอดก่อน" : gap === 0 ? "เสร็จ" : "จดเอง")));
     }
     /* งานที่เคยทำ: ชื่อซ้ำเอาครั้งล่าสุด หรือไปเลือกจากคลังงาน */
     function PlanPast({ events, onPick, onLibrary, onClose }) {
@@ -19462,7 +19462,6 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                                     React.createElement("button", { type: "button", "aria-label": "บัญชีโปรด", "aria-pressed": favoriteId === accountHeader.main.id, onClick: () => toggleFavorite(accountHeader.main.id) }, React.createElement(Star, { size: 16, fill: favoriteId === accountHeader.main.id ? "currentColor" : "none" }))),
                                 accountHeader && balCheck && !balCheck.away && React.createElement(BalanceCheck, { name: !accountHeader.tabs.length ? picked.name : picked.id !== accountHeader.main.id ? `${picked.name} · ${accountHeader.main.name}` : accountHeader.main.name + (txIncludeChildren ? " · รวม Cloud" : " · บัญชีหลัก"),
                                     inApp: accountHeader.tabs.find(tab => tab.on)?.amount ?? accountHeader.own, text: balCheck.text, onText: text => setBalCheck({ text }), hidden: hideMoney, onClose: () => setBalCheck(null),
-                                    onSave: gap => { const done = props.quickAdd({ to: gap < 0 ? "out" : "in", title: "ไม่ได้จด", label: "ปรับยอดให้ตรงแล้ว", amount: Math.abs(gap), date: TK, accountId: picked.id, category: "อื่นๆ" }); if (done !== false) setBalCheck(null); return done; },
                                     onSplit: kind => { setBalCheck(now => ({ ...now, away: true })); setTxnKind(kind); setTxnOpen(true); } }),
                                 accountHeader && accountHeader.tabs.length > 0 && React.createElement(AccountTabs, { tabs: accountHeader.tabs, currency: accountCurrency(accountHeader.main), hidden: hideMoney }),
                                 React.createElement("div", { className: accountHeader ? "acs-sheet" + (accountHeader.tabs.length ? "" : " top") : "acs-card" },
