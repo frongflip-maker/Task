@@ -18172,6 +18172,16 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         const parents = new Set(rows.filter(r => r.raw?.kind === "transfer").map(r => r.raw.id));
         return rows.filter(r => !r.raw?.investmentFeeFor || !parents.has(r.raw.investmentFeeFor));
     }
+    /* สลิปที่บันทึกพร้อมกันเรียงตามหน้าตรวจสลิป (จ่ายหลังอยู่บน) · ใบที่บันทึกก่อนเริ่มเก็บเวลาในสลิปก็เรียงถูกด้วย */
+    function orderSlipBatches(entries) {
+        const at = entry => Date.parse(entry.item.createdAt || ""), slip = entry => !!entry.item.raw?.slipRef, result = [];
+        for (let i = 0; i < entries.length;) {
+            let end = i + 1;
+            if (slip(entries[i])) while (end < entries.length && slip(entries[end]) && entries[end].item.date === entries[i].item.date && Math.abs(at(entries[end - 1]) - at(entries[end])) < 2000) end++;
+            result.push(...(end - i > 1 ? entries.slice(i, end).sort((a, b) => a.index - b.index) : entries.slice(i, end))); i = end;
+        }
+        return result;
+    }
     function applyStatementManualOrder(rows, statementOrder) {
         const result = [], byDate = new globalThis.Map();
         rows.forEach(row => {
@@ -19506,10 +19516,10 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
                                 .filter(l => !query || [l.title, l.tag, l.allocationSummary, l.sharedIncomeText, accName(l.accountId), l.raw?.kind === "transfer" ? accName(l.raw.toAccountId) : "", l.raw?.fromCurrency, l.raw?.toCurrency, l.raw?.note, l.paymentRaw?.note, ...(l.expenseItems || []).flatMap(item => [item.title, item.category])].some(v => String(v || "").toLocaleLowerCase("th").includes(query)));
                             // Keep the established newest-first order. A saved Statement order only
                             // replaces the relative slots of rows manually moved within the same day.
-                            const defaultSorted = collapseLedgerFees(filtered).map((item, index) => ({ item, index }))
+                            const defaultSorted = orderSlipBatches(collapseLedgerFees(filtered).map((item, index) => ({ item, index }))
                                 .sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || ""))
                                     || String(b.item.createdAt || "").localeCompare(String(a.item.createdAt || ""))
-                                    || b.index - a.index)
+                                    || b.index - a.index))
                                 .map(entry => entry.item);
                             const sorted = applyStatementManualOrder(defaultSorted, statementOrder).map(row => {
                                 const share = billShareFor(row.raw,txFilter,txIncludeChildren,accounts);
