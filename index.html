@@ -334,17 +334,17 @@ html,body,#root{height:100%;width:100%;margin:0;max-width:100%;overflow-x:hidden
 .no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value,input[type="month"]::-webkit-date-and-time-value{min-width:0;width:100%;text-align:center;}select{text-overflow:ellipsis;white-space:nowrap;}.rounded-xl,.rounded-2xl{min-width:0;max-width:100%;}.text-lg,.text-xl,.text-2xl,.font-extrabold{overflow-wrap:anywhere;}::-webkit-scrollbar{display:none;}
 #boot,#err{position:fixed;inset:0;z-index:9999;justify-content:center;padding:24px;background:var(--sage-canvas);color:var(--sage-ink);box-sizing:border-box}
 #boot{display:flex;align-items:center}#err{display:none;align-items:flex-start;height:100dvh;min-height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
-.boot-card{width:min(100%,340px);padding:28px 24px;border:1px solid var(--sage-line);border-radius:24px;background:var(--sage-paper);box-shadow:0 18px 50px rgba(70,57,38,.13);text-align:center;box-sizing:border-box}
-#err .boot-card{width:min(100%,560px);margin:auto 0;padding:24px 18px;text-align:left}
-.boot-mark{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border-radius:16px;background:var(--sage-soft);color:var(--sage-brand);font-size:25px;font-weight:800}
-.boot-title{display:block;font-size:24px;line-height:1.2}.boot-status{display:block;margin-top:8px;color:var(--sage-muted);font-size:14px;line-height:1.55}
-#err .boot-title{text-align:center}
-.boot-spinner{width:28px;height:28px;margin:18px auto 0;border:3px solid var(--sage-line);border-top-color:var(--sage-brand);border-radius:50%;animation:spin .8s linear infinite}
-.boot-retry,.boot-copy{width:100%;min-height:46px;border-radius:14px;font-size:15px;font-weight:600}
-.boot-retry{background:var(--sage-brand);color:#fff}.boot-copy{background:var(--sage-soft);color:var(--sage-ink);border:1px solid var(--sage-line)}
+/* หน้าโหลด: วงอิฐวิ่งรอบ J ติ๊กถูก + ชื่อ JODYUNG · วงหมุนด้วย transform ล้วน ไม่สะดุดตอนเครื่องกำลังอ่านโค้ด */
+#boot{flex-direction:column;transition:opacity .2s}#boot.out{opacity:0;pointer-events:none}#boot,#err{font-family:'Prompt',system-ui,sans-serif}#boot svg,#err svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.boot-ring{position:relative;width:112px;height:112px}.boot-ring svg{position:absolute;inset:0;width:100%;height:100%}.boot-run{animation:bootRun 1.3s linear infinite;will-change:transform}.boot-j{stroke-dasharray:100;animation:bootJ .9s .15s ease-out both}.boot-word{width:124px;height:18px;margin-top:24px}
+.boot-status{margin-top:14px;color:#6D645D;font-size:14px;line-height:1.55;animation:bootSay .3s 2.5s both}
+@keyframes bootRun{to{transform:rotate(360deg)}}@keyframes bootJ{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes bootSay{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){#boot{transition:none}.boot-run,.boot-j,.boot-status{animation:none}}
+.boot-card{width:min(100%,560px);margin:auto 0;padding:24px 8px;box-sizing:border-box}.boot-mark{width:84px;height:84px;margin:0 auto 16px}.boot-title{display:block;color:#2B2724;font-size:20px;font-weight:700;line-height:1.4;text-align:center}
+.boot-retry,.boot-copy{width:100%;min-height:50px;border-radius:25px;font-size:16px;font-weight:600}
+.boot-retry{background:#2B2724;color:#F4B399}.boot-copy{background:#EDE6DF;color:#2B2724;border:0}
 .error-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 #err-detail{max-height:min(55dvh,480px);margin-top:14px;padding:12px;border:1px solid var(--sage-line);border-radius:14px;background:var(--sage-canvas);color:var(--sage-secondary);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;text-align:left;user-select:text;-webkit-user-select:text}
-@media(max-width:420px){#err .boot-card{padding:20px 14px}.error-actions{grid-template-columns:1fr}#err-detail{max-height:52dvh}}
+@media(max-width:420px){.error-actions{grid-template-columns:1fr}#err-detail{max-height:52dvh}}
 @media all and (display-mode: standalone){html,body,#root{min-height:100dvh}body{overscroll-behavior-y:none}}
 @keyframes flameFlicker{0%{transform:scale(1) rotate(-2deg);filter:drop-shadow(0 0 3px rgba(249,115,22,.7));}25%{transform:scale(1.12) rotate(2deg);filter:drop-shadow(0 0 7px rgba(250,204,21,.9));}50%{transform:scale(0.96) rotate(-1deg);filter:drop-shadow(0 0 4px rgba(249,115,22,.8));}75%{transform:scale(1.08) rotate(3deg);filter:drop-shadow(0 0 8px rgba(250,204,21,.85));}100%{transform:scale(1) rotate(-2deg);filter:drop-shadow(0 0 3px rgba(249,115,22,.7));}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1382,8 +1382,8 @@ button.due-pay{background:#146c59;color:white;min-height:36px;font-size:13px;fon
 </style>
 </head>
 <body>
-<div id="boot" role="status" aria-live="polite"><div class="boot-card"><div class="boot-mark">⚡</div><strong class="boot-title">TaskRoutine</strong><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span><div class="boot-spinner" aria-hidden="true"></div></div></div>
-<div id="err" role="alert"><div class="boot-card"><div class="boot-mark">!</div><strong id="err-title" class="boot-title">เปิดแอปไม่สำเร็จ</strong><div id="err-detail" tabindex="0"></div><div class="error-actions"><button class="boot-copy" type="button" onclick="copyTaskRoutineError()">คัดลอก Error</button><button class="boot-retry" type="button" onclick="location.replace(location.pathname+'?reload='+Date.now()+location.hash)">ลองโหลดใหม่</button></div></div></div>
+<div id="boot" role="status" aria-live="polite"><div class="boot-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="53" stroke="#E6DED3" stroke-width="6"/></svg><svg class="boot-run" viewBox="0 0 120 120"><path d="M60 7A53 53 0 0 1 112.9 63.3" stroke="#A8442A" stroke-width="6"/></svg><svg viewBox="0 0 120 120"><path class="boot-j" pathLength="100" transform="translate(37.5 35) scale(.51)" stroke="#A8442A" stroke-width="19" d="M88 0L75 65.5C66.5 106 27 109 11.5 84L0 65.5"/></svg></div><svg class="boot-word" viewBox="-9 -9 811 118" stroke="#2B2724" stroke-width="17" role="img" aria-label="JODYUNG"><path stroke="#A8442A" d="M88 0L75 65.5C66.5 106 27 109 11.5 84L0 65.5"/><path d="M167 0A48 50 0 1 1 167 100A48 50 0 1 1 167 0ZM254 0H286A50 50 0 0 1 286 100H254ZM366 0L405 50L444 0M405 50V100M471 0V63A37 37 0 0 0 545 63V0M584 100V0L658 100V0M781 17A48 50 0 1 0 792.85 54H755"/></svg><span id="boot-status" class="boot-status">กำลังเตรียมแอป…</span></div>
+<div id="err" role="alert"><div class="boot-card"><svg class="boot-mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53" stroke="#E6DED3" stroke-width="6"/><path d="M60 33V66M60 86V86.5" stroke="#A8442A" stroke-width="10"/></svg><strong id="err-title" class="boot-title">เปิดแอปไม่สำเร็จ</strong><div id="err-detail" tabindex="0"></div><div class="error-actions"><button class="boot-copy" type="button" onclick="copyTaskRoutineError()">คัดลอก Error</button><button class="boot-retry" type="button" onclick="location.replace(location.pathname+'?reload='+Date.now()+location.hash)">ลองโหลดใหม่</button></div></div></div>
 <div class="top-edge pg" aria-hidden="true"></div><div class="top-edge ko" aria-hidden="true"></div><div class="top-edge ki" aria-hidden="true"></div><div class="top-edge kt" aria-hidden="true"></div><div class="top-edge kn" aria-hidden="true"></div><div class="top-edge td" aria-hidden="true"></div><div class="top-edge ah" aria-hidden="true"></div><div class="top-edge ac" aria-hidden="true"></div>
 <script>if (window.navigator.standalone === true) document.documentElement.classList.add("tb-on");</script>
 <div id="root"></div>
@@ -11485,6 +11485,7 @@ const done = current.status !== "done";
         const pickFan = kind => { setFan("out"); if (kind.startsWith("txn-") && tab !== "budget" && tab !== "studio") { fanFrom.current = tab; setTab("budget"); } openAdd(kind); };
         if (!loaded) {
             const h=React.createElement;
+            if (!startupIssue && !startupLegacy) return h("main",{className:"app-shell","data-boot-hold":true});
             return h("main",{className:"app-shell px-4 pt-10",style:{color:T.text}},
                 h(Glass,{className:"p-5",role:startupIssue||startupLegacy?"alert":"status"},
                     h("h1",{className:"font-extrabold text-lg"},startupIssue?"เปิดข้อมูล TaskRoutine ไม่สำเร็จ":
@@ -22851,7 +22852,9 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     const renderPreparedApp = () => {
     window.__TASKROUTINE_BOOT_PHASE__="rendering";
     createRoot(document.getElementById("root")).render(React.createElement(TaskRoutineErrorBoundary, null, React.createElement(App, null)));
-    requestAnimationFrame(() => { window.__TASKROUTINE_BOOT_PHASE__="ready"; const boot = document.getElementById("boot"); if (boot) boot.style.display = "none"; });
+    /* ข้อมูลในเครื่องยังไม่พร้อม (data-boot-hold) = ค้างหน้าโหลดเดิมไว้ ไม่สลับไปอีกหน้า */
+    const openApp = () => { window.__TASKROUTINE_BOOT_PHASE__="ready"; if (document.querySelector("#root [data-boot-hold]")) return setTimeout(openApp, 30); const boot = document.getElementById("boot"); if (!boot) return; boot.classList.add("out"); setTimeout(() => { boot.style.display = "none"; }, 220); };
+    requestAnimationFrame(openApp);
     };
     if (new URLSearchParams(location.search).get("selftest") === "1") renderPreparedApp();
     else {
