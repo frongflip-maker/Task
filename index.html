@@ -3075,6 +3075,10 @@ html:root body .rg.th-pg.dy-page .rg-tb .rg-pl{background:var(--pad-soft)}
 .mm-p{display:flex;gap:8px;margin:0 14px 10px}.mm-p>*{flex:1 1 0;min-width:0;min-height:66px;padding:12px;border-radius:22px;background:var(--cd);text-align:left;font-variant-numeric:tabular-nums}.mm-p small,.mm-p b{display:block;white-space:nowrap}.mm-p small{color:#6D645D;font-size:14px;line-height:20px}.mm-p b{color:#2B2724;font-size:min(16px,calc((100vw - 120px)/3/(var(--n)*.62)));font-weight:600;line-height:23px}.mm-p .in b{color:#17714A}.mm-p .out b{color:#A8442A}.mm-p .no b{color:#6D645D;font-size:14px;font-weight:500}.mm-p .add b{color:#A8442A;font-weight:600}
 @media(max-width:374px){.mm-p>*{padding:12px 10px}.mm-p small{font-size:12px}.mm-p .no b{font-size:12px}}
 #root .rg .mm-p{max-inline-size:none!important;max-width:none!important}
+/* ── Round 110: แบ่งเงินหลังรับรายได้ + ปุ่มแบ่งเงินในแถวจัดการเงิน (5 ปุ่มแถวเดียว) ── */
+.cut-b{position:fixed;z-index:50;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 122px);display:flex;align-items:center;gap:6px;max-width:420px;min-height:54px;margin:0 auto;padding:6px 6px 6px 20px;border-radius:27px;background:#2B2724;color:#fff;font-size:16px;animation:cutIn .25s ease-out}.cut-b span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cut-b button{flex:none;min-height:42px;padding:0 17px;border-radius:21px;background:#F4B399;color:#2B2724;font-size:16px;font-weight:600}.cut-b .u{padding:0 11px;background:none;color:#F4B399}@keyframes cutIn{from{opacity:0;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.cut-b{animation:none}}
+.cut-n{display:block;color:#2B2724;font-size:38px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.account-shortcuts:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 2px}.account-shortcuts:has(button:nth-child(5)) .shortcut-icon{width:min(56px,15vw);height:min(56px,15vw)}.account-shortcuts:has(button:nth-child(5)) strong{font-size:clamp(12px,3.3vw,14px)}
 /* ── Round 104: พิมพ์จดที่สโลแกนหน้าวันนี้ · ถามขอบเขตเวลาแก้งานที่ทำซ้ำ ── */
 .rg .th-me.qk-on{height:auto;min-height:56px;align-items:flex-start}.th-me.qk-on textarea{flex:1;min-width:0;display:block;margin:0;padding:6px 0;border:0;border-radius:0;outline:0;background:none;box-shadow:none;resize:none;overflow:hidden;color:#2B2724;font-family:inherit;font-size:21px;font-weight:700;line-height:32px;caret-color:#A8442A}.th-me.qk-on textarea::placeholder{color:#8A8078;font-weight:400;opacity:1}
 html:root body .th-me.qk-on textarea:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}
@@ -9528,8 +9532,15 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         const saved = (kind, info = {}) => {
             if (!savedRows.current) { savedRows.current = []; setTimeout(() => { const rows = savedRows.current; savedRows.current = null; setToast(null); setSaveShow({ ...saveShowOf(rows, accounts), id: uid() }); }, 0); }
             savedRows.current.push({ ...info, kind });
+            if (kind === "del") setCutInfo(null);
         };
         notifySaved = saved;
+        /* หลังบันทึกรายได้: ชวนแบ่งเงินก้อนนั้น คิดเฉพาะส่วนของเรา · รับหลายงานพร้อมกันรวมเป็นก้อนเดียว */
+        const [cutInfo, setCutInfo] = useState(null), [cutOpen, setCutOpen] = useState(null), cutRows = React.useRef(null), cutTimer = React.useRef(null);
+        const offerCut = (amount, title) => {
+            if (!cutRows.current) { cutRows.current = []; setTimeout(() => { const rows = cutRows.current, sum = round2(rows.reduce((all, row) => all + row.amount, 0)); cutRows.current = null; if (!(sum >= 1)) return; setCutInfo({ amount: sum, title: rows.length > 1 ? `${rows.length} รายการ` : rows[0].title }); clearTimeout(cutTimer.current); cutTimer.current = setTimeout(() => setCutInfo(null), 9000); }, 0); }
+            cutRows.current.push({ amount: Number(amount) || 0, title: title || "" });
+        };
         const [undoInfo, setUndoInfo] = useState(null);
         const undoRef = React.useRef(null);
         const undoTimer = React.useRef(null);
@@ -9544,6 +9555,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
             const restore = undoRef.current;
             clearTimeout(undoTimer.current);
             setUndoInfo(null);
+            setCutInfo(null);
             undoRef.current = null;
             if (restore) {
                 restore();
@@ -11113,6 +11125,7 @@ const done = current.status !== "done";
             if (paymentSettledAmount(nextPayment) >= remaining - .009 && remaining > 0)
                 setIncomeSources(list => list.map(item => item.id === incomeSourceId ? { ...item, status: "paid", updatedAt: new Date().toISOString() } : item));
             saved("in", { amount, accountId: nextPayment.accountId });
+            if (!replacing) offerCut(amount - passThroughAmount, source.title);
             return true;
         };
         const updateIncomeSourcePayment = (paymentId, payment) => {
@@ -11236,6 +11249,7 @@ const done = current.status !== "done";
             setIncomeSources(list => [...list, source]);
             setPayments(list => [...list, payment]);
             saved("in", { amount: receivedAmount, accountId });
+            offerCut(receivedAmount - passThroughAmount, source.title);
             return true;
         };
         const addManualIncomeWithAllocations = data => {
@@ -11285,6 +11299,7 @@ const done = current.status !== "done";
             setIncomeSources(list => [...list, source]);
             setPayments(list => [...list, payment]);
             saved("in", { amount: receivedAmount, accountId });
+            offerCut(receivedAmount - passThroughAmount, source.title);
             return true;
         };
         const deleteIncomeSourceOnly = sourceId => {
@@ -11340,6 +11355,7 @@ const done = current.status !== "done";
                 return false;
             }
             saved(row.kind === "transfer" ? "mv" : row.kind, row);
+            if (row.kind === "in" && (row.moneyType || "work_income") === "work_income" && accountCurrency(accounts.find(a => a.id === row.accountId)) === "THB") offerCut(personalIncomeAmount(row), row.title || row.category);
             return setTransactions(ts => withTransferFee(ts, row));
         };
         const updateTxn = (id, patch) => {
@@ -11516,7 +11532,11 @@ const done = current.status !== "done";
                     tab === "settings" && React.createElement(SettingsPage, { ...shared })),
                 React.createElement(NumberPadLayer),
                 React.createElement(SuggestLayer, { transactions, payments, events, bookings, todos, fixedCosts, accounts, payerNames, customerProfiles }),
-                undoInfo && (React.createElement("div", { className: "fixed left-0 right-0 flex justify-center z-50", style: { bottom: 206 } },
+                cutInfo && React.createElement("div", { className: "cut-b", role: "status" }, React.createElement("span", null, `รับ ${fmtBaht(cutInfo.amount)} แล้ว`),
+                    undoInfo && React.createElement("button", { type: "button", className: "u", onClick: performUndo }, "เลิกทำ"),
+                    React.createElement("button", { type: "button", onClick: () => { setCutOpen(cutInfo); setCutInfo(null); } }, "แบ่งเงิน")),
+                cutOpen && React.createElement(SplitNow, { ...cutOpen, onClose: () => setCutOpen(null), onEdit: () => { splitStart = String(Math.round(cutOpen.amount)); setCutOpen(null); setBudgetAccountRequest({ menu: "split", token: Date.now() }); setTab("budget"); } }),
+                !cutInfo && undoInfo && (React.createElement("div", { className: "fixed left-0 right-0 flex justify-center z-50", style: { bottom: 206 } },
                     React.createElement("div", { className: "mx-4 px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-xs font-semibold shadow-lg max-w-md", style: { background: "#2E2A22", color: "#F3EEE4", border: "1px solid #4A443A" } },
                         React.createElement("span", { className: "min-w-0 truncate" }, undoInfo.label),
                         React.createElement("button", { onClick: performUndo, className: "shrink-0 px-3 py-1.5 rounded-lg font-extrabold active:scale-95", style: { background: T.gold, color: "#241d0e" } }, "เลิกทำ")))),
@@ -17700,11 +17720,11 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         {id:"portfolio",title:"Portfolio",label:"Portfolio",sub:"",color:"#DFF5EC",art:"<path d=\"M10 9V54H56\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#8E7BF0\" stroke-width=\"9\"/><path d=\"M22 40L32 28L40 34L54 15\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#45C4A0\" stroke-width=\"9\"/>"},
         {id:"income",title:"รายงาน",label:"รายรับ",sub:"ตามหมวดหมู่",color:"#E1EFFF",art:"<path d=\"M32 8V33M20 22L32 35L44 22\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"9\"/><path d=\"M9 38V55H55V38\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#45C4A0\" stroke-width=\"9\"/>"},
         {id:"expense",title:"รายงาน",label:"รายจ่าย",sub:"ตามหมวดหมู่",color:"#FFF1CF",art:"<path d=\"M32 35V9M20 21L32 8L44 21\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF7A59\" stroke-width=\"9\"/><path d=\"M9 38V55H55V38\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"9\"/>"},
-        {id:"reports",title:"รายงาน",label:"รายงาน",sub:"รับ · จ่าย · รายปี",color:"#FFE7DE",art:"<path d=\"M13 52V36\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"12\"/><path d=\"M32 52V13\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF7A59\" stroke-width=\"12\"/><path d=\"M51 52V26\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"12\"/>"},
+        {id:"reports",title:"รายงาน",label:"รายงาน",sub:"รับ · จ่าย",color:"#FFE7DE",art:"<path d=\"M13 52V36\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"12\"/><path d=\"M32 52V13\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FF7A59\" stroke-width=\"12\"/><path d=\"M51 52V26\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"12\"/>"},
         {id:"split",title:"แบ่งเงิน",label:"แบ่งเงิน",sub:"",color:"#E3F0FF",art:"<path d=\"M27 15A21 21 0 1 0 49 37H27Z\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#4C9DF5\" stroke-width=\"9\"/><path d=\"M38 8A19 19 0 0 1 56 26H38Z\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#FFC43D\" stroke-width=\"9\"/>"},
     ];
-    /* ปุ่มบนหน้าบัญชี: รายรับ รายจ่าย อยู่ในรายงาน · แบ่งเงินกับออมเงินอยู่ในการ์ดบนหัว */
-    const ACCOUNT_BUTTONS=["due","fixed","reports","portfolio"];
+    /* ปุ่มบนหน้าบัญชี: รายรับ รายจ่าย อยู่ในรายงาน · ออมเงินอยู่ในการ์ดบนหัว */
+    const ACCOUNT_BUTTONS=["due","fixed","split","reports","portfolio"];
     function AccountShortcuts({onSelect,badges={}}){
         const h=React.createElement;
         return h("section",{className:"account-menu"},h("div",{className:"ah-spend-head"},h("h2",null,"จัดการเงิน")),
@@ -21791,30 +21811,40 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         },[]);
         return ref;
     }
-    /* แบ่งเงิน: คำนวณอย่างเดียว ไม่แตะยอดในบัญชี */
-    function SplitPage() {
-        const h=React.createElement, KEY="taskroutine-split-calc", newRow=(name="",pct="")=>({id:Math.random().toString(36).slice(2),name,pct});
-        const [principal,setPrincipal]=useState(""), [edit,setEdit]=useState(null);
-        const [rows,setRows]=useState(()=>{
-            try { const saved=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(saved)) return saved; } catch (e) {}
-            return [newRow("ค่าใช้จ่ายส่วนตัว","50"),newRow("ค่าประกัน","20")];
-        });
-        const save=next=>{ setRows(next); setEdit(null); try { localStorage.setItem(KEY,JSON.stringify(next)); } catch (e) {} };
-        const pctOf=r=>Math.max(0,Number(r.pct)||0), total=Math.round(Math.max(0,Number(principal)||0));
-        const usedPct=round2(rows.reduce((sum,r)=>sum+pctOf(r),0)), leftPct=round2(100-usedPct);
-        // แจกเป็นบาทเต็ม: ปัดลงก่อน แล้วแจกบาทที่เหลือให้ช่องที่มีเศษมากที่สุด
-        const exact=rows.map(r=>total*pctOf(r)/100);
-        const shares=exact.map(n=>usedPct>100?Math.round(n):Math.floor(n+1e-9));
+    /* แบ่งเงิน: คำนวณอย่างเดียว ไม่แตะยอดในบัญชี · หน้าแบ่งเงินกับกล่องหลังรับเงินใช้ช่องและสูตรเดียวกัน */
+    const SPLIT_KEY="taskroutine-split-calc", splitRow=(name="",pct="")=>({id:Math.random().toString(36).slice(2),name,pct}), splitPct=r=>Math.max(0,Number(r.pct)||0);
+    const splitRows=()=>{ try { const saved=JSON.parse(localStorage.getItem(SPLIT_KEY)); if(Array.isArray(saved)) return saved; } catch (e) {} return [splitRow("ค่าใช้จ่ายส่วนตัว","50"),splitRow("ค่าประกัน","20")]; };
+    // แจกเป็นบาทเต็ม: ปัดลงก่อน แล้วแจกบาทที่เหลือให้ช่องที่มีเศษมากที่สุด
+    const splitShares=(rows,total)=>{
+        const usedPct=round2(rows.reduce((sum,r)=>sum+splitPct(r),0)), exact=rows.map(r=>total*splitPct(r)/100), shares=exact.map(n=>usedPct>100?Math.round(n):Math.floor(n+1e-9));
         if(usedPct<=100){
             let spare=Math.round(total*usedPct/100)-shares.reduce((sum,n)=>sum+n,0);
             exact.map((n,i)=>[n-shares[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,i])=>{ if(spare>0&&exact[i]>0){ shares[i]+=1; spare-=1; } });
         }
-        const given=shares.reduce((sum,n)=>sum+n,0), left=total-given, baht=n=>"฿"+n.toLocaleString("en-US",{maximumFractionDigits:0}), amount=value=>total>0?baht(value):"–", at=i=>i%PART_COLORS.length;
+        const given=shares.reduce((sum,n)=>sum+n,0);
+        return { shares, given, left:total-given, usedPct, leftPct:round2(100-usedPct) };
+    };
+    let splitStart=""; /* ยอดที่ส่งต่อจากกล่องหลังรับเงินไปหน้าแบ่งเงิน */
+    const SplitStack=({rows,leftPct})=>React.createElement("div",{className:"ct-stack","aria-hidden":true},rows.map((r,i)=>splitPct(r)>0&&React.createElement("i",{key:r.id,style:{flexGrow:splitPct(r),background:PART_COLORS[i%PART_COLORS.length]}})),leftPct>0&&React.createElement("i",{style:{flexGrow:leftPct}}));
+    function SplitNow({ amount, title, onEdit, onClose }) {
+        const h=React.createElement, [rows]=useState(splitRows), total=Math.round(amount), { shares, left, leftPct }=splitShares(rows,total), baht=n=>"฿"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:0});
+        const line=(key,pct,tint,name,value)=>h("div",{key,className:"ct-row"},h("i",{className:"ct-pc",style:{background:tint[0],color:tint[1]}},pct+"%"),h("span",null,h("b",null,name)),h("em",null,value));
+        return h(EntryPopup,{title:"แบ่งเงินก้อนนี้",sub:title,near:false,wide:true,onClose},
+            h("b",{className:"cut-n"},baht(total)), h(SplitStack,{rows,leftPct}),
+            h("div",{className:"ct-list"},rows.map((r,i)=>line(r.id,splitPct(r),PART_TINTS[i%PART_TINTS.length],r.name||"ไม่มีชื่อ",baht(shares[i]))), leftPct!==0&&line("left",Math.abs(leftPct),leftPct<0?["#FBE0E0","#A3202B"]:["#EDE6DF","#544B44"],leftPct<0?"เกินยอดที่ได้มา":rows.length?"เหลือ":"ยังไม่ได้ตั้งช่อง",baht(left))),
+            h("div",{className:"bc-bt"},h("button",{type:"button",onClick:onEdit},"แก้ช่อง"),h("button",{type:"button",className:"go",onClick:onClose},"เสร็จ")));
+    }
+    function SplitPage() {
+        const h=React.createElement, newRow=splitRow, pctOf=splitPct;
+        const [principal,setPrincipal]=useState(()=>{ const start=splitStart; splitStart=""; return start; }), [edit,setEdit]=useState(null), [rows,setRows]=useState(splitRows);
+        const save=next=>{ setRows(next); setEdit(null); try { localStorage.setItem(SPLIT_KEY,JSON.stringify(next)); } catch (e) {} };
+        const total=Math.round(Math.max(0,Number(principal)||0)), { shares, given, left, usedPct, leftPct }=splitShares(rows,total);
+        const baht=n=>"฿"+n.toLocaleString("en-US",{maximumFractionDigits:0}), amount=value=>total>0?baht(value):"–", at=i=>i%PART_COLORS.length;
         const shown=principal.replace(/^0+(?=\d)/,"").replace(/^\d+/,digits=>digits.replace(/\B(?=(\d{3})+$)/g,","));
         const apply=()=>{ const row={id:edit.id,name:String(edit.name||"").trim(),pct:String(edit.pct)}; save(edit.fresh?[...rows,row]:rows.map(r=>r.id===row.id?row:r)); };
         return h("div",{className:"fx-page"},
             h("div",{className:"fx-amt ct-main"},h("label",null,h("small",null,"฿"),h("input",{type:"text",inputMode:"decimal",autoComplete:"off",placeholder:"0","aria-label":"เงินที่จะแบ่ง (บาท)",value:shown,style:{width:Math.max(1.1,shown.replace(/[,.]/g,"").length*.95+shown.replace(/[^,.]/g,"").length*.4+.1)+"ch"},onChange:e=>setPrincipal(e.target.value.replace(/[^\d.]/g,"").replace(/(\..*)\./g,"$1").slice(0,12))})),h("p",null,"เงินที่จะแบ่ง · แตะเพื่อใส่ยอด")),
-            h("div",{className:"ow-tabs ct-split"},h("div",{className:"ct-stack","aria-hidden":true},rows.map((r,i)=>pctOf(r)>0&&h("i",{key:r.id,style:{flexGrow:pctOf(r),background:PART_COLORS[at(i)]}})),leftPct>0&&h("i",{style:{flexGrow:leftPct}})),
+            h("div",{className:"ow-tabs ct-split"},h(SplitStack,{rows,leftPct}),
                 h("p",{role:"status",className:leftPct<0?"over":undefined},h("span",null,"แบ่งแล้ว ",h("b",null,usedPct+"%")),h("span",null,leftPct<0?"เกิน 100% อยู่ ":"เหลือ ",h("b",null,Math.abs(leftPct)+"%"+(total>0?` · ${baht(Math.abs(left))}`:""))))),
             h("div",{className:"ow-act"},h("button",{type:"button",className:"go",onClick:()=>setEdit({...newRow(),fresh:true})},"+ เพิ่มช่อง")),
             h("section",{className:"ow-gp"},h("div",{className:"ow-hd"},h("h2",null,"แบ่งเป็น"),h("b",null,amount(given))),
