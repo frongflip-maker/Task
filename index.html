@@ -11619,7 +11619,7 @@ const done = current.status !== "done";
                 React.createElement("input", { ref: slipInput, type: "file", accept: "image/*", multiple: true, hidden: true, "aria-label": "เลือกรูปสลิป", onChange: e => { const files = [...e.target.files]; e.target.value = ""; if (files.length) setSlipFiles(files); } }),
                 askNames && React.createElement(OwnNamesBox, { names: txnCategories?.ownNames, action: "บันทึกแล้วเลือกสลิป", onClose: () => setAskNames(false), onSave: ownNames => { setTxnCategories(c => ({ ...c, ownNames })); setAskNames(false); slipInput.current?.click(); } }),
                 slipFiles && React.createElement(SlipPage, { files: slipFiles, app: { accounts, transactions, payments, txnCategories, fixedCosts, setFixedCosts }, onSave: addSlips, onClose: () => setSlipFiles(null) }),
-                !chromeless && React.createElement(DockBar,{items:NAV,page:dockTab,fan:fan==="on",adding:!!addSheet||fan==="on",alert:["error","conflict"].includes(cloudState),onAdd:()=>setFan(now=>now==="on"?"out":"on"),onGo:id=>{setFan("");fanFrom.current="";setTrail([]);setViewRestore(null);if(id==="budget" && tab==="budget")setBudgetVisit(v=>v+1);setTab(id);pageTop();}}))));
+                !chromeless && React.createElement(DockBar,{items:NAV,page:dockTab,fan:fan==="on",adding:!!addSheet||fan==="on",alert:["error","conflict"].includes(cloudState),onAdd:()=>setFan(now=>now==="on"?"out":"on"),onGo:id=>{setFan("");fanFrom.current="";setTrail([]);setViewRestore(null);if(id==="budget" && tab==="budget")setBudgetVisit(v=>v+1);if(id==="today"){if(tab==="today"&&calHome)calHome();else{calViewNow="d";setSel(TK);}}setTab(id);pageTop();}}))));
     }
     /* ---------- สแกนสลิป: อ่านรูปในเครื่องด้วย jsQR + Tesseract.js ไม่ส่งรูปออกไปไหน (โหลดตัวอ่านครั้งแรกที่ใช้) ----------
        รองรับหน้าสลิป Make by KBank ฝั่งเงินออก · ธนาคารอื่นอ่านได้แค่เลขอ้างอิงจาก QR ให้ใส่ยอดเอง */
@@ -12167,7 +12167,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
     /* 90 min -> 1.5 ชม.; a time that is not a whole or half hour keeps its minutes */
     const tdDur = (m, short) => { m = Math.max(0, Math.round(m)); if (m >= 60 && m % 30 === 0) return `${(m / 60).toFixed(m % 60 ? 1 : 0)} ชม.`; if (m >= 60) return `${Math.floor(m / 60)} ชม. ${m % 60} ${short ? "น." : "นาที"}`; return `${m} นาที`; };
     /* ---------- หน้าวันนี้: วัน / สัปดาห์ / เดือน ---------- */
-    let calViewNow = "d"; /* จำมุมมองไว้ระหว่างสลับหน้า เปิดแอพใหม่เริ่มที่วัน */
+    let calViewNow = "d"; /* จำมุมมองไว้ตอนออกไปหน้าอื่นแล้วย้อนกลับ เปิดแอพใหม่หรือกดเมนู วันนี้ เริ่มที่วัน */
+    let calHome = null; /* หน้าวันนี้ที่เปิดอยู่: กดเมนู วันนี้ ซ้ำ = กลับมาหน้าวัน ของวันนี้ */
     const calCounts = e => !e.isGoal && !e.cancelled && !!e.date;
     const calTypes = list => { const by = new globalThis.Map(); list.forEach(e => { const look = eventLook(e), row = by.get(look.label) || { label: look.label, icon: look.icon, labels: [look.label], n: 0 }; row.n++; by.set(look.label, row); }); return [...by.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, "th")); };
     const calMoney = list => round2(list.reduce((sum, e) => sum + (Number(e.income) || 0), 0));
@@ -12738,7 +12739,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const fmtDur = (m) => m >= 60 ? `${Math.floor(m / 60)} ชม. ${m % 60} นาที` : `${m} นาที`;
         const overdueEvents = events.filter(event => event.status !== "done" && !event.cancelled && event.date < TK && !carried(event)).sort((a, b) => b.date.localeCompare(a.date) || toMin(a.startTime) - toMin(b.startTime));
         const [detailId, setDetailId] = useState(null);
-        const link = React.useRef({}).current, paneBox = React.useRef(null), [viewNow, setViewState] = useState(calViewNow), view = props.pane || viewNow, setView = next => { calViewNow = next; setViewState(next); }, [dayPop, setDayPop] = useState(""), [typePop, setTypePop] = useState(null), [receiveId, setReceiveId] = useState("");
+        const link = React.useRef({}).current, paneBox = React.useRef(null), [viewNow, setViewState] = useState(calViewNow), view = props.pane || viewNow, setView = next => { calViewNow = next; setViewState(next); }, home = () => { if (view !== "d") setView("d"); else if (link.pager?.busy()) { link.aim?.(TK); link.pager.go(TK, 0); } setSel(TK); }, [dayPop, setDayPop] = useState(""), [typePop, setTypePop] = useState(null), [receiveId, setReceiveId] = useState("");
         const receiveItem = receiveId ? owedItems({ transactions: props.transactions || [], payments: props.payments || [], incomeSources: props.incomeSources || [] }).find(item => item.key === "j" + receiveId) : null;
         const tdToday = events.filter(e => e.date === TK && !e.isGoal).sort((a, b) => toMin(a.startTime) - toMin(b.startTime));
         const tdActive = tdToday.filter(e => !e.cancelled);
@@ -12748,6 +12749,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const tdNext = tdActive.find(e => e.status !== "done" && e.startTime && toMin(e.startTime) > nowMin);
         const tdFocus = tdLive || tdNext;
         const tdPct = tdLive ? Math.min(1, Math.max(0, (nowMin - (toMin(tdLive.startTime) - (tdLive.date === yesterday ? 1440 : 0))) / (tdSpan(tdLive) || 1))) : 0;
+        useEffect(() => { if (props.pane) return; calHome = home; return () => { if (calHome === home) calHome = null; }; });
         const tdDetail = detailId ? events.find(e => e.id === detailId) : null;
         const viaDetail = React.useRef(false); /* เข้าหน้าแก้ไขจากหน้าต่างงาน = ลบที่หน้าต่างนั้นแล้ว · เข้าตรงจากเป้าหมายหรือรายการเลยกำหนด ยังมีถังในหน้าแก้ไข */
         useEffect(() => { if (!editEv) viaDetail.current = false; }, [editEv]);
