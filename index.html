@@ -3879,6 +3879,7 @@ try {
     const transactionIcon = row => {
         const t = row.raw || {};
         if (t.kind === "transfer") return "t_move";
+        if (row.paymentRaw && row.kind !== "passThrough") return categoryIcon("income", paymentMainCategory(row.paymentRaw, t.category));
         if (TYPE_ICONS[t.moneyType]) return TYPE_ICONS[t.moneyType];
         return categoryIcon(row.dir === "in" ? "income" : "expense", t.splits?.[0]?.category || t.category || row.allocationCategories?.[0] || row.tag);
     };
@@ -5882,6 +5883,8 @@ const neutralSplitAmount = transaction => (transaction?.splits || []).reduce((su
         totals[category] = (totals[category] || 0) + allocation.amount;
         return totals;
     }, {});
+    /* หมวดหลักของเงินที่รับ = หมวดแรกที่ไม่ใช่ทิป หรือเงินของคนอื่น */
+    const paymentMainCategory = (payment, fallbackCategory = "Work") => { const own = paymentAllocationRows(payment, fallbackCategory).filter(row => row.role !== "pass_through"); return (own.find(row => row.role === "principal" && row.category !== "Tips") || own[0])?.category || normalizeIncomeCategory(fallbackCategory); };
     const paymentAllocationCategories = (payment, fallbackCategory = "Work") => Object.keys(paymentCategoryTotals(payment, fallbackCategory));
     const paymentCategoryLabel = (payment, fallbackCategory = "Work") => paymentAllocationCategories(payment, fallbackCategory).join(" + ") || normalizeIncomeCategory(fallbackCategory);
     const paymentAmountForCategory = (payment, category, fallbackCategory = "Work") => paymentCategoryTotals(payment, fallbackCategory)[normalizeIncomeCategory(category)] || 0;
@@ -10679,6 +10682,13 @@ const done = current.status !== "done";
             });
             return nextList;
         };
+        /* เปลี่ยนหมวดที่งาน เงินที่รับไปแล้วของงานนั้นเปลี่ยนตาม (ทิปกับเงินของคนอื่นไม่เปลี่ยน) */
+        const movePaidCategory = (before, after) => {
+            const from = normalizeIncomeCategory(before.category), to = normalizeIncomeCategory(after.category), source = incomeSources.find(item => item.sourceType === "event" && item.sourceId === after.id);
+            if (!source || !after.category || from === to) return;
+            const move = rows => Array.isArray(rows) ? rows.map(row => !["tip", "pass_through"].includes(row.role) && normalizeIncomeCategory(row.category || from) === from ? { ...row, category: to } : row) : rows;
+            setPayments(list => list.map(p => p.incomeSourceId !== source.id ? p : { ...p, allocations: move(p.allocations), ...(p.depositHeld ? { depositHeld: { ...p.depositHeld, allocations: move(p.depositHeld.allocations) } } : {}), updatedAt: new Date().toISOString() }));
+        };
         const editEvent = (id, patch) => {
             const current = events.find(event => event.id === id);
             if (!current)
@@ -10690,6 +10700,7 @@ const done = current.status !== "done";
             const next = stripLegacyEventFinance({ ...current, ...patch });
             setEvents(list => list.map(event => event.id === id ? next : event));
             setIncomeSources(list => syncEventIncomeSources(list, [next]));
+            movePaidCategory(current, next);
             saved("job", { text: Object.keys(patch).length === 1 && patch.date ? "ย้ายวันแล้ว" : "แก้งานแล้ว", date: next.date, time: next.startTime });
             return true;
         };
@@ -10706,6 +10717,7 @@ const done = current.status !== "done";
             const byId = new globalThis.Map(targets.map(event => [event.id, event]));
             setEvents(list => list.map(event => byId.get(event.id) || event));
             setIncomeSources(list => syncEventIncomeSources(list, targets));
+            targets.forEach(event => movePaidCategory(events.find(old => old.id === event.id), event));
             if (targets[0]) saved("job", { text: "แก้งานทั้งชุดแล้ว", date: targets[0].date, time: targets[0].startTime });
             return true;
         };
@@ -11183,6 +11195,10 @@ const done = current.status !== "done";
                 clearStatementMatches("ip" + paymentId);
             const nextPayments = payments.map(item => item.id === paymentId ? nextPayment : item);
             setPayments(list => list.map(item => item.id === paymentId ? nextPayment : item));
+            /* เปลี่ยนหมวดหลักตอนแก้รายการรับเงิน งานต้นทางเปลี่ยนตาม (งาน Studio มีหมวดของตัวเอง) */
+            const mainNow = paymentMainCategory(nextPayment, fallbackCategory), movedCategory = source.sourceType !== "studio" && principalAmount > 0 && mainNow !== paymentMainCategory(currentPayment, fallbackCategory) && mainNow !== fallbackCategory ? { category: mainNow } : null;
+            if (movedCategory && source.sourceType === "event") setEvents(list => list.map(event => event.id === source.sourceId ? { ...event, ...movedCategory } : event));
+            if (movedCategory) setIncomeSources(list => list.map(item => item.id === source.id ? { ...item, ...movedCategory, updatedAt: new Date().toISOString() } : item));
             const receivedPrincipal = nextPayments.filter(item => item.incomeSourceId === source.id).reduce((sum, item) => sum + paymentSettledAmount(item, fallbackCategory), 0);
             setIncomeSources(list => list.map(item => item.id === source.id && !item.closedAt && !["archived", "cancelled"].includes(item.status) ? { ...item, status: receivedPrincipal >= Number(item.expectedAmount || 0) && Number(item.expectedAmount || 0) > 0 ? "paid" : "open", updatedAt: new Date().toISOString() } : item));
             return true;
@@ -15783,7 +15799,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 const account = accounts.find(a => a.id === payment.accountId);
                 if (account?.businessId === id && String(payment.createdAt || payment.date || "") >= String(account.businessSince || "")) amount = paymentAllocationRows(payment, source?.category || "Work").filter(a => a.role !== "pass_through").reduce((sum, a) => sum + (Number(a.amount) || 0), 0) - studio;
             }
-            if (amount > .009) rows.push({ key: "p" + payment.id, date: payment.date || source?.dueDate || "", createdAt: payment.createdAt || "", title: source ? incomeSourcePaymentDisplayTitle(source, payment) : payment.payer || "รับเงิน", hint: "รับเงินจากงาน", icon: categoryIcon("income", source?.category || "Work"), amount: round2(amount), part: source?.sourceType !== "studio" ? "other" : source.subtype === "teaching" ? "teaching" : "room" });
+            if (amount > .009) rows.push({ key: "p" + payment.id, date: payment.date || source?.dueDate || "", createdAt: payment.createdAt || "", title: source ? incomeSourcePaymentDisplayTitle(source, payment) : payment.payer || "รับเงิน", hint: "รับเงินจากงาน", icon: categoryIcon("income", paymentMainCategory(payment, source?.category)), amount: round2(amount), part: source?.sourceType !== "studio" ? "other" : source.subtype === "teaching" ? "teaching" : "room" });
         });
         return rows.sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.createdAt).localeCompare(String(a.createdAt)));
     }
@@ -15986,7 +16002,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const nameOf = id => accounts.find(a => a.id === id)?.name || "บัญชี", account = accounts.find(a => a.id === accountId);
         const left = account ? `${account.name} เหลือ ${moneyIn(accountParent(account, accounts) ? nativeAccountBalance(account, transactions, payments) : accountDisplayBalance(account, accounts, transactions, payments), accountCurrency(account))}` : "";
         const rows = items.map(({ type, raw }) => {
-            if (type === "payment") { const source = incomeSources.find(item => item.id === raw.incomeSourceId), many = (raw.allocations || []).filter(item => item.role !== "pass_through").length; return { id: raw.id, type, raw, sign: 1, amount: Number(raw.amount) || 0, icon: categoryIcon("income", source?.category || "Work", txnCategories), title: source?.title || "รับเงิน", sub: [many > 1 ? `แยก ${many} รายการย่อย` : source?.category, nameOf(raw.accountId)], date: raw.date }; }
+            if (type === "payment") { const source = incomeSources.find(item => item.id === raw.incomeSourceId), many = (raw.allocations || []).filter(item => item.role !== "pass_through").length; return { id: raw.id, type, raw, sign: 1, amount: Number(raw.amount) || 0, icon: categoryIcon("income", paymentMainCategory(raw, source?.category), txnCategories), title: source?.title || "รับเงิน", sub: [many > 1 ? `แยก ${many} รายการย่อย` : paymentMainCategory(raw, source?.category), nameOf(raw.accountId)], date: raw.date }; }
             const move = raw.kind === "transfer";
             return { id: raw.id, type, raw, sign: move ? 0 : raw.kind === "in" ? 1 : -1, amount: Number(raw.accountAmount ?? raw.amount) || 0, icon: move ? "t_move" : transactionIcon({ dir: raw.kind, raw }), title: raw.title || raw.category || "รายการ", sub: move ? [`${nameOf(raw.fromAccountId)} → ${nameOf(raw.toAccountId)}`] : [raw.splits?.length > 1 ? `แยก ${raw.splits.length} รายการย่อย` : raw.category !== raw.title && raw.category, nameOf(raw.accountId)], date: raw.date };
         });
