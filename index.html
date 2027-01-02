@@ -3171,6 +3171,14 @@ html:root .ln-m{position:relative;display:flex;align-items:center;width:100%;min
 .ma.mn-tp .mn-ac{margin-left:auto}.ma-t>small{font-size:16px!important;line-height:1.5}.ma-t>div>b{font-size:min(46px,calc((100vw - 84px)/(var(--n)*.62)));letter-spacing:-1px}.ma-t.sd>div>b{font-size:min(46px,calc((100vw - 200px)/(var(--n)*.6)))}
 .mp .ma-cd{margin-top:2px;padding:0;background:none}html:root .mp .ma-cd .ms-r{min-height:70px}.mp .ma-cd .ms-r+.ms-r{border-color:#E9DFD2}.mp .ma-cd .ms-r>span.ah-av{width:42px;height:42px}.mp .ma-cd .ms-r b,.mp .ma-cd .ms-r strong{font-size:17px}
 @media(max-width:389px){.mn-br p{font-size:13.5px}html:root .mn-ic button{min-width:52px;font-size:13px}html:root .ln-f>button{gap:10px}.ln .ln-r{gap:10px}.ln .ln-r .ln-d{width:42px;margin-right:0}.ln .ln-r .ln-i{margin-right:0}.ln .ln-i .app-icon{width:36px;height:36px}.ln-m,.ln-e{padding-left:110px!important}}
+/* ── หัวพีชของหน้าเงิน: หัวข้อ ยอดใหญ่ หลอด อยู่บนแป้นพีช แผ่นครีมมุมโค้งคร่อมขอบ
+   ตัวที่อยู่ล่างสุดของหัว (ยอดใหญ่ > ชื่อร้าน > หัวข้อ) เป็นคนวาดทั้งแป้นและขอบแผ่น ── */
+html:root body .mp>.ios-head.mt{position:relative;width:calc(100% + 32px)!important;max-width:none!important}html:root body .mp .en-card.fw-e{background:none;box-shadow:none}.mp .mn-tp,.mp .rf>.mn-br,.mp:not(:has(.mn-tp,.rf))>.mn-bz,.mp:not(:has(.mn-tp,.rf,.mn-bz))>.mt{--pz:16px;position:relative;margin-bottom:26px}.mp:not(:has(.mn-tp,.rf,.mn-bz))>.mt{--pz:0px;margin-bottom:20px}
+.mp .mn-tp::before,.mp .rf>.mn-br::before,.mp:not(:has(.mn-tp,.rf))>.mn-bz::before,.mp:not(:has(.mn-tp,.rf,.mn-bz))>.mt::before{content:"";position:absolute;z-index:-1;top:-400px;right:-16px;bottom:-46px;left:-16px;background:linear-gradient(180deg,#F4C6B1 400px,#F4C7B2 75%,#F6D0BF 100%);pointer-events:none}
+.mp .mn-tp::after,.mp .rf>.mn-br::after,.mp:not(:has(.mn-tp,.rf))>.mn-bz::after,.mp:not(:has(.mn-tp,.rf,.mn-bz))>.mt::after{content:"";position:absolute;z-index:-1;top:calc(100% + var(--pz));right:-16px;left:-16px;height:48px;border-radius:30px 30px 0 0;background:#FAF7F2;pointer-events:none}
+.mp:not(:has(.mn-tp,.rf,.mn-bz))>.mt::before,.mp:not(:has(.mn-tp,.rf,.mn-bz))>.mt::after{right:0;left:0}.mp:not(:has(.mn-tp,.rf,.mn-bz))>.mt::before{bottom:-30px}.mp .rf{text-align:start}.mp .rf>.mn-br{margin-bottom:42px}.mp .rf>.mn-ic{margin-top:0}
+.mp>.mt button:not([aria-pressed=true]){color:#5F4638}.mp :is(.mn-lb,.mn-lb button,.mn-br p,.ma-ch),.mp .ma-t>small,.mp .ma-u small,.mp .ma .ms-l small,html:root .mp .mn-sd button{color:#5A4A40}html:root .mp .mn-sd [aria-pressed=true],html:root .mp :is(.mn-tp,.mn-bz) .mn-ac{color:#8A3420}.mp :is(.mn-tp,.rf) .mn-br>div{background:rgba(255,255,255,.62)}html:root .mp .ma .ah-eye{background:rgba(255,255,255,.6);color:#5A4A40}.mp .mn-tp .neg,.mp .mn-br .rd{color:#9E2530!important}.mp .mn-tp .zero{color:#9C7F72}.mp .mn-tp :is(.ma-u b,.gr),.mp .ma-ch.up b{color:#0B5E3B!important}.mp .ma-ch.down b{color:#8A3420!important}.mp .mn-nt{color:#8A3420}.mp .rf .en-hero.ow-sum.pos :is(strong,small){color:#0B5E3B!important}.mp .rf .en-hero.ow-sum.neg :is(strong,small){color:#9E2530!important}
+html:root.tb-on:not([data-acct-bg]):has(.mp>.mt) .top-edge.pg{display:none}html:root.tb-on:not([data-acct-bg]):has(.mp>.mt) .top-edge.ah{display:block}html:has(.sheet-full):has(.mp>.mt){--pgc:#F4C6B1}
 </style>
 <script>
 window.__TASKROUTINE_BUILD__="investment-v3-phase5-account-hierarchy-v19-dime-preview-theme-phase3";
@@ -9456,7 +9464,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
     /* มีของเปิดหรือพิมพ์ค้าง ห้ามพากลับหน้าแรก */
     const busyNow = () => !!document.querySelector(".sheet-full:not(.sheet-out),.pop-bk,.en-pop,.qk") || !document.querySelector(".ios-dock") || !!document.activeElement?.matches?.("input,textarea,select");
     /* สลับเมนูล่าง: เฟดเฉพาะเนื้อหา ห้ามขยับหรือเฟดทั้งหน้า ไม่งั้นพื้นสีหัวหน้าจอหลุดจากแถบเวลาข้างบน */
-    const tabParts = el => [...el.children].flatMap(node => node.matches(".page-wrap,.ah-page,.td-page,.ah-hero") || node.querySelector(".page-wrap,.ah-page,.td-page,.ah-hero") ? tabParts(node) : node.matches(".mt") ? [] : [node]);
+    const tabParts = el => [...el.children].flatMap(node => node.matches(".page-wrap,.ah-page,.td-page,.ah-hero,.mn-tp,.mn-bz,.rf>.mn-br") || node.querySelector(".page-wrap,.ah-page,.td-page,.ah-hero,.mn-tp,.rf>.mn-br") ? tabParts(node) : node.matches(".mt") ? [] : [node]);
     function App() {
         const [tab, setTab] = useState(() => { try {
             if (awayTooLong(Number(localStorage.getItem(LAST_SEEN)), Date.now(), true)) return "today";
@@ -18413,7 +18421,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
             }), [accounts, transactions, payments, prevEnd]);
         const change = before === null ? 0 : round2(split.total - before);
         return h(React.Fragment, null,
-            h("section", { className: "ma", "aria-label": "เงินทั้งหมด" },
+            h("section", { className: "ma mn-tp", "aria-label": "เงินทั้งหมด" },
                 h(MoneyTotal, { value: split.total, hidden, onToggleHidden, side: split.rows.some(row => !row.cash) && h(MoneyUse, { split, accounts, hidden, onOpen: onDetail, onSave, onBiz }) }),
                 before !== null && !hidden && Math.abs(change) >= 1 && h("p", { className: "ma-ch " + (change > 0 ? "up" : "down") }, h("b", null, (change > 0 ? "▲ " : "▼ ") + ahBaht(Math.abs(change))), " จากสิ้นเดือนก่อน"),
                 h(MoneyPlaces, { split, accounts, hidden, onOpen: onDetail })),
