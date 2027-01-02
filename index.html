@@ -2732,6 +2732,8 @@ html:root .pop-bk>.pop-box .rg-mg button{min-height:0}
 @media(max-height:600px){.pl-pg.nw{--low:162px}.pl-pg.nw .pl-pk{height:36px}.pl-pg.nw .pl-wk .n{width:26px;height:26px;font-size:15px;line-height:26px}.pl-pg.nw .pl-wk .dy-ics,.pl-pg.nw .pl-wk .dy-ics .app-icon{height:12px}.pl-pg.nw .pl-wk .dy-ics .app-icon{width:12px}}
 @media(prefers-reduced-motion:reduce){.pl-pg.nw .pl-fm,.pl-pg.nw .pl-cal,.pl-pg.nw .pl-sc{transition:none}}
 /* ── Round 79: ลำดับหมวดในแถว: ตั้งในโหมดแก้ไขของกล่อง "ทั้งหมด" แตะ = แก้ กดค้าง = ยกแล้วลากไปวางในแถว ── */
+.cg-t{margin-inline:-18px;padding:0 18px;scroll-padding:18px}.cg-t button{background:#F3EFE9;color:#5F5245}.cg-t [aria-pressed=true]{background:#2B2724;color:#fff}
+.cg-p{display:grid;align-items:start;margin-top:8px}.cg-p>.en-cats{grid-area:1/1;min-width:0;row-gap:2px}.cg-p>.off{visibility:hidden;pointer-events:none}
 .co-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;padding-left:4px;color:#6D645D;font-size:13px;font-weight:600}
 .co-r{margin-top:7px;padding:4px 2px;border-radius:20px;background:#fff}html:root .pop-bk>.pop-box .co-r .en-cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.co-r .en-cats button{padding-inline:0;font-size:11px}
 .co>.co-t{position:sticky;top:57px;z-index:2;padding-bottom:4px;background:#FBF9F6}.co .en-cats button{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.co .en-cats button *{pointer-events:none}
@@ -14536,6 +14538,15 @@ if (["pending", "error", "conflict"].includes(cloudState))
         return [["ที่สร้างเอง", take(names.filter(name => !known.includes(name)))], ...rest.map(([label, list], i) => [label, take(i === rest.length - 1 ? [...none[1], ...list] : list)]), [none[0], [...none[1].filter(name => off.includes(name)), ...off.filter(name => !none[1].includes(name))]]].filter(group => group[1].length);
     };
     const CategoryGroups = ({ kind, names, txnCategories, tile }) => categoryGroups(kind, names, txnCategories).map(([label, list]) => React.createElement("div", { key: label, className: "ic-b" }, React.createElement("small", { className: "ic-g" }, label), React.createElement("div", { className: "en-cats" }, list.map(tile))));
+    /* หมวดแบบแท็บ: โชว์ทีละกลุ่ม กล่องจะได้ไม่ยืดตามจำนวนหมวด กลุ่มที่ไม่ได้เปิดยังวางซ้อนไว้ (มองไม่เห็น) ให้กล่องสูงเท่าเดิมตอนสลับแท็บ */
+    const TAB_WORDS = { "ไม่นับเป็นรายได้": "ไม่นับ", "ไม่นับเป็นรายจ่าย": "ไม่นับ", "ที่สร้างเอง": "สร้างเอง" };
+    function CategoryTabs({ groups, value, tab, onTab, tile }) {
+        const h = React.createElement, bar = React.useRef(null), first = React.useRef(true), find = test => groups.findIndex(test);
+        const at = Math.max(0, tab ? find(group => group[0] === tab) : find(group => group[0] !== "ใช้บ่อย" && group[1].includes(value)));
+        React.useLayoutEffect(() => { const row = bar.current, el = row?.children[at]; if (el) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: first.current ? "auto" : "smooth" }); first.current = false; }, [at, groups.length]);
+        return h(React.Fragment, null, h("div", { className: "ic-t cg-t", ref: bar, role: "group", "aria-label": "กลุ่มหมวด" }, groups.map(([label], i) => h("button", { key: label, type: "button", "aria-pressed": i === at, onClick: () => onTab(label) }, TAB_WORDS[label] || label))),
+            h("div", { className: "cg-p" }, groups.map(([label, list], i) => (i === at || list.length <= 12) && h("div", { key: label, className: "en-cats" + (i === at ? "" : " off"), "aria-hidden": i !== at || undefined }, list.map(tile)))));
+    }
     /* ลำดับหมวดที่ตั้งเอง: txnCategories.order = { event: [id], income: [ชื่อ], expense: [ชื่อ] } สูงสุด 5 อัน ไม่มี = เรียงตามที่ใช้บ่อย */
     const ROW_SIZE = 5;
     const rowPins = (kind, settings) => { const pins = settings?.order?.[kind]; return Array.isArray(pins) && pins.length ? kind === "event" ? pins.map(id => eventTypes(settings).find(row => row.id === id)?.label).filter(Boolean) : pins : null; };
@@ -14587,8 +14598,8 @@ if (["pending", "error", "conflict"].includes(cloudState))
     }
     function CategoryCard({ kind, uncounted, value, txnCategories, transactions, events, onPick, onSave, onDelete, onBusy, onOrder, popup, near = true, onClose }) {
         const h = React.createElement, isType = kind === "event", noun = isType ? "ประเภทงาน" : "หมวด";
-        const [all, setAll] = useState(!!popup), [manage, setManage] = useState(false), [form, setForm] = useState(null), [error, setError] = useState("");
-        const close = () => { if (popup) return onClose(); setAll(false); setManage(false); setForm(null); setError(""); };
+        const [all, setAll] = useState(!!popup), [manage, setManage] = useState(false), [form, setForm] = useState(null), [error, setError] = useState(""), [tab, setTab] = useState("");
+        const close = () => { if (popup) return onClose(); setAll(false); setManage(false); setTab(""); setForm(null); setError(""); };
         const word = kind === "income" ? "รายได้" : "รายจ่าย";
         const names = useMemo(() => {
             if (!isType) { const all = pinnedFirst(kind, entryCategoryNames(kind, value, txnCategories, transactions), txnCategories); return uncounted ? all.filter(name => name === value || categoryMeta(kind, name, txnCategories).effect === "none") : all; }
@@ -14612,12 +14623,12 @@ if (["pending", "error", "conflict"].includes(cloudState))
             if (!name) return setError(`ใส่ชื่อ${noun}ก่อน`);
             if (name !== form.from && ((isType ? names : entryCategoryNames(kind, "", txnCategories, transactions)).includes(name) || AUTO_CATEGORIES.includes(name))) return setError(`มี${noun}ชื่อนี้แล้ว`);
             onSave(form.from, name, { icon: form.icon, effect: form.effect, taxable: form.effect === "count" && form.taxable });
-            setForm(null);
+            if (!form.from) setTab(""); setForm(null);
         };
         const row = !popup && h("div", { className: "en-cats" }, shown.map(name => tile(name)), h("button", { type: "button", className: "all", "aria-haspopup": "dialog", "aria-expanded": all, onClick: () => setAll(true) }, h("i", { "aria-hidden": true }, h("u"), h("u"), h("u"), h("u")), h("span", null, "ทั้งหมด")));
         const pop = all && h(EntryPopup, { near, title: form ? (form.from ? "แก้ไข" : "เพิ่ม") + noun : (arrange ? "แก้ไข" : "เลือก") + noun, onClose: close, action: form ? h("button", { type: "button", onClick: () => setForm(null) }, "ยกเลิก") : h(React.Fragment, null,
-                h("button", { type: "button", onClick: () => { setManage(false); start(""); } }, "+ เพิ่ม"),
-                h("button", { type: "button", "aria-pressed": manage, onClick: () => setManage(on => !on) }, manage ? "เสร็จ" : "แก้ไข")) },
+                h("button", { type: "button", "aria-pressed": manage, "aria-label": manage ? undefined : "แก้ไข" + noun, onClick: () => setManage(on => !on) }, manage ? "เสร็จ" : "แก้"),
+                h("button", { type: "button", "aria-label": "เพิ่ม" + noun, onClick: () => { setManage(false); start(""); } }, "เพิ่ม")) },
             manage && !arrange && !form && h("p", { className: "en-note", style: { marginBottom: 8 } }, `แตะ${noun}ที่อยากแก้ชื่อ เปลี่ยนไอคอน หรือลบ`),
             form ? h("div", { className: "en-stack" },
                 locked ? h("p", { className: "en-note" }, h("b", null, form.from), ` เป็น${noun}หลักของระบบ เปลี่ยนชื่อหรือลบไม่ได้ แต่เปลี่ยนไอคอนได้`) : h("div", { className: "ic-n" }, h(AppIcon, { name: form.icon }), h(Input, { label: "ชื่อ" + noun, value: form.name, placeholder: isType ? "เช่น ซ้อมวง" : kind === "income" ? "เช่น งานแต่ง" : "เช่น หมาแมว", onChange: name => { setError(""); setForm(current => ({ ...current, name })); } })),
@@ -14629,9 +14640,9 @@ if (["pending", "error", "conflict"].includes(cloudState))
                 h("button", { type: "button", className: "en-big", onClick: save }, form.from ? "บันทึกการแก้ไข" : "เพิ่ม" + noun),
                 form.from && !locked && h("button", { type: "button", className: "en-del", onClick: () => { if (!form.sure) return setForm(current => ({ ...current, sure: true })); onDelete(form.from); setForm(null); } }, form.sure ? isType ? "แตะอีกครั้งเพื่อลบ · งานเก่ายังอยู่เหมือนเดิม" : "แตะอีกครั้งเพื่อลบ · รายการเก่าย้ายไป “อื่นๆ”" : `ลบ${noun}นี้`))
             : inRow ? h("div", { ref: area, className: arrange ? "co" + (drag ? " go" : "") : undefined },
-                h("div", { className: "co-t" }, h("div", { className: "co-h" }, h("span", { role: arrange ? "status" : undefined }, !arrange ? "โชว์ในแถว" : !drag ? "แตะเพื่อแก้ กดค้างแล้วลากเพื่อย้าย" : out ? `${out} จะลงไปอยู่ข้างล่าง` : drag.to < 0 ? drag.from < 0 ? "ลากขึ้นมาวางในแถวนี้" : "วางนอกแถว = อยู่ที่เดิม" : "ปล่อยเพื่อวางตรงนี้")),
+                (isType || arrange) && h("div", { className: "co-t" }, h("div", { className: "co-h" }, h("span", { role: arrange ? "status" : undefined }, !arrange ? "โชว์ในแถว" : !drag ? "แตะเพื่อแก้ กดค้างแล้วลากเพื่อย้าย" : out ? `${out} จะลงไปอยู่ข้างล่าง` : drag.to < 0 ? drag.from < 0 ? "ลากขึ้นมาวางในแถวนี้" : "วางนอกแถว = อยู่ที่เดิม" : "ปล่อยเพื่อวางตรงนี้")),
                 h("div", { className: "co-r" }, drag && drag.to >= 0 && h("i", { className: "co-gap", "aria-hidden": true, style: { left: drag.l + drag.to * drag.w, top: drag.t, width: drag.w, height: drag.h } }), h("div", { className: "en-cats" }, top.map(pickTile)))),
-                isType ? h("div", { className: "ic-b", style: { marginTop: 10 } }, h("small", { className: "ic-g" }, "ที่เหลือ"), h("div", { className: "en-cats" }, names.slice(ROW_SIZE).map(pickTile))) : h("div", { style: { marginTop: 10 } }, h(CategoryGroups, { kind, names: names.slice(ROW_SIZE), txnCategories, tile: pickTile })))
+                isType ? h("div", { className: "ic-b", style: { marginTop: 10 } }, h("small", { className: "ic-g" }, "ที่เหลือ"), h("div", { className: "en-cats" }, names.slice(ROW_SIZE).map(pickTile))) : h("div", { style: { marginTop: arrange ? 10 : 2 } }, h(CategoryTabs, { groups: [...(arrange ? [] : [["ใช้บ่อย", top]]), ...categoryGroups(kind, names, txnCategories)], value, tab, onTab: setTab, tile: name => pickTile(name, -1) })))
             : isType ? h("div", { className: "en-cats" }, names.map(name => tile(name, manage))) : h(CategoryGroups, { kind, names, txnCategories, tile: name => tile(name, manage) }));
         return popup ? pop : h("section", { className: "en-card en-catbox", role: "group", "aria-label": noun }, row, pop);
     }
