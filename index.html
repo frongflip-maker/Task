@@ -5212,12 +5212,12 @@ function allocationDateAfter(day, months) {
     class SnapshotFormatError extends Error {}
     function validateTaskRoutineSnapshot(snapshot) {
         if (!snapshot || typeof snapshot!=="object" || Array.isArray(snapshot))
-            throw new SnapshotFormatError("ไฟล์นี้ไม่มีชุดข้อมูล TaskRoutine");
+            throw new SnapshotFormatError("ไฟล์นี้ไม่มีชุดข้อมูล JODYUNG");
         const version=snapshot.version==null?1:Number(snapshot.version);
         if (!Number.isInteger(version) || version<1)
             throw new SnapshotFormatError("เลขเวอร์ชันไฟล์สำรองไม่ถูกต้อง");
         if (version>SCHEMA_VERSION)
-            throw new SnapshotFormatError("ข้อมูลมาจาก TaskRoutine เวอร์ชันใหม่กว่า กรุณาเปิดด้วยเวอร์ชันที่รองรับ");
+            throw new SnapshotFormatError("ข้อมูลมาจาก JODYUNG เวอร์ชันใหม่กว่า กรุณาเปิดด้วยเวอร์ชันที่รองรับ");
         const arrays=["events","bookings","incomeSources","payments","transactions","accounts","workouts","todos",
             "foodLibrary","exPresets","workoutPresets","fixedCosts","investmentPlans"];
         if (![...arrays,"nutrition","allocationSettings","taskLibraryEdits"].some(key=>
@@ -6470,7 +6470,7 @@ const neutralSplitAmount = transaction => (transaction?.splits || []).reduce((su
                 h("details",null,h("summary",null,"เงินได้ที่ยืนยันตามประเภท"),...["trade","interest","dividend"].map(kind=>h("details",{key:kind},h("summary",null,FOREIGN_TAX_LABELS[kind]+" · "+money(report.foreign.filter(p=>p.kind===kind).reduce((n,p)=>n+p.grossTHB,0))),note(FOREIGN_TAX_TYPES[kind]+" · "+({trade:"พิจารณาส่วนกำไรต่อการขายจากต้นทุน ไม่ใช้เงินขายทั้งหมด และไม่หักกลบขาดทุนรายการอื่นให้อัตโนมัติ",interest:"แยกยอดก่อนหักภาษี ภาษีที่หักไว้ และยอดรับสุทธิ ดอกเบี้ยบัญชีธนาคารไทยแยกในเงินได้แหล่งไทย",dividend:"ใช้หลักฐานปันผลก่อนหักภาษี ตรวจเงินจ่าย ETF ว่าเป็นปันผล เงินคืนทุน หรือเงินจ่ายประเภทอื่น"})[kind])))),
                 h("details",null,h("summary",null,"เงินได้แหล่งไทย ("+report.domestic.length+")"),note("รวมข้อมูลก่อนหักและภาษีไทยหักไว้ให้ตรวจต่างหาก ไม่ใช่เครดิตภาษีต่างประเทศ และต้องตรวจสิทธิเลือกเสียภาษีก่อนยื่น"),...report.domestic.map(i=>h("div",{key:i.id,className:"pf-entry"},h("strong",null,i.title),note(i.date+" · "+i.accountName),pair("ก่อนหัก / ภาษีไทยหักไว้",money(i.gross,i.currency)+" / "+money(i.tax,i.currency)),pair("ก่อนหักคิดเป็นบาท",i.domesticRate?money(i.gross*i.domesticRate):"รอเรทวันรับ"),button("ตรวจข้อมูล",()=>editMeta(i))))),
                 report.issues.length>0 && fold("ข้อมูลต้นทางที่ต้องตรวจ ("+report.issues.length+")",...report.issues.map((issue,index)=>h("p",{key:index},issue))),
-                button("ส่งออกข้อมูลภาษี (CSV)",()=>downloadCSV("TaskRoutine_Investment_Tax_"+year+".csv",taxReportCSV(report,state,year))),
+                button("ส่งออกข้อมูลภาษี (CSV)",()=>downloadCSV("JODYUNG_Investment_Tax_"+year+".csv",taxReportCSV(report,state,year))),
                 h("details",null,h("summary",null,"วิธีอ่านยอดและเอกสารอ้างอิง"),note("ยอดสรุปใช้เตรียมข้อมูล ยังต้องรวมรายได้อื่นและตรวจเพดานเครดิตภาษีก่อนยื่น ตั้งค่าบัญชี ตรวจรายได้ แล้วจับคู่ที่มาของเงินนำเข้าแต่ละครั้งกับหลักฐาน"),note("การแลกเงินไม่ใช่การนำเข้าไทยทุกครั้ง และการถอนต่ำกว่าเงินต้นไม่ใช่หลักฐานว่าเป็นเงินต้นทั้งหมด"),
                     h("a",{href:"https://www.rd.go.th/fileadmin/download/news/question_p161_162.pdf",target:"_blank",rel:"noopener noreferrer"},"คำถาม–คำตอบ กรมสรรพากร"),
                     h("a",{href:"https://www.rd.go.th/68221.html",target:"_blank",rel:"noopener noreferrer"},"เครื่องมือเครดิตภาษีต่างประเทศ")));
@@ -6617,7 +6617,7 @@ const neutralSplitAmount = transaction => (transaction?.splits || []).reduce((su
                 data.push([r.date,r.id,r.title,r.kind,r.gross,r.tax,r.native]);
             data.push([],["วิธีคิด","แบ่งตามสัดส่วนเงินสดก่อนแลกกลับ ค่าธรรมเนียมหักแยก ยอดรายได้เป็นยอดสุทธิหลังภาษีต่างประเทศ"],["ตรวจประกอบภาษี","ยอดติดตามเงิน ไม่ใช่ยอดยืนยันภาษี ใช้หน้าภาษีเงินลงทุนเพื่อตรวจวันนำเข้าไทย ที่มาเงิน และเรทประกอบภาษี"],
                 ["แหล่งอ้างอิง","https://www.rd.go.th/fileadmin/download/news/question_p161_162.pdf"]);
-            downloadCSV("TaskRoutine_USD_to_THB_"+account.id+"_"+period+"_"+day+".csv",data);
+            downloadCSV("JODYUNG_USD_to_THB_"+account.id+"_"+period+"_"+day+".csv",data);
         }
         const law="https://www.rd.go.th/5937.html";
         const range=(start || "เริ่มบันทึก")+" ถึง "+day;
@@ -6655,7 +6655,7 @@ const neutralSplitAmount = transaction => (transaction?.splits || []).reduce((su
             data.push([],["รายละเอียดแลกเงิน","รหัสต้นทาง","สกุลออก","ยอดแลก","ค่าธรรมเนียมต้นทาง","สกุลเข้า","รับจริง"]);
             data.push(...fxLines);
             data.push([],["หมายเหตุ","ยอดตามวันเกิดรายการ ตรวจปีที่เกิดเงินได้ ถิ่นที่อยู่ การนำเงินเข้าไทย และหลักฐานก่อนใช้ยื่นแบบ",law]);
-            downloadCSV("TaskRoutine_portfolio_"+account.id+"_"+period+"_"+day+".csv",data);
+            downloadCSV("JODYUNG_portfolio_"+account.id+"_"+period+"_"+day+".csv",data);
         }
         const trades = rows.filter(r=>r.kind==="trade");
         const tradeGain = sum(trades,"native");
@@ -6940,7 +6940,7 @@ const neutralSplitAmount = transaction => (transaction?.splits || []).reduce((su
                 return engine;
             }).catch(()=>{
                 URL.revokeObjectURL(worker);dimePdfEngine=null;
-                throw new Error("เปิดตัวอ่าน PDF ไม่สำเร็จ กรุณาลองเปิด TaskRoutine ผ่าน Safari แล้วโหลดหน้าใหม่");
+                throw new Error("เปิดตัวอ่าน PDF ไม่สำเร็จ กรุณาลองเปิด JODYUNG ผ่าน Safari แล้วโหลดหน้าใหม่");
             }).finally(()=>URL.revokeObjectURL(main));
         }
         return dimePdfEngine;
@@ -10539,7 +10539,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
         }, []);
         const exportData = () => {
             try {
-                saveFile(`discipline-os-${dkey(new Date())}.json`, JSON.stringify(buildSnapshot(), null, 2), "application/json");
+                saveFile(`JODYUNG-backup-${dkey(new Date())}.json`, JSON.stringify(buildSnapshot(), null, 2), "application/json");
                 setDataMsg("เตรียมไฟล์สำรองแล้ว ✓ เลือกที่บันทึกได้เลย");
             }
             catch {
@@ -10563,7 +10563,7 @@ function nativeAccountBalance(account, transactions, payments, onMovement, asOf=
                         setDataMsg("ไฟล์ไม่ถูกต้อง");
                 }
                 catch (error) {
-                    setDataMsg(error instanceof SnapshotFormatError?error.message:"อ่านไฟล์ไม่ได้ ตรวจว่าเป็น JSON ที่ส่งออกจาก TaskRoutine");
+                    setDataMsg(error instanceof SnapshotFormatError?error.message:"อ่านไฟล์ไม่ได้ ตรวจว่าเป็น JSON ที่ส่งออกจาก JODYUNG");
                 }
             };
             r.readAsText(file);
@@ -11554,8 +11554,8 @@ const done = current.status !== "done";
             if (!startupIssue && !startupLegacy) return h("main",{className:"app-shell","data-boot-hold":true});
             return h("main",{className:"app-shell px-4 pt-10",style:{color:T.text}},
                 h(Glass,{className:"p-5",role:startupIssue||startupLegacy?"alert":"status"},
-                    h("h1",{className:"font-extrabold text-lg"},startupIssue?"เปิดข้อมูล TaskRoutine ไม่สำเร็จ":
-                        startupLegacy?"ตรวจการย้ายข้อมูล TaskRoutine รุ่นเก่า":"กำลังเตรียมข้อมูล TaskRoutine"),
+                    h("h1",{className:"font-extrabold text-lg"},startupIssue?"เปิดข้อมูล JODYUNG ไม่สำเร็จ":
+                        startupLegacy?"ตรวจการย้ายข้อมูล JODYUNG รุ่นเก่า":"กำลังเตรียมข้อมูล JODYUNG"),
                     (startupIssue||startupLegacy) && h(React.Fragment,null,h("p",{className:"my-3"},startupIssue ?
                         startupIssue+" ข้อมูลเดิมยังอยู่ในเครื่อง" :
                         "บันทึกสำเนาเดิมแล้ว การย้ายจากรุ่นนี้อาจปรับหรือรีเซ็ตประวัติ Studio และ Budget บางส่วน"),
@@ -11563,7 +11563,7 @@ const done = current.status !== "done";
                             try {
                                 const raw=storage.raw();
                                 if (raw===null) throw new Error();
-                                saveFile("taskroutine-recovery.json",raw,"application/json");
+                                saveFile("JODYUNG-recovery.json",raw,"application/json");
                             } catch { setStartupIssue("ดาวน์โหลดสำเนาไม่ได้จากเบราว์เซอร์นี้"); }
                         }},"ดาวน์โหลดข้อมูลเดิม"),
                         startupLegacy && h("button",{onClick:()=>{
@@ -15017,11 +15017,11 @@ if (["pending", "error", "conflict"].includes(cloudState))
         const exportTaxCSV = () => {
             const lines = [["ประเภทเงินได้", "หมวดในแอป", "ยอดรวม (บาท)"]];
             taxReport.rows.forEach(row => Object.entries(row.byCategory).sort((a, b) => b[1] - a[1]).forEach(([category, value]) => lines.push([taxTypeLabel(row.type), category, Math.round(value * 100) / 100])));
-            downloadCSV(`TaskRoutine_tax_${taxYear}.csv`, lines);
+            downloadCSV(`JODYUNG_tax_${taxYear}.csv`, lines);
         };
         const exportCSV = () => {
             const { rows, accountLabel, typeLabel, reconcileLabel } = buildExportRows();
-            downloadCSV(`TaskRoutine_${dataset}_${accountLabel}_${typeLabel}_${reconcileLabel}_${range.label}.csv`, rows);
+            downloadCSV(`JODYUNG_${dataset}_${accountLabel}_${typeLabel}_${reconcileLabel}_${range.label}.csv`, rows);
         };
         return { dataset, setDataset, period, setPeriod, month, setMonth, year, setYear, customStart, setCustomStart, customEnd, setCustomEnd, account, setAccount, type, setType, setCategory, categories, activeCategory, reconcileFilter, setReconcileFilter, range, finalRows, realIncome, realExpense, grossIn, passThroughIn, reimburseIn, grossOut, reimbursedBack, passThroughOut, netReal, exportCSV, taxYear, setTaxYear, taxReport, taxCategories, taxTypeMap, setTaxTypeMap, exportTaxCSV };
     }
@@ -19330,7 +19330,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         }, [flowOn, payments, transactions, items, firstMoneyMonth]);
         const yearRows = year => Array.from({ length: 12 }, (_, i) => reportRow(`${year}-${String(i + 1).padStart(2, "0")}`));
         const reportRows = sub === "summary" && budgetView === "reports" && repTab === "year" ? yearRows(Number(reportYear)) : [];
-        const exportYear = year => downloadCSV(`TaskRoutine_สรุปรายปี_${year}.csv`, [["เดือน", "รายได้จากงาน", "เงินคืน/เงินส่วนตัว", "รายจ่าย", "สุทธิจากงาน", "รายการเงินเข้า", "ตรวจแล้ว", "ต้องตรวจ", "Statement ครบ", "สถานะเดือน"], ...yearRows(year).map(row => [row.month, row.income, row.other, row.expense, row.net, row.count, row.matched, row.count - row.matched, row.ready ? "ครบ" : "ยังไม่ครบ", row.checked ? "ตรวจครบ" : row.count ? "ต้องตรวจต่อ" : "ไม่มีข้อมูล"])]);
+        const exportYear = year => downloadCSV(`JODYUNG_สรุปรายปี_${year}.csv`, [["เดือน", "รายได้จากงาน", "เงินคืน/เงินส่วนตัว", "รายจ่าย", "สุทธิจากงาน", "รายการเงินเข้า", "ตรวจแล้ว", "ต้องตรวจ", "Statement ครบ", "สถานะเดือน"], ...yearRows(year).map(row => [row.month, row.income, row.other, row.expense, row.net, row.count, row.matched, row.count - row.matched, row.ready ? "ครบ" : "ยังไม่ครบ", row.checked ? "ตรวจครบ" : row.count ? "ต้องตรวจต่อ" : "ไม่มีข้อมูล"])]);
         const tickDue = (it) => { if (it.kind === "incomeSource") {
             setTxnIncomeSourceId(it.raw.id);
             setTxnOpen(true);
