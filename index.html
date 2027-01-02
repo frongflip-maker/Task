@@ -11570,17 +11570,18 @@ const done = current.status !== "done";
                         h("button",{onClick:()=>window.location.reload()},"ลองเปิดใหม่")))));
         }
         if (!authUser) {
-            const waiting = cloudState === "checking";
+            /* กำลังเช็คล็อกอิน (ไม่เกิน 10 วินาที): ค้างหน้าโหลดเดิมไว้ หมุนต่อเนื่องอันเดียวจนเข้าแอป */
+            if (cloudState === "checking") return React.createElement("main", { className: "app-shell", "data-boot-hold": "กำลังตรวจสอบการเข้าสู่ระบบ…" });
             return React.createElement("div", { className: "w-full flex items-center justify-center", style: { minHeight: "100dvh", padding: "24px", background: T.bg, color: T.text, fontFamily: "var(--ui-font)" } },
                 React.createElement("div", { className: "relative text-center", style: { width: "min(100%, 360px)", padding: "30px 24px 24px", borderRadius: "24px", background: hex(T.surf, .78), border: `1px solid ${T.border}`, boxShadow: "0 24px 70px rgba(0,0,0,.34)", backdropFilter: "blur(14px)" } },
                     React.createElement("div", { className: "mx-auto flex items-center justify-center", style: { width: "58px", height: "58px", marginBottom: "18px", borderRadius: "18px", background: hex(T.purple, .16), border: `1px solid ${hex(T.purple, .45)}`, boxShadow: `0 0 32px ${hex(T.purple, .16)}` } },
                         React.createElement(Check, { size: 27, style: { color: T.purple } })),
                     React.createElement("h1", { className: "font-extrabold", style: { letterSpacing: "0", fontSize: "30px", lineHeight: 1.15 } }, "TaskRoutine"),
-                    React.createElement("p", { className: "text-sm", style: { color: T.muted, margin: "9px auto 24px", lineHeight: 1.5, maxWidth: "280px" } }, waiting ? "กำลังตรวจสอบการเข้าสู่ระบบ…" : "เข้าสู่ระบบเพื่อใช้งานและซิงก์ข้อมูลของคุณ"),
-                    waiting ? React.createElement("div", { className: "mx-auto rounded-full", style: { width: "30px", height: "30px", border: `3px solid ${T.border}`, borderTopColor: T.purple, animation: "spin 1s linear infinite" } }) : React.createElement("button", { onClick: signInWithGoogle, className: "font-bold flex items-center justify-center gap-3 active:scale-[.98]", style: { width: "100%", height: "48px", borderRadius: "12px", background: "#fff", color: "#111", boxShadow: "0 10px 28px rgba(0,0,0,.25)" } },
+                    React.createElement("p", { className: "text-sm", style: { color: T.muted, margin: "9px auto 24px", lineHeight: 1.5, maxWidth: "280px" } }, "เข้าสู่ระบบเพื่อใช้งานและซิงก์ข้อมูลของคุณ"),
+                    React.createElement("button", { onClick: signInWithGoogle, className: "font-bold flex items-center justify-center gap-3 active:scale-[.98]", style: { width: "100%", height: "48px", borderRadius: "12px", background: "#fff", color: "#111", boxShadow: "0 10px 28px rgba(0,0,0,.25)" } },
                         React.createElement("span", { className: "text-lg font-extrabold", style: { color: "#4285F4" } }, "G"),
                         "เข้าสู่ระบบด้วย Google"),
-                    !waiting && cloudState === "error" && React.createElement("div", { className: "text-[11px] mt-4", style: { color: T.red } }, cloudMsg)));
+                    cloudState === "error" && React.createElement("div", { className: "text-[11px] mt-4", style: { color: T.red } }, cloudMsg)));
         }
         return (React.createElement("div", { style: { background: "transparent", color: T.text, fontFamily: "var(--ui-font)" }, className: "min-h-screen w-full flex justify-center" },
             React.createElement("div", { className: "app-shell flex flex-col min-h-screen relative" },
@@ -23130,7 +23131,7 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
     window.__TASKROUTINE_BOOT_PHASE__="rendering";
     createRoot(document.getElementById("root")).render(React.createElement(TaskRoutineErrorBoundary, null, React.createElement(App, null)));
     /* ข้อมูลในเครื่องยังไม่พร้อม (data-boot-hold) = ค้างหน้าโหลดเดิมไว้ ไม่สลับไปอีกหน้า */
-    const openApp = () => { window.__TASKROUTINE_BOOT_PHASE__="ready"; if (document.querySelector("#root [data-boot-hold]")) return setTimeout(openApp, 30); const boot = document.getElementById("boot"); if (!boot) return; boot.classList.add("out"); setTimeout(() => { boot.style.display = "none"; }, 220); };
+    const openApp = () => { window.__TASKROUTINE_BOOT_PHASE__="ready"; const hold = document.querySelector("#root [data-boot-hold]")?.dataset.bootHold; if (hold) { if (hold !== "true") setBootStatus(hold); return setTimeout(openApp, 30); } const boot = document.getElementById("boot"); if (!boot) return; boot.classList.add("out"); setTimeout(() => { boot.style.display = "none"; }, 220); };
     requestAnimationFrame(openApp);
     };
     if (new URLSearchParams(location.search).get("selftest") === "1") renderPreparedApp();
