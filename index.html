@@ -2732,7 +2732,7 @@ html:root .pop-bk>.pop-box .rg-mg button{min-height:0}
 @media(max-height:600px){.pl-pg.nw{--low:162px}.pl-pg.nw .pl-pk{height:36px}.pl-pg.nw .pl-wk .n{width:26px;height:26px;font-size:15px;line-height:26px}.pl-pg.nw .pl-wk .dy-ics,.pl-pg.nw .pl-wk .dy-ics .app-icon{height:12px}.pl-pg.nw .pl-wk .dy-ics .app-icon{width:12px}}
 @media(prefers-reduced-motion:reduce){.pl-pg.nw .pl-fm,.pl-pg.nw .pl-cal,.pl-pg.nw .pl-sc{transition:none}}
 /* ── Round 79: ลำดับหมวดในแถว: ตั้งในโหมดแก้ไขของกล่อง "ทั้งหมด" แตะ = แก้ กดค้าง = ยกแล้วลากไปวางในแถว ── */
-.cg-t{margin-inline:-18px;padding:0 18px;scroll-padding:18px}.cg-t button{background:#F3EFE9;color:#5F5245}.cg-t [aria-pressed=true]{background:#2B2724;color:#fff}
+.en-pop .ic-t+.en-icons{min-height:152px}.cg-t{margin-inline:-18px;padding:0 18px;scroll-padding:18px}.cg-t button{background:#F3EFE9;color:#5F5245}.cg-t [aria-pressed=true]{background:#2B2724;color:#fff}
 .cg-p{display:grid;align-items:start;margin-top:8px}.cg-p>.en-cats{grid-area:1/1;min-width:0;row-gap:2px}.cg-p>.off{visibility:hidden;pointer-events:none}
 .co-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;padding-left:4px;color:#6D645D;font-size:13px;font-weight:600}
 .co-r{margin-top:7px;padding:4px 2px;border-radius:20px;background:#fff}html:root .pop-bk>.pop-box .co-r .en-cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.co-r .en-cats button{padding-inline:0;font-size:11px}
@@ -14626,7 +14626,7 @@ if (["pending", "error", "conflict"].includes(cloudState))
             if (!form.from) setTab(""); setForm(null);
         };
         const row = !popup && h("div", { className: "en-cats" }, shown.map(name => tile(name)), h("button", { type: "button", className: "all", "aria-haspopup": "dialog", "aria-expanded": all, onClick: () => setAll(true) }, h("i", { "aria-hidden": true }, h("u"), h("u"), h("u"), h("u")), h("span", null, "ทั้งหมด")));
-        const pop = all && h(EntryPopup, { near, title: form ? (form.from ? "แก้ไข" : "เพิ่ม") + noun : (arrange ? "แก้ไข" : "เลือก") + noun, onClose: close, action: form ? h("button", { type: "button", onClick: () => setForm(null) }, "ยกเลิก") : h(React.Fragment, null,
+        const pop = all && h(EntryPopup, { near, up: true, title: form ? (form.from ? "แก้ไข" : "เพิ่ม") + noun : (arrange ? "แก้ไข" : "เลือก") + noun, onClose: close, action: form ? h("button", { type: "button", onClick: () => setForm(null) }, "ยกเลิก") : h(React.Fragment, null,
                 h("button", { type: "button", "aria-pressed": manage, "aria-label": manage ? undefined : "แก้ไข" + noun, onClick: () => setManage(on => !on) }, manage ? "เสร็จ" : "แก้"),
                 h("button", { type: "button", "aria-label": "เพิ่ม" + noun, onClick: () => { setManage(false); start(""); } }, "เพิ่ม")) },
             manage && !arrange && !form && h("p", { className: "en-note", style: { marginBottom: 8 } }, `แตะ${noun}ที่อยากแก้ชื่อ เปลี่ยนไอคอน หรือลบ`),
@@ -15212,9 +15212,9 @@ if (["pending", "error", "conflict"].includes(cloudState))
     }
     /* ตอนไม่มีข้อมูล ใช้การ์ดนี้เหมือนกันทุกหน้า (bare = อยู่ในกรอบขาวอยู่แล้ว) */
     const EmptyCard = ({ icon, title, hint, bare, children }) => React.createElement(bare ? "div" : "section", { className: (bare ? "" : "en-card ") + "fw-e" }, React.createElement(AppIcon, { name: icon }), React.createElement("b", null, title), hint && React.createElement("small", null, hint), children);
-    function EntryPopup({ title, sum, tone, sub, icon, warn, wide, onClose, children, action, near = true }) {
+    function EntryPopup({ title, sum, tone, sub, icon, warn, wide, onClose, children, action, near = true, up }) {
         const h = React.createElement, box = React.useRef(null);
-        usePopupPlace(box, true, near && !warn, wide ? POP_WIDE : POP_W);
+        usePopupPlace(box, true, near && !warn, wide ? POP_WIDE : POP_W, up);
         useEffect(() => {
             const before = document.activeElement; box.current?.focus(); if (warn) try { navigator.vibrate?.([40, 50, 40]); } catch (e) {}
             const key = e => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } };
@@ -22221,9 +22221,10 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         popPress = el ? { el, rect: el.getBoundingClientRect(), at: Date.now() } : null;
     }, true);
     const POP_GAP = 10, POP_EDGE = 12;
-    function placePopup(box, press, near, width, side) {
+    /* memo = ที่ที่กล่องเปิดครั้งแรก: เนื้อในเปลี่ยน (เลือก → เพิ่ม → แก้) หัวกล่องอยู่ที่เดิม ขยับเท่าที่จำเป็นเมื่อล้นจอหรือแป้นพิมพ์ขึ้น */
+    function placePopup(box, press, near, width, memo) {
         const back = box.parentElement;
-        if (!back) return side;
+        if (!back) return;
         const frame = back.getBoundingClientRect(), pad = getComputedStyle(back), vv = window.visualViewport;
         const tray = parseFloat(document.documentElement.style.getPropertyValue("--np")) || 0, keyboard = !!tray || !!vv && (vv.scale || 1) < 1.05 && frame.height - vv.height > 120;
         const top = Math.max(parseFloat(pad.paddingTop) || 0, keyboard && !tray ? vv.offsetTop + POP_EDGE : 0);
@@ -22232,29 +22233,31 @@ payerType: f.kind === "in" && f.payerType === "company" ? "company" : undefined,
         put("width", w + "px"); put("max-height", Math.round(near && !keyboard ? Math.min(room, frame.height * .82) : room) + "px");
         const h = Math.min(box.offsetHeight, room), clamp = (value, low, high) => Math.max(low, Math.min(value, high));
         let left = (frame.width - w) / 2, y = top + (room - h) / 2, arrow = null, next = null;
-        if (near && press && h <= room * .8) {
+        const held = near && press && memo.y != null && memo.fw === frame.width && Date.now() - memo.at > 400;
+        if (near && press && (held || h <= room * .8)) {
             const r = press.rect, mid = r.left + r.width / 2, below = bottom - (r.bottom + POP_GAP), above = r.top - POP_GAP - top;
             left = clamp(mid - w / 2, POP_EDGE, frame.width - w - POP_EDGE);
-            next = side === "up" && h <= above ? "up" : h <= below ? "down" : h <= above ? "up" : null;
-            y = next === "down" ? r.bottom + POP_GAP : next === "up" ? r.top - POP_GAP - h : clamp(r.bottom + POP_GAP, top, bottom - h);
-            if (next === "up" && r.top - POP_GAP > bottom) { next = null; y = bottom - h; }
+            if (held) { y = clamp(memo.y, top, bottom - h); next = Math.abs(y - r.bottom - POP_GAP) < 1.5 ? "down" : Math.abs(y + h - r.top + POP_GAP) < 1.5 ? "up" : null; }
+            else next = memo.side === "up" && h <= above ? "up" : h <= below ? "down" : h <= above ? "up" : null;
+            if (!held) y = next === "down" ? r.bottom + POP_GAP : next === "up" ? r.top - POP_GAP - h : clamp(r.bottom + POP_GAP, top, bottom - h);
+            if (!held && next === "up" && r.top - POP_GAP > bottom) { next = null; y = bottom - h; }
             const tip = clamp(mid, left + 32, left + w - 32);
             if (next && Math.abs(tip - mid) <= Math.max(12, r.width / 2)) arrow = { x: tip - 10, y: next === "down" ? y - 8 : y + h - 1, up: next === "up" };
-            box.style.transformOrigin = (mid - left) + "px " + (next === "up" ? "100%" : "0");
+            if (!held) box.style.transformOrigin = (mid - left) + "px " + (next === "up" ? "100%" : "0");
         }
+        if (near && press && !held) { if (memo.y == null || memo.fw !== frame.width) memo.at = Date.now(); memo.y = y; memo.fw = frame.width; }
         put("left", Math.round(left) + "px"); put("top", Math.round(y) + "px");
         const mark = back.querySelector(":scope>.pop-tip");
         if (mark) { mark.style.display = arrow ? "block" : "none"; if (arrow) { mark.style.left = Math.round(arrow.x) + "px"; mark.style.top = Math.round(arrow.y) + "px"; mark.classList.toggle("up", arrow.up); } }
-        return next || side;
+        memo.side = next || memo.side;
     }
-    /* near: true = ใกล้ปุ่ม, false = กลางจอ, null = ไม่ยุ่ง (หน้าเต็มจอ) */
-    function usePopupPlace(box, open, near, width) {
+    /* near: true = ใกล้ปุ่ม, false = กลางจอ, null = ไม่ยุ่ง (หน้าเต็มจอ) up = เปิดขึ้นบนก่อนถ้าที่พอ ไว้ให้กล่องที่เนื้อในจะสูงขึ้น */
+    function usePopupPlace(box, open, near, width, up) {
         React.useLayoutEffect(() => {
             const el = box.current;
             if (!open || near === null || !el) return;
             const press = popPress && Date.now() - popPress.at < 1500 && popPress.el.isConnected ? popPress : null;
-            let side = null;
-            const place = () => { side = placePopup(el, press, near, width, side); };
+            const memo = { side: up ? "up" : null }, place = () => placePopup(el, press, near, width, memo);
             const settle = () => {
                 place();
                 const active = document.activeElement, scroller = active && el.contains(active) && active.closest("[data-sheet-body],[data-picker-scroll],.en-pop>section");
